@@ -6,7 +6,7 @@
 #   python3 patch_live_pages.py /opt/stacks/ai-studio-pitch/site --dry-run
 #   python3 patch_live_pages.py /opt/stacks/ai-studio-pitch/site
 #   python3 patch_live_pages.py /opt/stacks/ai-studio-pitch/site --undo        (restores the backups)
-#   --regions=/opt/stacks/offer/data/page_regions.json   {"<token>": "rs" | {"region": "intl", "map": {"b5": "led"}}}  (v2 price level per page;
+#   --regions=/opt/stacks/offer/data/page_regions.json   {"<token>": "rs" | {"region": "intl", "map": {"b5": "led"}} | {"region": "intl", "skip": true}}  (v2 price level per page;
 #                                                         the same file is read by the service so a page cannot ask for a cheaper region)
 # Needs inject.py + catalog.json next to this file. API base: same origin (/api/offer) unless OFFER_API_BASE is set.
 import os, sys, glob, shutil, json
@@ -32,6 +32,7 @@ def main():
         if 'id="bd-offer-js"' in page: n["already"] += 1; continue
         if '<section id="offer"' not in page: n["no-offer"] += 1; continue
         r = regions.get(os.path.basename(os.path.dirname(f))); r = r if isinstance(r, dict) else {"region": r}
+        if r.get("skip"): n.setdefault("skipped", 0); n["skipped"] += 1; print("skip (custom offer page)", f); continue
         new = inject.inject(page, region=r.get("region"), sector_map=r.get("map"))
         cards = new.count('data-pkg="') - 1
         print(("would patch" if dry else "patch"), f, f"({cards} package cards + custom)")

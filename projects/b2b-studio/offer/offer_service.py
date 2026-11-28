@@ -32,7 +32,7 @@ def page_regions():
     except Exception: return {}
 
 def region_for(page, asked, lang):
-    m = re.search(r"pitch\.bigdogma\.tech/([\w-]{8,40})/", page or "")
+    m = re.search(r"^https?://[^/]+/([\w-]{8,40})/", page or "")   # first path segment = page token
     pr = page_regions().get(m.group(1)) if m else None
     if isinstance(pr, dict): pr = pr.get("region")
     if pr in CATALOG["regions"]: return pr

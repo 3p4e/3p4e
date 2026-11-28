@@ -1,4 +1,20 @@
-# Package configurator + offer PDF (pitch pages)
+# Offer configurator v2 + offer PDF (pitch pages)
+
+**v2 (28 Nov 2026, local, not deployed):** 3 packages (Starter / Campaign / Monthly) + one shared add-on list; sector cards
+(developer, seasonal, employer, LED, staging, interiors, timelapse, multi-market) are presets of the same list. Prices depend on the
+client's **region** (`base` MK/AL/XK/BA/ME/BG, `rs`, `hr`, `si`, `em` TR/GE/AM/MD/UA, `intl` CN + rest, `west` UK/CH/NO/IS/DE…), not on the page
+language. Volume discount 5/10/15 % from €4k/€8k/€15k production (× region factor), monthly 6 mo −10 %, 12 mo −15 %; express +20 % and
+extended rights +25 % on the discounted production (never compounded). Review and rationale: scratchpad `OFFER_REVIEW.md`.
+- Region per page: `inject.inject(page, region=… | country=…)`; live roll-out `patch_live_pages.py <site> --regions=page_regions.json`.
+  Put the same `page_regions.json` (token → region) in `$DATA/`: the service then ignores the region the browser sends.
+- Card prices on v1 pages are rewritten to the v2 price of the page's region (card and configurator always agree).
+- Consent checkbox is required (server rejects without `consent: true`); consent time + version stored; `purge` runs daily
+  (`RETENTION_DAYS`=730 deletes offers + PDFs, `IP_DAYS`=30 drops IPs). Client copy by e-mail only with `CLIENT_COPY=1`.
+- PDF: light logo on the dark band (`assets/bd_logo_header.png`; `bd_logo_header_light.png` only for white backgrounds), bigdogma.tech under the logo,
+  footer "BIG DOGMA · AI STUDIO | MK · bigdogma.tech · inf.unit@… · number · page x of y", validity 30 days.
+- Tests: `tests/make_samples.py <out>` (pricing rules + 6 sample PDFs), `tests/e2e_test.js <sr page> <en LED page> <out>` (22 checks).
+
+## v1 notes (still valid for deploy / operations)
 
 Every pitch page's offer section gets: "I WANT IT!" on each package card opens a configurator pre-filled at the package's locked
 minimum (presets Minimum / Recommended / Full, extras above), plus a **Custom offer** card (whole catalogue, minimum order = that
