@@ -71,7 +71,9 @@
     document.addEventListener("keydown", onKey, true);
     render(); return true;
   }
-  function title() { return st.bundle ? T.bundles[st.bundle] : st.pkg === "custom" ? U.custom : T.packages[st.pkg].name; }
+  /* court-rank brand names (English everywhere) + the localized plain name: "KING · Sezonska kampanja" */
+  function rk(id) { return C.rank[id] + " · "; }
+  function title() { return st.bundle ? rk(st.bundle) + T.bundles[st.bundle] : st.pkg === "custom" ? rk("custom") + U.custom : rk(st.pkg) + T.packages[st.pkg].name; }
   function render(focusSel) {
     var box = dlg.querySelector(".bdo-box"), keepScroll = box.querySelector(".bdo-body") ? box.querySelector(".bdo-body").scrollTop : 0; box.innerHTML = "";
     box.appendChild(el("div", { "class": "bdo-head" }, [
@@ -113,9 +115,9 @@
     var tabs = el("div", { "class": "bdo-pre", role: "radiogroup", "aria-label": U.opts });
     ["starter", "campaign", "monthly", "custom"].forEach(function (p) {
       var on = st.pkg === p, lab = p === "custom" ? U.custom : T.packages[p].name;
-      tabs.appendChild(el("button", { type: "button", role: "radio", "aria-checked": on ? "true" : "false", "class": on ? "on" : "", "data-f": "pk-" + p,
+      tabs.appendChild(el("button", { type: "button", role: "radio", "aria-checked": on ? "true" : "false", "class": on ? "on" : "", "data-f": "pk-" + p, "aria-label": C.rank[p] + " · " + lab,
         onclick: function () { st.pkg = p; if (p !== "campaign") delete st.opts.hero60; if (p !== "custom") st.quote = false; if (p === "monthly") st.units = R.packages.monthly.min_units; rerender("pk-" + p); } },
-        [el("span", { text: lab }), el("small", { text: p === "custom" ? U.from_ + " " + money(R.min_order) : money(R.packages[p].price) + (R.packages[p].per ? " / " + T.units.unit : "") })]));
+        [el("b", { "class": "bdo-rank", text: C.rank[p] }), el("span", { text: lab }), el("small", { text: p === "custom" ? U.from_ + " " + money(R.min_order) : money(R.packages[p].price) + (R.packages[p].per ? " / " + T.units.unit : "") })]));
     });
     body.appendChild(tabs);
     if (st.pkg !== "custom") {

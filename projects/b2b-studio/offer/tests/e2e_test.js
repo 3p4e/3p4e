@@ -62,7 +62,9 @@ async function fill(p, co, country) {
   p = await page(browser, enUrl, { width: 1366, height: 900 });
   ok(await p.evaluate(() => window.BDOffer.region()) === "intl", "LED page uses region intl");
   await p.click('#offer .card[data-pkg="led"] .btn.want');
-  ok((await total(p)).includes("2,990"), "LED preset €2,990");
+  ok((await total(p)).includes("4,350"), "LED preset (PRINCE + loop) €4,350");
+  ok((await p.textContent("#bdo-title")).startsWith("PRINCE · "), "dialog title carries the rank");
+  ok((await p.textContent('#offer .card[data-pkg="p1"] h3')).trim() === "SQUIRE", "card heading is the rank");
   await p.click('summary[data-f="more"]').catch(() => {});
   await p.screenshot({ path: path.join(OUT, "desktop_en_led.png") });
   await p.keyboard.press("Escape");

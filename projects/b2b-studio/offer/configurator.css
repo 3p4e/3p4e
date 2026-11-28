@@ -61,6 +61,7 @@ label.bdo-row{cursor:pointer}
 /* v2 */
 .bdo-pre button{display:flex;flex-direction:column;align-items:center;gap:3px;border-radius:14px;padding:9px 8px}
 .bdo-pre button small{font:500 12px/1.1 Inter,sans-serif;color:var(--mu)}.bdo-pre button.on small{color:#2a2a2a}
+.bdo-rank{font:700 11px/1 Inter,sans-serif;letter-spacing:.16em;color:var(--g)}.bdo-pre button.on .bdo-rank{color:#111}
 .bdo-more{margin-top:8px;border-top:1px solid var(--ln)}
 .bdo-more summary{cursor:pointer;padding:12px 0;font:600 14px/1.2 Inter,sans-serif;color:var(--g);min-height:44px;display:flex;align-items:center}
 .bdo-more h4{font:600 11px/1 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mu);margin:12px 0 2px}

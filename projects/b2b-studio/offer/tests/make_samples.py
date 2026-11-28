@@ -38,13 +38,16 @@ assert C.price(cat, "en", dict(pkg="starter"), "nonsense")[1] == 1050    # unkno
 assert C.resolve("p1") == ("starter", {}) and C.resolve("b5")[0] == "campaign"
 for r in cat["regions"]:
     for b in C.BUNDLES: assert C.preset_total(cat, r, b) >= cat["regions"][r]["min_order"], (r, b)
-print("pricing checks ok")
+for r in cat["regions"]:     # court-rank ladder ascends with price in every region
+    L = C.ladder_prices(cat, r); assert [p for *_, p in L] == sorted(p for *_, p in L), (r, L)
+print("pricing checks ok (incl. rank ladder)")
 print("region table:"); [print("  ", row) for row in C.table(cat)]
 
 today = datetime.date.today()
 def mk(fn, lang, region, sel, client, number, brief="", page="https://pitch.bigdogma.tech/sample/", bundle=None):
     lines, total, q = C.price(cat, lang, sel, region); T = cat["langs"][lang]; pid, _ = C.resolve(sel["pkg"])
     name = T["bundles"][bundle] if bundle else (T["ui"]["custom"] if pid == "custom" else T["packages"][pid]["name"])
+    name = C.ranked(C.RANK[bundle or pid], name)
     offer_pdf.render(os.path.join(out, fn), cat, lang, dict(number=number, issued=today, pkg_name=name, include=[] if pid == "custom" else T["packages"][pid]["include"],
                      lines=lines, total=total, quote_only=q, client=client, brief=brief, page_url=page))
     print(fn, lang, region, sel["pkg"], total); return total

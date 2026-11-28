@@ -38,11 +38,18 @@ def card_price(pid, lang, region):
     v = money(C.preset_total(cat, region, pid, lang), lang)
     return f'{v}{U["from_"]}' if lang == "zh" else f'{U["from_"]} {v}'
 
+def rank_head(pid, lang):
+    """Card heading: court rank (English, every language) with the plain localized name underneath."""
+    cat = catalog(); T = cat["langs"][lang]; pid = cat["legacy"].get(pid, pid)
+    plain = T["bundles"][pid] if pid in cat["bundles"] else (T["ui"]["custom"] if pid == "custom" else T["packages"][pid]["name"])
+    return (f'<h3 class="bdo-rk" style="letter-spacing:.08em">{cat["rank"][pid]}</h3>'
+            f'<div class="bdo-sub" style="opacity:.75;font-size:.95em;margin:-4px 0 6px">{H.escape(plain)}</div>')
+
 def custom_card(lang, region):
     cat = catalog(); T = cat["langs"].get(lang) or cat["langs"]["en"]; U = T["ui"]
     v = money(cat["regions"][region]["min_order"], lang); amt = f'{v}{U["from_"]}' if lang == "zh" else f'{U["from_"]} {v}'
     mail = "mailto:inf.unit@bigdogma.tech?subject="
-    return (f'<!--bd-offer--><div class="price bund" id="bdcust" style="margin-top:16px"><div class="card rv in" data-pkg="custom"><h3>{H.escape(U["custom"])}</h3>'
+    return (f'<!--bd-offer--><div class="price bund" id="bdcust" style="margin-top:16px"><div class="card rv in" data-pkg="custom">{rank_head("custom", lang)}'
             f'<div class="amt">{H.escape(amt)}</div><p>{H.escape(U["custom_d"])}</p><div class="bdo-btns">'
             f'<a class="btn a want" data-bd="custom" href="{mail}{quote(U["custom"])}">{H.escape(U["build"])}</a>'
             f'<a class="btn b" data-bd="quote" href="{mail}{quote(U["quote"])}">{H.escape(U["quote"])}</a></div></div></div><!--/bd-offer-->')
@@ -57,6 +64,7 @@ def annotate_offer(offer, lang, region, sector_map=None):
         if "data-pkg" in tag: return m.group(0)
         v1 = V1.get(_rng(amt)); k = sector_map.get(v1, v1)
         if not k: return m.group(0)
+        head = re.sub(r"<h3[^>]*>.*?</h3>", lambda _: rank_head(k, lang), head, count=1, flags=re.S)
         return tag[:-1] + f' data-pkg="{k}">' + head + H.escape(card_price(k, lang, region)) + rest
     offer = re.sub(r'(<div class="card[^"]*"[^>]*>)(.*?<div class="amt">)(.*?)(</div>)', card, offer, flags=re.S)
     i = offer.find('<p class="terms')

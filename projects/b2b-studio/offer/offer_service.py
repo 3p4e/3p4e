@@ -93,7 +93,8 @@ def make_offer(body, ip):
     if quote_only and not brief: raise CAT.Invalid("brief")
     pid, _ = CAT.resolve(sel.get("pkg")); T = CATALOG["langs"][lang]
     bundle = sel.get("bundle") if sel.get("bundle") in CATALOG["bundles"] else None
-    pkg_name = T["bundles"][bundle] if bundle else (T["ui"]["custom"] if pid == "custom" else T["packages"][pid]["name"])
+    key = bundle or pid; plain = T["bundles"][bundle] if bundle else (T["ui"]["custom"] if pid == "custom" else T["packages"][pid]["name"])
+    pkg_name = f'{CATALOG["rank"][key]} · {plain}'   # court-rank brand name (English) + localized description
     include = [] if pid == "custom" else T["packages"][pid]["include"]
     c = db()
     try:
@@ -200,7 +201,7 @@ class H(BaseHTTPRequestHandler):
         if m:
             l = m.group(1) if m.group(1) in CATALOG["langs"] else "en"
             r = (parse_qs(u.query).get("r") or [""])[0]; r = r if r in CATALOG["regions"] else CATALOG["lang_region"].get(l, CATALOG["default_region"])
-            keys = ("currency", "email", "brand", "months_off", "pct", "popular", "bundles", "legacy", "lang_region", "default_region")
+            keys = ("currency", "email", "brand", "rank", "ladder", "months_off", "pct", "popular", "bundles", "legacy", "lang_region", "default_region")
             return self.out(200, dict({k: CATALOG[k] for k in keys}, lang=CATALOG["langs"][l], region=r, regions={r: CATALOG["regions"][r]}), extra=[("Cache-Control", "public, max-age=600")])
         m = re.fullmatch(r"/api/offer/(BD-OF-\d{4}-\d{6})\.pdf", p)
         if m:
