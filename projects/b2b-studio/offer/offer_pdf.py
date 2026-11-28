@@ -108,7 +108,9 @@ def render(path, cat, lang, offer):
                            ("LEFTPADDING", (0, 0), (-1, -1), 9), ("TOPPADDING", (0, 0), (-1, -1), 8), ("BOTTOMPADDING", (0, 0), (-1, -1), 8)]))
     S += [t, Spacer(1, 10)]
     S.append(Paragraph(X(offer["pkg_name"]), st(f=B, s=14, l=18, spaceAfter=3)))
-    if offer.get("include"):
+    # owner 2026-11-28: a package row lists what the package contains, inside the table (not as a separate line)
+    in_row = bool(offer.get("include")) and any(l.get("kind") == "base" for l in offer["lines"])
+    if offer.get("include") and not in_row and offer.get("mode") != "alacarte":
         S.append(Paragraph(f'<font color="#6b6b73">{X(T["incl"])}:</font> ' + X(" · ".join(offer["include"])), st(s=8.5, l=12, spaceAfter=6)))
     if offer.get("quote_only"):
         S.append(Paragraph(X(T["quote"]), st(f=B, s=10, c=colors.HexColor("#8a6a12"), spaceAfter=6)))
@@ -117,7 +119,11 @@ def render(path, cat, lang, offer):
     hdr = [Paragraph(f'<font color="#f2c14e">{X(h)}</font>', st(f=B, s=8.5, alignment=a)) for h, a in ((T["desc"], 0), (T["qty"], 1), (T["unit"], 2), (T["line"], 2))]
     rows = [hdr]
     for l in offer["lines"]:
-        rows.append([Paragraph(X(l["d"]), p_n), Paragraph(str(l["q"]), st(alignment=1)), Paragraph(money(l["u"], lang), st(alignment=2)), Paragraph(money(l["a"], lang), st(alignment=2))])
+        d = Paragraph(X(l["d"]), p_n)
+        if in_row and l.get("kind") == "base":
+            d = [Paragraph(X(l["d"]), st(f=B, s=9, l=12)), Paragraph(f'<font color="#6b6b73">{X(T["incl"])}:</font>', st(s=7.5, l=10, spaceBefore=2))] + \
+                [Paragraph(("· " if lang == "zh" else "• ") + X(x), st(s=7.5, l=10, leftIndent=6, c=colors.HexColor("#3a3a40"))) for x in (offer["include"][:-1] + [y.strip() for y in offer["include"][-1].split("·") if y.strip()])]
+        rows.append([d, Paragraph(str(l["q"]), st(alignment=1)), Paragraph(money(l["u"], lang), st(alignment=2)), Paragraph(money(l["a"], lang), st(alignment=2))])
     n = len(rows)
     if not offer.get("quote_only"):
         rows.append([Paragraph(X(T["total"]), st(f=B, s=11, alignment=2)), "", "", Paragraph(money(offer["total"], lang), st(f=B, s=12, alignment=2, c=colors.HexColor("#8a6a12")))])
