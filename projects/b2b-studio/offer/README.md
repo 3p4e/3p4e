@@ -1,18 +1,18 @@
-# Offer configurator v2 + offer PDF (pitch pages)
+# Offer configurator v3 + offer PDF (pitch pages)
 
-**v2 (28 Nov 2026, local, not deployed):** 3 packages (Starter / Campaign / Monthly) + one shared add-on list; sector cards
-(developer, seasonal, employer, LED, staging, interiors, timelapse, multi-market) are presets of the same list. Prices depend on the
-client's **region** (`base` MK/AL/XK/BA/ME/BG, `rs`, `hr`, `si`, `em` TR/GE/AM/MD/UA, `intl` CN + rest, `west` UK/CH/NO/IS/DE…), not on the page
-language. Volume discount 5/10/15 % from €4k/€8k/€15k production (× region factor), monthly 6 mo −10 %, 12 mo −15 %; express +20 % and
-extended rights +25 % on the discounted production (never compounded). Review and rationale: scratchpad `OFFER_REVIEW.md`.
-- Region per page: `inject.inject(page, region=… | country=…)`; live roll-out `patch_live_pages.py <site> --regions=page_regions.json`.
-  Put the same `page_regions.json` (token → region) in `$DATA/`: the service then ignores the region the browser sends.
-- Card prices on v1 pages are rewritten to the v2 price of the page's region (card and configurator always agree).
-- Consent checkbox is required (server rejects without `consent: true`); consent time + version stored; `purge` runs daily
-  (`RETENTION_DAYS`=730 deletes offers + PDFs, `IP_DAYS`=30 drops IPs). Client copy by e-mail only with `CLIENT_COPY=1`.
-- PDF: light logo on the dark band (`assets/bd_logo_header.png`; `bd_logo_header_light.png` only for white backgrounds), bigdogma.tech under the logo,
-  footer "BIG DOGMA · AI STUDIO | MK · bigdogma.tech · inf.unit@… · number · page x of y", validity 30 days.
-- Tests: `tests/make_samples.py <out>` (pricing rules + 6 sample PDFs), `tests/e2e_test.js <sr page> <en LED page> <out>` (22 checks).
+**v3 (28 Nov 2026, local, not deployed): the court-rank ladder.**
+- SQUIRE < HERALD < KNIGHT < BARON < COUNT < DUKE < PRINCE < KING; EMPEROR = custom.
+- Every rank = items from ONE shared add-on list minus a visible 5–12 % package saving, rounded to €50. LED = PRINCE variant, multi-market = KING variant.
+- Prices by region (base MK/AL/XK/BA/ME/BG ×1.0, rs ×1.15, hr ×1.3, si ×1.45, em TR/GE/AM/MD/UA ×1.25, intl ×1.5, west UK/CH/NO/IS/DE… ×2.0).
+- Volume discount only on à-la-carte items (never on a package). BARON commitment 6 mo −5 %, 12 mo −10 %. Express +20 %, extended rights +25 %, both on the net amount and never compounding.
+- Owner summary: scratchpad `OFFER_LADDER.md`; review: `OFFER_REVIEW.md`.
+- `python3 catalog.py` rebuilds `catalog.json` and prints the region table. `tests/make_samples.py <out>` checks: strict ladder +10 % per region, bundle = components − saving, no stacking, tamper cases; it also renders 7 PDFs. `tests/e2e_test.js <sr page> <en LED page> <out>` runs 25 browser checks.
+- Live roll-out: `patch_live_pages.py <site> --regions=<private page_map.json> [--dry-run --out=<preview dir>] [--undo]`. It rewrites each v1 card to a rank card with one region price and a "what you get" line, applies per-page overrides (`cards` retarget or `-` drop, `quote`, `blurb`, `skip`), replaces the terms line, and appends EMPEROR. It is idempotent, keeps `*.bak-offer` backups and prints a report line per page.
+- The service reads the same map from `$DATA/page_regions.json`: the region is taken from that file, so a forged cheaper region does not work.
+- Consent is required and stored with time and version. Daily purge (RETENTION_DAYS 730, IP_DAYS 30).
+- **Client copy e-mail stays OFF** (`CLIENT_COPY` unset) until SPF/DKIM/DMARC for bigdogma.tech are verified. Offers reach us via Telegram or SMTP-to-us only.
+- PDF issuer: BIG DOGMA · AI STUDIO | MK / Blagoj N., Founder / inf.unit@bigdogma.tech / bigdogma.tech (no address, no registration or VAT numbers). Sign-off "For BIG DOGMA: Blagoj N., Founder". Light logo on the dark band, bigdogma.tech under the logo, footer with page x of y.
+- **TODO:** native-speaker check of the mk / sq / sl / sr / zh terms, notes and add-on labels (`catalog.py` UI/PDF/ADDONS, `inject.py` TERMS/BLURB) before sending offers.
 
 ## v1 notes (still valid for deploy / operations)
 
