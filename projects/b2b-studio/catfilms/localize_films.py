@@ -7,8 +7,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); P = os.path.dirname(HERE)
 S = "/tmp/claude-0/-home-user-3p4e/50442171-da10-52d9-9948-b5cc07f6bc8a/scratchpad"
 OUT = "/dev/shm/loc"; SRC = "/dev/shm/loc/src"; os.makedirs(SRC, exist_ok=True)
 FH, FR = f"{S}/brand/fonts/Oswald-600.ttf", f"{S}/brand/fonts/Oswald-400.ttf"; FZ = "/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc"
-STUDIO = {"en": "BIG DOGMA · AI video studio · Skopje", "sr": "BIG DOGMA · AI video studio · Skoplje", "sq": "BIG DOGMA · Studio video AI · Shkup",
-          "sl": "BIG DOGMA · AI video studio · Skopje", "zh": "BIG DOGMA · AI 视频工作室 · 斯科普里"}
+STUDIO = {k: "BIG DOGMA · AI STUDIO | MK" for k in ("en", "sr", "sq", "sl", "zh", "mk")}   # owner 2026-11-28: online studio, brand line only, no city
 DEMO = {"en": "Demo film. Every shot is AI-generated.", "sr": "Demo film. Svi kadrovi su generisani pomoću AI.", "sq": "Film demonstrues. Të gjitha pamjet janë krijuar me AI.",
         "sl": "Predstavitveni film. Vsi kadri so ustvarjeni z AI.", "zh": "演示影片，所有镜头均由 AI 生成。"}
 PLAN = {f["id"]: f for p in sorted(__import__("glob").glob(f"{HERE}/plan/*.json")) for f in json.load(open(p, encoding="utf-8"))["films"]}
