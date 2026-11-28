@@ -36,45 +36,32 @@ def region_of_country(cc):
 def r10(x): return int(round(x / 10.0)) * 10
 def r50(x): return int(round(x / 50.0)) * 50
 
-# ------------------------------------------------------------------ packages (base-region EUR, without VAT)
+# ------------------------------------------------------------------ what every film includes
 SEC = L("сек.", "sek.", "sek.", "s", "s", "秒")
-STD = L("глас на 1 јазик · лиценцирана музика · лого · 2 рунди корекции · права: веб, мрежи, ваши екрани, салони и саеми",
-        "glas na 1 jeziku · licencirana muzika · logo · 2 runde izmena · prava: web, mreže, vaši ekrani, saloni i sajmovi",
-        "zë në 1 gjuhë · muzikë e licencuar · logo · 2 raunde korrigjimesh · të drejta: web, rrjete, ekranet tuaja, sallone dhe panaire",
-        "glas v 1 jeziku · licencirana glasba · logotip · 2 kroga popravkov · pravice: splet, omrežja, vaši zasloni, saloni in sejmi",
-        "voice-over in 1 language · licensed music · logo · 2 revision rounds · rights: web, social, your own screens, showrooms and trade fairs",
-        "1种语言配音 · 正版授权音乐 · 品牌标志 · 2轮修改 · 使用权：网站、社交媒体、自有屏幕、展厅及展会")
-PACKAGES = {
-    "starter": dict(price=700, name=L("Пилот", "Pilot", "Pilot", "Pilot", "Starter film", "试点影片"),
-        tag=L("Пробајте без ризик", "Probajte bez rizika", "Provoni pa rrezik", "Preizkusite brez tveganja", "Try us with one film", "先做一部试试"),
-        inc=[L("1 филм 20–30 сек., 16:9 + 9:16", "1 film 20–30 sek., 16:9 + 9:16", "1 film 20–30 sek., 16:9 + 9:16", "1 film 20–30 s, 16:9 + 9:16", "1 film 20–30 s, 16:9 + 9:16", "1部20–30秒影片，16:9 + 9:16"), STD]),
-    "campaign": dict(price=2400, name=L("Кампања", "Kampanja", "Fushatë", "Kampanja", "Campaign", "营销活动"),
-        tag=L("Најчест избор", "Najčešći izbor", "Zgjedhja më e shpeshtë", "Najpogostejša izbira", "Most common", "最常选择"),
-        inc=[L("главен филм 45 сек.", "glavni film 45 sek.", "film kryesor 45 sek.", "glavni film 45 s", "hero film 45 s", "45秒主片"),
-             L("3 спота 15 сек.", "3 spota 15 sek.", "3 spote 15 sek.", "3 spoti 15 s", "3 spots 15 s", "3支15秒短片"),
-             L("10 кратки клипови за мрежи (9:16)", "10 kratkih klipova za mreže (9:16)", "10 klipe të shkurtra për rrjete (9:16)", "10 kratkih posnetkov za omrežja (9:16)", "10 short social clips (9:16)", "10条社交短视频（9:16）"),
-             L("сите филмови 16:9 + 9:16", "svi filmovi 16:9 + 9:16", "të gjithë filmat 16:9 + 9:16", "vsi filmi 16:9 + 9:16", "every film in 16:9 + 9:16", "所有影片 16:9 + 9:16"), STD]),
-    "monthly": dict(price=600, per="month", min_units=3, max_units=12, name=L("Месечна содржина", "Mesečni sadržaj", "Përmbajtje mujore", "Mesečna vsebina", "Monthly content", "月度内容"),
-        tag=L("Постојано присуство", "Stalno prisustvo", "Prani e vazhdueshme", "Stalna prisotnost", "Always on", "持续更新"),
-        inc=[L("6 нови клипови месечно, 16:9 + 9:16", "6 novih klipova mesečno, 16:9 + 9:16", "6 klipe të reja në muaj, 16:9 + 9:16", "6 novih posnetkov na mesec, 16:9 + 9:16", "6 new clips a month, 16:9 + 9:16", "每月6条新短视频，16:9 + 9:16"),
-             L("минимум 3 месеци · 6 мес. −10 % · 12 мес. −15 %", "minimum 3 meseca · 6 mes. −10 % · 12 mes. −15 %", "minimumi 3 muaj · 6 muaj −10 % · 12 muaj −15 %", "najmanj 3 mesece · 6 mes. −10 % · 12 mes. −15 %", "minimum 3 months · 6 months −10 % · 12 months −15 %", "最短3个月 · 6个月 −10% · 12个月 −15%"), STD]),
-}
+STD = L("секој филм 16:9 + 9:16 · глас на 1 јазик · лиценцирана музика · лого · 2 рунди корекции · права: веб, мрежи, ваши екрани, салони и саеми · испорака 7–10 работни дена по одобрување на клучните кадри",
+        "svaki film 16:9 + 9:16 · glas na 1 jeziku · licencirana muzika · logo · 2 runde izmena · prava: web, mreže, vaši ekrani, saloni i sajmovi · isporuka 7–10 radnih dana od odobrenja ključnih kadrova",
+        "çdo film 16:9 + 9:16 · zë në 1 gjuhë · muzikë e licencuar · logo · 2 raunde korrigjimesh · të drejta: web, rrjete, ekranet tuaja, sallone dhe panaire · dorëzim 7–10 ditë pune pas miratimit të kuadrove kryesore",
+        "vsak film 16:9 + 9:16 · glas v 1 jeziku · licencirana glasba · logotip · 2 kroga popravkov · pravice: splet, omrežja, vaši zasloni, saloni in sejmi · dostava 7–10 delovnih dni po potrditvi ključnih kadrov",
+        "every film in 16:9 + 9:16 · voice-over in 1 language · licensed music · logo · 2 revision rounds · rights: web, social, your own screens, showrooms and trade fairs · delivery 7–10 working days after key-frame approval",
+        "每部影片 16:9 + 9:16 · 1种语言配音 · 正版授权音乐 · 品牌标志 · 2轮修改 · 使用权：网站、社交媒体、自有屏幕、展厅及展会 · 关键画面确认后7–10个工作日交付")
 UNIT = dict(month=dict(label=L("Број на месеци", "Broj meseci", "Numri i muajve", "Število mesecev", "Number of months", "月数"), unit=L("месец", "mesec", "muaj", "mesec", "month", "月")))
 
-# ------------------------------------------------------------------ shared add-ons (id, base EUR, max, group, label)
-# groups: film = new films, sector = sector films, ver = versions & extras. "only" limits an add-on to some packages.
+# ------------------------------------------------------------------ shared add-on / component price list (id, base EUR, max, group, label)
+# Every rank package is built from these items; the same item costs the same everywhere (à la carte = EMPEROR).
 ADDONS = [
- ("film30", 500, 10, "film", L("Дополнителен филм 20–30 сек.", "Dodatni film 20–30 sek.", "Film shtesë 20–30 sek.", "Dodatni film 20–30 s", "Extra film 20–30 s", "额外20–30秒影片")),
- ("hero60", 200, 1, "film", L("Главен филм 60 наместо 45 сек.", "Glavni film 60 umesto 45 sek.", "Film kryesor 60 në vend të 45 sek.", "Glavni film 60 namesto 45 s", "Hero film 60 s instead of 45 s", "主片延长至60秒")),
- ("spot15", 200, 20, "film", L("Дополнителен спот 15 сек.", "Dodatni spot 15 sek.", "Spot shtesë 15 sek.", "Dodatni spot 15 s", "Extra 15 s spot", "额外15秒短片")),
- ("clips5", 250, 10, "film", L("5 кратки клипови за мрежи", "5 kratkih klipova za mreže", "5 klipe të shkurtra për rrjete", "5 kratkih posnetkov za omrežja", "5 short social clips", "5条社交短视频")),
- ("factory", 700, 5, "sector", L("Филм од производството / фабриката 45 сек.", "Film iz proizvodnje / fabrike 45 sek.", "Film nga prodhimi / fabrika 45 sek.", "Film iz proizvodnje / tovarne 45 s", "Production / factory film 45 s", "45秒生产 / 工厂影片")),
+ ("film30", 500, 10, "film", L("Филм 20–30 сек.", "Film 20–30 sek.", "Film 20–30 sek.", "Film 20–30 s", "Film 20–30 s", "20–30秒影片")),
+ ("hero45", 1000, 5, "film", L("Главен / продажен филм 45 сек.", "Glavni / prodajni film 45 sek.", "Film kryesor / shitjeje 45 sek.", "Glavni / prodajni film 45 s", "Hero / sales film 45 s", "45秒主片 / 销售影片")),
+ ("hero60", 200, 5, "film", L("Главен филм 60 наместо 45 сек.", "Glavni film 60 umesto 45 sek.", "Film kryesor 60 në vend të 45 sek.", "Glavni film 60 namesto 45 s", "Hero film 60 s instead of 45 s", "主片延长至60秒")),
+ ("spot15", 350, 20, "film", L("Нов спот 15 сек.", "Novi spot 15 sek.", "Spot i ri 15 sek.", "Nov spot 15 s", "New 15 s spot", "新15秒短片")),
+ ("cut15", 150, 10, "film", L("Скратена верзија 15 сек. од истиот филм", "Skraćena verzija 15 sek. istog filma", "Version i shkurtuar 15 sek. i të njëjtit film", "Skrajšana različica 15 s istega filma", "15 s cut-down of the same film", "同片15秒精简版")),
+ ("clips5", 300, 10, "film", L("5 кратки клипови за мрежи (9:16)", "5 kratkih klipova za mreže (9:16)", "5 klipe të shkurtra për rrjete (9:16)", "5 kratkih posnetkov za omrežja (9:16)", "5 short social clips (9:16)", "5条社交短视频（9:16）")),
+ ("factory", 700, 5, "sector", L("Филм од производството / приказна за брендот 45 сек.", "Film iz proizvodnje / priča o brendu 45 sek.", "Film nga prodhimi / historia e markës 45 sek.", "Film iz proizvodnje / zgodba blagovne znamke 45 s", "Production / brand-story film 45 s", "45秒生产 / 品牌故事影片")),
  ("store", 500, 5, "sector", L("Филм од продавница / салон / објект 30 сек.", "Film iz prodavnice / salona / objekta 30 sek.", "Film nga dyqani / salloni / objekti 30 sek.", "Film iz trgovine / salona / objekta 30 s", "Store / showroom / venue film 30 s", "30秒门店 / 展厅 / 场所影片")),
- ("timelapse", 600, 5, "sector", L("Тајмлапс на проект 30 сек. (од план до готово)", "Tajmlaps projekta 30 sek. (od plana do kraja)", "Timelapse projekti 30 sek. (nga plani te përfundimi)", "Časovni zamik projekta 30 s (od načrta do konca)", "Project timelapse 30 s (plan to finish)", "30秒项目延时影片（从规划到完工）")),
- ("tlupdate", 200, 8, "sector", L("Ажурирање на тајмлапс по фаза", "Ažuriranje tajmlapsa po fazi", "Përditësim timelapse për fazë", "Posodobitev časovnega zamika po fazi", "Timelapse update per phase", "延时影片阶段更新")),
- ("walk", 350, 8, "sector", L("Прошетка низ стан / простор (по тип)", "Šetnja kroz stan / prostor (po tipu)", "Shëtitje në apartament / hapësirë (për tip)", "Sprehod po stanovanju / prostoru (na tip)", "Walk-through of an apartment / space (per type)", "户型 / 空间漫游（每种）")),
+ ("timelapse", 450, 5, "sector", L("Тајмлапс на градба / проект 30 сек.", "Tajmlaps izgradnje / projekta 30 sek.", "Timelapse ndërtimi / projekti 30 sek.", "Časovni zamik gradnje / projekta 30 s", "Construction / project timelapse 30 s", "30秒施工 / 项目延时影片")),
+ ("tlupdate", 150, 8, "sector", L("Ажурирање на тајмлапс по фаза", "Ažuriranje tajmlapsa po fazi", "Përditësim timelapse për fazë", "Posodobitev časovnega zamika po fazi", "Timelapse update per phase", "延时影片阶段更新")),
+ ("walk", 200, 8, "sector", L("Прошетка низ стан / простор 20 сек. (по тип)", "Šetnja kroz stan / prostor 20 sek. (po tipu)", "Shëtitje në apartament / hapësirë 20 sek. (për tip)", "Sprehod po stanovanju / prostoru 20 s (na tip)", "Interior walk-through 20 s (per apartment type)", "20秒户型漫游（每种）")),
  ("staging", 200, 30, "sector", L("Опремување стан: празен → опремен (по стан)", "Opremanje stana: prazan → opremljen (po stanu)", "Mobilim apartamenti: bosh → i mobiluar (për apartament)", "Opremljanje stanovanja: prazno → opremljeno (na stanovanje)", "Apartment staging: empty → furnished (per apartment)", "公寓软装：空房 → 精装（每套）")),
- ("interior", 300, 10, "sector", L("Ентериер пред / потоа (по простор)", "Enterijer pre / posle (po prostoru)", "Interier para / pas (për hapësirë)", "Notranjost prej / potem (na prostor)", "Interior before / after (per space)", "室内前后对比（每个空间）")),
+ ("interior", 340, 10, "sector", L("Ентериер пред / потоа 20–30 сек. (по простор)", "Enterijer pre / posle 20–30 sek. (po prostoru)", "Interier para / pas 20–30 sek. (për hapësirë)", "Notranjost prej / potem 20–30 s (na prostor)", "Interior before / after 20–30 s (per space)", "20–30秒室内前后对比（每个空间）")),
  ("loop", 500, 5, "sector", L("Видео-луп 2 мин. за екран / LED / саем", "Video-luk 2 min. za ekran / LED / sajam", "Video në qark 2 min. për ekran / LED / panair", "Video zanka 2 min za zaslon / LED / sejem", "2-min loop for screens / LED walls / fairs", "2分钟循环视频（屏幕 / LED / 展会）")),
  ("recruit", 700, 3, "sector", L("Филм за вработување 45 сек.", "Film za zapošljavanje 45 sek.", "Film rekrutimi 45 sek.", "Film za zaposlovanje 45 s", "Recruitment film 45 s", "45秒招聘影片")),
  ("portrait", 200, 10, "sector", L("Портрет на вработен 20 сек. (од ваши фотографии)", "Portret zaposlenog 20 sek. (iz vaših fotografija)", "Portret punonjësi 20 sek. (nga fotot tuaja)", "Portret zaposlenega 20 s (iz vaših fotografij)", "Employee portrait 20 s (from your photos)", "20秒员工肖像（基于贵方照片）")),
@@ -89,46 +76,69 @@ PCT = [
  ("express", 20, L("Експресна испорака (5 работни дена)", "Ekspresna isporuka (5 radnih dana)", "Dorëzim ekspres (5 ditë pune)", "Hitra dostava (5 delovnih dni)", "Express delivery (5 working days)", "加急交付（5个工作日）")),
  ("rights", 25, L("Проширени права: ТВ, билборди, кино", "Proširena prava: TV, bilbordi, bioskop", "Të drejta të zgjeruara: TV, billboard, kinema", "Razširjene pravice: TV, plakati, kino", "Extended rights: TV, outdoor, cinema", "扩展使用权：电视、户外、影院")),
 ]
-VOLUME = [(15000, 15), (8000, 10), (4000, 5)]         # base-region production subtotal -> % off (scaled by the region factor); a plain Campaign is never discounted
-MONTHS_OFF = [(12, 15), (6, 10)]
+# Discount rules (never stacked on the same euro):
+#  - a rank package already carries its bundle saving -> the volume discount applies ONLY to add-ons bought on top (and to EMPEROR)
+#  - volume: 5 % from €4,000, 10 % from €8,000, 15 % from €15,000 of that add-on subtotal (× region factor)
+#  - BARON commitment: 6 months −5 %, 12 months −10 % on the monthly fee (on top of its bundle saving, max. total ≈ 20 %)
+VOLUME = [(15000, 15), (8000, 10), (4000, 5)]
+MONTHS_OFF = [(12, 10), (6, 5)]
 POPULAR = ["film30", "spot15", "clips5", "localise", "subs", "formats"]
 
-# ------------------------------------------------------------------ sector presets (pkg + add-ons; always priced from the list)
-BUNDLES = {
- "developer": dict(pkg="custom", opts=dict(timelapse=1, walk=2, film30=1, clips5=1), name=L("Девелопер", "Developer", "Zhvillues", "Investitor", "Real-estate developer", "房地产开发商")),
- "staging":   dict(pkg="custom", opts=dict(staging=5), name=L("Опремување 5 станови", "Opremanje 5 stanova", "Mobilim 5 apartamentesh", "Opremljanje 5 stanovanj", "Staging, 5 apartments", "5套公寓软装")),
- "interiors": dict(pkg="custom", opts=dict(interior=3), name=L("Ентериер, 3 простори", "Enterijer, 3 prostora", "Interier, 3 hapësira", "Notranjost, 3 prostori", "Interiors, 3 spaces", "室内，3个空间")),
- "timelapse": dict(pkg="custom", opts=dict(timelapse=1, tlupdate=1), name=L("Тајмлапс проект", "Tajmlaps projekta", "Timelapse projekti", "Projektni časovni zamik", "Project timelapse", "项目延时影片")),
- "seasonal":  dict(pkg="campaign", opts=dict(store=1, spot15=3), name=L("Сезонска кампања", "Sezonska kampanja", "Fushatë sezonale", "Sezonska kampanja", "Seasonal campaign", "季节性营销活动")),
- "employer":  dict(pkg="custom", opts=dict(recruit=1, film30=1, clips5=1, portrait=2), name=L("Бренд на работодавач", "Brend poslodavca", "Marka e punëdhënësit", "Blagovna znamka delodajalca", "Employer brand", "雇主品牌")),
- "led":       dict(pkg="campaign", opts=dict(loop=1), name=L("LED / екрани", "LED / ekrani", "LED / ekrane", "LED / zasloni", "LED / screen maker", "LED / 屏幕制造商")),
- "markets":   dict(pkg="campaign", opts=dict(localise=8), name=L("Повеќе пазари", "Više tržišta", "Disa tregje", "Več trgov", "Multi-market", "多市场")),
+# ------------------------------------------------------------------ rank packages = components − bundle saving
+# Ladder (owner 2026-11-28): SQUIRE < HERALD < KNIGHT < BARON (3-month total) < COUNT < DUKE < PRINCE < KING; EMPEROR = custom (à la carte).
+# price(region) = round50( sum(component price in region) × (1 − saving) ); the saving shown is always à la carte − price.
+PRINCE_C = dict(hero45=1, spot15=3, clips5=2)
+KING_C = dict(PRINCE_C, factory=1, spot15=6, formats=1)
+PACKAGES = {
+ "squire": dict(rank="SQUIRE", save=5, comps=dict(film30=1, cut15=1),
+                name=L("Пилот", "Pilot", "Pilot", "Pilot", "Pilot film", "试点影片")),
+ "herald": dict(rank="HERALD", save=6, comps=dict(timelapse=1, tlupdate=1, cut15=1),
+                name=L("Тајмлапс проект", "Tajmlaps projekta", "Timelapse projekti", "Projektni časovni zamik", "Project timelapse", "项目延时影片")),
+ "knight": dict(rank="KNIGHT", save=7, comps=dict(staging=5), alt=dict(interior=3),
+                name=L("Опремување станови или ентериер", "Opremanje stanova ili enterijer", "Mobilim apartamentesh ose interier", "Opremljanje stanovanj ali notranjost", "Apartment staging or interiors", "公寓软装或室内"),
+                altname=L("3 ентериери пред / потоа", "3 enterijera pre / posle", "3 interiere para / pas", "3 notranjosti prej / potem", "3 interiors before / after", "3个室内前后对比")),
+ "baron":  dict(rank="BARON", save=8, comps=dict(clips5=1, cut15=1), per="month", min_units=3, max_units=12,
+                name=L("Месечна содржина", "Mesečni sadržaj", "Përmbajtje mujore", "Mesečna vsebina", "Monthly content", "月度内容")),
+ "count":  dict(rank="COUNT", save=9, comps=dict(recruit=1, film30=1, clips5=1, portrait=1),
+                name=L("Бренд на работодавач", "Brend poslodavca", "Marka e punëdhënësit", "Blagovna znamka delodajalca", "Employer brand", "雇主品牌")),
+ "duke":   dict(rank="DUKE", save=10, comps=dict(hero45=1, timelapse=1, walk=2, clips5=1),
+                name=L("Девелопер", "Developer", "Zhvillues", "Investitor", "Real-estate developer", "房地产开发商")),
+ "prince": dict(rank="PRINCE", save=11, comps=PRINCE_C,
+                name=L("Кампања", "Kampanja", "Fushatë", "Kampanja", "Campaign", "营销活动")),
+ "king":   dict(rank="KING", save=12, comps=KING_C,
+                name=L("Сезонска кампања", "Sezonska kampanja", "Fushatë sezonale", "Sezonska kampanja", "Seasonal campaign", "季节性营销活动")),
+ # variants (same rank, not on the ladder)
+ "led":    dict(rank="PRINCE", save=11, comps=dict(PRINCE_C, loop=1), variant=True,
+                name=L("LED / екрани", "LED / ekrani", "LED / ekrane", "LED / zasloni", "LED / screen content", "LED / 屏幕内容")),
+ "markets": dict(rank="KING", save=12, comps=dict(KING_C, localise=8), variant=True,
+                name=L("Повеќе пазари", "Više tržišta", "Disa tregje", "Več trgov", "Multi-market", "多市场")),
 }
-# Court ranks (owner 2026-11-28): English brand name on every language, ascending with price.
-# Packages: starter SQUIRE, monthly BARON, campaign PRINCE, custom EMPEROR. Presets: timelapse HERALD, staging/interiors KNIGHT,
-# employer COUNT, developer DUKE, seasonal KING; led = a PRINCE variant (Campaign + loop), markets = a KING variant (Campaign + 8 localisations).
-RANK = dict(starter="SQUIRE", monthly="BARON", campaign="PRINCE", custom="EMPEROR",
-            timelapse="HERALD", staging="KNIGHT", interiors="KNIGHT", employer="COUNT", developer="DUKE", seasonal="KING", led="PRINCE", markets="KING")
+LADDER_IDS = ["squire", "herald", "knight", "baron", "count", "duke", "prince", "king"]
+RANK = {k: p["rank"] for k, p in PACKAGES.items()}; RANK["custom"] = "EMPEROR"
 LADDER = ["SQUIRE", "HERALD", "KNIGHT", "BARON", "COUNT", "DUKE", "PRINCE", "KING", "EMPEROR"]
 def ranked(rank, name): return f"{rank} · {name}"
+# v1 card ids and v2-draft ids -> rank packages
+LEGACY = dict(p1="squire", p2="prince", p3="baron", b1="duke", b2="knight", b3="knight", b4="herald", b5="king", b6="count",
+              starter="squire", campaign="prince", monthly="baron", developer="duke", staging="knight", interiors="knight", timelapse="herald",
+              seasonal="king", employer="count")
+SAVE_LBL = L("Заштеда на пакетот", "Ušteda paketa", "Kursim i paketës", "Prihranek paketa", "Package saving", "套餐优惠")
 
-# old (v1) card ids -> new presets, so pages built before v2 still open the right thing
-LEGACY = dict(p1="starter", p2="campaign", p3="monthly", b1="developer", b2="staging", b3="interiors", b4="timelapse", b5="seasonal", b6="employer")
-
-def scale(base, region, pkg=False):
-    f = REGIONS[region]["f"]; return r50(base * f) if pkg else r10(base * f)
+def scale(base, region): return r10(base * REGIONS[region]["f"])
+def alacarte(comps, region): return sum(scale(dict((a[0], a[1]) for a in ADDONS)[k], region) * n for k, n in comps.items())
+def pkg_price(pid, region, alt=False):
+    p = PACKAGES[pid]; comps = p["alt"] if alt else p["comps"]
+    return r50(alacarte(comps, region) * (100 - p["save"]) / 100.0)
 
 # ------------------------------------------------------------------ pricing (shared by the service; configurator.js mirrors it)
 class Invalid(ValueError): pass
 
 def resolve(pid):
     pid = LEGACY.get(pid, pid)
-    if pid in BUNDLES: return BUNDLES[pid]["pkg"], dict(BUNDLES[pid]["opts"])
     return pid, {}
 
 def price(cat, lang, sel, region=None):
     """Validate a selection and return (lines, total, quote_only). Client prices are never trusted.
-    sel = {pkg, units, opts{id: qty|1}, express, rights, quote_only, brief}"""
+    sel = {pkg, alt, units, opts{id: qty}, express, rights, quote_only, brief}"""
     if lang not in cat["langs"]: lang = "en"
     region = region if region in cat["regions"] else LANG_REGION.get(lang, DEFAULT_REGION)
     P = cat["regions"][region]; T = cat["langs"][lang]
@@ -138,28 +148,32 @@ def price(cat, lang, sel, region=None):
     if not isinstance(chosen, dict): raise Invalid("opts")
     lines = []; units = 1
     if pid != "custom":
-        pk = P["packages"][pid]; name = ranked(RANK[pid], T["packages"][pid]["name"])
+        pk = P["packages"][pid]; alt = bool(sel.get("alt")) and pk.get("alt_price") is not None
+        name = ranked(pk["rank"], T["packages"][pid]["altname" if alt else "name"])
         if pk.get("per"):
             try: units = int(sel.get("units", pk["min_units"]))
             except Exception: raise Invalid("units")
             if not pk["min_units"] <= units <= pk["max_units"]: raise Invalid("units")
             name += " (" + T["units"]["unit"] + ")"
-        lines.append(dict(d=name, q=units, u=pk["price"], a=pk["price"] * units, kind="base"))
+        unit = pk["alt_price"] if alt else pk["price"]
+        lines.append(dict(d=name, q=units, u=unit, a=unit * units, kind="base"))
+        if pk.get("per"):
+            off = next((p for m, p in MONTHS_OFF if units >= m), 0)
+            if off:
+                d = -r10(unit * units * off / 100.0); lines.append(dict(d=f'{T["ui"]["disc_months"]} (−{off} %)', q=1, u=d, a=d, kind="disc"))
+    adds = []
     for k, v in chosen.items():
         a = P["addons"].get(k)
         if a is None: raise Invalid("option " + str(k)[:20])
         try: n = int(v)
         except Exception: raise Invalid(k)
         if not 0 <= n <= a["max"]: raise Invalid(k)
-        if k == "hero60" and pid != "campaign": raise Invalid(k)
-        if n: lines.append(dict(d=T["addons"][k], q=n, u=a["price"], a=a["price"] * n, kind="addon"))
-    prod = sum(l["a"] for l in lines)
-    # discount: monthly commitment, otherwise volume on production
-    off = 0
-    if pid == "monthly": off = next((p for m, p in MONTHS_OFF if units >= m), 0); why = T["ui"]["disc_months"]
-    else: off = next((p for t, p in P["volume"] if prod >= t), 0); why = T["ui"]["disc_volume"]
+        if n: adds.append(dict(d=T["addons"][k], q=n, u=a["price"], a=a["price"] * n, kind="addon"))
+    lines += adds
+    asum = sum(l["a"] for l in adds)        # volume discount only on à-la-carte items, never on a package that already has its saving
+    off = next((p for t, p in P["volume"] if asum >= t), 0)
     if off:
-        d = -r10(prod * off / 100.0); lines.append(dict(d=f"{why} (−{off} %)", q=1, u=d, a=d, kind="disc"))
+        d = -r10(asum * off / 100.0); lines.append(dict(d=f'{T["ui"]["disc_volume"]} (−{off} %)', q=1, u=d, a=d, kind="disc"))
     net = sum(l["a"] for l in lines)
     for k, pc, _ in PCT:
         if sel.get(k) in (1, True):
@@ -171,12 +185,6 @@ def price(cat, lang, sel, region=None):
         return lines, 0, True
     if total < P["min_order"]: raise Invalid("below minimum")
     return lines, total, False
-
-def preset_total(cat, region, bid, lang="en"):
-    b = BUNDLES[bid]; sel = dict(pkg=b["pkg"], opts=b["opts"])
-    if b["pkg"] == "monthly": sel["units"] = 3
-    lines, total, _ = price(cat, lang, sel, region); return total
-
 # ------------------------------------------------------------------ UI + PDF strings
 UI = {
  "mk": dict(total="Вкупно", from_="од", inc="Вклучено", opts="Додатоци", popular="Најчесто", more="Сите додатоци", g_film="Повеќе филмови", g_sector="Филмови за вашиот сектор", g_ver="Верзии и додатоци",
@@ -319,45 +327,60 @@ PDF = {
 }
 
 # ------------------------------------------------------------------ build
+PERMONTH = L("месечно · минимум 3 месеци · 6 мес. −5 % · 12 мес. −10 %", "mesečno · minimum 3 meseca · 6 mes. −5 % · 12 mes. −10 %", "në muaj · minimumi 3 muaj · 6 muaj −5 % · 12 muaj −10 %",
+             "na mesec · najmanj 3 mesece · 6 mes. −5 % · 12 mes. −10 %", "per month · minimum 3 months · 6 months −5 % · 12 months −10 %", "每月 · 最短3个月 · 6个月 −5% · 12个月 −10%")
+OR = L("или", "ili", "ose", "ali", "or", "或")
+def include(comps, l):
+    lab = {a[0]: a[4][l] for a in ADDONS}
+    return [f"{n} × {lab[k]}" for k, n in comps.items()]
+
 def build():
     regions = {}
     for r, v in REGIONS.items():
-        f = v["f"]
-        pk = {k: dict(price=scale(p["price"], r, True), per=p.get("per"), min_units=p.get("min_units", 1), max_units=p.get("max_units", 1)) for k, p in PACKAGES.items()}
+        f = v["f"]; pk = {}
+        for k, p in PACKAGES.items():
+            pk[k] = dict(rank=p["rank"], price=pkg_price(k, r), alacarte=alacarte(p["comps"], r), save_pct=p["save"], comps=p["comps"],
+                         per=p.get("per"), min_units=p.get("min_units", 1), max_units=p.get("max_units", 1), variant=bool(p.get("variant")),
+                         alt_price=pkg_price(k, r) if p.get("alt") else None,   # KNIGHT: one price for either choice alt_comps=p.get("alt"))
         regions[r] = dict(factor=f, countries=v["countries"], packages=pk,
                           addons={a[0]: dict(price=scale(a[1], r), max=a[2], group=a[3]) for a in ADDONS},
-                          volume=[[r50(t * f), p] for t, p in VOLUME], min_order=pk["starter"]["price"])
+                          volume=[[r50(t * f), p] for t, p in VOLUME], min_order=pk["squire"]["price"])
     langs = {}
     for l in LANGS:
-        langs[l] = dict(packages={k: dict(name=p["name"][l], rank=RANK[k], tag=p["tag"][l], include=[i[l] for i in p["inc"]]) for k, p in PACKAGES.items()},
-                        units=dict(label=UNIT["month"]["label"][l], unit=UNIT["month"]["unit"][l]),
-                        addons={a[0]: a[4][l] for a in ADDONS}, pct={k: lab[l] for k, _, lab in PCT},
-                        bundles={k: b["name"][l] for k, b in BUNDLES.items()}, ui=UI[l], pdf=PDF[l])
-    return dict(version=2, currency="EUR", validity_days=30, email="inf.unit@bigdogma.tech", site="bigdogma.tech", brand="BIG DOGMA · AI STUDIO | MK",
-                regions=regions, langs=langs, months_off=MONTHS_OFF, popular=POPULAR, pct=[[k, p] for k, p, _ in PCT],
-                bundles={k: dict(pkg=b["pkg"], opts=b["opts"], rank=RANK[k]) for k, b in BUNDLES.items()}, rank=RANK, ladder=LADDER, legacy=LEGACY, lang_region=LANG_REGION, default_region=DEFAULT_REGION)
+        P = {}
+        for k, p in PACKAGES.items():
+            inc = include(p["comps"], l)
+            if p.get("alt"): inc = [inc[0] + f"  {OR[l]}  " + include(p["alt"], l)[0]] + inc[1:]
+            if p.get("per"): inc.append(PERMONTH[l])
+            P[k] = dict(name=p["name"][l], altname=(p["altname"][l] if p.get("altname") else None), rank=p["rank"], include=inc + [STD[l]])
+        langs[l] = dict(packages=P, units=dict(label=UNIT["month"]["label"][l], unit=UNIT["month"]["unit"][l]),
+                        addons={a[0]: a[4][l] for a in ADDONS}, pct={k: lab[l] for k, _, lab in PCT}, save=SAVE_LBL[l], ui=UI[l], pdf=PDF[l])
+    return dict(version=3, currency="EUR", validity_days=30, email="inf.unit@bigdogma.tech", site="bigdogma.tech", brand="BIG DOGMA · AI STUDIO | MK",
+                issuer="Blagoj N., Founder", regions=regions, langs=langs, months_off=MONTHS_OFF, popular=POPULAR, pct=[[k, p] for k, p, _ in PCT],
+                rank=RANK, ladder=LADDER, ladder_ids=LADDER_IDS, legacy=LEGACY, lang_region=LANG_REGION, default_region=DEFAULT_REGION)
 
 def fmt(n, lang):
     s = f"{abs(int(n)):,}"
     return ("−" if n < 0 else "") + "€" + (s if lang in ("en", "zh") else s.replace(",", "."))
 
 def ladder_prices(cat, region="base"):
-    """(rank, preset or package, price at minimum quantity) in ladder order: must be ascending."""
+    """(rank, id, comparable price) in ladder order; BARON counts its 3-month minimum."""
     P = cat["regions"][region]["packages"]
-    items = [("SQUIRE", "starter", P["starter"]["price"]), ("BARON", "monthly", P["monthly"]["price"] * P["monthly"]["min_units"]), ("PRINCE", "campaign", P["campaign"]["price"])]
-    items += [(RANK[b], b, preset_total(cat, region, b)) for b in ("timelapse", "staging", "interiors", "employer", "developer", "seasonal")]
-    return sorted(items, key=lambda x: (LADDER.index(x[0]), x[2]))
+    return [(P[k]["rank"], k, P[k]["price"] * P[k]["min_units"]) for k in LADDER_IDS]
 
 def table(cat):
     rows = []
     for r in cat["regions"]:
         P = cat["regions"][r]["packages"]
-        rows.append([r, P["starter"]["price"], P["campaign"]["price"], P["monthly"]["price"]] + [preset_total(cat, r, b) for b in BUNDLES])
+        rows.append([r] + [P[k]["price"] for k in LADDER_IDS] + [P["led"]["price"], P["markets"]["price"]])
     return rows
 
 if __name__ == "__main__":
     cat = build(); s = json.dumps(cat, ensure_ascii=False, separators=(",", ":"))
     open(os.path.join(HERE, "catalog.json"), "w", encoding="utf-8").write(s)
     print("catalog.json", len(s), "bytes")
-    print("region | starter | campaign | monthly/mo | " + " | ".join(BUNDLES))
+    print("region | " + " | ".join(RANK[k] for k in LADDER_IDS) + " (per month) | PRINCE·LED | KING·markets")
     for row in table(cat): print(" | ".join(str(x) for x in row))
+    B = cat["regions"]["base"]["packages"]
+    for k in LADDER_IDS + ["led", "markets"]:
+        p = B[k]; print(f'{p["rank"]:8} {k:8} à la carte {p["alacarte"]:>5}  price {p["price"]:>5}  saving {p["alacarte"] - p["price"]:>4} ({100 * (p["alacarte"] - p["price"]) / p["alacarte"]:.1f} %)')
