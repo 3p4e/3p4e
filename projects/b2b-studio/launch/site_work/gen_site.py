@@ -56,9 +56,9 @@ def mmss(s): s = int(s); return f"{s // 60}:{s % 60:02d}"
 
 # ------------------------------------------------------------------ copy
 TX = {
- "meta.title": ("BIG DOGMA · AI видео студио, Скопје", "BIG DOGMA · AI video studio, Skopje"),
- "meta.desc": ("AI видео за вашиот бизнис: реклами и брендирани филмови без снимање, готови за 7–10 дена по одобрување на клучните кадри. AI студио од Скопје за Македонија, Србија, Албанија и Косово.",
-               "AI video for your business: ads and branded films with no filming, ready 7–10 days after key-frame approval. An AI studio in Skopje for North Macedonia, Serbia, Albania and Kosovo."),
+ "meta.title": ("BIG DOGMA · AI STUDIO | MK", "BIG DOGMA · AI STUDIO | MK"),
+ "meta.desc": ("AI видео за вашиот бизнис: реклами и брендирани филмови без снимање, готови за 7–10 дена по одобрување на клучните кадри. Онлајн AI студио за Македонија, Србија, Албанија и Косово.",
+               "AI video for your business: ads and branded films with no filming, ready 7–10 days after key-frame approval. An online AI studio for North Macedonia, Serbia, Albania and Kosovo."),
  "skip": ("Прескокнете до содржината", "Skip to content"),
  "pre.skip": ("Прескокнете", "Skip"),
  "nav.label": ("Главна навигација", "Main navigation"),
@@ -72,7 +72,7 @@ TX = {
  "hud.gen": ("Генерирање…", "Generating…"), "hud.done": ("Готово ✓", "Done ✓"),
  "hud.text": ("Лого филм: знакот BD излеан во злато, издлабен во мраз, нацртан со огномет, тетовиран на кожа. Секој кадар е генериран со AI.",
               "Logo film: the BD mark cast in gold, carved in ice, drawn by fireworks, tattooed on skin. Every shot generated with AI."),
- "hero.pill": ("AI видео студио · Скопје", "AI video studio · Skopje"),
+ "hero.pill": ("AI STUDIO | MK", "AI STUDIO | MK"),
  "hero.h1": ("AI видео за <em>вашиот бизнис</em>", "AI video for <em>your business</em>"),
  "hero.sub": ("Готова реклама за 7–10 дена по одобрување на клучните кадри, без снимање.", "A finished ad 7–10 days after you approve the key frames, with no filming."),
  "hero.cta1": ("Погледнете го шоурилот", "Watch the showreel"), "hero.cta2": ("Побарајте понуда", "Get a quote"),
@@ -176,10 +176,10 @@ TX = {
         "Voice-over and subtitles in Macedonian, Serbian and Albanian, for markets in North Macedonia, Serbia, Albania and Kosovo. English subtitles on request."),
  "c.e": ("Контакт", "Contact"),
  "c.h": ("Да го направиме вашиот прв AI филм", "Let's make your first AI film"),
- "c.p": ("Следен чекор: 15 минути разговор, во живо во Скопје или онлајн. Кажете ни што продавате и каде сакате да го прикажете.",
-         "Next step: a 15-minute call, in person in Skopje or online. Tell us what you sell and where you want to show it."),
+ "c.p": ("Следен чекор: 15 минути разговор, онлајн. Кажете ни што продавате и каде сакате да го прикажете.",
+         "Next step: a 15-minute call, online. Tell us what you sell and where you want to show it."),
  "c.phone": ("Телефон", "Phone"), "c.mail": ("Е-пошта", "Email"), "c.wa": ("WhatsApp", "WhatsApp"), "c.wa.v": ("Пишете ни порака", "Send us a message"),
- "c.web": ("Веб", "Web"), "c.where": ("Студио", "Studio"), "c.where.v": ("Скопје, Македонија", "Skopje, North Macedonia"),
+ "c.web": ("Веб", "Web"), "c.where": ("Студио", "Studio"), "c.where.v": ("Онлајн студио", "Online studio"),
  "fm.h": ("Побарајте понуда", "Request a quote"),
  "fm.name": ("Име и презиме", "Full name"), "fm.company": ("Компанија", "Company"), "fm.email": ("Е-пошта", "Email"), "fm.phone": ("Телефон (по желба)", "Phone (optional)"),
  "fm.pkg": ("Пакет", "Package"), "fm.pkg0": ("Сè уште не знам", "Not sure yet"),
@@ -193,7 +193,7 @@ TX = {
            "AI-generated video · Видео изработено со вештачка интелигенција. All films and shots on this page are studio demo concepts generated with AI; they do not show real sites, products or people."),
  "ft.rights": ("© 2026 BIG DOGMA · AI STUDIO | MK", "© 2026 BIG DOGMA · AI STUDIO | MK"),
  "ft.top": ("Нагоре", "Back to top"),
- "logo.alt": ("BIG DOGMA, AI студио, Скопје", "BIG DOGMA, AI studio, Skopje"),
+ "logo.alt": ("BIG DOGMA · AI STUDIO | MK", "BIG DOGMA · AI STUDIO | MK"),
 }
 for k, f in (("c.phone", "phone"), ("c.wa", "whatsapp"), ("c.wa.v", "whatsapp"), ("c.web", "web")):
     if not CONTACT[f]: TX.pop(k)
@@ -792,6 +792,18 @@ for _l in (i18n if SITE_V2 else ()):
 for _l in (i18n if SITE_V2 else ()):   # showreel copy in all 8 languages (v2 build only)
     i18n[_l]["reel.h"], i18n[_l]["reel.p"] = REEL_TX[_l]
     if _l in REEL_UI_X: i18n[_l].update(dict(zip(("reel.prev", "reel.next", "reel.snd", "reel.play"), REEL_UI_X[_l])))   # v4: rank cards from the offer catalogue (prices come from the offer service)
+NOCITY_TX = {   # owner 2026-11-28: online studio, no city anywhere; brand line only
+ "mk": ("BIG DOGMA · AI STUDIO | MK", "AI видео за вашиот бизнис: реклами и брендирани филмови без снимање, готови за 7–10 дена по одобрување на клучните кадри. Онлајн AI студио за Македонија, Балканот и Европа.", "AI STUDIO | MK", "Следен чекор: 15 минути онлајн разговор. Кажете ни што продавате и каде сакате да го прикажете.", "Онлајн студио", "BIG DOGMA · AI STUDIO | MK"),
+ "en": ("BIG DOGMA · AI STUDIO | MK", "AI video for your business: ads and branded films with no filming, ready 7–10 days after key-frame approval. An online AI studio for North Macedonia, the Balkans and Europe.", "AI STUDIO | MK", "Next step: a 15-minute online call. Tell us what you sell and where you want to show it.", "Online studio", "BIG DOGMA · AI STUDIO | MK"),
+ "sq": ("BIG DOGMA · AI STUDIO | MK", "Video AI për biznesin tuaj: reklama dhe filma të markës pa xhirime, gati 7–10 ditë pas miratimit të kuadrove kryesore. Studio AI online për Maqedoninë e Veriut, Ballkanin dhe Evropën.", "AI STUDIO | MK", "Hapi i radhës: një bisedë online 15-minutëshe. Na tregoni çfarë shitni dhe ku dëshironi ta shfaqni.", "Studio online", "BIG DOGMA · AI STUDIO | MK"),
+ "sr": ("BIG DOGMA · AI STUDIO | MK", "AI video za vaš biznis: reklame i brendirani filmovi bez snimanja, gotovi za 7–10 dana po odobrenju ključnih kadrova. Onlajn AI studio za Makedoniju, Balkan i Evropu.", "AI STUDIO | MK", "Sledeći korak: 15 minuta onlajn razgovora. Recite nam šta prodajete i gde želite da to prikažete.", "Onlajn studio", "BIG DOGMA · AI STUDIO | MK"),
+ "hr": ("BIG DOGMA · AI STUDIO | MK", "AI video za vaše poslovanje: reklame i brendirani filmovi bez snimanja, gotovi 7–10 dana nakon odobrenja ključnih kadrova. Online AI studio za Makedoniju, Balkan i Europu.", "AI STUDIO | MK", "Sljedeći korak: 15 minuta online razgovora. Recite nam što prodajete i gdje to želite prikazati.", "Online studio", "BIG DOGMA · AI STUDIO | MK"),
+ "sl": ("BIG DOGMA · AI STUDIO | MK", "AI video za vaše podjetje: oglasi in blagovni filmi brez snemanja, pripravljeni 7–10 dni po potrditvi ključnih kadrov. Spletni AI studio za Makedonijo, Balkan in Evropo.", "AI STUDIO | MK", "Naslednji korak: 15-minutni spletni pogovor. Povejte nam, kaj prodajate in kje želite to pokazati.", "Spletni studio", "BIG DOGMA · AI STUDIO | MK"),
+ "bg": ("BIG DOGMA · AI STUDIO | MK", "AI видео за вашия бизнес: реклами и брандирани филми без снимане, готови 7–10 дни след одобрение на ключовите кадри. Онлайн AI студио за Македония, Балканите и Европа.", "AI STUDIO | MK", "Следваща стъпка: 15-минутен онлайн разговор. Кажете ни какво продавате и къде искате да го покажете.", "Онлайн студио", "BIG DOGMA · AI STUDIO | MK"),
+ "zh": ("BIG DOGMA · AI STUDIO | MK", "为您的业务打造AI视频：无需实拍的广告与品牌影片，关键画面确认后7–10天交付。面向北马其顿、巴尔干和欧洲的在线AI工作室。", "AI STUDIO | MK", "下一步：15分钟在线沟通。告诉我们您销售什么、希望在哪里展示。", "在线工作室", "BIG DOGMA · AI STUDIO | MK")}
+for _l in i18n:
+    if _l in NOCITY_TX:
+        i18n[_l]["meta.title"], i18n[_l]["meta.desc"], i18n[_l]["hero.pill"], i18n[_l]["c.p"], i18n[_l]["c.where.v"], i18n[_l]["logo.alt"] = NOCITY_TX[_l]
 open(f"{OUT}/i18n.js", "w", encoding="utf-8").write("window.BD_I18N=" + json.dumps(i18n, ensure_ascii=False, separators=(",", ":")) + ";\n")
 
 # fx layer: copy, with three small adaptations (re-read the HUD prompt per run so the language toggle reaches it,
