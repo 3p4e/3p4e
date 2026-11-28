@@ -1,0 +1,211 @@
+# BIG DOGMA offer service (pitch pages' configurator -> numbered offer PDF). Python stdlib + reportlab.
+#   POST /api/offer                       {lang, page, sel:{pkg, units, opts, tags, brief, quote_only}, client:{company,name,email,country,address,vat,phone,notes}, hp}
+#                                          -> {number, pdf_url, total}; the price is recomputed here from catalog.json (client totals are ignored)
+#   GET  /api/offer/<number>.pdf?k=<key>   the stored PDF (unguessable key)
+#   GET  /api/offer/catalog/<lang>.json    the catalogue for one page language (used by configurator.js)
+#   GET  /api/offer/static/configurator.js|configurator.css
+#   GET  /api/offer/health
+#   python3 offer_service.py reissue BD-OF-2026-000001     re-renders the stored offer's PDF (same number, same key)
+# Env: PORT (8790) DATA (/data) OFFER_TO (inf.unit@bigdogma.tech) PUBLIC_BASE (https://pitch.bigdogma.tech) PAGE_PREFIXES (comma list)
+#      CORS_ORIGINS (comma list, only for local tests) SMTP_HOST SMTP_PORT(465) SMTP_USER SMTP_PASS SMTP_FROM
+#      TG_TOKEN TG_CHAT or CHAT_CONFIG (path to the chat service's config.json with tg_token / tg_chat) for the no-SMTP fallback
+import os, sys, json, re, time, sqlite3, secrets, datetime, threading, smtplib, ssl, urllib.request, uuid, traceback
+from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
+from email.message import EmailMessage
+from urllib.parse import urlparse, parse_qs
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+import catalog as CAT, offer_pdf
+ENV = os.environ.get
+DATA = ENV("DATA", "/data"); PORT = int(ENV("PORT", "8790")); OFFER_TO = ENV("OFFER_TO", "inf.unit@bigdogma.tech")
+PUBLIC_BASE = ENV("PUBLIC_BASE", "https://pitch.bigdogma.tech").rstrip("/")
+PAGE_PREFIXES = [p for p in ENV("PAGE_PREFIXES", "https://pitch.bigdogma.tech/").split(",") if p]
+CORS = [o for o in ENV("CORS_ORIGINS", "").split(",") if o]
+CATALOG = json.load(open(os.path.join(HERE, "catalog.json"), encoding="utf-8"))
+os.makedirs(f"{DATA}/offers", exist_ok=True)
+DB = f"{DATA}/offers.db"; LOCK = threading.Lock()
+EMAIL_RE = re.compile(r"^[^@\s<>]{1,64}@[^@\s<>]{1,190}\.[A-Za-z]{2,24}$")
+NUM_RE = re.compile(r"^BD-OF-\d{4}-\d{6}$")
+
+def db():
+    c = sqlite3.connect(DB, timeout=30, isolation_level=None)
+    c.executescript("""create table if not exists counter(year int primary key, n int not null);
+      create table if not exists offer(number text primary key, k text not null, ts real, ip text, lang text, page text, pkg text, total int, email text, company text, json text);
+      create table if not exists hit(ip text, ts real); create index if not exists hit_ip on hit(ip, ts);""")
+    return c
+
+def next_number(c):
+    y = datetime.date.today().year
+    c.execute("begin immediate")
+    try:
+        c.execute("insert or ignore into counter(year, n) values(?, 0)", (y,)); c.execute("update counter set n = n + 1 where year = ?", (y,))
+        n = c.execute("select n from counter where year = ?", (y,)).fetchone()[0]; c.execute("commit")
+    except Exception: c.execute("rollback"); raise
+    return f"BD-OF-{y}-{n:06d}"
+
+def rate_ok(c, ip):   # 5 offers / 10 min, 20 / day per IP
+    now = time.time(); c.execute("delete from hit where ts < ?", (now - 86400,))
+    m10 = c.execute("select count(*) from hit where ip=? and ts>?", (ip, now - 600)).fetchone()[0]; d = c.execute("select count(*) from hit where ip=?", (ip,)).fetchone()[0]
+    if m10 >= 5 or d >= 20: return False
+    c.execute("insert into hit values(?, ?)", (ip, now)); return True
+
+def clean(v, n):
+    v = v if isinstance(v, str) else ""
+    return re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]", "", v).strip()[:n]
+
+def pdf_path(number): return f"{DATA}/offers/{number}.pdf"
+
+def render(rec):
+    o = dict(rec, issued=datetime.date.fromisoformat(rec["issued"]))
+    offer_pdf.render(pdf_path(rec["number"]), CATALOG, rec["lang"], o)
+
+def make_offer(body, ip):
+    if clean(body.get("hp"), 200): raise CAT.Invalid("hp")   # honeypot: bots fill the hidden field
+    lang = body.get("lang") if body.get("lang") in CATALOG["langs"] else "en"
+    sel = body.get("sel") or {}
+    if not isinstance(sel, dict): raise CAT.Invalid("sel")
+    lines, total, quote_only = CAT.price(CATALOG, lang, sel)
+    cl = body.get("client") or {}
+    if not isinstance(cl, dict): raise CAT.Invalid("client")
+    client = dict(company=clean(cl.get("company"), 160), name=clean(cl.get("name"), 120), email=clean(cl.get("email"), 200), country=clean(cl.get("country"), 80),
+                  address=clean(cl.get("address"), 240), vat=clean(cl.get("vat"), 60), phone=clean(cl.get("phone"), 60), notes=clean(cl.get("notes"), 2000))
+    if not client["company"] or not client["name"] or not client["country"] or not EMAIL_RE.match(client["email"]): raise CAT.Invalid("client")
+    brief = clean(sel.get("brief"), 3000)
+    if quote_only and not brief: raise CAT.Invalid("brief")
+    page = clean(body.get("page"), 400); page = page if any(page.startswith(p) for p in PAGE_PREFIXES) else ""
+    pk = CATALOG["langs"][lang]["packages"][sel["pkg"]]
+    c = db()
+    try:
+        with LOCK:
+            if not rate_ok(c, ip): raise PermissionError("rate")
+        number = next_number(c); k = secrets.token_urlsafe(18)
+        rec = dict(number=number, k=k, issued=datetime.date.today().isoformat(), ts=time.time(), lang=lang, page_url=page, pkg=sel["pkg"], pkg_name=pk["name"],
+                   include=pk.get("include") or [], units=sel.get("units"), sel=sel, lines=lines, total=total, quote_only=quote_only, client=client, brief=brief, ip=ip)
+        json.dump(rec, open(f"{DATA}/offers/{number}.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        render(rec)
+        c.execute("insert into offer values(?,?,?,?,?,?,?,?,?,?,?)", (number, k, rec["ts"], ip, lang, page, sel["pkg"], total, client["email"], client["company"], json.dumps(rec, ensure_ascii=False)))
+    finally: c.close()
+    threading.Thread(target=notify, args=(rec,), daemon=True).start()
+    return rec
+
+# ---------------------------------------------------------------- notifications
+def summary(rec):
+    cl = rec["client"]; m = CAT.fmt
+    s = [f'Offer {rec["number"]} · {rec["pkg_name"]} ({rec["pkg"]}, {rec["lang"]})', "", *(f'- {l["d"]}  x{l["q"]}  {m(l["a"], rec["lang"])}' for l in rec["lines"]),
+         "", "TOTAL: " + ("custom quote requested (no price)" if rec["quote_only"] else m(rec["total"], rec["lang"]) + " (EUR, without VAT)"), "",
+         f'Company: {cl["company"]}', f'Contact: {cl["name"]} <{cl["email"]}>', f'Country: {cl["country"]}']
+    s += [f"{k.capitalize()}: {cl[k]}" for k in ("address", "vat", "phone") if cl.get(k)]
+    if rec.get("brief"): s += ["", "Brief:", rec["brief"]]
+    if cl.get("notes"): s += ["", "Notes:", cl["notes"]]
+    s += ["", f'Page: {rec["page_url"] or "-"}', f'PDF: {PUBLIC_BASE}/api/offer/{rec["number"]}.pdf?k={rec["k"]}']
+    return "\n".join(s)
+
+def smtp_ok(): return all(ENV(k) for k in ("SMTP_HOST", "SMTP_USER", "SMTP_PASS"))
+def send_mail(to, subject, text, rec):
+    msg = EmailMessage(); frm = ENV("SMTP_FROM", "inf.unit@bigdogma.tech")
+    msg["From"] = f"BIG DOGMA <{frm}>"; msg["To"] = to; msg["Subject"] = subject; msg["Reply-To"] = OFFER_TO if to != OFFER_TO else rec["client"]["email"]
+    msg.set_content(text)
+    msg.add_attachment(open(pdf_path(rec["number"]), "rb").read(), maintype="application", subtype="pdf", filename=f'{rec["number"]}.pdf')
+    port = int(ENV("SMTP_PORT", "465"))
+    if port == 465:
+        with smtplib.SMTP_SSL(ENV("SMTP_HOST"), port, context=ssl.create_default_context(), timeout=30) as s: s.login(ENV("SMTP_USER"), ENV("SMTP_PASS")); s.send_message(msg)
+    else:
+        with smtplib.SMTP(ENV("SMTP_HOST"), port, timeout=30) as s: s.starttls(context=ssl.create_default_context()); s.login(ENV("SMTP_USER"), ENV("SMTP_PASS")); s.send_message(msg)
+
+def tg_cfg():
+    tok, chat = ENV("TG_TOKEN", ""), ENV("TG_CHAT", "")
+    p = ENV("CHAT_CONFIG", "")
+    if (not tok or not chat) and p and os.path.exists(p):
+        try: c = json.load(open(p)); tok = tok or c.get("tg_token", ""); chat = chat or str(c.get("tg_chat", ""))
+        except Exception: pass
+    return tok, chat
+
+def tg_send(rec, text):
+    tok, chat = tg_cfg()
+    if not tok or not chat: return False
+    b = uuid.uuid4().hex; pdf = open(pdf_path(rec["number"]), "rb").read()
+    def part(name, val): return f'--{b}\r\nContent-Disposition: form-data; name="{name}"\r\n\r\n{val}\r\n'.encode()
+    body = part("chat_id", chat) + part("caption", text[:1000]) + (f'--{b}\r\nContent-Disposition: form-data; name="document"; filename="{rec["number"]}.pdf"\r\nContent-Type: application/pdf\r\n\r\n').encode() + pdf + f"\r\n--{b}--\r\n".encode()
+    req = urllib.request.Request(f"https://api.telegram.org/bot{tok}/sendDocument", data=body, headers={"Content-Type": f"multipart/form-data; boundary={b}"})
+    urllib.request.urlopen(req, timeout=30).read()
+    if len(text) > 1000:
+        req = urllib.request.Request(f"https://api.telegram.org/bot{tok}/sendMessage", data=json.dumps(dict(chat_id=chat, text=text[:4000], disable_web_page_preview=True)).encode(), headers={"Content-Type": "application/json"})
+        urllib.request.urlopen(req, timeout=30).read()
+    return True
+
+def notify(rec):
+    text = summary(rec); log = f"{DATA}/notify.log"
+    try:
+        if smtp_ok():
+            send_mail(OFFER_TO, f'New offer {rec["number"]} · {rec["client"]["company"]} · ' + ("custom quote" if rec["quote_only"] else CAT.fmt(rec["total"], "en")), text, rec)
+            T = CATALOG["langs"][rec["lang"]]["pdf"]; U = CATALOG["langs"][rec["lang"]]["ui"]
+            send_mail(rec["client"]["email"], f'{T["title"]} {rec["number"]} · BIG DOGMA',
+                      f'{U["done"]}: {rec["number"]}\n{rec["pkg_name"]}\n\n' + "\n".join(T["n"]) + f'\n\nBIG DOGMA · AI STUDIO | MK\n{CATALOG["email"]} · {CATALOG["site"]}\n', rec)
+            how = "smtp"
+        elif tg_send(rec, text): how = "telegram"
+        else: how = "log-only"
+    except Exception as e:
+        how = f"error {type(e).__name__}: {e}"
+        try: how += " / telegram " + str(tg_send(rec, text))
+        except Exception as e2: how += f" / telegram error {type(e2).__name__}"
+    open(log, "a", encoding="utf-8").write(f'{datetime.datetime.now().isoformat(timespec="seconds")} {rec["number"]} {how}\n')
+    print("notify", rec["number"], how, flush=True)
+
+# ---------------------------------------------------------------- HTTP
+STATIC = {"configurator.js": "application/javascript; charset=utf-8", "configurator.css": "text/css; charset=utf-8"}
+class H(BaseHTTPRequestHandler):
+    server_version = "bd-offer"; sys_version = ""
+    def log_message(self, f, *a): print(self.address_string(), f % a, flush=True)
+    def ip(self):
+        xr = self.headers.get("X-Real-IP"); xf = self.headers.get("X-Forwarded-For")
+        return (xr or (xf.split(",")[-1].strip() if xf else "") or self.client_address[0])[:64]
+    def cors(self):
+        o = self.headers.get("Origin")
+        if o and o in CORS: self.send_header("Access-Control-Allow-Origin", o); self.send_header("Vary", "Origin"); self.send_header("Access-Control-Allow-Headers", "Content-Type")
+    def out(self, code, body, ctype="application/json; charset=utf-8", extra=()):
+        if isinstance(body, (dict, list)): body = json.dumps(body, ensure_ascii=False).encode()
+        elif isinstance(body, str): body = body.encode()
+        self.send_response(code); self.send_header("Content-Type", ctype); self.send_header("Content-Length", str(len(body))); self.send_header("X-Content-Type-Options", "nosniff")
+        for k, v in extra: self.send_header(k, v)
+        self.cors(); self.end_headers(); self.wfile.write(body)
+    def do_OPTIONS(self): self.send_response(204); self.cors(); self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS"); self.end_headers()
+    def do_GET(self):
+        u = urlparse(self.path); p = u.path
+        if p == "/api/offer/health": return self.out(200, {"ok": True, "smtp": smtp_ok(), "telegram": all(tg_cfg())})
+        m = re.fullmatch(r"/api/offer/static/([\w.]+)", p)
+        if m and m.group(1) in STATIC:
+            return self.out(200, open(os.path.join(HERE, m.group(1)), "rb").read(), STATIC[m.group(1)], [("Cache-Control", "public, max-age=600")])
+        m = re.fullmatch(r"/api/offer/catalog/(\w+)\.json", p)
+        if m:
+            l = m.group(1) if m.group(1) in CATALOG["langs"] else "en"; L = CATALOG["langs"][l]
+            return self.out(200, dict(lang=l, brand=CATALOG["brand"], email=CATALOG["email"], packages=L["packages"], ui=L["ui"]), extra=[("Cache-Control", "public, max-age=600")])
+        m = re.fullmatch(r"/api/offer/(BD-OF-\d{4}-\d{6})\.pdf", p)
+        if m:
+            k = (parse_qs(u.query).get("k") or [""])[0]; c = db()
+            try: r = c.execute("select k from offer where number=?", (m.group(1),)).fetchone()
+            finally: c.close()
+            if not r or not k or not secrets.compare_digest(r[0], k) or not os.path.exists(pdf_path(m.group(1))): return self.out(404, {"error": "not found"})
+            return self.out(200, open(pdf_path(m.group(1)), "rb").read(), "application/pdf",
+                            [("Content-Disposition", f'attachment; filename="{m.group(1)}.pdf"'), ("Cache-Control", "private, no-store")])
+        self.out(404, {"error": "not found"})
+    def do_POST(self):
+        if urlparse(self.path).path.rstrip("/") != "/api/offer": return self.out(404, {"error": "not found"})
+        try:
+            n = int(self.headers.get("Content-Length") or 0)
+            if n <= 0 or n > 32000: return self.out(413, {"error": "size"})
+            body = json.loads(self.rfile.read(n).decode("utf-8"))
+            if not isinstance(body, dict): raise CAT.Invalid("body")
+            rec = make_offer(body, self.ip())
+            self.out(200, {"number": rec["number"], "total": rec["total"], "quote_only": rec["quote_only"], "pdf_url": f'/api/offer/{rec["number"]}.pdf?k={rec["k"]}'})
+        except PermissionError: self.out(429, {"error": "rate"})
+        except (CAT.Invalid, ValueError, KeyError, TypeError) as e: self.out(400, {"error": "invalid", "detail": str(e)[:80]})
+        except Exception: traceback.print_exc(); self.out(500, {"error": "server"})
+
+def reissue(number):
+    if not NUM_RE.match(number): sys.exit("bad number")
+    rec = json.load(open(f"{DATA}/offers/{number}.json", encoding="utf-8")); render(rec)
+    print("reissued", pdf_path(number), f'{PUBLIC_BASE}/api/offer/{number}.pdf?k={rec["k"]}')
+
+if __name__ == "__main__":
+    if len(sys.argv) > 2 and sys.argv[1] == "reissue": reissue(sys.argv[2]); sys.exit()
+    db().close(); print("offer service on", PORT, "smtp" if smtp_ok() else "no smtp", "tg" if all(tg_cfg()) else "no tg", flush=True)
+    ThreadingHTTPServer(("0.0.0.0", PORT), H).serve_forever()
