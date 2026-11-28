@@ -122,7 +122,7 @@ def render(path, cat, lang, offer):
         qr = Drawing(sz, sz, transform=[sz / (b[2] - b[0]), 0, 0, sz / (b[3] - b[1]), 0, 0]); qr.add(w)
     sigl = lambda lab: [Spacer(1, 11), Table([[""]], colWidths=[62 * mm], style=[("LINEABOVE", (0, 0), (-1, -1), 0.6, INK)]), Paragraph(X(lab), p_m)]
     acc = [Paragraph(X(T["accept"]), p_h), Paragraph(f'{X(T["num"])}: {offer["number"]}', p_m)] + sigl(T["by"]) + sigl(T["sig"]) + sigl(T["dt"])
-    right = [qr, Paragraph(X(T["scan"]), st(s=7, l=9, c=MUTE, alignment=1)), Paragraph(f'<font size="6.5">{X(offer["page_url"])}</font>', st(s=6.5, l=8, c=MUTE, alignment=1))] if qr else [""]
+    right = [qr, Paragraph(X(T["scan"]), st(s=7, l=9, c=MUTE, alignment=1)), Paragraph(f'<font size="6.5">{X(offer["page_url"])}</font>', st(s=6.5, l=8, c=MUTE, alignment=1))] if qr else [Spacer(1, 1)]
     at = Table([[acc, right]], colWidths=[W - 2 * M - 40 * mm, 40 * mm])
     at.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"), ("BOX", (0, 0), (-1, -1), 0.5, LINE), ("LEFTPADDING", (0, 0), (-1, -1), 9), ("TOPPADDING", (0, 0), (-1, -1), 4), ("BOTTOMPADDING", (0, 0), (-1, -1), 9), ("ALIGN", (1, 0), (1, 0), "CENTER")]))
     S += [Spacer(1, 8), KeepTogether([at])]

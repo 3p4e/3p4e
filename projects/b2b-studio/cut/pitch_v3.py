@@ -131,6 +131,16 @@ NATIVE_V = {"foton_tunland_v9_specs": ("foton_tunland_v9_specs_9x16.mp4", "foton
 _NV = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "vertical", "native_v.json")   # the 11 other companies' films, as uploaded (vertical/upload_v.py)
 if os.path.exists(_NV): NATIVE_V.update({k: (f"{k}_9x16.mp4", f"{k}_9x16.jpg") for k in json.load(open(_NV))})
 ENTER_FX = open(f"{HERE}/enter_fx.js", encoding="utf-8").read()   # five random enter transitions (owner 2026-11-28)
+def offer_configurator(page, lang):
+    """Package configurator + Custom-offer card (offer/inject.py). API base: env OFFER_API_BASE ('' = same origin, pitch.bigdogma.tech/api/offer);
+    OFFER_CONFIGURATOR=0 skips it. Every generator that calls build() gets it."""
+    if os.environ.get("OFFER_CONFIGURATOR", "1") == "0": return page
+    try:
+        sys.path.insert(0, f"{P}/offer"); import inject as OFI
+        return OFI.inject(page, lang)
+    except Exception as e:
+        print("offer configurator skipped:", type(e).__name__, e); return page
+
 def build(key, out):
     c = COMPANIES[key](); s = dict(T[c["lang"]]); n_f = len(c["films"]); name = E(c["name"])
     s.update(c.get("ui", {}))
@@ -364,6 +374,7 @@ var ro=new IntersectionObserver(function(es){{es.forEach(function(e){{if(e.isInt
         if c["lang"] == "en":   # ?lang=zh (the Chinese email's link) opens the Chinese version of the same page
             page = page.replace("</head>", "<script>if(/[?&]lang=zh/.test(location.search))location.replace('zh.html'+location.hash)</script></head>", 1)
     if c.get("no_h3"): page = page.replace('alt="MiniMax H3"', 'alt=""').replace('/* MiniMax H3 mark', '/* model mark')
+    page = offer_configurator(page, c["lang"])
     open(f"{out}/index.html", "w", encoding="utf-8").write(page)
     print("ok", key, len(page), "films", n_f, "bd", len(bd), "industry", len(ind))
 

@@ -81,8 +81,8 @@ def make_offer(body, ip):
         rec = dict(number=number, k=k, issued=datetime.date.today().isoformat(), ts=time.time(), lang=lang, page_url=page, pkg=sel["pkg"], pkg_name=pk["name"],
                    include=pk.get("include") or [], units=sel.get("units"), sel=sel, lines=lines, total=total, quote_only=quote_only, client=client, brief=brief, ip=ip)
         json.dump(rec, open(f"{DATA}/offers/{number}.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-        render(rec)
         c.execute("insert into offer values(?,?,?,?,?,?,?,?,?,?,?)", (number, k, rec["ts"], ip, lang, page, sel["pkg"], total, client["email"], client["company"], json.dumps(rec, ensure_ascii=False)))
+        render(rec)   # if this fails, the number stays recorded and `reissue` can render it later
     finally: c.close()
     threading.Thread(target=notify, args=(rec,), daemon=True).start()
     return rec
@@ -202,7 +202,10 @@ class H(BaseHTTPRequestHandler):
 
 def reissue(number):
     if not NUM_RE.match(number): sys.exit("bad number")
-    rec = json.load(open(f"{DATA}/offers/{number}.json", encoding="utf-8")); render(rec)
+    rec = json.load(open(f"{DATA}/offers/{number}.json", encoding="utf-8")); c = db()
+    c.execute("insert or ignore into offer values(?,?,?,?,?,?,?,?,?,?,?)", (number, rec["k"], rec["ts"], rec.get("ip", ""), rec["lang"], rec["page_url"], rec["pkg"], rec["total"],
+              rec["client"]["email"], rec["client"]["company"], json.dumps(rec, ensure_ascii=False))); c.close()
+    render(rec)
     print("reissued", pdf_path(number), f'{PUBLIC_BASE}/api/offer/{number}.pdf?k={rec["k"]}')
 
 if __name__ == "__main__":
