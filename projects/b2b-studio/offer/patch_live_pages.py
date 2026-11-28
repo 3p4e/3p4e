@@ -1,0 +1,40 @@
+# Rolls the package configurator out to the pitch pages that are already live (run ON the India server).
+# For every <site root>/<token>/index.html and zh.html (and any other *.html in the token folder that has <section id="offer">):
+#   - adds data-pkg to the package cards, the Custom-offer card, and the configurator <link>/<script> (same markup as pitch_v3.build via inject.py)
+#   - keeps a backup next to the file: <name>.html.bak-offer (only the first time; never overwritten)
+#   - idempotent: pages that already have id="bd-offer-js" are left alone
+#   python3 patch_live_pages.py /opt/stacks/ai-studio-pitch/site --dry-run
+#   python3 patch_live_pages.py /opt/stacks/ai-studio-pitch/site
+#   python3 patch_live_pages.py /opt/stacks/ai-studio-pitch/site --undo        (restores the backups)
+# Needs inject.py + catalog.json next to this file. API base: same origin (/api/offer) unless OFFER_API_BASE is set.
+import os, sys, glob, shutil
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+import inject
+
+def main():
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]; flags = {a for a in sys.argv[1:] if a.startswith("--")}
+    if not args: sys.exit(__doc__ or "usage: patch_live_pages.py <site root> [--dry-run|--undo]")
+    root = args[0]; dry = "--dry-run" in flags; undo = "--undo" in flags
+    files = sorted(f for f in glob.glob(os.path.join(root, "*", "*.html")) if not f.endswith("classic.html"))
+    n = {"patched": 0, "already": 0, "no-offer": 0, "restored": 0}
+    for f in files:
+        bak = f + ".bak-offer"
+        if undo:
+            if os.path.exists(bak):
+                if not dry: shutil.copy2(bak, f)
+                n["restored"] += 1; print("restore", f)
+            continue
+        page = open(f, encoding="utf-8").read()
+        if 'id="bd-offer-js"' in page: n["already"] += 1; continue
+        if '<section id="offer"' not in page: n["no-offer"] += 1; continue
+        new = inject.inject(page)
+        cards = new.count('data-pkg="') - 1
+        print(("would patch" if dry else "patch"), f, f"({cards} package cards + custom)")
+        if not dry:
+            if not os.path.exists(bak): shutil.copy2(f, bak)
+            tmp = f + ".tmp-offer"; open(tmp, "w", encoding="utf-8").write(new); shutil.copymode(f, tmp); os.replace(tmp, f)
+        n["patched"] += 1
+    print(n)
+
+if __name__ == "__main__":
+    main()

@@ -45,7 +45,7 @@ def next_number(c):
 def rate_ok(c, ip):   # 5 offers / 10 min, 20 / day per IP
     now = time.time(); c.execute("delete from hit where ts < ?", (now - 86400,))
     m10 = c.execute("select count(*) from hit where ip=? and ts>?", (ip, now - 600)).fetchone()[0]; d = c.execute("select count(*) from hit where ip=?", (ip,)).fetchone()[0]
-    if m10 >= 5 or d >= 20: return False
+    if m10 >= int(ENV("RATE_10MIN", "5")) or d >= int(ENV("RATE_DAY", "20")): return False
     c.execute("insert into hit values(?, ?)", (ip, now)); return True
 
 def clean(v, n):

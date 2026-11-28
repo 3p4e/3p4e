@@ -46,6 +46,7 @@ def render(path, cat, lang, offer):
     W, H = A4; M = 16 * mm
     st = lambda **k: ParagraphStyle("s", fontName=k.pop("f", R), fontSize=k.pop("s", 9), leading=k.pop("l", 12.5), textColor=k.pop("c", INK), **k)
     p_n, p_b, p_m, p_h = st(), st(f=B), st(c=MUTE, s=8, l=11), st(f=B, s=10, l=13, c=INK, spaceBefore=5, spaceAfter=2)
+    BUL = "· " if lang == "zh" else "• "
     issued = offer["issued"]; valid = issued + datetime.timedelta(days=cat.get("validity_days", 15))
 
     def header(c, doc):
@@ -113,8 +114,8 @@ def render(path, cat, lang, offer):
     if offer.get("brief") or cl.get("notes"):
         txt = "<br/>".join(X(x).replace("\n", "<br/>") for x in (offer.get("brief"), cl.get("notes")) if x)
         S += [Paragraph(X(T["brief"]), p_h), Paragraph(txt, st(s=8.5, l=12))]
-    S += [Paragraph(X(T["notes"]), p_h)] + [Paragraph("• " + X(x), st(s=8, l=10.5)) for x in T["n"]]
-    S += [Paragraph(X(T["terms"]), p_h)] + [Paragraph("• " + X(x), st(s=8, l=10.5)) for x in T["t"]]
+    S += [Paragraph(X(T["notes"]), p_h)] + [Paragraph(BUL + X(x), st(s=8, l=10.5)) for x in T["n"]]
+    S += [Paragraph(X(T["terms"]), p_h)] + [Paragraph(BUL + X(x), st(s=8, l=10.5)) for x in T["t"]]
     # acceptance + QR
     qr = None
     if offer.get("page_url"):
