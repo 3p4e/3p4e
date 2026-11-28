@@ -95,15 +95,23 @@ POPULAR = ["film30", "spot15", "clips5", "localise", "subs", "formats"]
 
 # ------------------------------------------------------------------ sector presets (pkg + add-ons; always priced from the list)
 BUNDLES = {
- "developer": dict(pkg="campaign", opts=dict(timelapse=1, walk=2), name=L("Девелопер", "Developer", "Zhvillues", "Investitor", "Real-estate developer", "房地产开发商")),
+ "developer": dict(pkg="custom", opts=dict(timelapse=1, walk=2, film30=1, clips5=1), name=L("Девелопер", "Developer", "Zhvillues", "Investitor", "Real-estate developer", "房地产开发商")),
  "staging":   dict(pkg="custom", opts=dict(staging=5), name=L("Опремување 5 станови", "Opremanje 5 stanova", "Mobilim 5 apartamentesh", "Opremljanje 5 stanovanj", "Staging, 5 apartments", "5套公寓软装")),
  "interiors": dict(pkg="custom", opts=dict(interior=3), name=L("Ентериер, 3 простори", "Enterijer, 3 prostora", "Interier, 3 hapësira", "Notranjost, 3 prostori", "Interiors, 3 spaces", "室内，3个空间")),
- "timelapse": dict(pkg="custom", opts=dict(timelapse=1, tlupdate=2), name=L("Тајмлапс проект", "Tajmlaps projekta", "Timelapse projekti", "Projektni časovni zamik", "Project timelapse", "项目延时影片")),
+ "timelapse": dict(pkg="custom", opts=dict(timelapse=1, tlupdate=1), name=L("Тајмлапс проект", "Tajmlaps projekta", "Timelapse projekti", "Projektni časovni zamik", "Project timelapse", "项目延时影片")),
  "seasonal":  dict(pkg="campaign", opts=dict(store=1, spot15=3), name=L("Сезонска кампања", "Sezonska kampanja", "Fushatë sezonale", "Sezonska kampanja", "Seasonal campaign", "季节性营销活动")),
  "employer":  dict(pkg="custom", opts=dict(recruit=1, film30=1, clips5=1, portrait=2), name=L("Бренд на работодавач", "Brend poslodavca", "Marka e punëdhënësit", "Blagovna znamka delodajalca", "Employer brand", "雇主品牌")),
- "led":       dict(pkg="custom", opts=dict(loop=2, factory=1, localise=2), name=L("LED / екрани", "LED / ekrani", "LED / ekrane", "LED / zasloni", "LED / screen maker", "LED / 屏幕制造商")),
+ "led":       dict(pkg="campaign", opts=dict(loop=1), name=L("LED / екрани", "LED / ekrani", "LED / ekrane", "LED / zasloni", "LED / screen maker", "LED / 屏幕制造商")),
  "markets":   dict(pkg="campaign", opts=dict(localise=8), name=L("Повеќе пазари", "Više tržišta", "Disa tregje", "Več trgov", "Multi-market", "多市场")),
 }
+# Court ranks (owner 2026-11-28): English brand name on every language, ascending with price.
+# Packages: starter SQUIRE, monthly BARON, campaign PRINCE, custom EMPEROR. Presets: timelapse HERALD, staging/interiors KNIGHT,
+# employer COUNT, developer DUKE, seasonal KING; led = a PRINCE variant (Campaign + loop), markets = a KING variant (Campaign + 8 localisations).
+RANK = dict(starter="SQUIRE", monthly="BARON", campaign="PRINCE", custom="EMPEROR",
+            timelapse="HERALD", staging="KNIGHT", interiors="KNIGHT", employer="COUNT", developer="DUKE", seasonal="KING", led="PRINCE", markets="KING")
+LADDER = ["SQUIRE", "HERALD", "KNIGHT", "BARON", "COUNT", "DUKE", "PRINCE", "KING", "EMPEROR"]
+def ranked(rank, name): return f"{rank} · {name}"
+
 # old (v1) card ids -> new presets, so pages built before v2 still open the right thing
 LEGACY = dict(p1="starter", p2="campaign", p3="monthly", b1="developer", b2="staging", b3="interiors", b4="timelapse", b5="seasonal", b6="employer")
 
@@ -130,7 +138,7 @@ def price(cat, lang, sel, region=None):
     if not isinstance(chosen, dict): raise Invalid("opts")
     lines = []; units = 1
     if pid != "custom":
-        pk = P["packages"][pid]; name = T["packages"][pid]["name"]
+        pk = P["packages"][pid]; name = ranked(RANK[pid], T["packages"][pid]["name"])
         if pk.get("per"):
             try: units = int(sel.get("units", pk["min_units"]))
             except Exception: raise Invalid("units")
@@ -321,17 +329,24 @@ def build():
                           volume=[[r50(t * f), p] for t, p in VOLUME], min_order=pk["starter"]["price"])
     langs = {}
     for l in LANGS:
-        langs[l] = dict(packages={k: dict(name=p["name"][l], tag=p["tag"][l], include=[i[l] for i in p["inc"]]) for k, p in PACKAGES.items()},
+        langs[l] = dict(packages={k: dict(name=p["name"][l], rank=RANK[k], tag=p["tag"][l], include=[i[l] for i in p["inc"]]) for k, p in PACKAGES.items()},
                         units=dict(label=UNIT["month"]["label"][l], unit=UNIT["month"]["unit"][l]),
                         addons={a[0]: a[4][l] for a in ADDONS}, pct={k: lab[l] for k, _, lab in PCT},
                         bundles={k: b["name"][l] for k, b in BUNDLES.items()}, ui=UI[l], pdf=PDF[l])
     return dict(version=2, currency="EUR", validity_days=30, email="inf.unit@bigdogma.tech", site="bigdogma.tech", brand="BIG DOGMA · AI STUDIO | MK",
                 regions=regions, langs=langs, months_off=MONTHS_OFF, popular=POPULAR, pct=[[k, p] for k, p, _ in PCT],
-                bundles={k: dict(pkg=b["pkg"], opts=b["opts"]) for k, b in BUNDLES.items()}, legacy=LEGACY, lang_region=LANG_REGION, default_region=DEFAULT_REGION)
+                bundles={k: dict(pkg=b["pkg"], opts=b["opts"], rank=RANK[k]) for k, b in BUNDLES.items()}, rank=RANK, ladder=LADDER, legacy=LEGACY, lang_region=LANG_REGION, default_region=DEFAULT_REGION)
 
 def fmt(n, lang):
     s = f"{abs(int(n)):,}"
     return ("−" if n < 0 else "") + "€" + (s if lang in ("en", "zh") else s.replace(",", "."))
+
+def ladder_prices(cat, region="base"):
+    """(rank, preset or package, price at minimum quantity) in ladder order: must be ascending."""
+    P = cat["regions"][region]["packages"]
+    items = [("SQUIRE", "starter", P["starter"]["price"]), ("BARON", "monthly", P["monthly"]["price"] * P["monthly"]["min_units"]), ("PRINCE", "campaign", P["campaign"]["price"])]
+    items += [(RANK[b], b, preset_total(cat, region, b)) for b in ("timelapse", "staging", "interiors", "employer", "developer", "seasonal")]
+    return sorted(items, key=lambda x: (LADDER.index(x[0]), x[2]))
 
 def table(cat):
     rows = []
