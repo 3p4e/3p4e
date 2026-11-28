@@ -488,3 +488,17 @@ main>section:not(.hero) :is(h2,h3,p,.eyebrow,.sh,.sp,li){text-shadow:0 1px 14px 
 .plan.rk .amt .ph{font-family:inherit;font-size:15px;color:var(--mu);white-space:normal}
 .plan.rk li{font-size:14.5px}
 #pricing .mkt{margin-top:14px;color:var(--mu);font-size:14px}
+
+/* showreel v2: rotating player */
+.sreel{margin-top:34px;border:1px solid var(--line);border-radius:calc(var(--r) + 4px);overflow:hidden;background:#000}
+.sreel .vw{position:relative;aspect-ratio:16/9;background:#000}.sreel video{width:100%;height:100%;object-fit:contain;display:block}
+.sr-play{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;border:0;background:var(--ac);color:var(--ink);font-size:30px;cursor:pointer}
+.sr-play[hidden]{display:none}
+.sr-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 16px;background:rgba(21,21,26,.92)}
+.sr-meta{display:flex;flex-direction:column;gap:3px;min-width:0}.sr-meta b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sr-c{color:var(--ac);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.sr-ctl{display:flex;align-items:center;gap:8px;flex:none}.sr-n{color:var(--mu);font-size:13px;margin-right:4px}
+.sr-ctl button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--fg);font-size:20px;cursor:pointer}
+.sr-ctl button.on{background:var(--ac);color:var(--ink);border-color:var(--ac)}
+.sr-ctl button:focus-visible,.sr-play:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+@media(max-width:560px){.sr-n{display:none}.sr-bar{padding:10px 12px}}

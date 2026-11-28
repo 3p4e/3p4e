@@ -292,6 +292,47 @@ FILM_JSON = FILM_JSON[:-1] + "".join(", " + json.dumps({"id": i, "src": u(p + ".
 FILM_JSON = FILM_JSON[:-1] + "".join(", " + json.dumps({"id": f["id"], "src": u(f"films/{f['id']}.mp4"), "poster": u(f"films/{f['id']}.jpg"), "sub": {}}) for f in CF) + "]"
 MARQ = "".join(f'<span @="m{i}"></span>' for i in range(1, 10))
 CHECK = '<svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+SITE_V2 = os.environ.get("SITE_V2") == "1"   # owner 2026-11-28: new showreel only in the v2 build until approved
+# ------------------------------------------------------------------ showreel v2 (owner 2026-11-28): rotating player over every non-branded film
+# industry films (cf_*) + sector / timelapse demos; BD logo films are not in it. n industries is counted at build time.
+N_IND = len([c for c in CF_CATS if c[0] != "bd"]) or len({f[0] for f in FILMS})
+SHOWREEL_JSON = json.dumps([{"id": f[0], "src": u(f"films/{f[0]}.mp4"), "poster": u(f"films/{f[0]}.jpg"), "cat": f[1]} for f in FILMS]
+                           + [{"id": f["id"], "src": u(f"films/{f['id']}.mp4"), "poster": u(f"films/{f['id']}.jpg"), "cat": f["cat"]} for f in CF], ensure_ascii=False)
+N_REEL = len(FILMS) + len(CF)
+REEL_TX = {   # headline + one line, 8 languages (no durations, no "56 seconds", no note about Macedonian on-screen text)
+ "mk": ("Секој кадар е AI. Без камера, без екипа, без локација.", f"Филмови од {N_IND} индустрии, нов секој пат кога ќе дојдете."),
+ "en": ("Every frame is AI. No camera, no crew, no location.", f"Films from {N_IND} industries, a new one every time you visit."),
+ "sq": ("Çdo kuadër është AI. Pa kamerë, pa ekip, pa lokacion.", f"Filma nga {N_IND} industri, një i ri sa herë që vini."),
+ "sr": ("Svaki kadar je AI. Bez kamere, bez ekipe, bez lokacije.", f"Filmovi iz {N_IND} industrija, novi svaki put kad dođete."),
+ "hr": ("Svaki kadar je AI. Bez kamere, bez ekipe, bez lokacije.", f"Filmovi iz {N_IND} industrija, novi svaki put kad dođete."),
+ "sl": ("Vsak kader je UI. Brez kamere, brez ekipe, brez lokacije.", f"Filmi iz {N_IND} panog, nov ob vsakem obisku."),
+ "bg": ("Всеки кадър е AI. Без камера, без екип, без локация.", f"Филми от {N_IND} индустрии, нов при всяко посещение."),
+ "zh": ("每一帧都由AI生成。无需摄影机、摄制组或外景。", f"来自{N_IND}个行业的影片，每次访问都会播放新的一部。"),
+}
+REEL_UI = {"reel.prev": ("Претходен филм", "Previous film"), "reel.next": ("Следен филм", "Next film"), "reel.snd": ("Звук", "Sound"), "reel.play": ("Пушти", "Play")}
+if SITE_V2: TX.update({"reel.h": REEL_TX["mk"][:1] + REEL_TX["en"][:1], "reel.p": (REEL_TX["mk"][1], REEL_TX["en"][1])}); TX.update(REEL_UI)
+REEL_UI_X = {"sq": ("Filmi i mëparshëm", "Filmi tjetër", "Zëri", "Luaj"), "sr": ("Prethodni film", "Sledeći film", "Zvuk", "Pusti"), "hr": ("Prethodni film", "Sljedeći film", "Zvuk", "Pokreni"),
+             "sl": ("Prejšnji film", "Naslednji film", "Zvok", "Predvajaj"), "bg": ("Предишен филм", "Следващ филм", "Звук", "Пусни"), "zh": ("上一部", "下一部", "声音", "播放")}
+
+REEL_HTML = (f'''  <div class="sreel rv" id="sreel">
+   <div class="vw"><video muted playsinline preload="none" disablepictureinpicture @a="aria-label:reel.vid"></video>
+    <button type="button" class="sr-play" @a="aria-label:reel.play"><span aria-hidden="true">▶</span></button></div>
+   <div class="sr-bar">
+    <div class="sr-meta"><span class="sr-c"></span><b class="sr-t"></b></div>
+    <div class="sr-ctl"><span class="sr-n" aria-hidden="true"></span>
+     <button type="button" class="sr-prev" @a="aria-label:reel.prev"><span aria-hidden="true">‹</span></button>
+     <button type="button" class="sr-snd" aria-pressed="false" @a="aria-label:reel.snd"><span aria-hidden="true">♪</span></button>
+     <button type="button" class="sr-next" @a="aria-label:reel.next"><span aria-hidden="true">›</span></button></div>
+   </div>
+  </div>
+''') if SITE_V2 else (f'''  <article class="film rv">
+   <div class="vw"><video controls playsinline controlslist="nodownload noplaybackrate" disablepictureinpicture preload="none" poster="{u('media/showreel.jpg')}" src="{u('media/showreel.mp4')}" @a="aria-label:reel.vid"></video></div>
+   <div class="meta"><h3 @="reel.t"></h3><span class="du">0:56</span>
+    <div class="seg" role="group" @a="aria-label:reel.fmt"><button type="button" class="on" data-src="{u('media/showreel.mp4')}" data-poster="{u('media/showreel.jpg')}" @="reel.h169"></button><button type="button" data-v="1" data-src="{u('media/showreel_9x16.mp4')}" data-poster="{u('media/showreel_9x16.jpg')}" @="reel.v916"></button></div>
+   </div>
+  </article>
+''')
+REEL_JS = (f'<script>window.BD_SHOWREEL={SHOWREEL_JSON};</script><script src="showreel.js?v={{V}}" defer></script>') if SITE_V2 else ''
 # ------------------------------------------------------------------ v4 offer: court-rank ladder + configurator (offer/catalog.py is the only source)
 # Prices are NOT in the HTML: the offer service picks the visitor's market from its IP (server side) and configurator.js fills
 # [data-price-for]; without JS the cards say "Prices on request". Rank names stay English in every language.
@@ -490,13 +531,7 @@ PAGE = f"""<!doctype html>
   <div class="eyebrow rv" @="reel.e"></div>
   <h2 class="sh rv" @="reel.h"></h2>
   <p class="sp rv" @="reel.p"></p>
-  <article class="film rv">
-   <div class="vw"><video controls playsinline controlslist="nodownload noplaybackrate" disablepictureinpicture preload="none" poster="{u('media/showreel.jpg')}" src="{u('media/showreel.mp4')}" @a="aria-label:reel.vid"></video></div>
-   <div class="meta"><h3 @="reel.t"></h3><span class="du">0:56</span>
-    <div class="seg" role="group" @a="aria-label:reel.fmt"><button type="button" class="on" data-src="{u('media/showreel.mp4')}" data-poster="{u('media/showreel.jpg')}" @="reel.h169"></button><button type="button" data-v="1" data-src="{u('media/showreel_9x16.mp4')}" data-poster="{u('media/showreel_9x16.jpg')}" @="reel.v916"></button></div>
-   </div>
-  </article>
-  <p class="hint rv" @="reel.note"></p>
+{REEL_HTML}  <p class="hint rv" @="reel.note"></p>
  </div>
 </section>
 
@@ -681,6 +716,7 @@ PAGE = f"""<!doctype html>
 <script src="dogma_logo.js?v={{V}}"></script><script src="mark.js?v={{V}}"></script><script src="fx.js?v={{V}}"></script><script src="reel.js?v={{V}}"></script><script src="vplay.js?v={{V}}"></script><script src="site.js?v={{V}}"></script>
 <script src="logo_fx/mark_data.js?v={{V}}"></script><script src="logo_fx/logo_fx.js?v={{V}}"></script><script src="logo_fx/hdr/list.js?v={{V}}"></script><script src="logo_fx/reel_bb.js?v={{V}}"></script><script src="logo_fx/hdr.js?v={{V}}"></script>
 <link rel="stylesheet" id="bd-offer-css" href="/api/offer/static/configurator.css?v={OINJ.VERSION}"><script defer id="bd-offer-js" src="/api/offer/static/configurator.js?v={OINJ.VERSION}" data-api="/api/offer" data-site="1"></script>
+{REEL_JS}
 <script>window.DOGMA_HERO={HERO_JSON};</script><script src="logo_fx/hero_bg.js?v={{V}}"></script><script src="chat.js?v={{V}}" defer></script>
 </body>
 </html>
@@ -725,7 +761,10 @@ for _l in ("sq", "sr", "hr", "sl", "bg", "zh"): i18n[_l] = {k: _X.get(_l, {}).ge
 _P = json.load(open(f"{WORK}/prices_by_lang.json", encoding="utf-8")) if os.path.exists(f"{WORK}/prices_by_lang.json") else {}
 for _l, _kv in _P.items():
     if _l in i18n: i18n[_l].update({k: v for k, v in _kv.items() if k in TX})
-for _l in i18n: i18n[_l].update(rank_tx(_l))   # v4: rank cards from the offer catalogue (prices come from the offer service)
+for _l in i18n: i18n[_l].update(rank_tx(_l))
+for _l in (i18n if SITE_V2 else ()):   # showreel copy in all 8 languages (v2 build only)
+    i18n[_l]["reel.h"], i18n[_l]["reel.p"] = REEL_TX[_l]
+    if _l in REEL_UI_X: i18n[_l].update(dict(zip(("reel.prev", "reel.next", "reel.snd", "reel.play"), REEL_UI_X[_l])))   # v4: rank cards from the offer catalogue (prices come from the offer service)
 open(f"{OUT}/i18n.js", "w", encoding="utf-8").write("window.BD_I18N=" + json.dumps(i18n, ensure_ascii=False, separators=(",", ":")) + ";\n")
 
 # fx layer: copy, with three small adaptations (re-read the HUD prompt per run so the language toggle reaches it,
@@ -759,7 +798,7 @@ for f in ("mark_data.js", "logo_fx.js", "skins.js", "hdr.js", "hero_bg.js", "ree
 shutil.rmtree(f"{OUT}/logo_fx/hdr", ignore_errors=True); shutil.copytree(f"{WORK}/logo_fx/hdr", f"{OUT}/logo_fx/hdr")
 shutil.copy(f"{S}/brand/fonts/RussoOne-400.ttf", f"{OUT}/russo.ttf")
 for f in ("manrope-cyr.woff2", "manrope-lat.woff2", "manrope-latx.woff2"): shutil.copy(f"{WORK}/fonts/{f}", f"{OUT}/{f}")
-for f in ("site.css", "site.js", "reel.js", "vplay.js", "robots.txt", "404.html"): shutil.copy(f"{WORK}/{f}", f"{OUT}/{f}")
+for f in ("site.css", "site.js", "reel.js", "vplay.js", "showreel.js", "robots.txt", "404.html"): shutil.copy(f"{WORK}/{f}", f"{OUT}/{f}")
 shutil.copy("/home/user/3p4e/projects/b2b-studio/chat/chat.js", f"{OUT}/chat.js")   # chat avatar widget (chat/chat.py serves /api/chat)
 os.makedirs(f"{OUT}/vendor", exist_ok=True)   # hls.js for adaptive streaming (Apache-2.0)
 for f in ("hls.light.min.js", "README.txt"): shutil.copy(f"{WORK}/vendor/{f}", f"{OUT}/vendor/{f}")
