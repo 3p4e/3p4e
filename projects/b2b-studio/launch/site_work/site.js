@@ -57,7 +57,10 @@
   }));
   // industry films: own grid, 12 cards at a time (8 on phones) with "show more" (250+ films would make an endless page)
   const CSTEP = matchMedia('(max-width:700px)').matches ? 8 : 12, cMore = $('.cmore'); let cLim = CSTEP, cF = 'all';
+  const VG = !!$('#cgrid[data-all]');   // v2 video gallery: every video of the category, grouped under headings
+  if (VG) cLim = 1e9;
   const applyCf = () => {
+    if (VG) { $$('#cgrid > li').forEach(li => { const ok = cF === 'all' || li.dataset.c === cF; li.hidden = !ok; if (ok) li.classList.add('in'); }); if (cMore) cMore.hidden = true; return; }
     let n = 0, total = 0;
     $$('#cgrid .fc').forEach(li => { const ok = cF === 'all' || li.dataset.c === cF; if (ok) total++; const show = ok && n < cLim; if (show) n++; li.hidden = !show; if (show) li.classList.add('in'); });
     if (cMore) { cMore.hidden = total <= cLim; const b = $('b', cMore); if (b) b.textContent = '(' + Math.max(0, total - cLim) + ')'; }

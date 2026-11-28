@@ -502,3 +502,8 @@ main>section:not(.hero) :is(h2,h3,p,.eyebrow,.sh,.sp,li){text-shadow:0 1px 14px 
 .sr-ctl button.on{background:var(--ac);color:var(--ink);border-color:var(--ac)}
 .sr-ctl button:focus-visible,.sr-play:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 @media(max-width:560px){.sr-n{display:none}.sr-bar{padding:10px 12px}}
+/* v2 video gallery: category headings across the grid */
+.grid.vgal .vgh{grid-column:1/-1;list-style:none;margin:30px 0 2px;padding-top:14px;border-top:1px solid rgba(255,255,255,.08)}
+.grid.vgal .vgh:first-child{margin-top:4px;border-top:0;padding-top:0}
+.grid.vgal .vgh h3{margin:0;font-size:1.15rem;letter-spacing:.02em}
+.grid.vgal .vgh h3 b{color:#f2c14e;font-weight:600;font-size:.85em;margin-left:6px}

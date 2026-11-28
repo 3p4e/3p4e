@@ -3,6 +3,7 @@
 # and @a="attr:key;attr2:key2" (attributes). MK is rendered into the HTML, both languages go to i18n.js.
 # Run:  /usr/bin/python3 gen_site.py    (media is built separately by build_media.py)
 import os, re, json, html, shutil, subprocess, hashlib, glob
+SITE_V2 = os.environ.get("SITE_V2") == "1"   # owner 2026-11-28: new showreel, video gallery and pricing only in the v2 build until approved
 S = "/tmp/claude-0/-home-user-3p4e/50442171-da10-52d9-9948-b5cc07f6bc8a/scratchpad"
 OUT = os.environ.get("SITE_OUT", f"{S}/launch/site"); WORK = os.environ.get("SITE_WORK", f"{S}/launch/site_work")   # env overrides: build a preview elsewhere
 SITE_URL = "https://bigdogma.tech"
@@ -285,14 +286,27 @@ def _cfdur(fid): return _probe(f"{OUT}/films/{fid}.mp4")
 CF_CARDS = "\n".join(f"""<li class="fc rv{' vt' if f['type'] == 'social' else ''}" data-c="{f['cat']}"><a href="{u(f'films/{f["id"]}.mp4')}" data-film="{f['id']}">
 <span class="im"><img src="{u(f'films/{f["id"]}.jpg')}" @a="alt:{f['id']}.alt" loading="lazy" decoding="async"><span class="ct" @="ty.{f['type']}"></span><span class="pl" aria-hidden="true"></span><span class="du">{mmss(_cfdur(f['id']))}</span></span>
 <span class="tx"><span class="h3" @="{f['id']}.t"></span><span class="ln" @="{f['id']}.l"></span></span><span class="sr" @="work.play"></span></a></li>""" for f in CF)
+_CF_BY = {}
+for _ln in CF_CARDS.split("\n<li "):
+    _ln = _ln if _ln.startswith("<li ") else "<li " + _ln
+    _m = re.search(r'data-c="([^"]+)"', _ln); _CF_BY.setdefault(_m.group(1) if _m else "", []).append(_ln)
 CF_CARDS = CF_CARDS + "\n" + "\n".join(f"""<li class="fc rv" data-c="bd"><a href="{u(p + '.mp4')}" data-film="{i}">
 <span class="im"><img src="{u(p + '.jpg')}" @a="alt:{i}.alt" loading="lazy" decoding="async"><span class="ct" @="ty.{t}"></span><span class="pl" aria-hidden="true"></span><span class="du">{mmss(_probe(f"{OUT}/{p}.mp4"))}</span></span>
 <span class="tx"><span class="h3" @="{i}.t"></span><span class="ln" @="{i}.l"></span></span><span class="sr" @="work.play"></span></a></li>""" for i, p, _n, t in BD)
+if SITE_V2:   # VGAL: every category under its own heading, all videos visible
+    _bd_cards = [c for c in CF_CARDS.split("\n<li ") if 'data-c="bd"' in c]
+    _bd_cards = [c if c.startswith("<li ") else "<li " + c for c in _bd_cards]
+    _parts = []
+    for _k, _mk, _en, _n in CF_CATS:
+        _cards = _bd_cards if _k == "bd" else _CF_BY.get(_k, [])
+        if not _cards: continue
+        _parts.append(f'<li class="vgh" data-c="{_k}"><h3><span @="cc.{_k}"></span> <b>{len(_cards)}</b></h3></li>')
+        _parts += _cards
+    CF_CARDS = "\n".join(_parts)
 FILM_JSON = FILM_JSON[:-1] + "".join(", " + json.dumps({"id": i, "src": u(p + ".mp4"), "poster": u(p + ".jpg"), "sub": {}}) for i, p, _n, _t in BD) + "]"
 FILM_JSON = FILM_JSON[:-1] + "".join(", " + json.dumps({"id": f["id"], "src": u(f"films/{f['id']}.mp4"), "poster": u(f"films/{f['id']}.jpg"), "sub": {}}) for f in CF) + "]"
 MARQ = "".join(f'<span @="m{i}"></span>' for i in range(1, 10))
 CHECK = '<svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-SITE_V2 = os.environ.get("SITE_V2") == "1"   # owner 2026-11-28: new showreel only in the v2 build until approved
 # ------------------------------------------------------------------ showreel v2 (owner 2026-11-28): rotating player over every non-branded film
 # industry films (cf_*) + sector / timelapse demos; BD logo films are not in it. n industries is counted at build time.
 N_IND = len([c for c in CF_CATS if c[0] != "bd"]) or len({f[0] for f in FILMS})
@@ -333,6 +347,21 @@ REEL_HTML = (f'''  <div class="sreel rv" id="sreel">
   </article>
 ''')
 REEL_JS = (f'<script>window.BD_SHOWREEL={SHOWREEL_JSON};</script><script src="showreel.js?v={{V}}" defer></script>') if SITE_V2 else ''
+GAL_NAV = '#industries' if SITE_V2 else '#gallery'
+VG_CLS, VG_ATTR = (' vgal', ' data-all="1"') if SITE_V2 else ('', '')
+GAL_SECTION = '' if SITE_V2 else (f'''<section id="gallery" class="alt gal-s">
+ <div class="wrap">
+  <div class="eyebrow rv" @="gal.e"></div>
+  <h2 class="sh rv" @="gal.h"></h2>
+  <p class="sp rv" @="gal.p"></p>
+  <div class="chips gchips rv" role="group" @a="aria-label:gal.filter">{GAL_CHIPS}</div>
+  <ul class="gw" id="gw">
+{GAL}
+  </ul>
+  <div class="gmore"><button type="button" class="btn b" id="gmore" hidden @="gal.more"></button></div>
+  <p class="hint rv" @="ai.note"></p>
+ </div>
+</section>''')
 # ------------------------------------------------------------------ v4 offer: court-rank ladder + configurator (offer/catalog.py is the only source)
 # Prices are NOT in the HTML: the offer service picks the visitor's market from its IP (server side) and configurator.js fills
 # [data-price-for]; without JS the cards say "Prices on request". Rank names stay English in every language.
@@ -490,7 +519,7 @@ PAGE = f"""<!doctype html>
  <div class="wrap">
   <a class="brand" href="#top" @a="aria-label:nav.home"><span class="lfx" aria-hidden="true"><span class="lfx-in"></span></span><span class="bt"><b>BIG</b><b>DOGMA</b><small>AI STUDIO<i class="sep"></i>MK</small></span></a>
   <div class="links" id="menu">
-   <a href="#showreel" @="nav.reel"></a><a href="#films" @="nav.work"></a><a href="#gallery" @="nav.gal"></a><a href="#process" @="nav.how"></a><a href="#pricing" @="nav.price"></a><a href="#faq" @="nav.faq"></a><a href="#contact" @="nav.contact"></a>
+   <a href="#showreel" @="nav.reel"></a><a href="#films" @="nav.work"></a><a href="{GAL_NAV}" @="nav.gal"></a><a href="#process" @="nav.how"></a><a href="#pricing" @="nav.price"></a><a href="#faq" @="nav.faq"></a><a href="#contact" @="nav.contact"></a>
    <a class="btn a mcta" href="#contact" @="nav.cta"></a>
   </div>
   <label class="lang"><span class="sr" @="nav.lang"></span><select class="langsel" @a="aria-label:nav.lang">{LANG_OPTS}</select></label>
@@ -557,7 +586,7 @@ PAGE = f"""<!doctype html>
   <h2 class="sh rv" @="cf.h"></h2>
   <p class="sp rv" @="cf.p"></p>
   <div class="chips cchips rv" role="group" @a="aria-label:cf.filter">{CF_CHIPS}</div>
-  <ul class="grid" id="cgrid">
+  <ul class="grid{VG_CLS}" id="cgrid"{VG_ATTR}>
 {CF_CARDS}
   </ul>
   <div class="more-wrap"><button type="button" class="btn b cmore" hidden><span @="cf.more"></span> <b></b></button></div>
@@ -577,19 +606,7 @@ PAGE = f"""<!doctype html>
  </div>
 </section>
 
-<section id="gallery" class="alt gal-s">
- <div class="wrap">
-  <div class="eyebrow rv" @="gal.e"></div>
-  <h2 class="sh rv" @="gal.h"></h2>
-  <p class="sp rv" @="gal.p"></p>
-  <div class="chips gchips rv" role="group" @a="aria-label:gal.filter">{GAL_CHIPS}</div>
-  <ul class="gw" id="gw">
-{GAL}
-  </ul>
-  <div class="gmore"><button type="button" class="btn b" id="gmore" hidden @="gal.more"></button></div>
-  <p class="hint rv" @="ai.note"></p>
- </div>
-</section>
+{GAL_SECTION}
 
 <section id="i2v" class="i2v-s">
  <div class="wrap">
@@ -695,7 +712,7 @@ PAGE = f"""<!doctype html>
    <div class="fc2">
     {FOOT_CT}
    </div>
-   <div class="fnl"><a href="#showreel" @="nav.reel"></a><a href="#films" @="nav.work"></a><a href="#gallery" @="nav.gal"></a><a href="#process" @="nav.how"></a><a href="#pricing" @="nav.price"></a><a href="#faq" @="nav.faq"></a><a href="#contact" @="nav.contact"></a></div>
+   <div class="fnl"><a href="#showreel" @="nav.reel"></a><a href="#films" @="nav.work"></a><a href="{GAL_NAV}" @="nav.gal"></a><a href="#process" @="nav.how"></a><a href="#pricing" @="nav.price"></a><a href="#faq" @="nav.faq"></a><a href="#contact" @="nav.contact"></a></div>
   </div>
   <div class="fb"><span @="ft.rights"></span><a href="#top" @="ft.top"></a></div>
  </div>
@@ -762,6 +779,16 @@ _P = json.load(open(f"{WORK}/prices_by_lang.json", encoding="utf-8")) if os.path
 for _l, _kv in _P.items():
     if _l in i18n: i18n[_l].update({k: v for k, v in _kv.items() if k in TX})
 for _l in i18n: i18n[_l].update(rank_tx(_l))
+VG_TX = {"mk": ("Видео галерија", "Видео галерија", "Сите наши AI филмови по индустрија. Изберете индустрија или разгледајте ги сите.", "Видео галерија"),
+ "en": ("Video gallery", "Video gallery", "All our AI films by industry. Pick an industry or browse them all.", "Video gallery"),
+ "sq": ("Galeria e videove", "Galeria e videove", "Të gjithë filmat tanë AI sipas industrisë. Zgjidhni një industri ose shikojini të gjithë.", "Galeria e videove"),
+ "sr": ("Video galerija", "Video galerija", "Svi naši AI filmovi po industriji. Izaberite industriju ili pogledajte sve.", "Video galerija"),
+ "hr": ("Video galerija", "Video galerija", "Svi naši AI filmovi po industriji. Odaberite industriju ili pogledajte sve.", "Video galerija"),
+ "sl": ("Video galerija", "Video galerija", "Vsi naši AI filmi po panogah. Izberite panogo ali si oglejte vse.", "Video galerija"),
+ "bg": ("Видео галерия", "Видео галерия", "Всички наши AI филми по индустрии. Изберете индустрия или разгледайте всички.", "Видео галерия"),
+ "zh": ("视频库", "视频库", "按行业浏览我们的全部AI影片。选择一个行业，或浏览全部。", "视频库")}
+for _l in (i18n if SITE_V2 else ()):
+    i18n[_l]["cf.e"], i18n[_l]["cf.h"], i18n[_l]["cf.p"], i18n[_l]["nav.gal"] = VG_TX[_l]
 for _l in (i18n if SITE_V2 else ()):   # showreel copy in all 8 languages (v2 build only)
     i18n[_l]["reel.h"], i18n[_l]["reel.p"] = REEL_TX[_l]
     if _l in REEL_UI_X: i18n[_l].update(dict(zip(("reel.prev", "reel.next", "reel.snd", "reel.play"), REEL_UI_X[_l])))   # v4: rank cards from the offer catalogue (prices come from the offer service)
