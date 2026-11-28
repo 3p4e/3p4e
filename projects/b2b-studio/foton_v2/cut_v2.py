@@ -13,7 +13,16 @@ ENC = ["-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420
 # FLANG=en|zh (owner 2026-11-28): Foton Motor (manufacturer) versions: English or Chinese VO, cards and disclosure; files <id>_<lang>[_9x16].mp4
 import json as _json
 FLANG = os.environ.get("FLANG", "mk"); VODIR = f"{HERE}/vo" if FLANG == "mk" else f"{HERE}/vo_{FLANG}"
-I18N = _json.load(open(f"{HERE}/films_i18n.json", encoding="utf-8"))[FLANG] if FLANG != "mk" else None
+I18N = _json.load(open(f"{HERE}/films_i18n.json", encoding="utf-8"))["en" if FLANG == "xx" else FLANG] if FLANG != "mk" else None
+if FLANG == "xx":   # owner 2026-11-28: language-neutral picture for the multi-language player (voice tracks switch in the player)
+    VODIR = f"{HERE}/vo_en"   # audio is replaced by the per-language tracks when packaging
+    def _neutral(spec):
+        for a, b in (("2.0 L turbo diesel", "2.0 TD"), ("2.0 L Cummins diesel", "2.0 Cummins"), ("8-speed automatic", "8AT"), ("48V hybrid", "48V"),
+                     ("differential lock", "DIFF-LOCK"), ("5-year or 100,000 km warranty", "5 Y · 100 000 km"), (" · large cargo bed", ""), ("8 colours · ", ""), ("129 kW", "129 kW")):
+            spec = spec.replace(a, b)
+        return spec
+    I18N = dict(I18N, cta_card="", concept="", disclosure="AI",
+                films={k: dict(v, card=["", _neutral(v["card"][1])]) for k, v in I18N["films"].items()})
 if I18N: DISCLOSURE = I18N["disclosure"]
 FONT_ZH = "/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc"
 TXT = (lambda f: FONT_ZH) if FLANG == "zh" else (lambda f: f)   # Chinese text needs a CJK font
@@ -76,7 +85,7 @@ def card(out, d, film, vertical):
          (TXT(FONT_R), con_t, 24 if vertical else 17, "0x9a9a9a", H - (170 if vertical else 60), 0.3),
          (TXT(FONT_R), DISCLOSURE, 24 if vertical else 17, "0x9a9a9a", H - (134 if vertical else 36), 0.3)]
     vf = ",".join(f"drawtext=fontfile={f}:text='{esc(t)}':fontsize={s}:fontcolor={c}:x=(w-tw)/2:y={y}:alpha='min(1,max(0,(t-{a})/0.25))'"
-                  for f, t, s, c, y, a in L)
+                  for f, t, s, c, y, a in L if t)
     bar = f"drawbox=x=(iw-{220 if vertical else 180})/2:y={cy - 34}:w={220 if vertical else 180}:h=5:color={acc}:t=fill"
     run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", f"color=c=0x0b0b0d:s={W}x{H}:r=24:d={d:.3f}",
          "-vf", f"{bar},{vf},fade=t=in:st=0:d=0.2", "-an"] + ENC + [out])
