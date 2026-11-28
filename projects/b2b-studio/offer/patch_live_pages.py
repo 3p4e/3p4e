@@ -3,10 +3,11 @@
 #   - adds data-pkg to the package cards, the Custom-offer card, and the configurator <link>/<script> (same markup as pitch_v3.build via inject.py)
 #   - keeps a backup next to the file: <name>.html.bak-offer (only the first time; never overwritten)
 #   - idempotent: pages that already have id="bd-offer-js" are left alone
-#   python3 patch_live_pages.py /opt/stacks/ai-studio-pitch/site --dry-run
+#   python3 patch_live_pages.py /opt/stacks/ai-studio-pitch/site --dry-run [--out=/tmp/preview]
 #   python3 patch_live_pages.py /opt/stacks/ai-studio-pitch/site
 #   python3 patch_live_pages.py /opt/stacks/ai-studio-pitch/site --undo        (restores the backups)
-#   --regions=/opt/stacks/offer/data/page_regions.json   {"<token>": "rs" | {"region": "intl", "map": {"b5": "led"}} | {"region": "intl", "skip": true}}  (v2 price level per page;
+#   --regions=/opt/stacks/offer/data/page_regions.json   {"<token>": "rs" | {"region": "intl", "cards": {"b5": "led", "b2": "-"}, "quote": false, "blurb": {"king": "finance_king"}, "skip": false}}
+#                                                         (private, keep it out of the repo; "-" drops a card)  (v2 price level per page;
 #                                                         the same file is read by the service so a page cannot ask for a cheaper region)
 # Needs inject.py + catalog.json next to this file. API base: same origin (/api/offer) unless OFFER_API_BASE is set.
 import os, sys, glob, shutil, json
@@ -19,6 +20,7 @@ def main():
     root = args[0]; dry = "--dry-run" in flags; undo = "--undo" in flags
     rf = next((a.split("=", 1)[1] for a in flags if a.startswith("--regions=")), None)
     regions = json.load(open(rf, encoding="utf-8")) if rf else {}
+    out = next((a.split("=", 1)[1] for a in flags if a.startswith("--out=")), None)   # with --dry-run: write the would-be pages there for review
     files = sorted(f for f in glob.glob(os.path.join(root, "*", "*.html")) if not f.endswith("classic.html"))
     n = {"patched": 0, "already": 0, "no-offer": 0, "restored": 0}
     for f in files:
@@ -33,9 +35,11 @@ def main():
         if '<section id="offer"' not in page: n["no-offer"] += 1; continue
         r = regions.get(os.path.basename(os.path.dirname(f))); r = r if isinstance(r, dict) else {"region": r}
         if r.get("skip"): n.setdefault("skipped", 0); n["skipped"] += 1; print("skip (custom offer page)", f); continue
-        new = inject.inject(page, region=r.get("region"), sector_map=r.get("map"))
-        cards = new.count('data-pkg="') - 1
-        print(("would patch" if dry else "patch"), f, f"({cards} package cards + custom)")
+        new = inject.inject(page, region=r.get("region"), cards=r.get("cards") or r.get("map"), quote_only=bool(r.get("quote")), blurb=r.get("blurb"))
+        ranks = __import__("re").findall(r'data-rank="(\w+)"', new)
+        print(("would patch" if dry else "patch"), f, f'region={r.get("region") or "lang default"}', ("QUOTE-ONLY " if r.get("quote") else "") + " ".join(ranks) + " +EMPEROR")
+        if out: 
+            o = os.path.join(out, os.path.relpath(f, root)); os.makedirs(os.path.dirname(o), exist_ok=True); open(o, "w", encoding="utf-8").write(new)
         if not dry:
             if not os.path.exists(bak): shutil.copy2(f, bak)
             tmp = f + ".tmp-offer"; open(tmp, "w", encoding="utf-8").write(new); shutil.copymode(f, tmp); os.replace(tmp, f)

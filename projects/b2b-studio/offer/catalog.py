@@ -86,7 +86,8 @@ POPULAR = ["film30", "spot15", "clips5", "localise", "subs", "formats"]
 
 # ------------------------------------------------------------------ rank packages = components − bundle saving
 # Ladder (owner 2026-11-28): SQUIRE < HERALD < KNIGHT < BARON (3-month total) < COUNT < DUKE < PRINCE < KING; EMPEROR = custom (à la carte).
-# price(region) = round50( sum(component price in region) × (1 − saving) ); the saving shown is always à la carte − price.
+# price(region) = round50( sum(component price in region) × (1 − saving) ), nudged by €50 so the visible saving stays 5–13 %;
+# the saving shown is always à la carte − price.
 PRINCE_C = dict(hero45=1, spot15=3, clips5=2)
 KING_C = dict(PRINCE_C, factory=1, spot15=6, formats=1)
 PACKAGES = {
@@ -127,7 +128,10 @@ def scale(base, region): return r10(base * REGIONS[region]["f"])
 def alacarte(comps, region): return sum(scale(dict((a[0], a[1]) for a in ADDONS)[k], region) * n for k, n in comps.items())
 def pkg_price(pid, region, alt=False):
     p = PACKAGES[pid]; comps = p["alt"] if alt else p["comps"]
-    return r50(alacarte(comps, region) * (100 - p["save"]) / 100.0)
+    ala = alacarte(comps, region); x = r50(ala * (100 - p["save"]) / 100.0)
+    if ala - x < 0.05 * ala: x -= 50          # rounding must never eat the visible saving (min 5 %)
+    if ala - x > 0.13 * ala: x += 50          # nor inflate it above 13 %
+    return x
 
 # ------------------------------------------------------------------ pricing (shared by the service; configurator.js mirrors it)
 class Invalid(ValueError): pass
@@ -193,7 +197,7 @@ UI = {
             vat="Даночен број (опционално)", phone="Телефон (опционално)", notes="Забелешки", brief="Опишете што ви треба", custom="Понуда по мерка",
             custom_d="Изберете само што ви треба или опишете го проектот.", build="Состави понуда", quote="Побарај понуда по мерка", quote_d="Само опис, без цена: одговараме со понуда.",
             minorder="Минимална нарачка", err="Не успеавме да ја испратиме понудата. Отвораме е-пошта со вашиот избор.", req="Задолжително поле",
-            vatnote="Цени во евра, без ДДВ. Понуда, не фактура.", per="по", step1="1. Избор", step2="2. Податоци", units="Количина",
+            vatnote="Цени во евра; ДДВ не се пресметува. Понуда, не фактура.", per="по", step1="1. Избор", step2="2. Податоци", units="Количина",
             consent="Се согласувам моите податоци да се користат за подготовка на оваа понуда и евентуален договор.",
             privacy="Податоците ги чуваме најмногу 24 месеци, потоа ги бришеме. Бришење порано: inf.unit@bigdogma.tech. Не ги споделуваме со трети лица.",
             nopriceq="Без цена: ќе добиете понуда по мерка.", disc_volume="Попуст за обем", disc_months="Попуст за подолг договор", start="Почетна точка",
@@ -204,7 +208,7 @@ UI = {
             vat="PIB / poreski broj (opciono)", phone="Telefon (opciono)", notes="Napomene", brief="Opišite šta vam treba", custom="Ponuda po meri",
             custom_d="Izaberite samo ono što vam treba ili opišite projekat.", build="Sastavi ponudu", quote="Zatraži ponudu po meri", quote_d="Samo opis, bez cene: odgovaramo ponudom.",
             minorder="Minimalna porudžbina", err="Ponudu nije bilo moguće poslati. Otvaramo e-poštu sa vašim izborom.", req="Obavezno polje",
-            vatnote="Cene u evrima, bez PDV-a. Ponuda, ne faktura.", per="po", step1="1. Izbor", step2="2. Podaci", units="Količina",
+            vatnote="Cene u evrima; PDV se ne obračunava. Ponuda, ne faktura.", per="po", step1="1. Izbor", step2="2. Podaci", units="Količina",
             consent="Slažem se da se moji podaci koriste za pripremu ove ponude i eventualnog ugovora.",
             privacy="Podatke čuvamo najviše 24 meseca, zatim ih brišemo. Brisanje ranije: inf.unit@bigdogma.tech. Ne delimo ih sa trećim licima.",
             nopriceq="Bez cene: dobićete ponudu po meri.", disc_volume="Popust na obim", disc_months="Popust za duži ugovor", start="Polazna tačka",
@@ -215,7 +219,7 @@ UI = {
             vat="Numri tatimor (opsional)", phone="Telefoni (opsional)", notes="Shënime", brief="Përshkruani çfarë ju nevojitet", custom="Ofertë e personalizuar",
             custom_d="Zgjidhni vetëm atë që ju duhet ose përshkruani projektin.", build="Krijo ofertën", quote="Kërko ofertë të personalizuar", quote_d="Vetëm përshkrim, pa çmim: përgjigjemi me ofertë.",
             minorder="Porosia minimale", err="Oferta nuk u dërgua dot. Po hapim e-mailin me zgjedhjen tuaj.", req="Fushë e detyrueshme",
-            vatnote="Çmimet në euro, pa TVSH. Ofertë, jo faturë.", per="për", step1="1. Zgjedhja", step2="2. Të dhënat", units="Sasia",
+            vatnote="Çmimet në euro; nuk llogaritet TVSH. Ofertë, jo faturë.", per="për", step1="1. Zgjedhja", step2="2. Të dhënat", units="Sasia",
             consent="Pajtohem që të dhënat e mia të përdoren për përgatitjen e kësaj oferte dhe të një kontrate të mundshme.",
             privacy="I ruajmë të dhënat deri në 24 muaj, pastaj i fshijmë. Fshirje më herët: inf.unit@bigdogma.tech. Nuk i ndajmë me palë të treta.",
             nopriceq="Pa çmim: do të merrni ofertë të personalizuar.", disc_volume="Zbritje për vëllim", disc_months="Zbritje për kontratë më të gjatë", start="Pikënisja",
@@ -226,7 +230,7 @@ UI = {
             vat="ID za DDV (neobvezno)", phone="Telefon (neobvezno)", notes="Opombe", brief="Opišite, kaj potrebujete", custom="Ponudba po meri",
             custom_d="Izberite samo, kar potrebujete, ali opišite projekt.", build="Sestavi ponudbo", quote="Zahtevaj ponudbo po meri", quote_d="Samo opis, brez cene: odgovorimo s ponudbo.",
             minorder="Najmanjše naročilo", err="Ponudbe ni bilo mogoče poslati. Odpiramo e-pošto z vašo izbiro.", req="Obvezno polje",
-            vatnote="Cene v evrih, brez DDV. Ponudba, ne račun.", per="na", step1="1. Izbira", step2="2. Podatki", units="Količina",
+            vatnote="Cene v evrih; DDV se ne obračuna. Ponudba, ne račun.", per="na", step1="1. Izbira", step2="2. Podatki", units="Količina",
             consent="Strinjam se, da se moji podatki uporabijo za pripravo te ponudbe in morebitne pogodbe.",
             privacy="Podatke hranimo največ 24 mesecev, nato jih izbrišemo. Prej izbris: inf.unit@bigdogma.tech. Ne delimo jih s tretjimi osebami.",
             nopriceq="Brez cene: prejeli boste ponudbo po meri.", disc_volume="Popust za obseg", disc_months="Popust za daljšo pogodbo", start="Izhodišče",
@@ -237,7 +241,7 @@ UI = {
             vat="Tax / VAT number (optional)", phone="Phone (optional)", notes="Notes", brief="Describe what you need", custom="Custom offer",
             custom_d="Pick only what you need, or describe the project.", build="Build your offer", quote="Ask for a custom quote", quote_d="Brief only, no price: we reply with an offer.",
             minorder="Minimum order", err="We could not send the offer. Opening an e-mail with your selection.", req="Required field",
-            vatnote="Prices in EUR, without VAT. An offer, not an invoice.", per="per", step1="1. Selection", step2="2. Details", units="Quantity",
+            vatnote="Prices in EUR; no VAT charged. An offer, not an invoice.", per="per", step1="1. Selection", step2="2. Details", units="Quantity",
             consent="I agree that my details are used to prepare this offer and a possible contract.",
             privacy="We keep these details for at most 24 months, then delete them. Earlier deletion: inf.unit@bigdogma.tech. Never shared with third parties.",
             nopriceq="No price: you will receive a custom quote.", disc_volume="Volume discount", disc_months="Longer-commitment discount", start="Starting point",
@@ -248,7 +252,7 @@ UI = {
             vat="税号（选填）", phone="电话（选填）", notes="备注", brief="请描述您的需求", custom="定制方案",
             custom_d="只选您需要的项目，或描述您的项目。", build="自定义报价", quote="申请定制报价", quote_d="仅提交需求说明，不含价格：我们将回复报价。",
             minorder="最低订单金额", err="报价提交失败，正在打开邮件并附上您的选择。", req="必填项",
-            vatnote="价格以欧元计，不含增值税。本文件为报价单，并非发票。", per="每", step1="1. 选择", step2="2. 信息", units="数量",
+            vatnote="价格以欧元计，不收取增值税。本文件为报价单，并非发票。", per="每", step1="1. 选择", step2="2. 信息", units="数量",
             consent="我同意我的信息用于准备本报价单及可能的合同。",
             privacy="我们最多保存这些信息24个月，之后删除。如需提前删除：inf.unit@bigdogma.tech。不会与第三方共享。",
             nopriceq="不含价格：您将收到定制报价。", disc_volume="批量折扣", disc_months="长期合作折扣", start="起点",
@@ -256,9 +260,9 @@ UI = {
 }
 PDF = {
  "mk": dict(title="ПОНУДА", scan="Страницата со вашите филмови", num="Број", date="Датум", valid="Важи до", page="Страница", of="од", from_="Од", to="До", desc="Опис", qty="Кол.", unit="Цена", line="Износ",
-            total="ВКУПНО (EUR, без ДДВ)", incl="Вклучено во пакетот", notes="Забелешки", terms="Услови", accept="Прифаќање на понудата", by="Прифатено од (име, функција)",
+            total="ВКУПНО (EUR)", signoff="За BIG DOGMA: Blagoj N., основач", incl="Вклучено во пакетот", notes="Забелешки", terms="Услови", accept="Прифаќање на понудата", by="Прифатено од (име, функција)",
             sig="Потпис и печат", dt="Датум", brief="Опис од клиентот", studio="онлајн AI видео студио", quote="Барање за понуда по мерка: цената ќе ја потврдиме во писмена понуда.",
-            n=["Сите цени се во евра (EUR), без ДДВ и други даноци. За прекугранични B2B услуги ДДВ се пресметува според правилата во земјата на клиентот (обратна наплата каде што важи).",
+            n=["Сите цени се во евра (EUR). На оваа понуда не се пресметува ДДВ; евентуалните даноци и давачки во земјата на клиентот се обврска на клиентот.",
                "Ова е понуда, а не фактура. Фактурата и податоците за плаќање се испраќаат по писменото прифаќање.", "Понудата важи 30 дена од датумот на издавање."],
             t=["Плаќање: 50 % при прифаќање; 50 % по одобрување на финалната верзија, пред предавање на финалните фајлови.",
                "Испорака: 7–10 работни дена по одобрување на клучните кадри (експрес: 5).", "Вклучени 2 рунди корекции; рунда = една збирна листа на измени.",
@@ -268,9 +272,9 @@ PDF = {
                "Откажување пред одобрување на клучните кадри: се враќа авансот намален за 30 % од авансот; по одобрувањето авансот не се враќа.",
                "Личните податоци се користат само за понудата и договорот и се чуваат најмногу 24 месеци."]),
  "sr": dict(title="PONUDA", scan="Stranica sa vašim filmovima", num="Broj", date="Datum", valid="Važi do", page="Strana", of="od", from_="Od", to="Za", desc="Opis", qty="Kol.", unit="Cena", line="Iznos",
-            total="UKUPNO (EUR, bez PDV-a)", incl="Uključeno u paket", notes="Napomene", terms="Uslovi", accept="Prihvatanje ponude", by="Prihvatio (ime, funkcija)",
+            total="UKUPNO (EUR)", signoff="Za BIG DOGMA: Blagoj N., osnivač", incl="Uključeno u paket", notes="Napomene", terms="Uslovi", accept="Prihvatanje ponude", by="Prihvatio (ime, funkcija)",
             sig="Potpis i pečat", dt="Datum", brief="Opis klijenta", studio="onlajn AI video studio", quote="Zahtev za ponudu po meri: cenu ćemo potvrditi u pisanoj ponudi.",
-            n=["Sve cene su u evrima (EUR), bez PDV-a i drugih poreza. Za prekogranične B2B usluge PDV se obračunava po pravilima zemlje klijenta (obrnuto zaduženje gde važi).",
+            n=["Sve cene su u evrima (EUR). Na ovu ponudu se ne obračunava PDV; eventualni porezi i dažbine u zemlji klijenta obaveza su klijenta.",
                "Ovo je ponuda, a ne faktura. Faktura i podaci za plaćanje šalju se posle pisanog prihvatanja.", "Ponuda važi 30 dana od datuma izdavanja."],
             t=["Plaćanje: 50 % pri prihvatanju; 50 % po odobrenju finalne verzije, pre predaje finalnih fajlova.",
                "Isporuka: 7–10 radnih dana od odobrenja ključnih kadrova (ekspres: 5).", "Uključene 2 runde izmena; runda = jedna zbirna lista izmena.",
@@ -280,9 +284,9 @@ PDF = {
                "Otkazivanje pre odobrenja ključnih kadrova: avans se vraća umanjen za 30 % avansa; posle odobrenja avans se ne vraća.",
                "Lični podaci koriste se samo za ponudu i ugovor i čuvaju se najviše 24 meseca."]),
  "sq": dict(title="OFERTË", scan="Faqja me filmat tuaj", num="Numri", date="Data", valid="E vlefshme deri", page="Faqja", of="nga", from_="Nga", to="Për", desc="Përshkrimi", qty="Sasia", unit="Çmimi", line="Shuma",
-            total="GJITHSEJ (EUR, pa TVSH)", incl="Përfshirë në paketë", notes="Shënime", terms="Kushtet", accept="Pranimi i ofertës", by="Pranuar nga (emri, pozita)",
+            total="GJITHSEJ (EUR)", signoff="Për BIG DOGMA: Blagoj N., themelues", incl="Përfshirë në paketë", notes="Shënime", terms="Kushtet", accept="Pranimi i ofertës", by="Pranuar nga (emri, pozita)",
             sig="Nënshkrimi dhe vula", dt="Data", brief="Përshkrimi i klientit", studio="studio online video me AI", quote="Kërkesë për ofertë të personalizuar: çmimin do ta konfirmojmë me ofertë me shkrim.",
-            n=["Të gjitha çmimet janë në euro (EUR), pa TVSH dhe taksa të tjera. Për shërbime B2B ndërkufitare TVSH llogaritet sipas rregullave të vendit të klientit (ngarkesë e kundërt ku zbatohet).",
+            n=["Të gjitha çmimet janë në euro (EUR). Në këtë ofertë nuk llogaritet TVSH; taksat dhe detyrimet e mundshme në vendin e klientit janë përgjegjësi e klientit.",
                "Kjo është ofertë, jo faturë. Fatura dhe të dhënat e pagesës dërgohen pas pranimit me shkrim.", "Oferta është e vlefshme 30 ditë nga data e lëshimit."],
             t=["Pagesa: 50 % në pranim; 50 % pas miratimit të versionit final, para dorëzimit të skedarëve finalë.",
                "Dorëzimi: 7–10 ditë pune pas miratimit të kuadrove kryesore (ekspres: 5).", "Përfshihen 2 raunde korrigjimesh; raund = një listë e përbashkët ndryshimesh.",
@@ -292,9 +296,9 @@ PDF = {
                "Anulim para miratimit të kuadrove kryesore: paradhënia kthehet minus 30 % të saj; pas miratimit paradhënia nuk kthehet.",
                "Të dhënat personale përdoren vetëm për ofertën dhe kontratën dhe ruhen deri në 24 muaj."]),
  "sl": dict(title="PONUDBA", scan="Stran z vašimi filmi", num="Številka", date="Datum", valid="Velja do", page="Stran", of="od", from_="Od", to="Za", desc="Opis", qty="Kol.", unit="Cena", line="Znesek",
-            total="SKUPAJ (EUR, brez DDV)", incl="Vključeno v paket", notes="Opombe", terms="Pogoji", accept="Sprejem ponudbe", by="Sprejel (ime, funkcija)",
+            total="SKUPAJ (EUR)", signoff="Za BIG DOGMA: Blagoj N., ustanovitelj", incl="Vključeno v paket", notes="Opombe", terms="Pogoji", accept="Sprejem ponudbe", by="Sprejel (ime, funkcija)",
             sig="Podpis in žig", dt="Datum", brief="Opis naročnika", studio="spletni AI video studio", quote="Zahteva za ponudbo po meri: ceno bomo potrdili v pisni ponudbi.",
-            n=["Vse cene so v evrih (EUR), brez DDV in drugih davkov. Za čezmejne storitve B2B se DDV obračuna po pravilih države naročnika (obrnjena davčna obveznost, kjer velja).",
+            n=["Vse cene so v evrih (EUR). Na to ponudbo se DDV ne obračuna; morebitni davki in dajatve v državi naročnika so obveznost naročnika.",
                "To je ponudba, ne račun. Račun in podatki za plačilo so poslani po pisnem sprejemu.", "Ponudba velja 30 dni od datuma izdaje."],
             t=["Plačilo: 50 % ob sprejemu; 50 % po potrditvi končne različice, pred predajo končnih datotek.",
                "Dostava: 7–10 delovnih dni po potrditvi ključnih kadrov (hitro: 5).", "Vključena 2 kroga popravkov; krog = en skupni seznam sprememb.",
@@ -304,9 +308,9 @@ PDF = {
                "Odpoved pred potrditvijo ključnih kadrov: predplačilo se vrne, zmanjšano za 30 % predplačila; po potrditvi se ne vrne.",
                "Osebni podatki se uporabijo samo za ponudbo in pogodbo ter se hranijo največ 24 mesecev."]),
  "en": dict(title="OFFER", scan="Your private page", num="Number", date="Date", valid="Valid until", page="Page", of="of", from_="From", to="To", desc="Description", qty="Qty", unit="Unit price", line="Amount",
-            total="TOTAL (EUR, excl. VAT)", incl="Included in the package", notes="Notes", terms="Terms", accept="Acceptance of the offer", by="Accepted by (name, position)",
+            total="TOTAL (EUR)", signoff="For BIG DOGMA: Blagoj N., Founder", incl="Included in the package", notes="Notes", terms="Terms", accept="Acceptance of the offer", by="Accepted by (name, position)",
             sig="Signature and stamp", dt="Date", brief="Client brief", studio="online AI video studio", quote="Request for a custom quote: we will confirm the price in a written offer.",
-            n=["All prices are in euros (EUR), without VAT or other taxes. For cross-border B2B services VAT is accounted for under the client's local rules (reverse charge where applicable).",
+            n=["All prices are in euros (EUR). No VAT is charged on this offer; any taxes or duties in the client's country are the client's responsibility.",
                "This is an offer, not an invoice. The invoice and payment details are sent after written acceptance.", "This offer is valid for 30 days from the issue date."],
             t=["Payment: 50 % on acceptance; 50 % on approval of the final cut, before the final files are handed over.",
                "Delivery: 7–10 working days after key-frame approval (express: 5).", "2 revision rounds included; a round = one consolidated list of changes.",
@@ -316,9 +320,9 @@ PDF = {
                "Cancellation before key-frame approval: the deposit is refunded minus 30 % of the deposit; after approval the deposit is non-refundable.",
                "Personal data is used only for this offer and a contract and kept for at most 24 months."]),
  "zh": dict(title="报价单", scan="您的专属页面", num="编号", date="日期", valid="有效期至", page="页", of="/", from_="报价方", to="客户", desc="项目说明", qty="数量", unit="单价", line="金额",
-            total="合计（欧元，不含增值税）", incl="套餐已包含", notes="说明", terms="条款", accept="报价确认", by="确认人（姓名、职务）",
+            total="合计（欧元）", signoff="BIG DOGMA 代表：Blagoj N.，创始人", incl="套餐已包含", notes="说明", terms="条款", accept="报价确认", by="确认人（姓名、职务）",
             sig="签字及盖章", dt="日期", brief="客户需求说明", studio="在线AI视频工作室", quote="定制报价申请：我们将以书面报价确认价格。",
-            n=["所有价格以欧元（EUR）计，不含增值税及其他税费。跨境B2B服务的增值税按客户所在地规定处理（适用时采用反向征收）。",
+            n=["所有价格以欧元（EUR）计。本报价不收取增值税；客户所在国如有任何税费，由客户自行承担。",
                "本文件为报价单，并非发票。书面确认后将发送发票及付款信息。", "本报价自出具之日起30天内有效。"],
             t=["付款：确认时支付50%；终版确认后、交付最终文件前支付50%。", "交付：关键画面确认后7–10个工作日（加急：5个工作日）。", "含2轮修改；每轮为一份汇总修改清单。",
                "使用权：非独家、永久，适用于网站、社交媒体、自有屏幕、展厅及展会；电视 / 户外 / 影院需扩展使用权。",
@@ -332,7 +336,7 @@ PERMONTH = L("месечно · минимум 3 месеци · 6 мес. −5 
 OR = L("или", "ili", "ose", "ali", "or", "或")
 def include(comps, l):
     lab = {a[0]: a[4][l] for a in ADDONS}
-    return [f"{n} × {lab[k]}" for k, n in comps.items()]
+    return [(lab[k].replace("5", str(5 * n), 1) if k == "clips5" else f"{n} × {lab[k]}" if n > 1 else lab[k]) for k, n in comps.items()]
 
 def build():
     regions = {}
@@ -341,7 +345,7 @@ def build():
         for k, p in PACKAGES.items():
             pk[k] = dict(rank=p["rank"], price=pkg_price(k, r), alacarte=alacarte(p["comps"], r), save_pct=p["save"], comps=p["comps"],
                          per=p.get("per"), min_units=p.get("min_units", 1), max_units=p.get("max_units", 1), variant=bool(p.get("variant")),
-                         alt_price=pkg_price(k, r) if p.get("alt") else None,   # KNIGHT: one price for either choice alt_comps=p.get("alt"))
+                         alt_price=pkg_price(k, r) if p.get("alt") else None, alt_comps=p.get("alt"))   # KNIGHT: one price for either choice
         regions[r] = dict(factor=f, countries=v["countries"], packages=pk,
                           addons={a[0]: dict(price=scale(a[1], r), max=a[2], group=a[3]) for a in ADDONS},
                           volume=[[r50(t * f), p] for t, p in VOLUME], min_order=pk["squire"]["price"])
@@ -379,7 +383,7 @@ if __name__ == "__main__":
     cat = build(); s = json.dumps(cat, ensure_ascii=False, separators=(",", ":"))
     open(os.path.join(HERE, "catalog.json"), "w", encoding="utf-8").write(s)
     print("catalog.json", len(s), "bytes")
-    print("region | " + " | ".join(RANK[k] for k in LADDER_IDS) + " (per month) | PRINCE·LED | KING·markets")
+    print("region | " + " | ".join(RANK[k] for k in LADDER_IDS) + " | PRINCE·LED | KING·markets   (BARON = per month)")
     for row in table(cat): print(" | ".join(str(x) for x in row))
     B = cat["regions"]["base"]["packages"]
     for k in LADDER_IDS + ["led", "markets"]:

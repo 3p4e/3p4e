@@ -100,7 +100,8 @@ def render(path, cat, lang, offer):
     for k in ("address", "vat", "phone"):
         if cl.get(k): to.append(X(cl[k]))
     if cl.get("country"): to.append(X(cl["country"]))
-    fr = [f'<font name="{B}">BIG DOGMA</font>', X(T["studio"]), X(cat["email"]), X(cat["site"])]
+    # issuer (owner 2026-11-28): online business, no city / address / registration numbers
+    fr = [f'<font name="{B}">{X(cat["brand"])}</font>', X(cat.get("issuer", "")), X(cat["email"]), X(cat["site"])]
     box = lambda title, rows: [Paragraph(f'<font color="#b8860b">{X(title).upper()}</font>', st(f=B, s=7.5, l=10)), Spacer(1, 2)] + [Paragraph(r, p_n) for r in rows]
     t = Table([[box(T["from_"], fr), box(T["to"], to)]], colWidths=[(W - 2 * M) / 2] * 2)
     t.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"), ("BACKGROUND", (0, 0), (-1, -1), SOFT), ("BOX", (0, 0), (-1, -1), 0.5, LINE), ("LINEBEFORE", (1, 0), (1, 0), 0.5, LINE),
@@ -141,7 +142,8 @@ def render(path, cat, lang, offer):
     sigw = (W - 2 * M - 40 * mm - 18) / 3
     sigl = lambda lab: [Spacer(1, 16), Table([[""]], colWidths=[sigw - 8], style=[("LINEABOVE", (0, 0), (-1, -1), 0.6, INK)]), Paragraph(X(lab), p_m)]
     sigs = Table([[sigl(T["by"]), sigl(T["sig"]), sigl(T["dt"])]], colWidths=[sigw] * 3, style=[("LEFTPADDING", (0, 0), (-1, -1), 0), ("VALIGN", (0, 0), (-1, -1), "TOP")])
-    acc = [Paragraph(X(T["accept"]), p_h), Paragraph(f'{X(T["num"])}: {offer["number"]}', p_m), sigs]
+    acc = [Paragraph(X(T["accept"]), p_h), Paragraph(f'{X(T["num"])}: {offer["number"]}', p_m), sigs, Spacer(1, 6),
+           Paragraph(f'<font name="{B}">{X(T.get("signoff", ""))}</font>', st(s=8.5, l=11))]
     right = [qr, Paragraph(X(T["scan"]), st(s=7, l=9, c=MUTE, alignment=1)), Paragraph(f'<font size="6.5">{X(offer["page_url"])}</font>', st(s=6.5, l=8, c=MUTE, alignment=1))] if qr else [Spacer(1, 1)]
     at = Table([[acc, right]], colWidths=[W - 2 * M - 40 * mm, 40 * mm])
     at.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"), ("BOX", (0, 0), (-1, -1), 0.5, LINE), ("LEFTPADDING", (0, 0), (-1, -1), 9), ("TOPPADDING", (0, 0), (-1, -1), 4), ("BOTTOMPADDING", (0, 0), (-1, -1), 9), ("ALIGN", (1, 0), (1, 0), "CENTER")]))

@@ -92,10 +92,12 @@ def make_offer(body, ip):
     brief = clean(sel.get("brief"), 3000)
     if quote_only and not brief: raise CAT.Invalid("brief")
     pid, _ = CAT.resolve(sel.get("pkg")); T = CATALOG["langs"][lang]
-    bundle = sel.get("bundle") if sel.get("bundle") in CATALOG["bundles"] else None
-    key = bundle or pid; plain = T["bundles"][bundle] if bundle else (T["ui"]["custom"] if pid == "custom" else T["packages"][pid]["name"])
-    pkg_name = f'{CATALOG["rank"][key]} · {plain}'   # court-rank brand name (English) + localized description
-    include = [] if pid == "custom" else T["packages"][pid]["include"]
+    alt = pid != "custom" and bool(sel.get("alt")) and bool(T["packages"][pid].get("altname"))
+    plain = T["ui"]["custom"] if pid == "custom" else T["packages"][pid]["altname" if alt else "name"]
+    pkg_name = f'{CATALOG["rank"][pid]} · {plain}'   # court-rank brand name (English) + localized description
+    include = [] if pid == "custom" else list(T["packages"][pid]["include"])
+    if alt: include[0] = include[0].split("  ")[-1]
+    elif pid != "custom" and T["packages"][pid].get("altname"): include[0] = include[0].split("  ")[0]
     c = db()
     try:
         with LOCK:
@@ -201,7 +203,7 @@ class H(BaseHTTPRequestHandler):
         if m:
             l = m.group(1) if m.group(1) in CATALOG["langs"] else "en"
             r = (parse_qs(u.query).get("r") or [""])[0]; r = r if r in CATALOG["regions"] else CATALOG["lang_region"].get(l, CATALOG["default_region"])
-            keys = ("currency", "email", "brand", "rank", "ladder", "months_off", "pct", "popular", "bundles", "legacy", "lang_region", "default_region")
+            keys = ("currency", "email", "brand", "rank", "ladder", "months_off", "pct", "popular", "ladder_ids", "legacy", "lang_region", "default_region")
             return self.out(200, dict({k: CATALOG[k] for k in keys}, lang=CATALOG["langs"][l], region=r, regions={r: CATALOG["regions"][r]}), extra=[("Cache-Control", "public, max-age=600")])
         m = re.fullmatch(r"/api/offer/(BD-OF-\d{4}-\d{6})\.pdf", p)
         if m:
