@@ -91,7 +91,7 @@
   }
   var inT = false;
   function frame(now) {
-    requestAnimationFrame(frame); if (document.hidden) return;
+    requestAnimationFrame(frame); if ((document.hidden||document.body.classList.contains("lb-open"))) return;
     if (mode === 'video') key();
     var left = segEnd - now;
     if (left <= TR) {
@@ -101,6 +101,6 @@
       if (left <= 0) { inT = false; t.clearRect(0, 0, tv.width, tv.height); cv.style.opacity = mode === 'video' ? 1 : 0; fx.cv.style.opacity = mode === 'video' ? 0 : 1; startSeg(now); }
     }
   }
-  document.addEventListener('visibilitychange', function () { if (document.hidden) { if (cur) cur.pause(); } else { if (mode === 'video' && cur) cur.play().catch(function () {}); segEnd = performance.now() + 3000; inT = false; } });
+  document.addEventListener('visibilitychange', function () { if ((document.hidden||document.body.classList.contains("lb-open"))) { if (cur) cur.pause(); } else { if (mode === 'video' && cur) cur.play().catch(function () {}); segEnd = performance.now() + 3000; inT = false; } });
   startSeg(performance.now()); requestAnimationFrame(frame);
 })();

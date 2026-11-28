@@ -92,10 +92,10 @@
   function openFilm(id, from) {
     opener = from || null; const i = ids.indexOf(id); if (i < 0) return;
     if (typeof lb.showModal === 'function') { lb.showModal(); } else { location.href = FILMS[i].src; return; }
-    document.body.classList.add('lb-open'); show(i); $('.x', lb).focus({ preventScroll: true });
+    document.body.classList.add('lb-open'); $$('video').forEach(x => { if (x !== v && !x.paused) x.pause(); }); document.dispatchEvent(new Event('visibilitychange')); show(i); $('.x', lb).focus({ preventScroll: true });
   }
   function closeFilm() { if (lb.open) lb.close(); }
-  lb.addEventListener('close', () => { v.pause(); if (window.BDV) BDV.detach(v); v.removeAttribute('src'); $$('track', v).forEach(tr => tr.remove()); v.load(); cur = -1; document.body.classList.remove('lb-open'); if (opener) opener.focus({ preventScroll: true }); });
+  lb.addEventListener('close', () => { v.pause(); if (window.BDV) BDV.detach(v); v.removeAttribute('src'); $$('track', v).forEach(tr => tr.remove()); v.load(); cur = -1; document.body.classList.remove('lb-open'); document.dispatchEvent(new Event('visibilitychange')); window.dispatchEvent(new Event('bd-film-closed')); if (opener) opener.focus({ preventScroll: true }); });
   lb.addEventListener('click', e => { if (e.target === lb || e.target.closest('[data-close]')) closeFilm(); });
   $$('.pn button', lb).forEach(b => b.addEventListener('click', () => step(+b.dataset.step)));
   function step(d) { const vis = visible(); if (!vis.length) return; let k = vis.indexOf(ids[cur]); k = (k + d + vis.length) % vis.length; show(ids.indexOf(vis[k])); }
@@ -134,9 +134,10 @@
   // ---------- muted in-view loops (gallery, sector shots, image -> motion): the src is set when a clip nears the viewport,
   // it plays only while visible and pauses off screen; reduced motion keeps the posters
   const lio = new IntersectionObserver(es => es.forEach(e => { const x = e.target;
-    if (e.isIntersecting) { if (RM) return; if (!x.getAttribute('src')) x.src = x.dataset.loop; const p = x.play(); if (p && p.catch) p.catch(() => {}); }
+    if (e.isIntersecting) { if (RM || document.body.classList.contains('lb-open')) return; if (!x.getAttribute('src')) x.src = x.dataset.loop; const p = x.play(); if (p && p.catch) p.catch(() => {}); }
     else if (!x.paused) x.pause(); }), { rootMargin: '120px 0px', threshold: 0.01 });
   $$('video[data-loop]').forEach(x => lio.observe(x));
+  window.addEventListener('bd-film-closed', () => $$('video[data-loop]').forEach(x => { lio.unobserve(x); lio.observe(x); }));   // resume the loops in view after a film closes
 
   // ---------- gallery: the first rows only until "show all"; sector filter
   const gw = $('#gw'), gmore = $('#gmore');

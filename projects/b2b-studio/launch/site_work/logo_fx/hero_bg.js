@@ -21,7 +21,7 @@
   function setSrc(v, url) { if (v._blob && v._blob !== url) URL.revokeObjectURL(v._blob); v._blob = url; v.src = url; v.load(); }
   // download the next film completely, then put it in the idle video; tries another film if one fails
   function prefetch(tries) {
-    if (!all.length || next) return; tries = tries || 0; var src = draw(), want = variant(src);
+    if (!all.length || next) return; if (document.body.classList.contains('lb-open')) { setTimeout(function () { prefetch(tries); }, 3000); return; } tries = tries || 0; var src = draw(), want = variant(src);
     fetch(want, { mode: 'cors', credentials: 'omit' }).then(function (r) { if (!r.ok) throw r.status; return r.blob(); }).then(function (b) {
       var url = URL.createObjectURL(b), nv = vs[1 - cur];
       nv.addEventListener('canplaythrough', function ok() { nv.removeEventListener('canplaythrough', ok); next = src; if (!curSrc) swap(); }, { once: true });
@@ -29,7 +29,7 @@
     }).catch(function () { if (want !== src && tries < 2) { LOW = false; } if (tries < 4) setTimeout(function () { prefetch(tries + 1); }, 800); });
   }
   function swap() {   // the next film is in memory: start it and crossfade
-    if (busy || !next || document.hidden) return; busy = true;
+    if (busy || !next || (document.hidden||document.body.classList.contains("lb-open"))) return; busy = true;
     var nv = vs[1 - cur], ov = vs[cur];
     function go() { nv.removeEventListener('playing', go); nv.style.opacity = 1; ov.style.opacity = 0; cur = 1 - cur; curSrc = next; next = null; busy = false;
       setTimeout(function () { ov.pause(); prefetch(); }, 950); }
@@ -39,7 +39,7 @@
     v.addEventListener('timeupdate', function () { if (v === vs[cur] && v.duration && v.duration - v.currentTime < 0.45 && next) swap(); });
     v.addEventListener('ended', function () { if (v !== vs[cur]) return; if (next) swap(); else { v.currentTime = 0; play(v); } });   // not ready yet: loop
   });
-  document.addEventListener('visibilitychange', function () { if (document.hidden) vs.forEach(function (v) { v.pause(); }); else if (curSrc) { busy = false; play(vs[cur]); } });
+  document.addEventListener('visibilitychange', function () { if ((document.hidden||document.body.classList.contains("lb-open"))) vs.forEach(function (v) { v.pause(); }); else if (curSrc) { busy = false; play(vs[cur]); } });
   function start() { if (start.done) return; start.done = true; all = (D.intro || []).slice(); if (!all.length) return; prefetch(); }
   if (window.BDBG_WAIT) window.BDBG_START = start; else start();   // company pages start it when their splash ends
 })();
