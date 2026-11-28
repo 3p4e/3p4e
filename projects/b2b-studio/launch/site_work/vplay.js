@@ -33,7 +33,8 @@
     load().then(Hls => {
       if (tok !== v._tok) return;                                   // another film was opened meanwhile
       if (Hls && Hls.isSupported()) {
-        const hls = new Hls({ capLevelToPlayerSize: true, maxBufferLength: 20, abrEwmaDefaultEstimate: 1200000 });
+        // start on the lightest level (360p) so playback begins within a second or two, then climb as bandwidth allows
+        const hls = new Hls({ capLevelToPlayerSize: true, maxBufferLength: 20, abrEwmaDefaultEstimate: 500000, startLevel: 0, testBandwidth: false });
         let parsed = false; v._hls = hls;
         hls.on(Hls.Events.MANIFEST_PARSED, () => { parsed = true; if (play) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } });
         hls.on(Hls.Events.ERROR, (e, d) => {
