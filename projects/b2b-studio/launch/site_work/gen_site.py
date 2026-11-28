@@ -4,7 +4,7 @@
 # Run:  /usr/bin/python3 gen_site.py    (media is built separately by build_media.py)
 import os, re, json, html, shutil, subprocess, hashlib, glob
 S = "/tmp/claude-0/-home-user-3p4e/50442171-da10-52d9-9948-b5cc07f6bc8a/scratchpad"
-OUT = f"{S}/launch/site"; WORK = f"{S}/launch/site_work"
+OUT = os.environ.get("SITE_OUT", f"{S}/launch/site"); WORK = os.environ.get("SITE_WORK", f"{S}/launch/site_work")   # env overrides: build a preview elsewhere
 SITE_URL = "https://bigdogma.tech"
 E = html.escape
 import sys; sys.path.insert(0, f"{S}/launch/site_work"); import gallery_data as G
@@ -292,6 +292,46 @@ FILM_JSON = FILM_JSON[:-1] + "".join(", " + json.dumps({"id": i, "src": u(p + ".
 FILM_JSON = FILM_JSON[:-1] + "".join(", " + json.dumps({"id": f["id"], "src": u(f"films/{f['id']}.mp4"), "poster": u(f"films/{f['id']}.jpg"), "sub": {}}) for f in CF) + "]"
 MARQ = "".join(f'<span @="m{i}"></span>' for i in range(1, 10))
 CHECK = '<svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+# ------------------------------------------------------------------ v4 offer: court-rank ladder + configurator (offer/catalog.py is the only source)
+# Prices are NOT in the HTML: the offer service picks the visitor's market from its IP (server side) and configurator.js fills
+# [data-price-for]; without JS the cards say "Prices on request". Rank names stay English in every language.
+OFFER = "/home/user/3p4e/projects/b2b-studio/offer"
+sys.path.insert(0, OFFER); import catalog as OCAT, inject as OINJ
+OC = OCAT.build()
+RANK_IDS = OC["ladder_ids"] + ["custom"]
+def _ot(l): return OC["langs"][l]
+for _k in RANK_IDS:
+    _mk, _en = _ot("mk"), _ot("en")
+    if _k == "custom":
+        TX["rk.custom.n"] = (_mk["ui"]["custom"], _en["ui"]["custom"]); TX["rk.custom.l1"] = (_mk["ui"]["custom_d"], _en["ui"]["custom_d"])
+    else:
+        TX[f"rk.{_k}.n"] = (_mk["packages"][_k]["name"], _en["packages"][_k]["name"])
+        for _i, (_a, _b) in enumerate(zip(_mk["packages"][_k]["include"][:-1], _en["packages"][_k]["include"][:-1]), 1): TX[f"rk.{_k}.l{_i}"] = (_a, _b)
+TX["rk.loading"] = (_ot("mk")["ui"]["loading"], _ot("en")["ui"]["loading"]); TX["rk.onreq"] = (_ot("mk")["ui"]["onreq"], _ot("en")["ui"]["onreq"])
+TX["rk.market"] = (_ot("mk")["ui"]["market"], _ot("en")["ui"]["market"]); TX["rk.cta"] = (_ot("mk")["ui"]["configure"] if "configure" in _ot("mk")["ui"] else "Конфигурирај", "Configure")
+TX["rk.std"] = (_mk["packages"]["squire"]["include"][-1], _en["packages"]["squire"]["include"][-1])
+TX["price.terms"] = (OINJ.TERMS["mk"], OINJ.TERMS["en"])
+TX["price.p"] = ("Секој пакет е составен од ставките од ценовникот, со попуст за пакет. Можете да го зголемите или намалите секој пакет или да составите своја понуда (EMPEROR).",
+                 "Every package is built from the items on our price list, with a package discount. Raise or lower any package, or build your own offer (EMPEROR).")
+RANK_LANGS = {"mk": "mk", "en": "en", "sq": "sq", "sr": "sr", "sl": "sl", "zh": "zh", "hr": "sr", "bg": "en"}   # site language -> catalogue language
+def rank_tx(l):
+    """Rank card strings for one site language, straight from the offer catalogue."""
+    T = _ot(RANK_LANGS[l]); out = {"rk.loading": T["ui"]["loading"], "rk.onreq": T["ui"]["onreq"], "rk.market": T["ui"]["market"], "price.terms": OINJ.TERMS[RANK_LANGS[l]],
+                                  "rk.std": T["packages"]["squire"]["include"][-1], "rk.custom.n": T["ui"]["custom"], "rk.custom.l1": T["ui"]["custom_d"]}
+    out["rk.cta"] = dict(mk="Конфигурирај", sr="Konfiguriši", sq="Konfiguro", sl="Prilagodi", en="Configure", zh="配置方案")[RANK_LANGS[l]]
+    for k in OC["ladder_ids"]:
+        out[f"rk.{k}.n"] = T["packages"][k]["name"]
+        for i, x in enumerate(T["packages"][k]["include"][:-1], 1): out[f"rk.{k}.l{i}"] = x
+    return out
+def rank_card(k):
+    n = 1 if k == "custom" else len(OC["langs"]["en"]["packages"][k]["include"]) - 1
+    lis = "".join(f'<li>{CHECK}<span @="rk.{k}.l{i}"></span></li>' for i in range(1, n + 1))
+    hot = k == "prince"
+    return (f'<article class="plan sm rk rv{" hot" if hot else ""}" data-pkg="{k}" data-rank="{OC["rank"][k]}">' + ('<span class="tag" @="p2.tag"></span>' if hot else "")
+            + f'<h3 class="rkn">{OC["rank"][k]}</h3><div class="rks" @="rk.{k}.n"></div><div class="amt" data-price-for="{k}"><span class="ph" @="rk.loading"></span></div>'
+            + f'<ul>{lis}</ul><a class="btn {"a" if hot else "b"} want" href="#contact" @="rk.cta"></a></article>')
+RANKCARDS = "".join(rank_card(k) for k in RANK_IDS)
+
 def plan(n, hot=False):
     per = f'<span class="per"><span @="p3.per"></span> · <span @="price.vat"></span></span>' if n == 3 else '<span class="per" @="price.vat"></span>'
     tag = '<span class="tag" @="p2.tag"></span>' if hot else ""
@@ -566,10 +606,10 @@ PAGE = f"""<!doctype html>
   <div class="eyebrow rv" @="price.e"></div>
   <h2 class="sh rv" @="price.h"></h2>
   <p class="sp rv" @="price.p"></p>
-  <div class="plans">{plan(1)}{plan(2, True)}{plan(3)}</div>
-  <h3 class="bh rv" @="bund.h"></h3>
-  <p class="sp rv" @="bund.p"></p>
-  <div class="plans bundles">{BUNDLES}</div>
+  <p class="mkt rv" data-bd-market><span @="rk.market"></span></p>
+  <noscript><p class="terms" @="rk.onreq"></p></noscript>
+  <div class="plans bundles ranks">{RANKCARDS}</div>
+  <p class="terms rv" @="rk.std"></p>
   <p class="terms rv" @="price.terms"></p>
  </div>
 </section>
@@ -640,6 +680,7 @@ PAGE = f"""<!doctype html>
 <script src="i18n.js?v={{V}}"></script>
 <script src="dogma_logo.js?v={{V}}"></script><script src="mark.js?v={{V}}"></script><script src="fx.js?v={{V}}"></script><script src="reel.js?v={{V}}"></script><script src="vplay.js?v={{V}}"></script><script src="site.js?v={{V}}"></script>
 <script src="logo_fx/mark_data.js?v={{V}}"></script><script src="logo_fx/logo_fx.js?v={{V}}"></script><script src="logo_fx/hdr/list.js?v={{V}}"></script><script src="logo_fx/reel_bb.js?v={{V}}"></script><script src="logo_fx/hdr.js?v={{V}}"></script>
+<link rel="stylesheet" id="bd-offer-css" href="/api/offer/static/configurator.css?v={OINJ.VERSION}"><script defer id="bd-offer-js" src="/api/offer/static/configurator.js?v={OINJ.VERSION}" data-api="/api/offer" data-site="1"></script>
 <script>window.DOGMA_HERO={HERO_JSON};</script><script src="logo_fx/hero_bg.js?v={{V}}"></script><script src="chat.js?v={{V}}" defer></script>
 </body>
 </html>
@@ -684,6 +725,7 @@ for _l in ("sq", "sr", "hr", "sl", "bg", "zh"): i18n[_l] = {k: _X.get(_l, {}).ge
 _P = json.load(open(f"{WORK}/prices_by_lang.json", encoding="utf-8")) if os.path.exists(f"{WORK}/prices_by_lang.json") else {}
 for _l, _kv in _P.items():
     if _l in i18n: i18n[_l].update({k: v for k, v in _kv.items() if k in TX})
+for _l in i18n: i18n[_l].update(rank_tx(_l))   # v4: rank cards from the offer catalogue (prices come from the offer service)
 open(f"{OUT}/i18n.js", "w", encoding="utf-8").write("window.BD_I18N=" + json.dumps(i18n, ensure_ascii=False, separators=(",", ":")) + ";\n")
 
 # fx layer: copy, with three small adaptations (re-read the HUD prompt per run so the language toggle reaches it,

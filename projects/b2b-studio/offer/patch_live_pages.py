@@ -5,7 +5,9 @@
 #   - idempotent: pages that already have id="bd-offer-js" are left alone
 #   python3 patch_live_pages.py /opt/stacks/ai-studio-pitch/site --dry-run [--out=/tmp/preview]
 #   python3 patch_live_pages.py /opt/stacks/ai-studio-pitch/site
-#   python3 patch_live_pages.py /opt/stacks/ai-studio-pitch/site --undo        (restores the backups)
+#   python3 patch_live_pages.py /opt/stacks/ai-studio-pitch/site --undo        (restores the v1 backups *.bak-offer)
+#   python3 patch_live_pages.py /opt/stacks/ai-studio-pitch/site --undo-v4     (restores the v3 pages *.bak-offer-v3)
+#   v3 pages (already carrying the configurator) are upgraded to v4: only the ?v= of configurator.js/css changes (backup *.bak-offer-v3)
 #   --regions=/opt/stacks/offer/data/page_regions.json   {"<token>": "rs" | {"region": "intl", "cards": {"b5": "led", "b2": "-"}, "quote": false, "blurb": {"king": "finance_king"}, "skip": false}}
 #                                                         (private, keep it out of the repo; "-" drops a card)  (v2 price level per page;
 #                                                         the same file is read by the service so a page cannot ask for a cheaper region)
@@ -24,14 +26,24 @@ def main():
     files = sorted(f for f in glob.glob(os.path.join(root, "*", "*.html")) if not f.endswith("classic.html"))
     n = {"patched": 0, "already": 0, "no-offer": 0, "restored": 0}
     for f in files:
-        bak = f + ".bak-offer"
-        if undo:
+        bak = f + (".bak-offer-v3" if "--undo-v4" in flags else ".bak-offer")
+        if undo or "--undo-v4" in flags:
             if os.path.exists(bak):
                 if not dry: shutil.copy2(bak, f)
                 n["restored"] += 1; print("restore", f)
             continue
         page = open(f, encoding="utf-8").read()
-        if 'id="bd-offer-js"' in page: n["already"] += 1; continue
+        if 'id="bd-offer-js"' in page:            # v3 page: upgrade the configurator asset version (v4), keep the cards
+            new = inject.upgrade(page)
+            if new == page: n["already"] += 1; continue
+            print(("would upgrade" if dry else "upgrade"), f, f"v3 -> v{inject.VERSION}")
+            if out:
+                o = os.path.join(out, os.path.relpath(f, root)); os.makedirs(os.path.dirname(o), exist_ok=True); open(o, "w", encoding="utf-8").write(new)
+            if not dry:
+                b3 = f + ".bak-offer-v3"
+                if not os.path.exists(b3): shutil.copy2(f, b3)
+                tmp = f + ".tmp-offer"; open(tmp, "w", encoding="utf-8").write(new); shutil.copymode(f, tmp); os.replace(tmp, f)
+            n.setdefault("upgraded", 0); n["upgraded"] += 1; continue
         if '<section id="offer"' not in page: n["no-offer"] += 1; continue
         r = regions.get(os.path.basename(os.path.dirname(f))); r = r if isinstance(r, dict) else {"region": r}
         if r.get("skip"): n.setdefault("skipped", 0); n["skipped"] += 1; print("skip (custom offer page)", f); continue

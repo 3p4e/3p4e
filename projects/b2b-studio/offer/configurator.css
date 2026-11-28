@@ -68,7 +68,27 @@ label.bdo-row{cursor:pointer}
 .bdo-more h4{font:600 11px/1 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mu);margin:12px 0 2px}
 .bdo-sum li.bdo-disc span{color:#8fd19e!important}
 .bdo-priv{grid-column:1/-1;margin:0;color:var(--mu);font-size:12px;line-height:1.45}
+/* v4: one item list */
+.bdo-rankbar{display:flex;gap:8px;align-items:stretch;position:sticky;top:-16px;z-index:2;background:var(--bg);padding:4px 0 10px;margin-top:-4px}
+.bdo-ranks2{display:flex;gap:6px;overflow-x:auto;flex:1;scrollbar-width:thin;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+.bdo-ranks2 button{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;border:1px solid var(--ln);background:#141418;color:var(--fg);border-radius:12px;padding:7px 10px;cursor:pointer;min-height:44px}
+.bdo-ranks2 button b{font:700 11px/1 Inter,sans-serif;letter-spacing:.12em}.bdo-ranks2 button small{font:500 11px/1 Inter,sans-serif;color:var(--mu)}
+.bdo-ranks2 button.on{background:var(--g);border-color:var(--g);color:#111}.bdo-ranks2 button.on small{color:#2a2a2a}
+.bdo-reset{flex:none;border:1px solid var(--g);background:transparent;color:var(--g);border-radius:12px;padding:0 12px;font:700 13px/1 Inter,sans-serif;cursor:pointer;min-height:44px}
+.bdo-reset:disabled{opacity:.35;cursor:default}
+.bdo-item{display:grid;grid-template-columns:1fr auto 76px;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--ln)}
+.bdo-il{display:flex;flex-direction:column;gap:3px;min-width:0}.bdo-il span{font-size:14px}
+.bdo-tag{align-self:flex-start;background:rgba(242,193,78,.15);color:var(--g);border-radius:6px;padding:2px 6px;font:600 11px/1.2 Inter,sans-serif}
+.bdo-up{color:var(--mu);font-size:12px}.bdo-lt{text-align:right;font-size:14px;color:var(--fg);white-space:nowrap}
+.bdo-inpkg{background:linear-gradient(90deg,rgba(242,193,78,.06),transparent)}
+.bdo-low .bdo-tag{background:rgba(255,122,89,.15);color:#ff9b7a}
+.bdo-notice{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:6px 0 4px;padding:10px 12px;border:1px solid rgba(255,122,89,.45);border-radius:12px;background:rgba(255,122,89,.08);font-size:13px}
+.bdo-restore{padding:10px 16px;font-size:14px;min-height:40px}
+.bdo-note{color:var(--mu);font-size:12px;line-height:1.45;margin:12px 0 0}
+.bdo-tot small.bdo-save{color:#8fd19e}
 @media (max-width:560px){
+  .bdo-item{grid-template-columns:1fr auto;}.bdo-lt{grid-column:2;grid-row:2;font-size:13px}
+  .bdo-item .bdo-step{grid-column:2;grid-row:1}
   .bdo-pre{grid-template-columns:repeat(2,1fr)}
   .bdo-pre.bdo-ranks{grid-template-columns:repeat(3,1fr)}.bdo-ranks button span{font-size:11px}
   .bdo-ov{padding:0;align-items:flex-end}

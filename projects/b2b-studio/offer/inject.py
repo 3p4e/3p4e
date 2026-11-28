@@ -116,10 +116,16 @@ def annotate_offer(offer, lang, region, cards=None, quote_only=False, blurb=None
     if i < 0: i = offer.rfind("</div></section>")
     return offer[:i] + custom_card(lang, region, quote_only) + offer[i:]
 
-def tags(api_base="", region="intl"):
-    b = api_base.rstrip("/") + "/api/offer"
-    return (f'<link rel="stylesheet" id="bd-offer-css" href="{b}/static/configurator.css">',
-            f'<script defer id="bd-offer-js" src="{b}/static/configurator.js" data-api="{b}" data-region="{region}"></script>')
+VERSION = "4"    # cache-busting query on the configurator files; bump when configurator.js/css change in a way old caches must not mix
+
+def tags(api_base="", region="intl", site=False):
+    b = api_base.rstrip("/") + "/api/offer"; extra = ' data-site="1"' if site else f' data-region="{region}"'
+    return (f'<link rel="stylesheet" id="bd-offer-css" href="{b}/static/configurator.css?v={VERSION}">',
+            f'<script defer id="bd-offer-js" src="{b}/static/configurator.js?v={VERSION}" data-api="{b}"{extra}></script>')
+
+def upgrade(page):
+    """v3 -> v4 for pages that already carry the configurator: same card markup, only the asset version changes. Idempotent."""
+    return re.sub(r'(/api/offer/static/configurator\.(?:js|css))(\?v=\w+)?"', lambda m: f'{m.group(1)}?v={VERSION}"', page)
 
 def inject(page, lang=None, api_base=None, region=None, country=None, cards=None, quote_only=False, blurb=None, sector_map=None):
     """Whole page html -> patched page html (idempotent). region wins over country; both fall back to the page language.

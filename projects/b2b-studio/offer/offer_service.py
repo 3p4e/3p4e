@@ -17,7 +17,7 @@ from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from email.message import EmailMessage
 from urllib.parse import urlparse, parse_qs
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-import catalog as CAT, offer_pdf
+import catalog as CAT, offer_pdf, geo
 ENV = os.environ.get
 DATA = ENV("DATA", "/data"); PORT = int(ENV("PORT", "8790")); OFFER_TO = ENV("OFFER_TO", "inf.unit@bigdogma.tech")
 PUBLIC_BASE = ENV("PUBLIC_BASE", "https://pitch.bigdogma.tech").rstrip("/")
@@ -30,6 +30,17 @@ CONSENT_VERSION = "2026-11-28"
 def page_regions():
     try: return json.load(open(f"{DATA}/page_regions.json", encoding="utf-8"))
     except Exception: return {}
+
+SITE_ORIGINS = [o for o in ENV("SITE_ORIGINS", "https://bigdogma.tech/,https://www.bigdogma.tech/").split(",") if o]
+COUNTRY = dict(MK="North Macedonia", AL="Albania", XK="Kosovo", BA="Bosnia and Herzegovina", ME="Montenegro", BG="Bulgaria", RS="Serbia", HR="Croatia",
+               SI="Slovenia", TR="Türkiye", GE="Georgia", AM="Armenia", MD="Moldova", UA="Ukraine", CN="China", GB="United Kingdom", CH="Switzerland",
+               NO="Norway", IS="Iceland", DE="Germany", AT="Austria")
+def market(headers, ip):
+    """(region, country code) for a public-site visitor, decided on the server: a trusted proxy header X-BD-Country
+    (TRUST_COUNTRY_HEADER=1, set by nginx from its geo map) or the offline DB-IP lookup; unknown -> intl. Never from the browser."""
+    cc = (headers.get("X-BD-Country") or "").strip().upper()[:2] if ENV("TRUST_COUNTRY_HEADER", "0") == "1" else ""
+    cc = cc or geo.country(ip)
+    return (CAT.region_of_country(cc) if cc else CATALOG["default_region"]), cc
 
 def region_for(page, asked, lang):
     m = re.search(r"^https?://[^/]+/([\w-]{8,40})/", page or "")   # first path segment = page token
@@ -82,8 +93,10 @@ def make_offer(body, ip):
     if not isinstance(sel, dict): raise CAT.Invalid("sel")
     if body.get("consent") is not True: raise CAT.Invalid("consent")
     page = clean(body.get("page"), 400); page = page if any(page.startswith(p) for p in PAGE_PREFIXES) else ""
-    region = region_for(page, body.get("region"), lang)
-    lines, total, quote_only = CAT.price(CATALOG, lang, sel, region)
+    if any((body.get("page") or "").startswith(o) for o in SITE_ORIGINS):
+        page = clean(body.get("page"), 400); region = body.get("_site_region")        # public site: region decided from the visitor's IP
+    else: region = region_for(page, body.get("region"), lang)
+    det = CAT.price(CATALOG, lang, sel, region, detail=True); lines, total, quote_only = det["lines"], det["total"], det["quote_only"]
     cl = body.get("client") or {}
     if not isinstance(cl, dict): raise CAT.Invalid("client")
     client = dict(company=clean(cl.get("company"), 160), name=clean(cl.get("name"), 120), email=clean(cl.get("email"), 200), country=clean(cl.get("country"), 80),
@@ -96,14 +109,15 @@ def make_offer(body, ip):
     plain = T["ui"]["custom"] if pid == "custom" else T["packages"][pid]["altname" if alt else "name"]
     pkg_name = f'{CATALOG["rank"][pid]} · {plain}'   # court-rank brand name (English) + localized description
     include = [] if pid == "custom" else list(T["packages"][pid]["include"])
-    if alt: include[0] = include[0].split("  ")[-1]
+    if det["mode"] == "alacarte": include = []        # package lowered: every item is itemised at list price
+    elif alt: include[0] = include[0].split("  ")[-1]
     elif pid != "custom" and T["packages"][pid].get("altname"): include[0] = include[0].split("  ")[0]
     c = db()
     try:
         with LOCK:
             if not rate_ok(c, ip): raise PermissionError("rate")
         number = next_number(c); k = secrets.token_urlsafe(18)
-        rec = dict(number=number, k=k, issued=datetime.date.today().isoformat(), ts=time.time(), lang=lang, page_url=page, pkg=pid, pkg_name=pkg_name, region=region,
+        rec = dict(number=number, k=k, issued=datetime.date.today().isoformat(), ts=time.time(), lang=lang, page_url=page, pkg=pid, pkg_name=pkg_name, region=det["region"], mode=det["mode"], saving=det["saving"],
                    include=include, units=sel.get("units"), consent=dict(ts=time.time(), version=CONSENT_VERSION), sel=sel, lines=lines, total=total, quote_only=quote_only, client=client, brief=brief)   # IP only in the db (dropped after IP_DAYS)
         json.dump(rec, open(f"{DATA}/offers/{number}.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         c.execute("insert into offer values(?,?,?,?,?,?,?,?,?,?,?)", (number, k, rec["ts"], ip, lang, page, pid, total, client["email"], client["company"], json.dumps(rec, ensure_ascii=False)))
@@ -202,9 +216,12 @@ class H(BaseHTTPRequestHandler):
         m = re.fullmatch(r"/api/offer/catalog/(\w+)\.json", p)
         if m:
             l = m.group(1) if m.group(1) in CATALOG["langs"] else "en"
-            r = (parse_qs(u.query).get("r") or [""])[0]; r = r if r in CATALOG["regions"] else CATALOG["lang_region"].get(l, CATALOG["default_region"])
+            q = parse_qs(u.query); cc = ""
+            if q.get("site"): r, cc = market(self.headers, self.ip())     # public site: the server picks the market, the browser cannot
+            else: r = (q.get("r") or [""])[0]; r = r if r in CATALOG["regions"] else CATALOG["lang_region"].get(l, CATALOG["default_region"])
             keys = ("currency", "email", "brand", "rank", "ladder", "months_off", "pct", "popular", "ladder_ids", "legacy", "lang_region", "default_region")
-            return self.out(200, dict({k: CATALOG[k] for k in keys}, lang=CATALOG["langs"][l], region=r, regions={r: CATALOG["regions"][r]}), extra=[("Cache-Control", "public, max-age=600")])
+            return self.out(200, dict({k: CATALOG[k] for k in keys}, lang=CATALOG["langs"][l], region=r, market=COUNTRY.get(cc, ""), regions={r: CATALOG["regions"][r]}),
+                            extra=[("Cache-Control", "private, max-age=600" if q.get("site") else "public, max-age=600"), ("Vary", "X-BD-Country")])
         m = re.fullmatch(r"/api/offer/(BD-OF-\d{4}-\d{6})\.pdf", p)
         if m:
             k = (parse_qs(u.query).get("k") or [""])[0]; c = db()
@@ -221,6 +238,8 @@ class H(BaseHTTPRequestHandler):
             if n <= 0 or n > 32000: return self.out(413, {"error": "size"})
             body = json.loads(self.rfile.read(n).decode("utf-8"))
             if not isinstance(body, dict): raise CAT.Invalid("body")
+            if any((body.get("page") or "").startswith(o) for o in SITE_ORIGINS): body["_site_region"] = market(self.headers, self.ip())[0]
+            else: body.pop("_site_region", None)
             rec = make_offer(body, self.ip())
             self.out(200, {"number": rec["number"], "total": rec["total"], "quote_only": rec["quote_only"], "pdf_url": f'/api/offer/{rec["number"]}.pdf?k={rec["k"]}'})
         except PermissionError: self.out(429, {"error": "rate"})

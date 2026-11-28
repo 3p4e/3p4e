@@ -127,7 +127,10 @@ def render(path, cat, lang, offer):
     ts += [("BACKGROUND", (0, i), (-1, i), SOFT) for i in range(2, n, 2)]
     if not offer.get("quote_only"):
         ts += [("SPAN", (0, n), (2, n)), ("LINEABOVE", (0, n), (-1, n), 1.4, GOLD), ("BACKGROUND", (0, n), (-1, n), colors.HexColor("#fff6dc"))]
-    tb.setStyle(TableStyle(ts)); S += [tb, Spacer(1, 8)]
+    tb.setStyle(TableStyle(ts)); S += [tb, Spacer(1, 4)]
+    if offer.get("saving") and offer.get("mode") == "package" and not offer.get("quote_only"):   # v4: the package saving is visible
+        S.append(Paragraph(f'<font color="#2e7d32">{X(cat["langs"][lang]["ui"].get("saving", "Package saving"))}: {money(offer["saving"], lang)}</font>', st(f=B, s=8.5, alignment=2)))
+    S.append(Spacer(1, 6))
     if offer.get("brief") or cl.get("notes"):
         txt = "<br/>".join(X(x).replace("\n", "<br/>") for x in (offer.get("brief"), cl.get("notes")) if x)
         S += [Paragraph(X(T["brief"]), p_h), Paragraph(txt, st(s=8.5, l=12))]

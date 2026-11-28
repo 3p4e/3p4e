@@ -480,3 +480,11 @@ main>section:not(.hero) :is(h2,h3,p,.eyebrow,.sh,.sp,li){text-shadow:0 1px 14px 
 
 /* Contact: the AI logo render (smoke_reveal) instead of the drawn ignition, edges dissolved into the section (owner 2026-11-27) */
 .contact .logo-film{width:min(640px,100%);aspect-ratio:16/9;margin:-40px auto -10px;display:block;object-fit:cover;pointer-events:none;mix-blend-mode:screen;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 62%,transparent 100%)}
+
+/* v4 offer: court-rank cards (prices filled by /api/offer/static/configurator.js for the visitor's market) */
+.plans.ranks{margin-top:28px}
+.plan.rk .rkn{font-size:20px;letter-spacing:.12em;color:var(--ac)}
+.plan.rk .rks{color:var(--mu);font-size:14.5px;margin-top:4px}
+.plan.rk .amt .ph{font-family:inherit;font-size:15px;color:var(--mu);white-space:normal}
+.plan.rk li{font-size:14.5px}
+#pricing .mkt{margin-top:14px;color:var(--mu);font-size:14px}

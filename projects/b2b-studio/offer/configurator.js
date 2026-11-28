@@ -1,15 +1,18 @@
-/* BIG DOGMA offer configurator v2 (pitch pages). No libraries.
-   <script defer id="bd-offer-js" src="…/configurator.js" data-api="/api/offer" data-region="base|rs|hr|si|em|intl|west">
-   Model: rank packages SQUIRE…KING (+ PRINCE·LED, KING·multi-market variants), each = shared add-on items − a bundle saving;
-   EMPEROR = custom (à la carte). Card ids: rank ids, v1 ids (p1…b6) via catalog.legacy, or "quote" (brief-only request).
+/* BIG DOGMA offer configurator v4 (pitch pages + bigdogma.tech). No libraries.
+   <script defer id="bd-offer-js" src="…/configurator.js" data-api="/api/offer" [data-region="rs"] [data-site="1"]>
+   One item list for every rank and for EMPEROR: all catalogue items, the package items preset to their included quantity.
+   Pricing (mirrors catalog.price; the server recomputes): all package items at/above the included quantity -> package price +
+   extras at list price; any package item lowered -> everything a la carte (package saving removed, "Restore package").
+   Pitch pages: region fixed per page (data-region). Public site (data-site): the server picks the region from the visitor's IP.
    If this file or the API cannot load, the page keeps its mailto buttons; if a submit fails, a mailto with the selection opens. */
 (function () {
   "use strict";
   var me = document.getElementById("bd-offer-js") || document.currentScript;
   var API = ((me && me.getAttribute("data-api")) || "/api/offer").replace(/\/$/, "");
-  var LANGS = ["mk", "sr", "sq", "sl", "en", "zh"];
-  var lang = (document.documentElement.getAttribute("lang") || "en").slice(0, 2).toLowerCase();
-  if (LANGS.indexOf(lang) < 0) lang = "en";
+  var SITE = !!(me && me.getAttribute("data-site"));
+  var LANGS = ["mk", "sr", "sq", "sl", "en", "zh"], MAPL = { hr: "sr", bs: "sr", me: "sr", bg: "en" };
+  function pageLang() { var l = (document.documentElement.getAttribute("lang") || "en").slice(0, 2).toLowerCase(); l = MAPL[l] || l; return LANGS.indexOf(l) < 0 ? "en" : l; }
+  var lang = pageLang();
   var MAIL = "inf.unit@bigdogma.tech";
   var C = null, R = null, T = null, U = null, region = null, st = null, dlg = null, lastFocus = null;
 
@@ -24,24 +27,29 @@
   }
   function company() { var h = document.querySelector("#splash .for em, h1 em"); return h ? h.textContent.trim() : ""; }
 
-  // ------------------------------------------------------------ pricing (mirror of catalog.price; the server recomputes)
+  // ------------------------------------------------------------ pricing (mirror of catalog.price)
+  function base() { var pk = R.packages[st.pkg]; return pk ? ((st.alt && pk.alt_comps) ? pk.alt_comps : pk.comps) : {}; }
+  function inPackage() { var b = base(); for (var k in b) if ((st.items[k] || 0) < b[k]) return false; return true; }
   function compute() {
-    var pid = st.pkg, lines = [], units = 1;
-    if (pid !== "custom") {
-      var pk = R.packages[pid]; if (pk.per) units = st.units;
+    var pk = R.packages[st.pkg], units = pk && pk.per ? st.units : 1, b = base(), lines = [], saving = 0, extra = {};
+    var mode = pk && inPackage() ? "package" : "alacarte";
+    if (mode === "package") {
       var unit = (st.alt && pk.alt_price) ? pk.alt_price : pk.price;
-      lines.push({ d: title() + (pk.per ? " × " + units : ""), a: unit * units, k: "base" });
+      lines.push({ d: title(), q: units, a: unit * units, k: "base" });
+      var ala = 0; for (var c in b) ala += R.addons[c].price * b[c]; saving = (ala - unit) * units;
       if (pk.per) { var mo = 0; C.months_off.forEach(function (m) { if (!mo && units >= m[0]) mo = m[1]; });
         if (mo) lines.push({ d: U.disc_months + " (−" + mo + " %)", a: -r10(unit * units * mo / 100), k: "disc" }); }
-    }
+      for (var k in st.items) if (st.items[k] > (b[k] || 0)) extra[k] = st.items[k] - (b[k] || 0);
+    } else extra = st.items;
     var asum = 0;
-    Object.keys(st.opts).forEach(function (k) { var n = st.opts[k], a = R.addons[k]; if (n && a) { lines.push({ d: T.addons[k] + (n > 1 ? " × " + n : ""), a: a.price * n, k: "addon" }); asum += a.price * n; } });
-    var off = 0; R.volume.forEach(function (v) { if (!off && asum >= v[0]) off = v[1]; });   // volume only on à-la-carte items
+    Object.keys(extra).forEach(function (k) { var n = extra[k]; if (!n) return; var a = R.addons[k].price * n * units; asum += a;
+      lines.push({ d: T.addons[k] + (n * units > 1 ? " × " + n * units : ""), a: a, k: "addon" }); });
+    var off = 0; R.volume.forEach(function (v) { if (!off && asum >= v[0]) off = v[1]; });
     if (off) lines.push({ d: U.disc_volume + " (−" + off + " %)", a: -r10(asum * off / 100), k: "disc" });
     var net = lines.reduce(function (s, l) { return s + l.a; }, 0);
     C.pct.forEach(function (p) { if (st[p[0]]) lines.push({ d: T.pct[p[0]] + " (+" + p[1] + " %)", a: r10(net * p[1] / 100), k: p[0] }); });
     var total = lines.reduce(function (s, l) { return s + l.a; }, 0);
-    return { lines: lines, total: total, floor: R.min_order, ok: st.quote ? !!(st.brief || "").trim() : total >= R.min_order };
+    return { lines: lines, total: total, mode: mode, saving: saving, floor: R.min_order, ok: st.quote ? !!(st.brief || "").trim() : total >= R.min_order };
   }
 
   // ------------------------------------------------------------ dialog
@@ -58,15 +66,16 @@
       if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
     }
   }
+  function reset() { st.items = {}; var b = base(); for (var k in b) st.items[k] = b[k]; }
   /* open(<rank id>|"custom"|"quote"|<legacy p1..b6>, quoteOnly) */
   function open(id, quote) {
     if (!C) return false;
     if (id === "quote") { id = "custom"; quote = true; }
     id = C.legacy[id] || id;
-    var pkg = id;
-    if (pkg !== "custom" && !R.packages[pkg]) return false;
-    st = { pkg: pkg, alt: false, opts: {}, units: R.packages[pkg] && R.packages[pkg].per ? R.packages[pkg].min_units : 1, express: false, rights: false,
+    if (id !== "custom" && !R.packages[id]) return false;
+    st = { pkg: id, alt: false, items: {}, units: R.packages[id] && R.packages[id].per ? R.packages[id].min_units : 1, express: false, rights: false,
            step: 1, quote: !!quote, brief: "", showAll: false, client: (st && st.client) || {} };
+    reset();
     lastFocus = document.activeElement;
     dlg = el("div", { "class": "bdo-ov", role: "presentation", onclick: function (e) { if (e.target === dlg) close(); } });
     dlg.appendChild(el("div", { "class": "bdo-box", role: "dialog", "aria-modal": "true", "aria-labelledby": "bdo-title" }));
@@ -74,18 +83,17 @@
     document.addEventListener("keydown", onKey, true);
     render(); return true;
   }
-  /* court-rank brand names (English everywhere) + the localized plain name: "KING · Sezonska kampanja" */
   function rk(id) { return C.rank[id] + " · "; }
   function title() { return st.pkg === "custom" ? rk("custom") + U.custom : rk(st.pkg) + T.packages[st.pkg][st.alt ? "altname" : "name"]; }
   function render(focusSel) {
-    var box = dlg.querySelector(".bdo-box"), keepScroll = box.querySelector(".bdo-body") ? box.querySelector(".bdo-body").scrollTop : 0; box.innerHTML = "";
+    var box = dlg.querySelector(".bdo-box"), old = box.querySelector(".bdo-body"), keep = old ? old.scrollTop : 0; box.innerHTML = "";
     box.appendChild(el("div", { "class": "bdo-head" }, [
       el("div", {}, [el("div", { "class": "bdo-eb", text: st.step === 1 ? U.step1 : st.step === 2 ? U.step2 : U.num }), el("h2", { id: "bdo-title", text: title() })]),
       el("button", { type: "button", "class": "bdo-x", "aria-label": U.close, onclick: close, text: "×" })]));
     var body = el("div", { "class": "bdo-body" }), foot = el("div", { "class": "bdo-foot" });
     box.appendChild(body); box.appendChild(foot);
     if (st.step === 1) step1(body, foot); else if (st.step === 2) step2(body, foot); else step3(body, foot);
-    if (focusSel) body.scrollTop = keepScroll;
+    if (focusSel) body.scrollTop = keep;
     var f = focusSel && box.querySelector(focusSel); (f || box.querySelector(".bdo-x")).focus({ preventScroll: true });
   }
   function rerender(id) { render(id ? '[data-f="' + id + '"]' : null); }
@@ -93,7 +101,8 @@
     var c = compute();
     foot.appendChild(el("div", { "class": "bdo-tot", "aria-live": "polite" }, [el("span", { text: U.total }),
       el("b", { text: st.quote ? "—" : money(c.total) }),
-      st.quote ? el("small", { text: U.nopriceq }) : !c.ok ? el("small", { "class": "bdo-warn", text: U.minorder + ": " + money(c.floor) }) : el("small", { text: U.vatnote })]));
+      st.quote ? el("small", { text: U.nopriceq }) : !c.ok ? el("small", { "class": "bdo-warn", text: U.below + " (" + U.minorder + ": " + money(c.floor) + ")" })
+        : c.mode === "package" && c.saving > 0 ? el("small", { "class": "bdo-save", text: U.saving + ": " + money(c.saving) + " · " + U.vatnote }) : el("small", { text: U.vatnote })]));
     if (btn) foot.appendChild(btn); return c;
   }
   function stepper(id, val, min, max, label, onset) {
@@ -103,44 +112,46 @@
       el("button", { type: "button", "aria-label": label + " −", "data-f": id + "-m", disabled: val <= min, onclick: function () { onset(val - 1); rerender(id + "-m"); }, text: "−" }), inp,
       el("button", { type: "button", "aria-label": label + " +", "data-f": id + "-p", disabled: val >= max, onclick: function () { onset(val + 1); rerender(id + "-p"); }, text: "+" })]);
   }
-  function addonRow(k) {
+  function itemRow(k, b) {
     var a = R.addons[k]; if (!a) return null;
-    var v = st.opts[k] || 0, set = function (n) { if (n) st.opts[k] = n; else delete st.opts[k]; };
-    if (a.max === 1) {
-      var id = "bdo-o-" + k;
-      return el("label", { "class": "bdo-row", "for": id }, [el("input", { type: "checkbox", id: id, "data-f": k, checked: !!v, onchange: function (e) { set(e.target.checked ? 1 : 0); rerender(k); } }),
-        el("span", { "class": "bdo-l", text: T.addons[k] }), el("span", { "class": "bdo-p", text: "+" + money(a.price) })]);
-    }
-    return el("div", { "class": "bdo-row" }, [el("span", { "class": "bdo-l", text: T.addons[k] }), el("span", { "class": "bdo-p", text: "+" + money(a.price) }), stepper(k, v, 0, a.max, T.addons[k], set)]);
+    var v = st.items[k] || 0, inc = b[k] || 0, max = Math.max(a.max, inc);
+    var low = inc && v < inc, line = a.price * v;
+    return el("div", { "class": "bdo-item" + (inc ? " bdo-inpkg" : "") + (low ? " bdo-low" : ""), "data-item": k }, [
+      el("div", { "class": "bdo-il" }, [el("span", { text: T.addons[k] }),
+        inc ? el("small", { "class": "bdo-tag", text: U.inpkg + " × " + inc }) : null,
+        el("small", { "class": "bdo-up", text: money(a.price) + " " + U.each })]),
+      stepper(k, v, 0, max, T.addons[k], function (n) { if (n) st.items[k] = n; else delete st.items[k]; }),
+      el("b", { "class": "bdo-lt", text: v ? money(line) : "—" })]);
   }
   function step1(body, foot) {
-    // package switch: the same add-ons stay selected, only the base changes
-    var tabs = el("div", { "class": "bdo-pre bdo-ranks", role: "radiogroup", "aria-label": U.opts });
-    var ids = C.ladder_ids.slice(); if (R.packages[st.pkg] && R.packages[st.pkg].variant) ids.splice(ids.indexOf(st.pkg === "led" ? "prince" : "king") + 1, 0, st.pkg); ids.push("custom");
+    var pk = R.packages[st.pkg], b = base();
+    // rank switcher + Package reset
+    var bar = el("div", { "class": "bdo-rankbar" });
+    var tabs = el("div", { "class": "bdo-ranks2", role: "radiogroup", "aria-label": U.opts });
+    var ids = C.ladder_ids.slice(); if (pk && pk.variant) ids.splice(ids.indexOf(st.pkg === "led" ? "prince" : "king") + 1, 0, st.pkg); ids.push("custom");
     ids.forEach(function (p) {
-      var on = st.pkg === p, lab = p === "custom" ? U.custom : T.packages[p].name;
-      tabs.appendChild(el("button", { type: "button", role: "radio", "aria-checked": on ? "true" : "false", "class": on ? "on" : "", "data-f": "pk-" + p, "aria-label": C.rank[p] + " · " + lab,
-        onclick: function () { st.pkg = p; st.alt = false; if (p !== "custom") st.quote = false; if (R.packages[p] && R.packages[p].per) st.units = R.packages[p].min_units; rerender("pk-" + p); } },
-        [el("b", { "class": "bdo-rank", text: C.rank[p] }), el("span", { text: lab }), el("small", { text: p === "custom" ? U.from_ + " " + money(R.min_order) : (R.packages[p].per ? U.from_ + " " : "") + money(R.packages[p].price) + (R.packages[p].per ? " / " + T.units.unit : "") })]));
+      var on = st.pkg === p;
+      tabs.appendChild(el("button", { type: "button", role: "radio", "aria-checked": on ? "true" : "false", "class": on ? "on" : "", "data-f": "pk-" + p, title: p === "custom" ? U.custom : T.packages[p].name,
+        onclick: function () { st.pkg = p; st.alt = false; if (p !== "custom") st.quote = false; if (R.packages[p] && R.packages[p].per) st.units = R.packages[p].min_units; reset(); rerender("pk-" + p); } },
+        [el("b", { text: C.rank[p] }), el("small", { text: p === "custom" ? U.from_ + " " + money(R.min_order) : money(R.packages[p].price) + (R.packages[p].per ? "/" + T.units.unit : "") })]));
     });
-    body.appendChild(tabs);
-    if (st.pkg !== "custom") {
-      var PK = R.packages[st.pkg];
-      if (PK.alt_price) {   // KNIGHT: one price, two contents
+    bar.appendChild(tabs);
+    if (pk) bar.appendChild(el("button", { type: "button", "class": "bdo-reset", "data-f": "reset", disabled: inPackage() && Object.keys(st.items).length === Object.keys(b).length && Object.keys(b).every(function (k) { return st.items[k] === b[k]; }),
+      onclick: function () { reset(); rerender("reset"); }, text: U.pkgbtn }));
+    body.appendChild(bar);
+    if (pk) {
+      if (pk.alt_comps) {   // KNIGHT: 5 apartments or 3 interiors (two item lines, preset by the choice)
         var ch = el("div", { "class": "bdo-chips", role: "radiogroup", "aria-label": T.packages[st.pkg].name });
         [[false, T.packages[st.pkg].name], [true, T.packages[st.pkg].altname]].forEach(function (c) {
           ch.appendChild(el("button", { type: "button", role: "radio", "aria-checked": st.alt === c[0] ? "true" : "false", "class": st.alt === c[0] ? "on" : "", "data-f": "alt-" + (c[0] ? 1 : 0), text: c[1],
-            onclick: function () { st.alt = c[0]; rerender("alt-" + (c[0] ? 1 : 0)); } }));
+            onclick: function () { st.alt = c[0]; reset(); rerender("alt-" + (c[0] ? 1 : 0)); } }));
         });
         body.appendChild(ch);
       }
-      var inc = T.packages[st.pkg].include.slice();
-      if (PK.alt_price) { var parts = inc[0].split(/  \S+  /); inc[0] = st.alt ? parts[1] : parts[0]; }
-      body.appendChild(el("div", { "class": "bdo-inc" }, [el("b", { text: U.inc + " · " + money(PK.price) + (PK.per ? " / " + T.units.unit : "") }),
-        el("ul", {}, inc.map(function (i) { return el("li", { text: i }); })),
-        el("small", { text: T.save + ": " + money(PK.alacarte - PK.price) + " (" + Math.round(100 * (PK.alacarte - PK.price) / PK.alacarte) + " %)" })]));
-      if (PK.per) body.appendChild(el("div", { "class": "bdo-row" }, [el("span", { "class": "bdo-l", text: T.units.label }),
-        stepper("units", st.units, PK.min_units, PK.max_units, T.units.label, function (v) { st.units = v; })]));
+      if (pk.per) body.appendChild(el("div", { "class": "bdo-row" }, [el("span", { "class": "bdo-l", text: T.units.label }),
+        stepper("units", st.units, pk.min_units, pk.max_units, T.units.label, function (v) { st.units = v; })]));
+      if (!inPackage()) body.appendChild(el("div", { "class": "bdo-notice", role: "status" }, [el("span", { text: U.lowered }),
+        el("button", { type: "button", "class": "bdo-go bdo-restore", "data-f": "restore", onclick: function () { var bb = base(); for (var k in bb) if ((st.items[k] || 0) < bb[k]) st.items[k] = bb[k]; rerender("restore"); }, text: U.restore })]));
     } else {
       body.appendChild(el("p", { "class": "bdo-lead", text: U.custom_d }));
       body.appendChild(el("label", { "class": "bdo-row bdo-qt", "for": "bdo-quote" }, [
@@ -150,22 +161,22 @@
       body.appendChild(el("label", { "class": "bdo-fld", "for": "bdo-brief" }, [el("span", { text: U.brief + (st.quote ? " *" : "") }), ta]));
     }
     var wrap = el("div", { "class": st.quote ? "bdo-dim" : "" }); body.appendChild(wrap);
-    // 1) popular add-ons + anything already selected
-    wrap.appendChild(el("h3", { text: U.popular }));
-    var shown = {};
-    C.popular.concat(Object.keys(st.opts)).forEach(function (k) { if (shown[k]) return; shown[k] = 1; var r = addonRow(k); if (r) wrap.appendChild(r); });
-    // 2) everything else, grouped, collapsed by default
+    var shown = {}, first = [];
+    Object.keys(b).concat(C.popular, Object.keys(st.items)).forEach(function (k) { if (!shown[k]) { shown[k] = 1; first.push(k); } });
+    wrap.appendChild(el("h3", { text: U.items }));
+    first.forEach(function (k) { var r = itemRow(k, b); if (r) wrap.appendChild(r); });
     var det = el("details", { "class": "bdo-more", open: st.showAll, ontoggle: function () { st.showAll = det.open; } }, [el("summary", { "data-f": "more", text: U.more })]);
     [["film", U.g_film], ["sector", U.g_sector], ["ver", U.g_ver]].forEach(function (g) {
       var ks = Object.keys(R.addons).filter(function (k) { return R.addons[k].group === g[0] && !shown[k]; }); if (!ks.length) return;
-      det.appendChild(el("h4", { text: g[1] })); ks.forEach(function (k) { var r = addonRow(k); if (r) det.appendChild(r); });
+      det.appendChild(el("h4", { text: g[1] })); ks.forEach(function (k) { var r = itemRow(k, b); if (r) det.appendChild(r); });
     });
     wrap.appendChild(det);
-    // 3) express / rights (percent of the discounted production, never compounded)
     [["express", U.express], ["rights", U.rights]].forEach(function (p) {
       wrap.appendChild(el("label", { "class": "bdo-row", "for": "bdo-" + p[0] }, [el("input", { type: "checkbox", id: "bdo-" + p[0], "data-f": p[0], checked: st[p[0]],
         onchange: function (e) { st[p[0]] = e.target.checked; rerender(p[0]); } }), el("span", { "class": "bdo-l", text: p[1] })]));
     });
+    var std = (T.packages.squire.include || []).slice(-1)[0];
+    if (std) wrap.appendChild(el("p", { "class": "bdo-note", text: std }));
     var c = compute();
     if (!st.quote && c.lines.length) body.appendChild(summary(c));
     var next = el("button", { type: "button", "class": "bdo-go", "data-f": "next", text: U.next, onclick: function () { if (!compute().ok) return; st.step = 2; render("#bdo-company"); } });
@@ -173,7 +184,9 @@
     function upd() { next.disabled = !compute().ok; }
   }
   function summary(c) {
-    return el("div", { "class": "bdo-sum" }, [el("ul", {}, c.lines.map(function (l) { return el("li", { "class": l.k === "disc" ? "bdo-disc" : "" }, [el("span", { text: l.d }), el("span", { text: st.quote ? "" : money(l.a) })]); }))]);
+    var li = c.lines.map(function (l) { return el("li", { "class": l.k === "disc" ? "bdo-disc" : "" }, [el("span", { text: l.d }), el("span", { text: st.quote ? "" : money(l.a) })]); });
+    if (c.mode === "package" && c.saving > 0 && !st.quote) li.push(el("li", { "class": "bdo-disc" }, [el("span", { text: U.saving }), el("span", { text: money(c.saving) })]));
+    return el("div", { "class": "bdo-sum" }, [el("ul", {}, li)]);
   }
   var FIELDS = [["company", "text", 1, "organization"], ["name", "text", 1, "name"], ["email", "email", 1, "email"], ["country", "text", 1, "country-name"],
                 ["address", "text", 0, "street-address"], ["vat", "text", 0, "off"], ["phone", "tel", 0, "tel"], ["notes", "textarea", 0, "off"]];
@@ -195,7 +208,7 @@
     foot.appendChild(back); totalBar(foot, go);
   }
   function selection() {
-    return { pkg: st.pkg, alt: st.alt, units: st.units, opts: JSON.parse(JSON.stringify(st.opts)), express: st.express, rights: st.rights, brief: st.brief, quote_only: st.quote };
+    return { pkg: st.pkg, alt: st.alt, units: st.units, items: JSON.parse(JSON.stringify(st.items)), express: st.express, rights: st.rights, brief: st.brief, quote_only: st.quote };
   }
   function submit(form) {
     var bad = null;
@@ -208,7 +221,7 @@
     ok.setAttribute("aria-invalid", ok.checked ? "false" : "true");
     if (bad) { bad.focus(); return; }
     var btn = dlg.querySelector("[data-f=submit]"); btn.disabled = true; btn.textContent = U.sending;
-    var payload = { lang: lang, region: region, page: location.href.split("#")[0], sel: selection(), client: st.client, consent: true, hp: form.querySelector("[name=website]").value };
+    var payload = { lang: lang, region: SITE ? "" : region, page: location.href.split("#")[0], sel: selection(), client: st.client, consent: true, hp: form.querySelector("[name=website]").value };
     fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) })
       .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.number) throw new Error(j.error || r.status); return j; }); })
       .then(function (j) { st.res = j; st.step = 3; render(".bdo-dl"); download(j); })
@@ -232,7 +245,7 @@
 
   // ------------------------------------------------------------ wire the offer section
   function wire() {
-    Array.prototype.forEach.call(document.querySelectorAll("#offer [data-pkg]"), function (card) {
+    Array.prototype.forEach.call(document.querySelectorAll("#offer [data-pkg], #pricing [data-pkg]"), function (card) {
       if (card.closest("#bdcust")) return;
       var pid = card.getAttribute("data-pkg");
       var b = card.querySelector(".btn.want") || card.querySelector(".btn");
@@ -246,12 +259,28 @@
     });
     window.BDOffer = { open: open, close: close, region: function () { return region; } };
   }
+  // public site: fill the rank cards with the prices of the visitor's market ([data-price-for=<rank id>], [data-bd-market])
+  function fillSite() {
+    if (!SITE) return;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-price-for]"), function (e) {
+      var p = e.getAttribute("data-price-for"), pk = R.packages[p];
+      e.textContent = p === "custom" ? U.from_ + " " + money(R.min_order) : pk ? (pk.per ? U.from_ + " " : "") + money(pk.price) + (pk.per ? " / " + T.units.unit : "") : "";
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-bd-market]"), function (e) { e.textContent = U.market + (C.market ? " · " + C.market : ""); });
+  }
+  var wired = false;
+  function load(cb) {
+    var want = SITE ? "" : ((me && me.getAttribute("data-region")) || "");   // the public site never asks for a region: the server decides
+    fetch(API + "/catalog/" + lang + ".json" + (want ? "?r=" + encodeURIComponent(want) : "") + (SITE ? (want ? "&" : "?") + "site=1" : ""), { credentials: "omit" })
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (j) { C = j; T = j.lang; U = T.ui; region = j.region; R = j.regions[region]; fillSite(); if (!wired) { wired = true; wire(); } document.documentElement.classList.add("bdo-ready"); if (cb) cb(); })
+      .catch(function () { /* keep the mailto buttons / "prices on request" */ });
+  }
   function start() {
-    var want = (me && me.getAttribute("data-region")) || "";
-    fetch(API + "/catalog/" + lang + ".json" + (want ? "?r=" + encodeURIComponent(want) : "")).then(function (r) { if (!r.ok) throw 0; return r.json(); })
-      .then(function (j) {
-        C = j; T = j.lang; U = T.ui; region = j.region; R = j.regions[region]; wire(); document.documentElement.classList.add("bdo-ready");
-      }).catch(function () { /* keep the mailto buttons */ });
+    load();
+    // the public site switches language in place (site.js sets <html lang>): reload the strings, keep the region
+    if (window.MutationObserver) new MutationObserver(function () { var l = pageLang(); if (l !== lang) { lang = l; load(function () { if (dlg) render(); }); } })
+      .observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();
