@@ -307,8 +307,8 @@ dialog .x{{position:absolute;right:0;top:-44px;background:none;border:0;color:#f
 <footer><div class="wrap">{E(s["legal"])}<br>© 2026 BIG DOGMA · AI STUDIO | MK · <a href="{SITE}">bigdogma.tech</a> · <a href="classic.html">classic</a></div></footer>
 <dialog id="lb"><button class="x" type="button" aria-label="{E(s["close"])}">×</button><video controls playsinline controlslist="nodownload noplaybackrate" disablepictureinpicture></video><p></p></dialog>
 <script>window.H3V=false;{"window.NOH3=true;window.H3T={};" if c.get("no_h3") else "window.H3T=" + json.dumps({"ad": s["h3_ad"], "film": s["h3_film"], "ai": s["ai_film"], "mark": SITE + "/media/h3_mark.png"}, ensure_ascii=False) + ";"}</script>
-<script src="{SITE}/vplay.js"></script><script>window.DOGMA_HDR_BASE="{SITE}/logo_fx/hdr/";window.DOGMA_INTRO={json.dumps(intro)};(function(){{var c=navigator.connection||{{}};if(innerWidth<760||/(^|-)2g|3g/.test(c.effectiveType||""))window.DOGMA_INTRO=window.DOGMA_INTRO.map(function(u){{return u.replace("/lite/intro/","/lite480/intro/")}})}})();window.DOGMA_HERO={{intro:{json.dumps(bg_clips)}}};window.BDBG_WAIT=true;window.BD_CHAT={{company:{json.dumps(name)}}};</script><script src="{SITE}/logo_fx/hero_bg.js"></script><script src="{SITE}/chat.js" defer></script>
-<script src="{SITE}/logo_fx/mark_data.js"></script><script src="{SITE}/logo_fx/logo_fx.js"></script><script src="{SITE}/logo_fx/hdr/list.js"></script><script src="{SITE}/logo_fx/hdr.js"></script>
+<script src="{SITE}/vplay.js"></script><script>window.DOGMA_HDR_BASE="{SITE}/logo_fx/hdr/";window.DOGMA_INTRO={json.dumps(intro)};(function(){{var c=navigator.connection||{{}};if(innerWidth<760||/(^|-)2g|3g/.test(c.effectiveType||""))window.DOGMA_INTRO=window.DOGMA_INTRO.map(function(u){{return u.replace("/lite/intro/","/lite480/intro/")}})}})();window.DOGMA_HERO={{intro:{json.dumps(bg_clips)}}};window.BDBG_WAIT=true;window.BD_CHAT={{company:{json.dumps(name)}}};</script><script src="{SITE}/logo_fx/hero_bg.js?v=202611281933"></script><script src="{SITE}/chat.js" defer></script>
+<script src="{SITE}/logo_fx/mark_data.js"></script><script src="{SITE}/logo_fx/logo_fx.js"></script><script src="{SITE}/logo_fx/hdr/list.js"></script><script src="{SITE}/logo_fx/hdr.js?v=202611281933"></script>
 <script>
 (function(){{
 var $=function(q,e){{return(e||document).querySelector(q)}},$$=function(q,e){{return[].slice.call((e||document).querySelectorAll(q))}};
@@ -341,8 +341,8 @@ if(!window.NOH3)fetch('h3/',{{cache:'no-store'}}).then(function(r){{return r.ok?
 var nav=$('.nav');addEventListener('scroll',function(){{nav.classList.toggle('s',scrollY>40)}},{{passive:true}});
 /* lightbox */
 var lb=$('#lb'),lv=$('video',lb),lt=$('p',lb),fmt='h';
-function open(src,t,p){{if(typeof lb.showModal!=='function'){{location.href=src;return}}lv.poster=p||'';lt.textContent=t||'';lb.showModal();if(window.BDV)BDV.attach(lv,src,true);else{{lv.src=src;lv.play().catch(function(){{}})}}}}
-lb.addEventListener('close',function(){{lv.pause();if(window.BDV)BDV.detach(lv);lv.removeAttribute('src');lv.load()}});$('.x',lb).onclick=function(){{lb.close()}};lb.addEventListener('click',function(e){{if(e.target===lb)lb.close()}});
+function open(src,t,p){{if(typeof lb.showModal!=='function'){{location.href=src;return}}lv.poster=p||'';lt.textContent=t||'';lb.showModal();document.body.classList.add('lb-open');document.querySelectorAll('video').forEach(function(x){{if(x!==lv&&!x.paused)x.pause()}});document.dispatchEvent(new Event('visibilitychange'));if(window.BDV)BDV.attach(lv,src,true);else{{lv.src=src;lv.play().catch(function(){{}})}}}}
+lb.addEventListener('close',function(){{lv.pause();if(window.BDV)BDV.detach(lv);lv.removeAttribute('src');lv.load();document.body.classList.remove('lb-open');document.dispatchEvent(new Event('visibilitychange'));window.dispatchEvent(new Event('bd-film-closed'))}});$('.x',lb).onclick=function(){{lb.close()}};lb.addEventListener('click',function(e){{if(e.target===lb)lb.close()}});
 document.addEventListener('click',function(e){{var a=e.target.closest&&e.target.closest('[data-play]');if(!a)return;e.preventDefault();
  var src=a.dataset.play,p=a.dataset.p;if(fmt==='v'&&a.dataset.v){{src=a.dataset.v;p=a.dataset.vp}}open(src,a.dataset.t,p)}});
 $$('.fmt button').forEach(function(x){{x.onclick=function(){{fmt=x.dataset.fmt;$$('.fmt button').forEach(function(y){{y.setAttribute('aria-pressed',String(y===x))}});
@@ -353,8 +353,8 @@ function bdApply(){{var n=0,t=0;$$('#bdg li').forEach(function(li){{var ok=bdK==
 $$('#bd .chips button').forEach(function(x){{x.onclick=function(){{bdK=x.dataset.k;bdLim=bdStep;$$('#bd .chips button').forEach(function(y){{y.setAttribute('aria-pressed',String(y===x))}});bdApply()}}}});
 if(bdM)bdM.onclick=function(){{bdLim+=bdStep*2;bdApply()}};bdApply();
 /* in-view muted loops + hover */
-var io=new IntersectionObserver(function(es){{es.forEach(function(e){{var v=e.target;if(e.isIntersecting){{if(RM)return;if(!v.getAttribute('src'))v.src=v.dataset.src;v.play().catch(function(){{}})}}else if(!v.paused)v.pause()}})}},{{rootMargin:'100px'}});
-$$('video[data-src]').forEach(function(v){{io.observe(v)}});
+var io=new IntersectionObserver(function(es){{es.forEach(function(e){{var v=e.target;if(e.isIntersecting){{if(RM||document.body.classList.contains('lb-open'))return;if(!v.getAttribute('src'))v.src=v.dataset.src;v.play().catch(function(){{}})}}else if(!v.paused)v.pause()}})}},{{rootMargin:'100px'}});
+$$('video[data-src]').forEach(function(v){{io.observe(v)}});window.addEventListener('bd-film-closed',function(){{$$('video[data-src]').forEach(function(v){{io.unobserve(v);io.observe(v)}})}});
 /* compare sliders */
 $$('.cmp input').forEach(function(r){{r.addEventListener('input',function(){{r.parentNode.style.setProperty('--x',r.value+'%')}})}});
 /* reveal */
