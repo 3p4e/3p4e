@@ -10,7 +10,7 @@ html.bdo-lock{overflow:hidden}
 .bdo-x{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--ln);background:transparent;color:var(--fg);font-size:24px;line-height:1;cursor:pointer}
 .bdo-body{overflow:auto;padding:16px 22px 8px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 .bdo-body h3{font:600 12px/1 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mu);margin:18px 0 6px}
-.bdo-pre{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.bdo-pre{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .bdo-pre button,.bdo-chips button{border:1px solid var(--ln);background:#141418;color:var(--fg);border-radius:999px;padding:10px 12px;font:600 14px/1.1 Inter,sans-serif;cursor:pointer;min-height:44px}
 .bdo-pre button.on,.bdo-chips button.on{background:var(--g);border-color:var(--g);color:#111}
 .bdo-inc{margin-top:14px;padding:12px 14px;border:1px solid rgba(242,193,78,.25);border-radius:12px;background:rgba(242,193,78,.06)}
@@ -58,7 +58,16 @@ label.bdo-row{cursor:pointer}
 #bdcust .bdo-btns{display:flex;flex-direction:column;gap:10px;margin-top:14px}
 #bdcust .bdo-btns .btn{display:block;text-align:center;width:100%;margin:0}
 @keyframes bdoFade{from{opacity:0}}@keyframes bdoUp{from{opacity:0;transform:translateY(16px)}}
+/* v2 */
+.bdo-pre button{display:flex;flex-direction:column;align-items:center;gap:3px;border-radius:14px;padding:9px 8px}
+.bdo-pre button small{font:500 12px/1.1 Inter,sans-serif;color:var(--mu)}.bdo-pre button.on small{color:#2a2a2a}
+.bdo-more{margin-top:8px;border-top:1px solid var(--ln)}
+.bdo-more summary{cursor:pointer;padding:12px 0;font:600 14px/1.2 Inter,sans-serif;color:var(--g);min-height:44px;display:flex;align-items:center}
+.bdo-more h4{font:600 11px/1 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mu);margin:12px 0 2px}
+.bdo-sum li.bdo-disc span{color:#8fd19e!important}
+.bdo-priv{grid-column:1/-1;margin:0;color:var(--mu);font-size:12px;line-height:1.45}
 @media (max-width:560px){
+  .bdo-pre{grid-template-columns:repeat(2,1fr)}
   .bdo-ov{padding:0;align-items:flex-end}
   .bdo-box{border-radius:18px 18px 0 0;max-height:94vh;width:100%}
   .bdo-head{padding:16px 16px 12px}.bdo-body{padding:12px 16px 8px}.bdo-foot{padding:12px 16px 16px;border-radius:0}

@@ -2,10 +2,13 @@
 #   POST /api/offer                       {lang, page, sel:{pkg, units, opts, tags, brief, quote_only}, client:{company,name,email,country,address,vat,phone,notes}, hp}
 #                                          -> {number, pdf_url, total}; the price is recomputed here from catalog.json (client totals are ignored)
 #   GET  /api/offer/<number>.pdf?k=<key>   the stored PDF (unguessable key)
-#   GET  /api/offer/catalog/<lang>.json    the catalogue for one page language (used by configurator.js)
+#   GET  /api/offer/catalog/<lang>.json?r=<region>   strings for one language + prices for ONE region (used by configurator.js)
 #   GET  /api/offer/static/configurator.js|configurator.css
 #   GET  /api/offer/health
 #   python3 offer_service.py reissue BD-OF-2026-000001     re-renders the stored offer's PDF (same number, same key)
+#   python3 offer_service.py purge                          GDPR retention: deletes offers older than RETENTION_DAYS (730), IPs after IP_DAYS (30)
+# Region (price level): $DATA/page_regions.json {"<page token>": "rs", ...} wins; else the page's data-region; else the page language.
+# CLIENT_COPY=1 also e-mails the PDF to the address typed in the form (off by default: the form must not become a spam relay).
 # Env: PORT (8790) DATA (/data) OFFER_TO (inf.unit@bigdogma.tech) PUBLIC_BASE (https://pitch.bigdogma.tech) PAGE_PREFIXES (comma list)
 #      CORS_ORIGINS (comma list, only for local tests) SMTP_HOST SMTP_PORT(465) SMTP_USER SMTP_PASS SMTP_FROM
 #      TG_TOKEN TG_CHAT or CHAT_CONFIG (path to the chat service's config.json with tg_token / tg_chat) for the no-SMTP fallback
@@ -21,6 +24,20 @@ PUBLIC_BASE = ENV("PUBLIC_BASE", "https://pitch.bigdogma.tech").rstrip("/")
 PAGE_PREFIXES = [p for p in ENV("PAGE_PREFIXES", "https://pitch.bigdogma.tech/").split(",") if p]
 CORS = [o for o in ENV("CORS_ORIGINS", "").split(",") if o]
 CATALOG = json.load(open(os.path.join(HERE, "catalog.json"), encoding="utf-8"))
+RETENTION_DAYS = int(ENV("RETENTION_DAYS", "730")); IP_DAYS = int(ENV("IP_DAYS", "30"))
+CONSENT_VERSION = "2026-11-28"
+
+def page_regions():
+    try: return json.load(open(f"{DATA}/page_regions.json", encoding="utf-8"))
+    except Exception: return {}
+
+def region_for(page, asked, lang):
+    m = re.search(r"pitch\.bigdogma\.tech/([\w-]{8,40})/", page or "")
+    pr = page_regions().get(m.group(1)) if m else None
+    if isinstance(pr, dict): pr = pr.get("region")
+    if pr in CATALOG["regions"]: return pr
+    if asked in CATALOG["regions"]: return asked
+    return CATALOG["lang_region"].get(lang, CATALOG["default_region"])
 os.makedirs(f"{DATA}/offers", exist_ok=True)
 DB = f"{DATA}/offers.db"; LOCK = threading.Lock()
 EMAIL_RE = re.compile(r"^[^@\s<>]{1,64}@[^@\s<>]{1,190}\.[A-Za-z]{2,24}$")
@@ -63,7 +80,10 @@ def make_offer(body, ip):
     lang = body.get("lang") if body.get("lang") in CATALOG["langs"] else "en"
     sel = body.get("sel") or {}
     if not isinstance(sel, dict): raise CAT.Invalid("sel")
-    lines, total, quote_only = CAT.price(CATALOG, lang, sel)
+    if body.get("consent") is not True: raise CAT.Invalid("consent")
+    page = clean(body.get("page"), 400); page = page if any(page.startswith(p) for p in PAGE_PREFIXES) else ""
+    region = region_for(page, body.get("region"), lang)
+    lines, total, quote_only = CAT.price(CATALOG, lang, sel, region)
     cl = body.get("client") or {}
     if not isinstance(cl, dict): raise CAT.Invalid("client")
     client = dict(company=clean(cl.get("company"), 160), name=clean(cl.get("name"), 120), email=clean(cl.get("email"), 200), country=clean(cl.get("country"), 80),
@@ -71,17 +91,19 @@ def make_offer(body, ip):
     if not client["company"] or not client["name"] or not client["country"] or not EMAIL_RE.match(client["email"]): raise CAT.Invalid("client")
     brief = clean(sel.get("brief"), 3000)
     if quote_only and not brief: raise CAT.Invalid("brief")
-    page = clean(body.get("page"), 400); page = page if any(page.startswith(p) for p in PAGE_PREFIXES) else ""
-    pk = CATALOG["langs"][lang]["packages"][sel["pkg"]]
+    pid, _ = CAT.resolve(sel.get("pkg")); T = CATALOG["langs"][lang]
+    bundle = sel.get("bundle") if sel.get("bundle") in CATALOG["bundles"] else None
+    pkg_name = T["bundles"][bundle] if bundle else (T["ui"]["custom"] if pid == "custom" else T["packages"][pid]["name"])
+    include = [] if pid == "custom" else T["packages"][pid]["include"]
     c = db()
     try:
         with LOCK:
             if not rate_ok(c, ip): raise PermissionError("rate")
         number = next_number(c); k = secrets.token_urlsafe(18)
-        rec = dict(number=number, k=k, issued=datetime.date.today().isoformat(), ts=time.time(), lang=lang, page_url=page, pkg=sel["pkg"], pkg_name=pk["name"],
-                   include=pk.get("include") or [], units=sel.get("units"), sel=sel, lines=lines, total=total, quote_only=quote_only, client=client, brief=brief, ip=ip)
+        rec = dict(number=number, k=k, issued=datetime.date.today().isoformat(), ts=time.time(), lang=lang, page_url=page, pkg=pid, pkg_name=pkg_name, region=region,
+                   include=include, units=sel.get("units"), consent=dict(ts=time.time(), version=CONSENT_VERSION), sel=sel, lines=lines, total=total, quote_only=quote_only, client=client, brief=brief)   # IP only in the db (dropped after IP_DAYS)
         json.dump(rec, open(f"{DATA}/offers/{number}.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-        c.execute("insert into offer values(?,?,?,?,?,?,?,?,?,?,?)", (number, k, rec["ts"], ip, lang, page, sel["pkg"], total, client["email"], client["company"], json.dumps(rec, ensure_ascii=False)))
+        c.execute("insert into offer values(?,?,?,?,?,?,?,?,?,?,?)", (number, k, rec["ts"], ip, lang, page, pid, total, client["email"], client["company"], json.dumps(rec, ensure_ascii=False)))
         render(rec)   # if this fails, the number stays recorded and `reissue` can render it later
     finally: c.close()
     threading.Thread(target=notify, args=(rec,), daemon=True).start()
@@ -90,7 +112,7 @@ def make_offer(body, ip):
 # ---------------------------------------------------------------- notifications
 def summary(rec):
     cl = rec["client"]; m = CAT.fmt
-    s = [f'Offer {rec["number"]} · {rec["pkg_name"]} ({rec["pkg"]}, {rec["lang"]})', "", *(f'- {l["d"]}  x{l["q"]}  {m(l["a"], rec["lang"])}' for l in rec["lines"]),
+    s = [f'Offer {rec["number"]} · {rec["pkg_name"]} ({rec["pkg"]}, {rec["lang"]}, region {rec.get("region", "?")})', "", *(f'- {l["d"]}  x{l["q"]}  {m(l["a"], rec["lang"])}' for l in rec["lines"]),
          "", "TOTAL: " + ("custom quote requested (no price)" if rec["quote_only"] else m(rec["total"], rec["lang"]) + " (EUR, without VAT)"), "",
          f'Company: {cl["company"]}', f'Contact: {cl["name"]} <{cl["email"]}>', f'Country: {cl["country"]}']
     s += [f"{k.capitalize()}: {cl[k]}" for k in ("address", "vat", "phone") if cl.get(k)]
@@ -138,7 +160,7 @@ def notify(rec):
         if smtp_ok():
             send_mail(OFFER_TO, f'New offer {rec["number"]} · {rec["client"]["company"]} · ' + ("custom quote" if rec["quote_only"] else CAT.fmt(rec["total"], "en")), text, rec)
             T = CATALOG["langs"][rec["lang"]]["pdf"]; U = CATALOG["langs"][rec["lang"]]["ui"]
-            send_mail(rec["client"]["email"], f'{T["title"]} {rec["number"]} · BIG DOGMA',
+            if ENV("CLIENT_COPY", "0") == "1": send_mail(rec["client"]["email"], f'{T["title"]} {rec["number"]} · BIG DOGMA',
                       f'{U["done"]}: {rec["number"]}\n{rec["pkg_name"]}\n\n' + "\n".join(T["n"]) + f'\n\nBIG DOGMA · AI STUDIO | MK\n{CATALOG["email"]} · {CATALOG["site"]}\n', rec)
             how = "smtp"
         elif tg_send(rec, text): how = "telegram"
@@ -153,7 +175,7 @@ def notify(rec):
 # ---------------------------------------------------------------- HTTP
 STATIC = {"configurator.js": "application/javascript; charset=utf-8", "configurator.css": "text/css; charset=utf-8"}
 class H(BaseHTTPRequestHandler):
-    server_version = "bd-offer"; sys_version = ""
+    server_version = "bd-offer"; sys_version = ""; timeout = 20   # slow clients cannot hold a thread forever
     def log_message(self, f, *a): print(self.address_string(), f % a, flush=True)
     def ip(self):
         xr = self.headers.get("X-Real-IP"); xf = self.headers.get("X-Forwarded-For")
@@ -176,8 +198,10 @@ class H(BaseHTTPRequestHandler):
             return self.out(200, open(os.path.join(HERE, m.group(1)), "rb").read(), STATIC[m.group(1)], [("Cache-Control", "public, max-age=600")])
         m = re.fullmatch(r"/api/offer/catalog/(\w+)\.json", p)
         if m:
-            l = m.group(1) if m.group(1) in CATALOG["langs"] else "en"; L = CATALOG["langs"][l]
-            return self.out(200, dict(lang=l, brand=CATALOG["brand"], email=CATALOG["email"], packages=L["packages"], ui=L["ui"]), extra=[("Cache-Control", "public, max-age=600")])
+            l = m.group(1) if m.group(1) in CATALOG["langs"] else "en"
+            r = (parse_qs(u.query).get("r") or [""])[0]; r = r if r in CATALOG["regions"] else CATALOG["lang_region"].get(l, CATALOG["default_region"])
+            keys = ("currency", "email", "brand", "months_off", "pct", "popular", "bundles", "legacy", "lang_region", "default_region")
+            return self.out(200, dict({k: CATALOG[k] for k in keys}, lang=CATALOG["langs"][l], region=r, regions={r: CATALOG["regions"][r]}), extra=[("Cache-Control", "public, max-age=600")])
         m = re.fullmatch(r"/api/offer/(BD-OF-\d{4}-\d{6})\.pdf", p)
         if m:
             k = (parse_qs(u.query).get("k") or [""])[0]; c = db()
@@ -208,7 +232,28 @@ def reissue(number):
     render(rec)
     print("reissued", pdf_path(number), f'{PUBLIC_BASE}/api/offer/{number}.pdf?k={rec["k"]}')
 
+def purge(now=None):
+    """GDPR retention: offers older than RETENTION_DAYS lose JSON, PDF and personal columns; IPs are dropped after IP_DAYS."""
+    now = now or time.time(); c = db(); n = 0
+    try:
+        c.execute("update offer set ip='' where ts < ?", (now - IP_DAYS * 86400,))
+        for (num,) in c.execute("select number from offer where ts < ? and email != ''", (now - RETENTION_DAYS * 86400,)).fetchall():
+            for f in (pdf_path(num), f"{DATA}/offers/{num}.json"):
+                try: os.remove(f)
+                except FileNotFoundError: pass
+            c.execute("update offer set email='', company='', ip='', json='{}' where number=?", (num,)); n += 1
+    finally: c.close()
+    return n
+
+def purge_loop():
+    while True:
+        try: print("purge", purge(), flush=True)
+        except Exception: traceback.print_exc()
+        time.sleep(86400)
+
 if __name__ == "__main__":
+    if len(sys.argv) > 1 and sys.argv[1] == "purge": print("purged", purge()); sys.exit()
     if len(sys.argv) > 2 and sys.argv[1] == "reissue": reissue(sys.argv[2]); sys.exit()
     db().close(); print("offer service on", PORT, "smtp" if smtp_ok() else "no smtp", "tg" if all(tg_cfg()) else "no tg", flush=True)
+    threading.Thread(target=purge_loop, daemon=True).start()
     ThreadingHTTPServer(("0.0.0.0", PORT), H).serve_forever()

@@ -34,10 +34,24 @@ def fonts(lang):
     return "BD", "BDb"
 
 def money(n, lang):
-    s = f"{int(n):,}"
-    return "€" + (s if lang in ("en", "zh") else s.replace(",", "."))
+    s = f"{abs(int(n)):,}"
+    return ("−" if n < 0 else "") + "€" + (s if lang in ("en", "zh") else s.replace(",", "."))
 def dfmt(d, lang):
     return d.strftime("%Y-%m-%d") if lang in ("zh",) else d.strftime("%d.%m.%Y") if lang != "en" else d.strftime("%d %b %Y")
+
+from reportlab.pdfgen import canvas as _canvas
+class NumCanvas(_canvas.Canvas):
+    """Two-pass canvas: writes "page x / y" in the footer once the page count is known."""
+    def __init__(self, *a, **k): super().__init__(*a, **k); self._pages = []
+    def showPage(self): self._pages.append((dict(self.__dict__), getattr(self, "_bd_footer", None))); self._startPage()
+    def save(self):
+        n = len(self._pages)
+        for state, foot in self._pages:
+            self.__dict__.update(state)
+            if foot:
+                x, y, txt, font = foot; self.setFont(font, 7.5); self.setFillColor(MUTE); self.drawRightString(x, y, f"{txt}{n}")
+            super().showPage()
+        super().save()
 
 def render(path, cat, lang, offer):
     """offer: dict(number, issued (date), pkg_name, lines, total, quote_only, client{company,name,email,country,address,vat,phone,notes}, brief, page_url, include[])"""
@@ -47,29 +61,32 @@ def render(path, cat, lang, offer):
     st = lambda **k: ParagraphStyle("s", fontName=k.pop("f", R), fontSize=k.pop("s", 9), leading=k.pop("l", 12.5), textColor=k.pop("c", INK), **k)
     p_n, p_b, p_m, p_h = st(), st(f=B), st(c=MUTE, s=8, l=11), st(f=B, s=10, l=13, c=INK, spaceBefore=5, spaceAfter=2)
     BUL = "· " if lang == "zh" else "• "
-    issued = offer["issued"]; valid = issued + datetime.timedelta(days=cat.get("validity_days", 15))
+    issued = offer["issued"]; valid = issued + datetime.timedelta(days=cat.get("validity_days", 30))
 
     def header(c, doc):
         c.saveState()
         bh = 44 * mm if doc.page == 1 else 18 * mm
         c.setFillColor(DARK); c.rect(0, H - bh, W, bh, fill=1, stroke=0)
         c.setFillColor(GOLD); c.rect(0, H - bh - 1.2 * mm, W, 1.2 * mm, fill=1, stroke=0)
-        logo = os.path.join(HERE, "assets", "bd_logo_header_light.png")
+        # bd_logo_header.png = light letters for this dark band (bd_logo_header_light.png has dark letters: only for white backgrounds)
+        logo = os.path.join(HERE, "assets", "bd_logo_header.png")
         if doc.page == 1:
-            if os.path.exists(logo): c.drawImage(logo, M, H - 30 * mm, width=42 * mm, height=42 * mm * 164 / 432, mask="auto")
-            c.setFillColor(colors.white); c.setFont(B, 9.5); c.drawString(M, H - 36 * mm, cat["brand"])
-            c.setFillColor(GOLD); c.setFont(R, 8); c.drawString(M, H - 40.5 * mm, f'{T["studio"]} · {cat["email"]} · {cat["site"]}')
+            lw = 46 * mm; lh = lw * 164 / 432; ly = H - 9 * mm - lh          # logo top 9 mm below the page edge
+            if os.path.exists(logo): c.drawImage(logo, M, ly, width=lw, height=lh, mask="auto")
+            # the logo already carries "BIG DOGMA / AI STUDIO | MK": only the website (big, gold) and the contact line below it
+            c.setFillColor(GOLD); c.setFont(B, 12); c.drawString(M, ly - 7 * mm, cat["site"])
+            c.setFillColor(colors.HexColor("#d8d4c8")); c.setFont(R, 8); c.drawString(M, ly - 11.5 * mm, f'{T["studio"]} · {cat["email"]}')
             c.setFillColor(GOLD); c.setFont(B, 22); c.drawRightString(W - M, H - 17 * mm, T["title"])
             c.setFillColor(colors.white); c.setFont(B, 11); c.drawRightString(W - M, H - 24.5 * mm, offer["number"])
             c.setFont(R, 8.5); c.setFillColor(colors.HexColor("#d8d4c8"))
             c.drawRightString(W - M, H - 31 * mm, f'{T["date"]}: {dfmt(issued, lang)}')
             c.drawRightString(W - M, H - 35.5 * mm, f'{T["valid"]}: {dfmt(valid, lang)}')
         else:
-            c.setFillColor(colors.white); c.setFont(B, 9); c.drawString(M, H - 11 * mm, cat["brand"])
+            c.setFillColor(colors.white); c.setFont(B, 9); c.drawString(M, H - 11 * mm, f'{cat["brand"]} · {cat["site"]}')
             c.setFillColor(GOLD); c.drawRightString(W - M, H - 11 * mm, f'{T["title"]} {offer["number"]}')
         c.setFillColor(MUTE); c.setFont(R, 7.5)
-        c.drawString(M, 9 * mm, f'{cat["brand"]} · {cat["email"]} · {cat["site"]}')
-        c.drawRightString(W - M, 9 * mm, f'{offer["number"]} · {T["page"]} {doc.page}')
+        c.drawString(M, 9 * mm, f'{cat["brand"]} · {cat["site"]} · {cat["email"]}')
+        c._bd_footer = (W - M, 9 * mm, f'{offer["number"]} · {T["page"]} {doc.page} {T.get("of", "/")} ', R)   # total pages filled in by NumCanvas
         c.setStrokeColor(LINE); c.setLineWidth(0.5); c.line(M, 13 * mm, W - M, 13 * mm)
         c.restoreState()
 
@@ -102,30 +119,32 @@ def render(path, cat, lang, offer):
         rows.append([Paragraph(X(l["d"]), p_n), Paragraph(str(l["q"]), st(alignment=1)), Paragraph(money(l["u"], lang), st(alignment=2)), Paragraph(money(l["a"], lang), st(alignment=2))])
     n = len(rows)
     if not offer.get("quote_only"):
-        rows.append([Paragraph(X(T["sub"]), st(alignment=2, c=MUTE)), "", "", Paragraph(money(offer["total"], lang), st(alignment=2))])
         rows.append([Paragraph(X(T["total"]), st(f=B, s=11, alignment=2)), "", "", Paragraph(money(offer["total"], lang), st(f=B, s=12, alignment=2, c=colors.HexColor("#8a6a12")))])
     tb = Table(rows, colWidths=cw, repeatRows=1)
     ts = [("BACKGROUND", (0, 0), (-1, 0), DARK), ("VALIGN", (0, 0), (-1, -1), "MIDDLE"), ("LINEBELOW", (0, 1), (-1, n - 1), 0.4, LINE),
           ("TOPPADDING", (0, 0), (-1, -1), 4), ("BOTTOMPADDING", (0, 0), (-1, -1), 4), ("LEFTPADDING", (0, 0), (-1, -1), 6), ("RIGHTPADDING", (0, 0), (-1, -1), 6)]
     ts += [("BACKGROUND", (0, i), (-1, i), SOFT) for i in range(2, n, 2)]
     if not offer.get("quote_only"):
-        ts += [("SPAN", (0, n), (2, n)), ("SPAN", (0, n + 1), (2, n + 1)), ("LINEABOVE", (0, n + 1), (-1, n + 1), 1.4, GOLD), ("BACKGROUND", (0, n + 1), (-1, n + 1), colors.HexColor("#fff6dc"))]
+        ts += [("SPAN", (0, n), (2, n)), ("LINEABOVE", (0, n), (-1, n), 1.4, GOLD), ("BACKGROUND", (0, n), (-1, n), colors.HexColor("#fff6dc"))]
     tb.setStyle(TableStyle(ts)); S += [tb, Spacer(1, 8)]
     if offer.get("brief") or cl.get("notes"):
         txt = "<br/>".join(X(x).replace("\n", "<br/>") for x in (offer.get("brief"), cl.get("notes")) if x)
         S += [Paragraph(X(T["brief"]), p_h), Paragraph(txt, st(s=8.5, l=12))]
     S += [Paragraph(X(T["notes"]), p_h)] + [Paragraph(BUL + X(x), st(s=8, l=10.5)) for x in T["n"]]
-    S += [Paragraph(X(T["terms"]), p_h)] + [Paragraph(BUL + X(x), st(s=8, l=10.5)) for x in T["t"]]
+    S += [Paragraph(X(T["terms"]), p_h)] + [Paragraph(BUL + X(x), st(s=7.6, l=9.8)) for x in T["t"]]
     # acceptance + QR
     qr = None
     if offer.get("page_url"):
         w = QrCodeWidget(offer["page_url"]); b = w.getBounds(); sz = 24 * mm
         qr = Drawing(sz, sz, transform=[sz / (b[2] - b[0]), 0, 0, sz / (b[3] - b[1]), 0, 0]); qr.add(w)
     sigl = lambda lab: [Spacer(1, 11), Table([[""]], colWidths=[62 * mm], style=[("LINEABOVE", (0, 0), (-1, -1), 0.6, INK)]), Paragraph(X(lab), p_m)]
-    acc = [Paragraph(X(T["accept"]), p_h), Paragraph(f'{X(T["num"])}: {offer["number"]}', p_m)] + sigl(T["by"]) + sigl(T["sig"]) + sigl(T["dt"])
+    sigw = (W - 2 * M - 40 * mm - 18) / 3
+    sigl = lambda lab: [Spacer(1, 16), Table([[""]], colWidths=[sigw - 8], style=[("LINEABOVE", (0, 0), (-1, -1), 0.6, INK)]), Paragraph(X(lab), p_m)]
+    sigs = Table([[sigl(T["by"]), sigl(T["sig"]), sigl(T["dt"])]], colWidths=[sigw] * 3, style=[("LEFTPADDING", (0, 0), (-1, -1), 0), ("VALIGN", (0, 0), (-1, -1), "TOP")])
+    acc = [Paragraph(X(T["accept"]), p_h), Paragraph(f'{X(T["num"])}: {offer["number"]}', p_m), sigs]
     right = [qr, Paragraph(X(T["scan"]), st(s=7, l=9, c=MUTE, alignment=1)), Paragraph(f'<font size="6.5">{X(offer["page_url"])}</font>', st(s=6.5, l=8, c=MUTE, alignment=1))] if qr else [Spacer(1, 1)]
     at = Table([[acc, right]], colWidths=[W - 2 * M - 40 * mm, 40 * mm])
     at.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"), ("BOX", (0, 0), (-1, -1), 0.5, LINE), ("LEFTPADDING", (0, 0), (-1, -1), 9), ("TOPPADDING", (0, 0), (-1, -1), 4), ("BOTTOMPADDING", (0, 0), (-1, -1), 9), ("ALIGN", (1, 0), (1, 0), "CENTER")]))
     S += [Spacer(1, 8), KeepTogether([at])]
-    doc.build(S)
+    doc.build(S, canvasmaker=NumCanvas)
     return path
