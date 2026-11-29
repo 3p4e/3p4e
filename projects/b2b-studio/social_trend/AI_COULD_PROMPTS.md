@@ -15,14 +15,16 @@ hold, switching to "AI could." on the spin; small "AI-generated" corner label fr
 Risk to watch in review (VIDEO_STANDARD_PRACTICE.md §3): hands on the staff and the staff bending/duplicating during the spin.
 
 ## Shot templates ({who}, {room}, {prop} per variant)
-1. **Hold** (no start image): `Vertical smartphone video, static camera at chest height. {who} stands in {room}. They hold {prop} horizontally at arm's length toward the camera with both hands, completely still, and stare straight into the lens with a deadpan, unimpressed expression; only the eyes blink. Natural window light, realistic handheld-phone look, sharp focus on the face. The still, staring pose holds on the final frame.`
+1. **Hold** (no start image): `Vertical smartphone video, static camera at chest height. {who} stands in {room}. They hold {prop} horizontally at arm's length toward the camera with both hands, completely still, and stare straight into the lens with a deadpan, unimpressed expression; only the eyes blink. Warm gold practical light in a dark room, realistic smartphone video look, sharp focus on the face. The still, staring pose holds on the final frame.`
 2. **Spin** (start = last frame of 1): `Static vertical smartphone video. In one sudden move the left hand lets go and the right hand spins {prop} in front of the body; it becomes a fast circular propeller blur around the steady right hand at its centre, the two ends tracing one clean circle. The face stays calm and unimpressed. Realistic motion blur, one rigid straight {propname}. The fast spin holds on the final frame.`
 3. **Catch** (start = last frame of 2): `Static vertical smartphone video. The spin slows and both hands catch {prop} cleanly and bring it back to horizontal toward the camera, exactly like the opening pose; then a tiny smug smile at the lens. The calm final pose with the small smile holds on the final frame.`
 
-## Variants
+## Variants (owner 2026-11-29: settings in the BIG DOGMA style, characters = the studio team)
+House look: near-black rooms (#0b0b0d), warm gold practical light (#f2c14e), soft haze, cinematic but still a phone shot; screens show
+only abstract colour footage (AI renders readable screen text as gibberish).
 | id | who | room | prop |
 |---|---|---|---|
-| v1_loft | a woman in her thirties with dark curly hair tied back, wearing a mustard knit sweater, | a bright Scandinavian living room, white walls, a tall green plant and an oak sideboard | a long matte-black wooden staff |
-| v2_garage | a man in his late twenties with a short beard, wearing a black hoodie, | a tidy home garage gym, rubber floor, a pegboard of tools behind him | a long brushed-steel bo staff |
-| v3_kitchen | a woman in her sixties with a silver bob, wearing a cream cardigan, | a cosy kitchen with wooden cabinets and a window with plants | a long wooden broom handle |
-| v4_studio | a young man with short dark hair, wearing a plain white t-shirt, | a dark photo studio, charcoal wall, one soft key light | a long staff finished in warm gold |
+| v1_editor | a female film editor in her thirties with dark curly hair tied back, wearing a black t-shirt and headphones around her neck, | a dark post-production suite, charcoal walls, two large monitors glowing with abstract colourful footage, a warm gold desk lamp | a long matte-black staff with gold end caps |
+| v2_director | a male director in his late twenties with a short beard, wearing a black hoodie, | a black-box film studio with soft haze, one warm gold rim light and a cinema camera on a tripod in the background | a long matte-black staff with gold end caps |
+| v3_producer | a female producer in her fifties with a silver bob, wearing a black blazer, | a minimal dark creative-studio office, concrete wall, a wide monitor showing abstract footage, a shelf lit with warm gold light | a long matte-black staff with gold end caps |
+| v4_dop | a young male cinematographer with short dark hair, wearing a plain black t-shirt, | a dark photo studio, charcoal backdrop, one warm gold key light and light haze | a long staff finished in warm gold |

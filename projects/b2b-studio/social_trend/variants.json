@@ -1,40 +1,40 @@
 {
  "shots": [
-  "Vertical smartphone video, static camera at chest height. {who} stands in {room}. They hold {prop} horizontally at arm's length toward the camera with both hands, completely still, and stare straight into the lens with a deadpan, unimpressed expression; only the eyes blink. Natural window light, realistic handheld-phone look, sharp focus on the face. The still, staring pose holds on the final frame.",
+  "Vertical smartphone video, static camera at chest height. {who} stands in {room}. They hold {prop} horizontally at arm's length toward the camera with both hands, completely still, and stare straight into the lens with a deadpan, unimpressed expression; only the eyes blink. Warm gold practical light in a dark room, realistic smartphone video look, sharp focus on the face. The still, staring pose holds on the final frame.",
   "Static vertical smartphone video. In one sudden move the left hand lets go and the right hand spins {prop} in front of the body; it becomes a fast circular propeller blur around the steady right hand at its centre, the two ends tracing one clean circle. The face stays calm and unimpressed. Realistic motion blur, one rigid straight {propname}. The fast spin holds on the final frame.",
   "Static vertical smartphone video. The spin slows and both hands catch {prop} cleanly and bring it back to horizontal toward the camera, exactly like the opening pose; then a tiny smug smile at the lens. The calm final pose with the small smile holds on the final frame."
  ],
  "variants": [
   {
-   "id": "v1_loft",
-   "who": "A woman in her thirties with dark curly hair tied back, wearing a mustard knit sweater,",
-   "room": "a bright Scandinavian living room, white walls, a tall green plant and an oak sideboard",
-   "prop": "a long matte-black wooden staff",
+   "id": "v1_editor",
+   "who": "A female film editor in her thirties with dark curly hair tied back, wearing a black t-shirt and headphones around her neck,",
+   "room": "a dark post-production suite, charcoal walls, two large monitors glowing with abstract colourful footage, a warm gold desk lamp",
+   "prop": "a long matte-black staff with gold end caps",
    "propname": "staff",
    "seed": 8100
   },
   {
-   "id": "v2_garage",
-   "who": "A man in his late twenties with a short beard, wearing a black hoodie,",
-   "room": "a tidy home garage gym, rubber floor, a pegboard of tools behind him",
-   "prop": "a long brushed-steel bo staff",
+   "id": "v2_director",
+   "who": "A male director in his late twenties with a short beard, wearing a black hoodie,",
+   "room": "a black-box film studio with soft haze, one warm gold rim light and a cinema camera on a tripod in the background",
+   "prop": "a long matte-black staff with gold end caps",
    "propname": "staff",
    "seed": 8110
   },
   {
-   "id": "v3_kitchen",
-   "who": "A woman in her sixties with a silver bob, wearing a cream cardigan,",
-   "room": "a cosy kitchen with wooden cabinets and a window with plants",
-   "prop": "a long wooden broom handle",
-   "propname": "handle",
+   "id": "v3_producer",
+   "who": "A female producer in her fifties with a silver bob, wearing a black blazer,",
+   "room": "a minimal dark creative-studio office, concrete wall, a wide monitor showing abstract footage, a shelf lit with warm gold light",
+   "prop": "a long matte-black staff with gold end caps",
+   "propname": "staff",
    "seed": 8120
   },
   {
-   "id": "v4_studio",
-   "who": "A young man with short dark hair, wearing a plain white t-shirt,",
-   "room": "a dark photo studio, charcoal wall, one soft key light",
+   "id": "v4_dop",
+   "who": "A young male cinematographer with short dark hair, wearing a plain black t-shirt,",
+   "room": "a dark photo studio, charcoal backdrop, one warm gold key light and light haze",
    "prop": "a long staff finished in warm gold",
-   "propname": "gold",
+   "propname": "staff",
    "seed": 8130
   }
  ]
