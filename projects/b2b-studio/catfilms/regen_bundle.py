@@ -2,6 +2,8 @@
 #   python3 regen_bundle.py <regen_jobs.json> <out dir> [A|B] [rejected edits file]
 #   A -> jobs.json: every shot again from its ORIGINAL keyframe with a new seed (id <film>_s<k>_A), plus edits.json for qwen_edit.py
 #   B -> jobs.json: the same shots from the Qwen-edited keyframes (<name>_q.jpg) with another seed (id ..._B), minus rejected edits
+#   S -> jobs.json: the same shots from the ORIGINAL keyframes with a second new seed (id ..._B). Used on 29 Nov: the Qwen edits were
+#        instructed with the defect text and drew the defect instead of removing it (teddy bear, metal nozzle, blob bees), so none was used.
 import json, os, sys
 R = json.load(open(sys.argv[1]))["shots"]; OUT = sys.argv[2]; MODE = sys.argv[3] if len(sys.argv) > 3 else "A"
 REJ = set(open(sys.argv[4]).read().split()) if len(sys.argv) > 4 and os.path.exists(sys.argv[4]) else set()
@@ -17,6 +19,8 @@ for key, s in sorted(R.items()):
         jobs.append(dict(j, id=f"{key}_A", seed=(seed + 7919) % 100000))
         for k in ("start", "end"):
             if j.get(k): edits.append(dict(src=j[k], dst=q(j[k]), fix=fix))
+    elif MODE == "S":
+        jobs.append(dict(j, id=f"{key}_B", seed=(seed + 15485) % 100000))
     else:
         if j["start"] in REJ: continue
         b = dict(j, id=f"{key}_B", seed=(seed + 15485) % 100000, start=q(j["start"]))

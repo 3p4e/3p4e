@@ -9,7 +9,8 @@ The MK/EN audio tracks are taken unchanged from the live HLS; catfilms/pack_sect
 import os, sys, subprocess
 FID, N, DUR, OUT = sys.argv[1], int(sys.argv[2]), float(sys.argv[3]), sys.argv[4]
 REP = {int(a.split("=")[0]): a.split("=", 1)[1] for a in sys.argv[5:]}
-SITE = "/opt/stacks/bigdogma-site/site/films"; MAST = "/opt/bd_masters/catfilms_v3"; FONTS = os.environ.get("FONTS", "/opt/bd_work/regen/fonts")
+SITE = os.environ.get("SITE", "/opt/stacks/bigdogma-site/site/films"); MAST = os.environ.get("MAST", "/opt/bd_masters/catfilms_v3")
+FONTS = os.environ.get("FONTS", "/opt/bd_work/regen/fonts"); HLS = os.environ.get("HLS", SITE + "/hls")   # on the GPU box: HLS=https://bigdogma.tech/films/hls
 social = FID.split("_")[-1] == "social"; W, H = (720, 1280) if social else (1280, 720); XE = 0.04 if social else 0.5; SH = 5.0
 main = N * SH - (N - 1) * XE; cs = main - 0.5; cd = DUR - cs
 ENC = ["-c:v", "libx264", "-crf", "17", "-preset", "medium", "-pix_fmt", "yuv420p", "-r", "24"]
@@ -34,8 +35,8 @@ for i in range(1, N + 1):
     fc.append(f"[{cur}][v{i}]xfade=transition=fade:duration={d_}:offset={off:.3f}[x{i}]"); cur = f"x{i}"
 run(["ffmpeg", "-nostdin", "-v", "error", "-y"] + ins + ["-filter_complex", ";".join(fc), "-map", f"[{cur}]", "-an", "-t", f"{DUR:.3f}"] + ENC + [f"{OUT}/{FID}_xx.mp4"])
 for lg in ("mk", "en"):
-    m = f"{SITE}/hls/{FID}/a_{lg}/index.m3u8"
-    if os.path.exists(m): run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", m, "-c", "copy", f"{OUT}/{FID}_{lg}.m4a"])
+    m = f"{HLS}/{FID}/a_{lg}/index.m3u8"
+    if (m.startswith("http") and subprocess.run(["curl", "-sfI", m], stdout=subprocess.DEVNULL).returncode == 0) or os.path.exists(m): run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", m, "-c", "copy", f"{OUT}/{FID}_{lg}.m4a"])
     elif lg == "mk": run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", f"{SITE}/{FID}.mp4", "-vn", "-c:a", "aac", "-b:a", "160k", f"{OUT}/{FID}_mk.m4a"])
 for f in os.listdir(T): os.remove(f"{T}/{f}")
 os.rmdir(T)

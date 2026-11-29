@@ -5,7 +5,7 @@
   regen_sheet.py kf <regen_jobs.json> <kf dir> <kf_q dir> <out dir>      original keyframe | Qwen edit, 4 pairs per image
 """
 import json, os, sys, subprocess
-SITE = "/opt/stacks/bigdogma-site/site/films"; MAST = "/opt/bd_masters/catfilms_v3"
+SITE = os.environ.get("SITE", "/opt/stacks/bigdogma-site/site/films"); MAST = os.environ.get("MAST", "/opt/bd_masters/catfilms_v3")
 def run(a): subprocess.run(a, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 mode = sys.argv[1]; R = json.load(open(sys.argv[2]))["shots"]
 if mode == "shots":
