@@ -230,6 +230,10 @@ def build(c, live=None):
             if any(f["id"] == fid for f in films) or not _own.search(visible(fid, "en") + " " + json.dumps(PLAN[fid], ensure_ascii=False)): continue
             u = f"{SITE}/films/{fid}"; t, l = ftitle(lang, PLAN[fid])
             films.append(dict(id=fid, t=f"{CL[0]}: {t}", l=CL[1].format(n=name), src=u + ".mp4", poster=u + ".jpg", type=PLAN[fid]["type"], concept=True))
+    # owner 2026-11-29 (Chinese vehicle makers): concept films made for the company lead the page; files live in the token folder
+    for i, o in enumerate(c.get("own_films", [])):
+        films.insert(i, dict(id=o["id"], t=o["t"], l=o["l"], src=f"films/{o['id']}.mp4", poster=f"films/{o['id']}.jpg", type="commercial",
+                             local=o["mp4"], local_poster=o["jpg"], own=True))
     led = c["recipe"] == "led"
     ui = dict(UI_LED if led else UI[lang]); ui.update(c.get("ui", {}))   # per-company page lines (cfg)
     for x in ("sub_ns", "f_h", "f_p_nv"): ui[x] = ui[x].replace("{sect}", c["sect"]).replace("{name}", name)
@@ -242,19 +246,24 @@ def build(c, live=None):
     page = strip(open(f"{pub}/index.html", encoding="utf-8").read()); open(f"{pub}/index.html", "w", encoding="utf-8").write(page)
     # small local assets: icon, font, hero loop (8 s of the first landscape film), email thumbnails
     for f in ("icon.png", "russo.ttf"): shutil.copy(f"{S}/launch/site/{f}", f"{pub}/{f}")
+    if c.get("own_films"):
+        os.makedirs(f"{pub}/films", exist_ok=True)
+        for f in films:
+            if f.get("own"): shutil.copy(f["local"], f"{pub}/films/{f['id']}.mp4"); shutil.copy(f["local_poster"], f"{pub}/films/{f['id']}.jpg")
     land = [f for f in films if f["type"] != "social" and not f.get("concept")]   # hero and email thumbnails: never a concept film
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "3", "-t", "8", "-i", land[0]["src"], "-an", "-vf", "scale=1280:-2", "-c:v", "libx264", "-crf", "27", "-preset", "medium", "-movflags", "+faststart", f"{pub}/hero.mp4"], check=True)
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "3", "-i", land[0]["src"], "-frames:v", "1", "-vf", "scale=1280:-2", f"{pub}/hero.jpg"], check=True)
-    e = dict(EM_LED if led else EM[lang]); pp = pilot_for(c) or PILOT[lang]
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "3", "-t", "8", "-i", land[0].get("local", land[0]["src"]), "-an", "-vf", "scale=1280:-2", "-c:v", "libx264", "-crf", "27", "-preset", "medium", "-movflags", "+faststart", f"{pub}/hero.mp4"], check=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "3", "-i", land[0].get("local", land[0]["src"]), "-frames:v", "1", "-vf", "scale=1280:-2", f"{pub}/hero.jpg"], check=True)
+    e = dict(EM_LED if led else EM[lang]); e.update(c.get("em", {})); pp = pilot_for(c) or PILOT[lang]   # per-company email texts (cfg), e.g. own concept films
     fm = lambda s: s.format(n=name, sect=c["sect"], p=pp, series=c.get("series", ""))
     ang = c.get("angle") or ANGLE.get(c["recipe"], "")   # per-company sentence (cfg) or the recipe angle
     paras = [fm(e["p1"]), fm(e["p2"]) + ((" " + ang) if ang else ""), fm(e["p3"])]
     items = []
     for f in land[:2]:
         tmp = f"{WORK}/{f['id']}.jpg"
-        if not os.path.exists(tmp): open(tmp, "wb").write(urllib.request.urlopen(urllib.request.Request(f["poster"], headers=UAH), timeout=60).read())
+        if f.get("local_poster"): shutil.copy(f["local_poster"], tmp)
+        elif not os.path.exists(tmp): open(tmp, "wb").write(urllib.request.urlopen(urllib.request.Request(f["poster"], headers=UAH), timeout=60).read())
         N.thumb(tmp, f"{pub}/email/{f['id']}.jpg")
-        items.append(dict(title=f["t"], meta=f'{PV.T[lang]["ind_types"][f["type"]]} · {e["ex"]}', img=f"{page_url}email/{f['id']}.jpg", href=page_url + "#films"))
+        items.append(dict(title=f["t"], meta=(c.get("own_meta") if f.get("own") else None) or f'{PV.T[lang]["ind_types"][f["type"]]} · {e["ex"]}', img=f"{page_url}email/{f['id']}.jpg", href=page_url + "#films"))
     content = dict(lang=lang, subject=fm(e["subject"]), preheader=fm(e["pre"]), greeting=e["greeting"], paras=paras, films=items, cta=dict(label=e["cta"], href=page_url),
                    note=fm(e["note"]), sign=dict(name="Blagoj N.", role=e["role"]), closing=e["closing"], optout=fm(e["optout"]), video_word=e["vw"])
     h, t = M.render(content)
