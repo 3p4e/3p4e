@@ -37,8 +37,11 @@
   function paintChip() {
     var t = AC[L()] || AC.en; chip.href = 'account.html?lang=' + L(); chip.textContent = me && me.email ? t[1] + (me.credit_pct ? ' · −' + me.credit_pct + ' %' : '') : t[0];
     chip.classList.toggle('has', !!(me && me.credit_pct));
+    chipM.href = chip.href; chipM.textContent = chip.textContent;
   }
   var navLang = document.querySelector('.nav .lang'); if (navLang) navLang.parentNode.insertBefore(chip, navLang);
+  var chipM = document.createElement('a'); chipM.className = 'acct-chip-m';   // the same link inside the mobile menu (the header one is hidden there)
+  var menu = document.getElementById('menu'); if (menu) menu.insertBefore(chipM, menu.querySelector('.mcta'));
   function loadMe() { fetch('/api/offer/acct/me', { credentials: 'same-origin' }).then(function (r) { return r.json(); }).then(function (j) { me = j; paintChip(); }).catch(function () { paintChip(); }); }
   paintChip(); loadMe(); window.addEventListener('focus', loadMe); window.addEventListener('bd-acct', loadMe);
   new MutationObserver(paintChip).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });

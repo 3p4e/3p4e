@@ -534,3 +534,15 @@ main>section:not(.hero) :is(h2,h3,p,.eyebrow,.sh,.sp,li){text-shadow:0 1px 14px 
 
 .acct-chip{font-size:13px;font-weight:600;color:var(--fg,#f4f2ec);text-decoration:none;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 12px;white-space:nowrap}.acct-chip:hover{border-color:#f2c14e}.acct-chip.has{border-color:#5cc78a;color:#5cc78a}
 @media(max-width:900px){.acct-chip{padding:5px 9px;font-size:12px}}
+/* header logo on two rows like the logo image (owner 2026-11-29): "BIG DOGMA" on one line, "AI STUDIO | MK" under it */
+.brand .bt{flex-direction:row;flex-wrap:wrap;align-items:baseline;justify-content:flex-start;column-gap:.42em;row-gap:0}
+.brand .bt small{flex-basis:100%}
+.nav .links a{white-space:nowrap}
+@media(max-width:1380px) and (min-width:1081px){.nav .links a{padding:8px 7px;font-size:14px}.brand .bt b{font-size:16px}}
+.acct-chip-m{display:none}
+@media(max-width:1080px){.nav .acct-chip{display:none}.nav .links .acct-chip-m{display:block}}
+@media(max-width:400px){.brand .bt b{font-size:14px;letter-spacing:.06em}.brand .bt{column-gap:.3em}}
+@media(max-width:340px){.brand .bt b{font-size:12px;letter-spacing:.03em}.brand .lfx{width:50px;height:32px}}
+@media(max-width:440px){.nav .wrap{padding-left:12px;padding-right:12px;gap:6px}.brand .lfx{width:56px;height:36px}.brand .bt b{font-size:13.5px;letter-spacing:.05em}.brand .bt small{font-size:7px;letter-spacing:.14em}}
+@media(max-width:340px){.brand .lfx{width:42px;height:28px}.brand .bt b{font-size:11.5px;letter-spacing:.02em}.brand .bt small{font-size:6px;letter-spacing:.1em}.nav .lang select{padding-left:2px;padding-right:2px}}
+html,body{overflow-x:clip}   /* decorative glows / ticker never cause sideways scrolling on very narrow phones */
