@@ -508,3 +508,23 @@ main>section:not(.hero) :is(h2,h3,p,.eyebrow,.sh,.sp,li){text-shadow:0 1px 14px 
 .grid.vgal .vgh h3{margin:0;font-size:1.15rem;letter-spacing:.02em}
 .grid.vgal .vgh h3 b{color:#f2c14e;font-weight:600;font-size:.85em;margin-left:6px}
 .grid.vgal>li.fc{content-visibility:auto;contain-intrinsic-size:auto 300px}  /* 300+ cards: skip layout/paint until near the viewport */
+/* find the slop (slop.js) */
+.lb .slop{padding:2px 18px 8px}
+.lb .sl-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.lb .sl-chip{font:600 13px/1 var(--fh,inherit);letter-spacing:.04em;text-transform:uppercase;color:var(--ac);border:1px solid rgba(242,193,78,.45);border-radius:999px;padding:8px 12px}
+.lb .sl-btn{background:var(--ac);color:var(--ink);border:0;border-radius:999px;padding:9px 16px;font-weight:700;font-size:14px;cursor:pointer;min-height:36px}
+.lb .sl-btn:disabled{opacity:.45;cursor:default}
+.lb .sl-acct{margin-left:auto}.lb .sl-out{background:none;border:0;color:var(--mu);text-decoration:underline;cursor:pointer;font-size:13px;padding:6px}
+.lb .sl-msg{margin:6px 0 0;color:var(--mu);font-size:13.5px;min-height:1.2em}
+.sl-dlg{border:1px solid var(--line);border-radius:16px;background:var(--sf);color:var(--fg);width:min(420px,calc(100vw - 32px));padding:22px}
+.sl-dlg::backdrop{background:rgba(0,0,0,.6)}
+.sl-dlg h3{margin:0 0 12px;font-size:19px}
+.sl-dlg label{display:block;font-size:13.5px;color:var(--mu);margin:12px 0 5px}
+.sl-dlg input[type=email],.sl-dlg input[type=password]{width:100%;box-sizing:border-box;background:var(--sf2);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:16px}
+.sl-dlg .sl-ck{display:flex;gap:8px;align-items:flex-start;line-height:1.4}.sl-dlg .sl-ck a{color:var(--ac)}
+.sl-dlg .sl-tabs{display:flex;gap:6px}.sl-dlg .sl-tabs button{flex:1;background:transparent;color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:9px;cursor:pointer}
+.sl-dlg .sl-tabs button[aria-pressed=true]{border-color:var(--ac);color:var(--ac)}
+.sl-dlg .sl-err{color:#ff8a7a;font-size:13.5px;min-height:1.2em;margin:10px 0 0}
+.sl-dlg .sl-ft{display:flex;gap:10px;justify-content:flex-end;margin-top:14px}
+.sl-dlg .sl-go{background:var(--ac);color:var(--ink);border:0;border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer}
+.sl-dlg .sl-cancel{background:none;border:1px solid var(--line);color:var(--fg);border-radius:10px;padding:10px 14px;cursor:pointer}

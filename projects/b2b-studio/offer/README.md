@@ -1,5 +1,12 @@
 # Offer configurator v3 + offer PDF (pitch pages)
 
+**Find the slop (29 Nov 2026, live).** Visitor accounts (e-mail + scrypt password, HttpOnly cookie `bd_s` on .bigdogma.tech) in `accounts.py`.
+On bigdogma.tech, films with a known AI mistake show "Find the slop n/N" + "Slop here" (`launch/site_work/slop.js`). The answer key
+`/opt/stacks/offer/data/slop_key.json` (built by `build_slop_key.py` from the audit; never served, never committed) is checked on the server
+(±2.5 s, 3 misses per film per day, 30 per day). Each find = 1 % off one order (`catalog.price(..., slop=True)`, one per order, extra finds roll over).
+After a shot is regenerated: rebuild the key with `--drop film:t` and copy it to the data dir (earned finds stay valid). Tests: `python3 tests/slop_test.py`.
+Account deletion: `POST /api/offer/acct/delete {password}` or by hand: `accounts.delete_account(db, email)`.
+
 **v3 (28 Nov 2026, local, not deployed): the court-rank ladder.**
 - SQUIRE < HERALD < KNIGHT < BARON < COUNT < DUKE < PRINCE < KING; EMPEROR = custom.
 - Every rank = items from ONE shared add-on list minus a visible 5–12 % package saving, rounded to €50. LED = PRINCE variant, multi-market = KING variant.

@@ -5,6 +5,8 @@
 #   GET  /api/offer/catalog/<lang>.json?r=<region>   strings for one language + prices for ONE region (used by configurator.js)
 #   GET  /api/offer/static/configurator.js|configurator.css
 #   GET  /api/offer/health
+#   POST /api/offer/acct/register|login {email, password[, consent]}  POST acct/logout  POST acct/delete {password}  GET acct/me
+#   GET  /api/offer/slop/status?film=<id>   POST /api/offer/slop/claim {film, t}   ("find the slop", accounts.py; key in $DATA/slop_key.json)
 #   python3 offer_service.py reissue BD-OF-2026-000001     re-renders the stored offer's PDF (same number, same key)
 #   python3 offer_service.py purge                          GDPR retention: deletes offers older than RETENTION_DAYS (730), IPs after IP_DAYS (30)
 # Region (price level): $DATA/page_regions.json {"<page token>": "rs", ...} wins; else the page's data-region; else the page language.
@@ -17,7 +19,7 @@ from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from email.message import EmailMessage
 from urllib.parse import urlparse, parse_qs
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-import catalog as CAT, offer_pdf, geo
+import catalog as CAT, offer_pdf, geo, accounts as AC
 ENV = os.environ.get
 DATA = ENV("DATA", "/data"); PORT = int(ENV("PORT", "8790")); OFFER_TO = ENV("OFFER_TO", "inf.unit@bigdogma.tech")
 PUBLIC_BASE = ENV("PUBLIC_BASE", "https://pitch.bigdogma.tech").rstrip("/")
@@ -59,6 +61,7 @@ def db():
     c.executescript("""create table if not exists counter(year int primary key, n int not null);
       create table if not exists offer(number text primary key, k text not null, ts real, ip text, lang text, page text, pkg text, total int, email text, company text, json text);
       create table if not exists hit(ip text, ts real); create index if not exists hit_ip on hit(ip, ts);""")
+    AC.schema(c)
     return c
 
 def next_number(c):
@@ -86,7 +89,7 @@ def render(rec):
     o = dict(rec, issued=datetime.date.fromisoformat(rec["issued"]))
     offer_pdf.render(pdf_path(rec["number"]), CATALOG, rec["lang"], o)
 
-def make_offer(body, ip):
+def make_offer(body, ip, email=None):
     if clean(body.get("hp"), 200): raise CAT.Invalid("hp")   # honeypot: bots fill the hidden field
     lang = body.get("lang") if body.get("lang") in CATALOG["langs"] else "en"
     sel = body.get("sel") or {}
@@ -96,14 +99,14 @@ def make_offer(body, ip):
     if any((body.get("page") or "").startswith(o) for o in SITE_ORIGINS):
         page = clean(body.get("page"), 400); region = body.get("_site_region")        # public site: region decided from the visitor's IP
     else: region = region_for(page, body.get("region"), lang)
-    det = CAT.price(CATALOG, lang, sel, region, detail=True); lines, total, quote_only = det["lines"], det["total"], det["quote_only"]
+    det = CAT.price(CATALOG, lang, sel, region, detail=True)
     cl = body.get("client") or {}
     if not isinstance(cl, dict): raise CAT.Invalid("client")
     client = dict(company=clean(cl.get("company"), 160), name=clean(cl.get("name"), 120), email=clean(cl.get("email"), 200), country=clean(cl.get("country"), 80),
                   address=clean(cl.get("address"), 240), vat=clean(cl.get("vat"), 60), phone=clean(cl.get("phone"), 60), notes=clean(cl.get("notes"), 2000))
     if not client["company"] or not client["name"] or not client["country"] or not EMAIL_RE.match(client["email"]): raise CAT.Invalid("client")
     brief = clean(sel.get("brief"), 3000)
-    if quote_only and not brief: raise CAT.Invalid("brief")
+    if det["quote_only"] and not brief: raise CAT.Invalid("brief")
     pid, _ = CAT.resolve(sel.get("pkg")); T = CATALOG["langs"][lang]
     alt = pid != "custom" and bool(sel.get("alt")) and bool(T["packages"][pid].get("altname"))
     plain = T["ui"]["custom"] if pid == "custom" else T["packages"][pid]["altname" if alt else "name"]
@@ -112,15 +115,29 @@ def make_offer(body, ip):
     if det["mode"] == "alacarte": include = []        # package lowered: every item is itemised at list price
     elif alt: include[0] = include[0].split("  ")[-1]
     elif pid != "custom" and T["packages"][pid].get("altname"): include[0] = include[0].split("  ")[0]
+    # "find the slop": hold one unused find of the logged-in visitor, price with the 1 % line, mark it used once the offer exists
+    c0 = db(); tag = "hold:" + secrets.token_hex(8)
+    try: held = not det["quote_only"] and AC.reserve(c0, email, tag)
+    finally: c0.close()
+    if held:
+        try: det = CAT.price(CATALOG, lang, sel, region, detail=True, slop=True)
+        except Exception: c0 = db(); AC.release(c0, tag); c0.close(); raise
+    lines, total, quote_only = det["lines"], det["total"], det["quote_only"]
     c = db()
     try:
-        with LOCK:
-            if not rate_ok(c, ip): raise PermissionError("rate")
-        number = next_number(c); k = secrets.token_urlsafe(18)
+        try:
+            with LOCK:
+                if not rate_ok(c, ip): raise PermissionError("rate")
+            number = next_number(c)
+        except Exception:
+            if held: AC.release(c, tag)      # no offer number: the find stays unused
+            raise
+        k = secrets.token_urlsafe(18)
         rec = dict(number=number, k=k, issued=datetime.date.today().isoformat(), ts=time.time(), lang=lang, page_url=page, pkg=pid, pkg_name=pkg_name, region=det["region"], mode=det["mode"], saving=det["saving"],
                    include=include, units=sel.get("units"), consent=dict(ts=time.time(), version=CONSENT_VERSION), sel=sel, lines=lines, total=total, quote_only=quote_only, client=client, brief=brief)   # IP only in the db (dropped after IP_DAYS)
         json.dump(rec, open(f"{DATA}/offers/{number}.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         c.execute("insert into offer values(?,?,?,?,?,?,?,?,?,?,?)", (number, k, rec["ts"], ip, lang, page, pid, total, client["email"], client["company"], json.dumps(rec, ensure_ascii=False)))
+        if held: AC.use(c, tag, number)     # the number is recorded: the find is spent on it (reissue re-renders the same lines)
         render(rec)   # if this fails, the number stays recorded and `reissue` can render it later
     finally: c.close()
     threading.Thread(target=notify, args=(rec,), daemon=True).start()
@@ -206,10 +223,47 @@ class H(BaseHTTPRequestHandler):
         self.send_response(code); self.send_header("Content-Type", ctype); self.send_header("Content-Length", str(len(body))); self.send_header("X-Content-Type-Options", "nosniff")
         for k, v in extra: self.send_header(k, v)
         self.cors(); self.end_headers(); self.wfile.write(body)
+    # ------------------------------------------------ accounts ("find the slop")
+    def tok(self):
+        m = re.search(r"(?:^|;\s*)bd_s=([\w-]{20,100})", self.headers.get("Cookie") or "")
+        return m.group(1) if m else ""
+    def cookie(self, tok, age):
+        host = (self.headers.get("Host") or "").split(":")[0].lower()
+        dom = "; Domain=bigdogma.tech" if host == "bigdogma.tech" or host.endswith(".bigdogma.tech") else ""   # shared by the site and the pitch pages
+        sec = "; Secure" if ENV("COOKIE_SECURE", "1") == "1" else ""
+        return ("Set-Cookie", f"bd_s={tok}; Path=/api/offer; Max-Age={age}; HttpOnly; SameSite=Lax{sec}{dom}")
+    def who(self, c): return AC.session_email(c, self.tok())
+    def acct_post(self, p, body):
+        c = db()
+        try:
+            if p == "acct/register" or p == "acct/login":
+                email, tok = (AC.register if p == "acct/register" else AC.login)(c, self.ip(), body)
+                return self.out(200, AC.me(c, email), extra=[self.cookie(tok, AC.SESSION_DAYS * 86400), ("Cache-Control", "no-store")])
+            if p == "acct/logout":
+                AC.logout(c, self.tok()); return self.out(200, AC.me(c, None), extra=[self.cookie("x" * 20, 0)])
+            email = self.who(c)
+            if p == "acct/delete":
+                if not email: raise AC.Err("login", 401)
+                AC.login(c, self.ip(), dict(email=email, password=body.get("password")))   # password confirms the deletion
+                AC.delete_account(c, email); return self.out(200, AC.me(c, None), extra=[self.cookie("x" * 20, 0)])
+            if p == "slop/claim": return self.out(200, AC.claim(c, DATA, email, body), extra=[("Cache-Control", "no-store")])
+            return self.out(404, {"error": "not found"})
+        except AC.Err as e: return self.out(e.http, {"error": e.code})
+        finally: c.close()
     def do_OPTIONS(self): self.send_response(204); self.cors(); self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS"); self.end_headers()
     def do_GET(self):
         u = urlparse(self.path); p = u.path
         if p == "/api/offer/health": return self.out(200, {"ok": True, "smtp": smtp_ok(), "telegram": all(tg_cfg())})
+        if p in ("/api/offer/acct/me", "/api/offer/slop/status"):
+            c = db()
+            try:
+                email = self.who(c)
+                if p.endswith("/me"): r = AC.me(c, email)
+                else:
+                    film = (parse_qs(u.query).get("film") or [""])[0]
+                    r = dict(AC.status(c, DATA, email, film) if AC.FILM_RE.match(film) else {"targets": 0, "found": 0, "left": 0}, login=bool(email))
+            finally: c.close()
+            return self.out(200, r, extra=[("Cache-Control", "private, no-store")])
         m = re.fullmatch(r"/api/offer/static/([\w.]+)", p)
         if m and m.group(1) in STATIC:
             return self.out(200, open(os.path.join(HERE, m.group(1)), "rb").read(), STATIC[m.group(1)], [("Cache-Control", "public, max-age=600")])
@@ -232,7 +286,19 @@ class H(BaseHTTPRequestHandler):
                             [("Content-Disposition", f'attachment; filename="{m.group(1)}.pdf"'), ("Cache-Control", "private, no-store")])
         self.out(404, {"error": "not found"})
     def do_POST(self):
-        if urlparse(self.path).path.rstrip("/") != "/api/offer": return self.out(404, {"error": "not found"})
+        path = urlparse(self.path).path.rstrip("/")
+        m = re.fullmatch(r"/api/offer/((?:acct|slop)/\w+)", path)
+        if m:   # JSON only: a cross-site form cannot send application/json without a CORS preflight (which we refuse)
+            if not (self.headers.get("Content-Type") or "").startswith("application/json"): return self.out(415, {"error": "type"})
+            try:
+                n = int(self.headers.get("Content-Length") or 0)
+                if n <= 0 or n > 4000: return self.out(413, {"error": "size"})
+                body = json.loads(self.rfile.read(n).decode("utf-8"))
+                if not isinstance(body, dict): raise ValueError
+            except (ValueError, UnicodeDecodeError): return self.out(400, {"error": "invalid"})
+            try: return self.acct_post(m.group(1), body)
+            except Exception: traceback.print_exc(); return self.out(500, {"error": "server"})
+        if path != "/api/offer": return self.out(404, {"error": "not found"})
         try:
             n = int(self.headers.get("Content-Length") or 0)
             if n <= 0 or n > 32000: return self.out(413, {"error": "size"})
@@ -240,8 +306,11 @@ class H(BaseHTTPRequestHandler):
             if not isinstance(body, dict): raise CAT.Invalid("body")
             if any((body.get("page") or "").startswith(o) for o in SITE_ORIGINS): body["_site_region"] = market(self.headers, self.ip())[0]
             else: body.pop("_site_region", None)
-            rec = make_offer(body, self.ip())
-            self.out(200, {"number": rec["number"], "total": rec["total"], "quote_only": rec["quote_only"], "pdf_url": f'/api/offer/{rec["number"]}.pdf?k={rec["k"]}'})
+            c = db()
+            try: email = self.who(c)
+            finally: c.close()
+            rec = make_offer(body, self.ip(), email)
+            self.out(200, {"number": rec["number"], "total": rec["total"], "quote_only": rec["quote_only"], "slop": any(l.get("kind") == "slop" for l in rec["lines"]), "pdf_url": f'/api/offer/{rec["number"]}.pdf?k={rec["k"]}'})
         except PermissionError: self.out(429, {"error": "rate"})
         except (CAT.Invalid, ValueError, KeyError, TypeError) as e: self.out(400, {"error": "invalid", "detail": str(e)[:80]})
         except Exception: traceback.print_exc(); self.out(500, {"error": "server"})
@@ -259,6 +328,7 @@ def purge(now=None):
     now = now or time.time(); c = db(); n = 0
     try:
         c.execute("update offer set ip='' where ts < ?", (now - IP_DAYS * 86400,))
+        c.execute("delete from sess where exp < ?", (now,)); c.execute("delete from miss where ts < ?", (now - 2 * 86400,))
         for (num,) in c.execute("select number from offer where ts < ? and email != ''", (now - RETENTION_DAYS * 86400,)).fetchall():
             for f in (pdf_path(num), f"{DATA}/offers/{num}.json"):
                 try: os.remove(f)

@@ -90,7 +90,7 @@
     ttl.textContent = t(id + '.t'); ttl.dataset.i = id + '.t'; line.textContent = t(id + '.l'); line.dataset.i = id + '.l';
     v.poster = FILMS[i].poster;   // adaptive streaming (vplay.js) when the film has an HLS copy, else the 720p MP4
     if (window.BDV) BDV.attach(v, FILMS[i].src, true); else { v.src = FILMS[i].src; const p = v.play(); if (p && p.catch) p.catch(() => {}); }
-    setTracks();
+    setTracks(); window.dispatchEvent(new CustomEvent('bd-film-open', { detail: { id: id, video: v } }));   // slop.js (find the slop)
   }
   function openFilm(id, from) {
     opener = from || null; const i = ids.indexOf(id); if (i < 0) return;

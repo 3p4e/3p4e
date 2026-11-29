@@ -172,7 +172,7 @@ def selection_items(cat, region, sel):
         if n: items[k] = n
     return pid, base, items
 
-def price(cat, lang, sel, region=None, detail=False):
+def price(cat, lang, sel, region=None, detail=False, slop=False):
     """Validate a selection and price it. Client prices are never trusted.
     sel = {pkg, alt, units, items{id: qty incl. package items}, express, rights, quote_only, brief}
     Rule (v4): every package item at or above its included quantity -> package price + extras at list price
@@ -222,24 +222,28 @@ def price(cat, lang, sel, region=None, detail=False):
         cur = sum(l["a"] for l in lines)
         if cur > cap: lines.append(dict(d=T["ui"]["cap"], q=1, u=cap - cur, a=cap - cur, kind="disc"))
     if mode == "package": saving += -sum(l["a"] for l in lines if l["kind"] == "disc" and l["a"] < 0 and not l["d"].startswith(T["ui"]["disc_months"]))
-    net = sum(l["a"] for l in lines)
+    net = sum(l["a"] for l in lines); floor_net = net
+    quote_only = bool(sel.get("quote_only")) and pid == "custom"
+    if slop and not quote_only and net > 0:   # "find the slop" credit: 1 % off the net, one per order (accounts.py decides who has one)
+        x = -max(1, int(net * SLOP_PCT / 100.0 + 0.5)); lines.append(dict(d=f'{T["ui"]["slop"]} (−{SLOP_PCT} %)', q=1, u=x, a=x, kind="slop")); net += x
     for k, pc, _ in PCT:
         if sel.get(k) in (1, True):
             x = rh10(net * pc / 100.0); lines.append(dict(d=f'{T["pct"][k]} (+{pc} %)', q=1, u=x, a=x, kind=k))
     total = sum(l["a"] for l in lines)
-    quote_only = bool(sel.get("quote_only")) and pid == "custom"
     if quote_only:
         if not (sel.get("brief") or "").strip(): raise Invalid("brief")
         total = 0
-    elif total < P["min_order"]: raise Invalid("below minimum")
-    if detail: return dict(lines=lines, total=total, quote_only=quote_only, mode=mode if pk else "alacarte", saving=saving, items=items, region=region, units=units)
+    elif total - (net - floor_net) < P["min_order"]: raise Invalid("below minimum")   # the slop credit never pushes an order under the minimum
+    if detail: return dict(lines=lines, total=total, slop=any(l["kind"] == "slop" for l in lines), quote_only=quote_only, mode=mode if pk else "alacarte", saving=saving, items=items, region=region, units=units)
     return lines, total, quote_only
+
+SLOP_PCT = 1
 
 def alacarte_of(P, comps): return sum(P["addons"][k]["price"] * n for k, n in comps.items())
 
 # ------------------------------------------------------------------ UI + PDF strings
 UI = {
- "mk": dict(cap="Најмногу цената на пакетот", inpkg="во пакетот", restore="Врати го пакетот", lowered="Заштедата на пакетот е отстранета. Вратете ги ставките од пакетот за да ја добиете назад.", pkgbtn="Пакет", items="Ставки", each="по ставка", saving="Заштеда на пакетот", below="Под минималната нарачка за вашиот пазар", market="Цени за вашиот пазар, во евра", onreq="Цени на барање", loading="цена за вашиот пазар…", total="Вкупно", from_="од", inc="Вклучено", opts="Додатоци", popular="Најчесто", more="Сите додатоци", g_film="Повеќе филмови", g_sector="Филмови за вашиот сектор", g_ver="Верзии и додатоци",
+ "mk": dict(slop="Попуст за пронајдена грешка во филм", cap="Најмногу цената на пакетот", inpkg="во пакетот", restore="Врати го пакетот", lowered="Заштедата на пакетот е отстранета. Вратете ги ставките од пакетот за да ја добиете назад.", pkgbtn="Пакет", items="Ставки", each="по ставка", saving="Заштеда на пакетот", below="Под минималната нарачка за вашиот пазар", market="Цени за вашиот пазар, во евра", onreq="Цени на барање", loading="цена за вашиот пазар…", total="Вкупно", from_="од", inc="Вклучено", opts="Додатоци", popular="Најчесто", more="Сите додатоци", g_film="Повеќе филмови", g_sector="Филмови за вашиот сектор", g_ver="Верзии и додатоци",
             next="Продолжи", back="Назад", close="Затвори", submit="Испрати и преземи понуда", sending="Се испраќа…", done="Вашата понуда е подготвена",
             dl="Преземи ја понудата (PDF)", num="Број на понуда", company="Компанија", name="Име и презиме", email="Е-пошта", country="Земја", address="Адреса (опционално)",
             vat="Даночен број (опционално)", phone="Телефон (опционално)", notes="Забелешки", brief="Опишете што ви треба", custom="Понуда по мерка",
@@ -250,7 +254,7 @@ UI = {
             privacy="Податоците ги чуваме најмногу 24 месеци, потоа ги бришеме. Бришење порано: inf.unit@bigdogma.tech. Не ги споделуваме со трети лица.",
             nopriceq="Без цена: ќе добиете понуда по мерка.", disc_volume="Попуст за обем", disc_months="Попуст за подолг договор", start="Почетна точка",
             express="Експресна испорака (+20 %)", rights="Проширени права ТВ / билборд / кино (+25 %)", saved="Заштеда", sector="Препорачано за вашиот сектор"),
- "sr": dict(cap="Najviše cena paketa", inpkg="u paketu", restore="Vrati paket", lowered="Ušteda paketa je uklonjena. Vratite stavke paketa da biste je ponovo dobili.", pkgbtn="Paket", items="Stavke", each="po stavci", saving="Ušteda paketa", below="Ispod minimalne porudžbine za vaše tržište", market="Cene za vaše tržište, u evrima", onreq="Cene na upit", loading="cena za vaše tržište…", total="Ukupno", from_="od", inc="Uključeno", opts="Dodaci", popular="Najčešće", more="Svi dodaci", g_film="Još filmova", g_sector="Filmovi za vaš sektor", g_ver="Verzije i dodaci",
+ "sr": dict(slop="Popust za pronađenu grešku u filmu", cap="Najviše cena paketa", inpkg="u paketu", restore="Vrati paket", lowered="Ušteda paketa je uklonjena. Vratite stavke paketa da biste je ponovo dobili.", pkgbtn="Paket", items="Stavke", each="po stavci", saving="Ušteda paketa", below="Ispod minimalne porudžbine za vaše tržište", market="Cene za vaše tržište, u evrima", onreq="Cene na upit", loading="cena za vaše tržište…", total="Ukupno", from_="od", inc="Uključeno", opts="Dodaci", popular="Najčešće", more="Svi dodaci", g_film="Još filmova", g_sector="Filmovi za vaš sektor", g_ver="Verzije i dodaci",
             next="Nastavi", back="Nazad", close="Zatvori", submit="Pošalji i preuzmi ponudu", sending="Šalje se…", done="Vaša ponuda je spremna",
             dl="Preuzmite ponudu (PDF)", num="Broj ponude", company="Kompanija", name="Ime i prezime", email="E-pošta", country="Država", address="Adresa (opciono)",
             vat="PIB / poreski broj (opciono)", phone="Telefon (opciono)", notes="Napomene", brief="Opišite šta vam treba", custom="Ponuda po meri",
@@ -261,7 +265,7 @@ UI = {
             privacy="Podatke čuvamo najviše 24 meseca, zatim ih brišemo. Brisanje ranije: inf.unit@bigdogma.tech. Ne delimo ih sa trećim licima.",
             nopriceq="Bez cene: dobićete ponudu po meri.", disc_volume="Popust na obim", disc_months="Popust za duži ugovor", start="Polazna tačka",
             express="Ekspresna isporuka (+20 %)", rights="Proširena prava TV / bilbord / bioskop (+25 %)", saved="Ušteda", sector="Preporučeno za vaš sektor"),
- "sq": dict(cap="Maksimumi: çmimi i paketës", inpkg="në paketë", restore="Rikthe paketën", lowered="Kursimi i paketës u hoq. Rikthejini artikujt e paketës për ta marrë përsëri.", pkgbtn="Paketa", items="Artikujt", each="për artikull", saving="Kursimi i paketës", below="Nën porosinë minimale për tregun tuaj", market="Çmimet për tregun tuaj, në euro", onreq="Çmimet sipas kërkesës", loading="çmimi për tregun tuaj…", total="Gjithsej", from_="nga", inc="Përfshirë", opts="Shtesa", popular="Më të zgjedhurat", more="Të gjitha shtesat", g_film="Më shumë filma", g_sector="Filma për sektorin tuaj", g_ver="Versione dhe shtesa",
+ "sq": dict(slop="Zbritje për gabimin e gjetur në film", cap="Maksimumi: çmimi i paketës", inpkg="në paketë", restore="Rikthe paketën", lowered="Kursimi i paketës u hoq. Rikthejini artikujt e paketës për ta marrë përsëri.", pkgbtn="Paketa", items="Artikujt", each="për artikull", saving="Kursimi i paketës", below="Nën porosinë minimale për tregun tuaj", market="Çmimet për tregun tuaj, në euro", onreq="Çmimet sipas kërkesës", loading="çmimi për tregun tuaj…", total="Gjithsej", from_="nga", inc="Përfshirë", opts="Shtesa", popular="Më të zgjedhurat", more="Të gjitha shtesat", g_film="Më shumë filma", g_sector="Filma për sektorin tuaj", g_ver="Versione dhe shtesa",
             next="Vazhdo", back="Prapa", close="Mbyll", submit="Dërgo dhe shkarko ofertën", sending="Po dërgohet…", done="Oferta juaj është gati",
             dl="Shkarko ofertën (PDF)", num="Numri i ofertës", company="Kompania", name="Emri dhe mbiemri", email="E-mail", country="Shteti", address="Adresa (opsionale)",
             vat="Numri tatimor (opsional)", phone="Telefoni (opsional)", notes="Shënime", brief="Përshkruani çfarë ju nevojitet", custom="Ofertë e personalizuar",
@@ -272,7 +276,7 @@ UI = {
             privacy="I ruajmë të dhënat deri në 24 muaj, pastaj i fshijmë. Fshirje më herët: inf.unit@bigdogma.tech. Nuk i ndajmë me palë të treta.",
             nopriceq="Pa çmim: do të merrni ofertë të personalizuar.", disc_volume="Zbritje për vëllim", disc_months="Zbritje për kontratë më të gjatë", start="Pikënisja",
             express="Dorëzim ekspres (+20 %)", rights="Të drejta të zgjeruara TV / billboard / kinema (+25 %)", saved="Kursim", sector="E rekomanduar për sektorin tuaj"),
- "sl": dict(cap="Največ cena paketa", inpkg="v paketu", restore="Obnovi paket", lowered="Prihranek paketa je odstranjen. Vrnite postavke paketa, da ga znova dobite.", pkgbtn="Paket", items="Postavke", each="na postavko", saving="Prihranek paketa", below="Pod najmanjšim naročilom za vaš trg", market="Cene za vaš trg, v evrih", onreq="Cene po povpraševanju", loading="cena za vaš trg…", total="Skupaj", from_="od", inc="Vključeno", opts="Dodatki", popular="Najpogosteje", more="Vsi dodatki", g_film="Več filmov", g_sector="Filmi za vašo panogo", g_ver="Različice in dodatki",
+ "sl": dict(slop="Popust za najdeno napako v filmu", cap="Največ cena paketa", inpkg="v paketu", restore="Obnovi paket", lowered="Prihranek paketa je odstranjen. Vrnite postavke paketa, da ga znova dobite.", pkgbtn="Paket", items="Postavke", each="na postavko", saving="Prihranek paketa", below="Pod najmanjšim naročilom za vaš trg", market="Cene za vaš trg, v evrih", onreq="Cene po povpraševanju", loading="cena za vaš trg…", total="Skupaj", from_="od", inc="Vključeno", opts="Dodatki", popular="Najpogosteje", more="Vsi dodatki", g_film="Več filmov", g_sector="Filmi za vašo panogo", g_ver="Različice in dodatki",
             next="Naprej", back="Nazaj", close="Zapri", submit="Pošlji in prenesi ponudbo", sending="Pošiljanje…", done="Vaša ponudba je pripravljena",
             dl="Prenesite ponudbo (PDF)", num="Številka ponudbe", company="Podjetje", name="Ime in priimek", email="E-pošta", country="Država", address="Naslov (neobvezno)",
             vat="ID za DDV (neobvezno)", phone="Telefon (neobvezno)", notes="Opombe", brief="Opišite, kaj potrebujete", custom="Ponudba po meri",
@@ -283,7 +287,7 @@ UI = {
             privacy="Podatke hranimo največ 24 mesecev, nato jih izbrišemo. Prej izbris: inf.unit@bigdogma.tech. Ne delimo jih s tretjimi osebami.",
             nopriceq="Brez cene: prejeli boste ponudbo po meri.", disc_volume="Popust za obseg", disc_months="Popust za daljšo pogodbo", start="Izhodišče",
             express="Hitra dostava (+20 %)", rights="Razširjene pravice TV / plakati / kino (+25 %)", saved="Prihranek", sector="Priporočeno za vašo panogo"),
- "en": dict(cap="Capped at the package price", inpkg="in package", restore="Restore package", lowered="Package saving removed: restore the package items to get it back.", pkgbtn="Package", items="Items", each="each", saving="Package saving", below="Below the minimum order for your market", market="Prices for your market, in EUR", onreq="Prices on request", loading="price for your market…", total="Total", from_="from", inc="Included", opts="Add-ons", popular="Most chosen", more="All add-ons", g_film="More films", g_sector="Films for your sector", g_ver="Versions and extras",
+ "en": dict(slop="Slop-finder discount", cap="Capped at the package price", inpkg="in package", restore="Restore package", lowered="Package saving removed: restore the package items to get it back.", pkgbtn="Package", items="Items", each="each", saving="Package saving", below="Below the minimum order for your market", market="Prices for your market, in EUR", onreq="Prices on request", loading="price for your market…", total="Total", from_="from", inc="Included", opts="Add-ons", popular="Most chosen", more="All add-ons", g_film="More films", g_sector="Films for your sector", g_ver="Versions and extras",
             next="Continue", back="Back", close="Close", submit="Submit and download offer", sending="Sending…", done="Your offer is ready",
             dl="Download your offer (PDF)", num="Offer number", company="Company", name="Full name", email="E-mail", country="Country", address="Address (optional)",
             vat="Tax / VAT number (optional)", phone="Phone (optional)", notes="Notes", brief="Describe what you need", custom="Custom offer",
@@ -294,7 +298,7 @@ UI = {
             privacy="We keep these details for at most 24 months, then delete them. Earlier deletion: inf.unit@bigdogma.tech. Never shared with third parties.",
             nopriceq="No price: you will receive a custom quote.", disc_volume="Volume discount", disc_months="Longer-commitment discount", start="Starting point",
             express="Express delivery (+20 %)", rights="Extended rights TV / outdoor / cinema (+25 %)", saved="You save", sector="Recommended for your sector"),
- "zh": dict(cap="不超过套餐价", inpkg="套餐内", restore="恢复套餐", lowered="已取消套餐优惠：恢复套餐项目即可重新享受。", pkgbtn="套餐", items="项目", each="单价", saving="套餐优惠", below="低于您所在市场的最低订单金额", market="您所在市场的价格（欧元）", onreq="价格面议", loading="您所在市场的价格…", total="合计", from_="起", inc="已包含", opts="加购项", popular="常选", more="全部加购项", g_film="更多影片", g_sector="行业影片", g_ver="版本与附加",
+ "zh": dict(slop="找瑕疵优惠", cap="不超过套餐价", inpkg="套餐内", restore="恢复套餐", lowered="已取消套餐优惠：恢复套餐项目即可重新享受。", pkgbtn="套餐", items="项目", each="单价", saving="套餐优惠", below="低于您所在市场的最低订单金额", market="您所在市场的价格（欧元）", onreq="价格面议", loading="您所在市场的价格…", total="合计", from_="起", inc="已包含", opts="加购项", popular="常选", more="全部加购项", g_film="更多影片", g_sector="行业影片", g_ver="版本与附加",
             next="继续", back="返回", close="关闭", submit="提交并下载报价单", sending="正在提交…", done="您的报价单已生成",
             dl="下载报价单（PDF）", num="报价编号", company="公司名称", name="联系人姓名", email="电子邮箱", country="国家/地区", address="地址（选填）",
             vat="税号（选填）", phone="电话（选填）", notes="备注", brief="请描述您的需求", custom="定制方案",

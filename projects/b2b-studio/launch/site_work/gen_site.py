@@ -738,7 +738,7 @@ PAGE = f"""<!doctype html>
 
 <script>window.BD_FILMS={FILM_JSON};window.BD_CONTACT={CT_JS};</script>
 <script src="i18n.js?v={{V}}"></script>
-<script src="dogma_logo.js?v={{V}}"></script><script src="mark.js?v={{V}}"></script><script src="fx.js?v={{V}}"></script><script src="reel.js?v={{V}}"></script><script src="vplay.js?v={{V}}"></script><script src="site.js?v={{V}}"></script>
+<script src="dogma_logo.js?v={{V}}"></script><script src="mark.js?v={{V}}"></script><script src="fx.js?v={{V}}"></script><script src="reel.js?v={{V}}"></script><script src="vplay.js?v={{V}}"></script><script src="site.js?v={{V}}"></script><script src="slop.js?v={{V}}"></script>
 <script src="logo_fx/mark_data.js?v={{V}}"></script><script src="logo_fx/logo_fx.js?v={{V}}"></script><script src="logo_fx/hdr/list.js?v={{V}}"></script><script src="logo_fx/reel_bb.js?v={{V}}"></script><script src="logo_fx/hdr.js?v={{V}}"></script>
 <link rel="stylesheet" id="bd-offer-css" href="/api/offer/static/configurator.css?v={OINJ.VERSION}"><script defer id="bd-offer-js" src="/api/offer/static/configurator.js?v={OINJ.VERSION}" data-api="/api/offer" data-site="1"></script>
 {REEL_JS}
@@ -847,7 +847,7 @@ for f in ("mark_data.js", "logo_fx.js", "skins.js", "hdr.js", "hero_bg.js", "ree
 shutil.rmtree(f"{OUT}/logo_fx/hdr", ignore_errors=True); shutil.copytree(f"{WORK}/logo_fx/hdr", f"{OUT}/logo_fx/hdr")
 shutil.copy(f"{S}/brand/fonts/RussoOne-400.ttf", f"{OUT}/russo.ttf")
 for f in ("manrope-cyr.woff2", "manrope-lat.woff2", "manrope-latx.woff2"): shutil.copy(f"{WORK}/fonts/{f}", f"{OUT}/{f}")
-for f in ("site.css", "site.js", "reel.js", "vplay.js", "showreel.js", "robots.txt", "404.html", "privacy.html"): shutil.copy(f"{WORK}/{f}", f"{OUT}/{f}")
+for f in ("site.css", "site.js", "slop.js", "reel.js", "vplay.js", "showreel.js", "robots.txt", "404.html", "privacy.html"): shutil.copy(f"{WORK}/{f}", f"{OUT}/{f}")
 shutil.copy("/home/user/3p4e/projects/b2b-studio/chat/chat.js", f"{OUT}/chat.js")   # chat avatar widget (chat/chat.py serves /api/chat)
 os.makedirs(f"{OUT}/vendor", exist_ok=True)   # hls.js for adaptive streaming (Apache-2.0)
 for f in ("hls.light.min.js", "README.txt"): shutil.copy(f"{WORK}/vendor/{f}", f"{OUT}/vendor/{f}")

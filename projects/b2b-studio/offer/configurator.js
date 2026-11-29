@@ -58,10 +58,12 @@
       if (cur > cap) lines.push({ d: U.cap, a: cap - cur, k: "disc" });
     }
     if (mode === "package") lines.forEach(function (l) { if (l.k === "disc" && l.a < 0 && l.d.indexOf(U.disc_months) !== 0) saving += -l.a; });
-    var net = lines.reduce(function (s, l) { return s + l.a; }, 0);
+    var net = lines.reduce(function (s, l) { return s + l.a; }, 0), sx = 0;
+    if (SLOPC && !(st.quote && st.pkg === "custom") && net > 0) {   // "find the slop" credit (the server decides; this only shows it)
+      sx = -Math.max(1, Math.round(net * SLOPC / 100)); lines.push({ d: U.slop + " (−" + SLOPC + " %)", a: sx, k: "slop" }); net += sx; }
     C.pct.forEach(function (p) { if (st[p[0]]) lines.push({ d: T.pct[p[0]] + " (+" + p[1] + " %)", a: r10(net * p[1] / 100), k: p[0] }); });
     var total = lines.reduce(function (s, l) { return s + l.a; }, 0);
-    return { lines: lines, total: total, mode: mode, saving: saving, floor: R.min_order, ok: st.quote ? !!(st.brief || "").trim() : total >= R.min_order };
+    return { lines: lines, total: total, mode: mode, saving: saving, floor: R.min_order, ok: st.quote ? !!(st.brief || "").trim() : total - sx >= R.min_order };
   }
 
   // ------------------------------------------------------------ dialog
@@ -236,7 +238,7 @@
     var payload = { lang: lang, region: SITE ? "" : region, page: location.href.split("#")[0], sel: selection(), client: st.client, consent: true, hp: form.querySelector("[name=website]").value };
     fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) })
       .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.number) throw new Error(j.error || r.status); return j; }); })
-      .then(function (j) { st.res = j; st.step = 3; render(".bdo-dl"); download(j); })
+      .then(function (j) { st.res = j; st.step = 3; render(".bdo-dl"); download(j); if (j.slop) credit(); })
       .catch(function () { btn.disabled = false; btn.textContent = U.submit; alert(U.err); mailto(); });
   }
   function pdfUrl(j) { return /^https?:/.test(j.pdf_url) ? j.pdf_url : API.replace(/\/api\/offer$/, "") + j.pdf_url; }
@@ -290,7 +292,13 @@
       if (txt) txt.textContent = P.include.slice(0, -1).join(" · ");
     });
   }
-  var wired = false;
+  var wired = false, SLOPC = 0;
+  function credit() {   // logged-in visitor with an unused slop find -> 1 % line (cookie is HttpOnly; the server answers)
+    if (!window.fetch) return;
+    fetch(API + "/acct/me", { credentials: "same-origin" }).then(function (r) { return r.ok ? r.json() : {}; })
+      .then(function (j) { var c = j.credit_pct || 0; if (c !== SLOPC) { SLOPC = c; if (dlg) render(); } }).catch(function () {});
+  }
+  window.addEventListener("bd-acct", credit);
   function load(cb) {
     var want = SITE ? "" : ((me && me.getAttribute("data-region")) || "");   // the public site never asks for a region: the server decides
     fetch(API + "/catalog/" + lang + ".json" + (want ? "?r=" + encodeURIComponent(want) : "") + (SITE ? (want ? "&" : "?") + "site=1" : ""), { credentials: "omit" })
@@ -299,7 +307,7 @@
       .catch(function () { /* keep the mailto buttons / "prices on request" */ });
   }
   function start() {
-    load();
+    load(); credit();
     // the public site switches language in place (site.js sets <html lang>): reload the strings, keep the region
     if (window.MutationObserver) new MutationObserver(function () { var l = pageLang(); if (l !== lang) { lang = l; load(function () { if (dlg) render(); }); } })
       .observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
