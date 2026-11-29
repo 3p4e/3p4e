@@ -39,12 +39,12 @@ def r50(x): return int(round(x / 50.0)) * 50
 
 # ------------------------------------------------------------------ what every film includes
 SEC = L("сек.", "sek.", "sek.", "s", "s", "秒")
-STD = L("секој филм 16:9 · глас на 1 јазик · лиценцирана музика · лого · 2 рунди корекции · права: веб, мрежи, ваши екрани, салони и саеми · испорака 7–10 работни дена по одобрување на клучните кадри",
-        "svaki film 16:9 · glas na 1 jeziku · licencirana muzika · logo · 2 runde izmena · prava: web, mreže, vaši ekrani, saloni i sajmovi · isporuka 7–10 radnih dana od odobrenja ključnih kadrova",
-        "çdo film 16:9 · zë në 1 gjuhë · muzikë e licencuar · logo · 2 raunde korrigjimesh · të drejta: web, rrjete, ekranet tuaja, sallone dhe panaire · dorëzim 7–10 ditë pune pas miratimit të kuadrove kryesore",
-        "vsak film 16:9 · glas v 1 jeziku · licencirana glasba · logotip · 2 kroga popravkov · pravice: splet, omrežja, vaši zasloni, saloni in sejmi · dostava 7–10 delovnih dni po potrditvi ključnih kadrov",
-        "every film in 16:9 · voice-over in 1 language · licensed music · logo · 2 revision rounds · rights: web, social, your own screens, showrooms and trade fairs · delivery 7–10 working days after key-frame approval",
-        "每部影片 16:9 · 1种语言配音 · 正版授权音乐 · 品牌标志 · 2轮修改 · 使用权：网站、社交媒体、自有屏幕、展厅及展会 · 关键画面确认后7–10个工作日交付")
+STD = L("секој филм 16:9 · глас на 1 јазик · лиценцирана музика · лого · постер и GIF тизер · 2 рунди корекции · права: веб, мрежи, ваши екрани, салони и саеми · испорака 7–10 работни дена по одобрување на клучните кадри",
+        "svaki film 16:9 · glas na 1 jeziku · licencirana muzika · logo · poster i GIF tizer · 2 runde izmena · prava: web, mreže, vaši ekrani, saloni i sajmovi · isporuka 7–10 radnih dana od odobrenja ključnih kadrova",
+        "çdo film 16:9 · zë në 1 gjuhë · muzikë e licencuar · logo · poster dhe GIF teaser · 2 raunde korrigjimesh · të drejta: web, rrjete, ekranet tuaja, sallone dhe panaire · dorëzim 7–10 ditë pune pas miratimit të kuadrove kryesore",
+        "vsak film 16:9 · glas v 1 jeziku · licencirana glasba · logotip · plakat in GIF napovednik · 2 kroga popravkov · pravice: splet, omrežja, vaši zasloni, saloni in sejmi · dostava 7–10 delovnih dni po potrditvi ključnih kadrov",
+        "every film in 16:9 · voice-over in 1 language · licensed music · logo · poster and GIF teaser · 2 revision rounds · rights: web, social, your own screens, showrooms and trade fairs · delivery 7–10 working days after key-frame approval",
+        "每部影片 16:9 · 1种语言配音 · 正版授权音乐 · 品牌标志 · 海报及GIF预告 · 2轮修改 · 使用权：网站、社交媒体、自有屏幕、展厅及展会 · 关键画面确认后7–10个工作日交付")
 UNIT = dict(month=dict(label=L("Број на месеци", "Broj meseci", "Numri i muajve", "Število mesecev", "Number of months", "月数"), unit=L("месец", "mesec", "muaj", "mesec", "month", "月")))
 
 # ------------------------------------------------------------------ shared add-on / component price list (id, base EUR, max, group, label)
@@ -75,6 +75,11 @@ ADDONS = [
  ("formats", 150, 1, "ver", L("Дополнителни формати 1:1 + 4:5", "Dodatni formati 1:1 + 4:5", "Formate shtesë 1:1 + 4:5", "Dodatna formata 1:1 + 4:5", "Extra formats 1:1 + 4:5", "额外画幅 1:1 + 4:5")),
  ("logo", 150, 1, "ver", L("Анимирано лого (интро / крај)", "Animirani logo (uvod / kraj)", "Logo e animuar (hyrje / fund)", "Animiran logotip (uvod / konec)", "Animated logo (intro / outro)", "动态标志（片头 / 片尾）")),
  ("rev", 120, 3, "ver", L("Дополнителна рунда корекции", "Dodatna runda izmena", "Raund shtesë korrigjimesh", "Dodatni krog popravkov", "Extra revision round", "额外一轮修改")),
+ ("bumper6", 150, 20, "film", L("Бампер 6 сек. (YouTube / pre-roll)", "Bamper 6 sek. (YouTube / pre-roll)", "Bumper 6 sek. (YouTube / pre-roll)", "Odbijač 6 s (YouTube / pre-roll)", "6 s bumper (YouTube / pre-roll)", "6秒贴片广告（YouTube / 前贴片）")),
+ ("plan4w", 250, 1, "ver", L("План за објава за 4 недели со готови текстови", "Plan objava za 4 nedelje sa gotovim tekstovima", "Plan publikimi për 4 javë me tekste të gatshme", "Načrt objav za 4 tedne z že pripravljenimi besedili", "4-week publishing plan with ready post texts", "4周发布计划（含现成文案）")),
+ ("trend3", 450, 5, "film", L("Пакет трендови: 3 вертикални трендовски видеа (9:16)", "Paket trendova: 3 vertikalna trend videa (9:16)", "Paketë trendesh: 3 video vertikale trendi (9:16)", "Paket trendov: 3 navpični trendovski videi (9:16)", "Trend reel pack: 3 vertical trend videos (9:16)", "潮流短视频包：3条竖屏潮流视频（9:16）")),
+ ("explainer", 700, 5, "sector", L("Објаснувачки филм 45 сек. (производ / услуга, со титлови)", "Film-objašnjenje 45 sek. (proizvod / usluga, sa titlovima)", "Film shpjegues 45 sek. (produkt / shërbim, me titra)", "Pojasnjevalni film 45 s (izdelek / storitev, s podnapisi)", "Explainer film 45 s (product / service, with subtitles)", "45秒讲解影片（产品 / 服务，含字幕）")),
+ ("character", 900, 3, "sector", L("AI лик на брендот: едно исто лице / маскота во сите ваши филмови (трениран модел, со писмена согласност)", "AI lik brenda: isto lice / maskota u svim vašim filmovima (treniran model, uz pisanu saglasnost)", "Personazh AI i markës: e njëjta fytyrë / maskotë në të gjithë filmat tuaj (model i trajnuar, me pëlqim me shkrim)", "AI lik blagovne znamke: isti obraz / maskota v vseh vaših filmih (naučen model, s pisnim soglasjem)", "AI brand character: one consistent face or mascot across all your films (trained model, written consent)", "AI品牌角色：所有影片使用同一张脸 / 吉祥物（专属训练模型，需书面同意）")),
 ]
 PCT = [
  ("express", 20, L("Експресна испорака (5 работни дена)", "Ekspresna isporuka (5 radnih dana)", "Dorëzim ekspres (5 ditë pune)", "Hitra dostava (5 delovnih dni)", "Express delivery (5 working days)", "加急交付（5个工作日）")),
@@ -95,8 +100,8 @@ POPULAR = ["film30", "spot15", "clips5", "localise", "subs", "formats"]
 # price(region) = round50( sum(component price in region) × (1 − saving) ), nudged by €50 so the visible saving stays 5–13 %;
 # the saving shown is always à la carte − price.
 # Bundles are sets of deliverables, never sectors (owner 2026-11-29). Same items and prices everywhere; kf = key frames the client chooses from, per film.
-PRINCE_C = dict(hero45=1, film30=2, mobile=3, cut15=3, kv=2, spin=6)
-KING_C = dict(hero45=1, film30=4, mobile=5, cut15=5, kv=3, spin=10)
+PRINCE_C = dict(hero45=1, film30=2, mobile=3, cut15=3, kv=2, spin=6, plan4w=1)   # 2026-11-29 (owner: recommended mix, +5–8 % only where real work is added)
+KING_C = dict(hero45=1, film30=4, mobile=5, cut15=5, kv=3, spin=10, plan4w=1, bumper6=1)
 PACKAGES = {
  "squire": dict(rank="SQUIRE", save=5, kf=3, comps=dict(film30=1, mobile=1, cut15=1),
                 name=L("Пилот филм", "Pilot film", "Film pilot", "Pilot film", "Pilot film", "试点影片")),
@@ -106,9 +111,9 @@ PACKAGES = {
                 name=L("Пилот + кратки клипови", "Pilot + kratki klipovi", "Pilot + klipe të shkurtra", "Pilot + kratki posnetki", "Pilot + spin-offs", "试点 + 衍生短片")),
  "baron":  dict(rank="BARON", save=8, kf=3, comps=dict(mobile=1, cut15=1, spin=3), per="month", min_units=3, max_units=12,
                 name=L("Месечна содржина", "Mesečni sadržaj", "Përmbajtje mujore", "Mesečna vsebina", "Monthly content", "月度内容")),
- "count":  dict(rank="COUNT", save=9, kf=5, comps=dict(film30=2, mobile=2, cut15=2, kv=1, spin=3),
+ "count":  dict(rank="COUNT", save=9, kf=5, comps=dict(film30=2, mobile=2, cut15=2, kv=1, spin=3, subs=1),
                 name=L("Два филма", "Dva filma", "Dy filma", "Dva filma", "Two films", "双影片")),
- "duke":   dict(rank="DUKE", save=10, kf=6, comps=dict(hero45=1, film30=1, mobile=2, cut15=2, kv=1, spin=4),
+ "duke":   dict(rank="DUKE", save=10, kf=6, comps=dict(hero45=1, film30=1, mobile=2, cut15=2, kv=1, spin=4, logo=1),
                 name=L("Главен филм + сет", "Glavni film + set", "Film kryesor + set", "Glavni film + paket", "Hero film + set", "主片 + 套装")),
  "prince": dict(rank="PRINCE", save=11, kf=8, comps=PRINCE_C,
                 name=L("Кампања", "Kampanja", "Fushatë", "Kampanja", "Campaign", "营销活动")),
@@ -117,6 +122,10 @@ PACKAGES = {
  # variants (same rank, not on the ladder)
  "led":    dict(rank="PRINCE", save=11, kf=8, comps=dict(PRINCE_C, loop=1), variant=True,
                 name=L("LED / екрани", "LED / ekrani", "LED / ekrane", "LED / zasloni", "LED / screen content", "LED / 屏幕内容")),
+ "launch": dict(rank="COUNT", save=9, kf=5, comps=dict(film30=1, mobile=1, cut15=1, kv=1, spin=3, bumper6=1, formats=1), variant=True,
+                name=L("Лансирање на модел / производ", "Lansiranje modela / proizvoda", "Lansim modeli / produkti", "Lansiranje modela / izdelka", "Model / product launch kit", "车型 / 产品上市套装")),
+ "explain": dict(rank="KNIGHT", save=7, kf=4, comps=dict(explainer=1, mobile=1, spin=3, subs=2), variant=True,
+                name=L("Објаснувачки пакет", "Paket objašnjenja", "Paketë shpjeguese", "Pojasnjevalni paket", "Explainer pack", "讲解套装")),
  "markets": dict(rank="KING", save=12, kf=10, comps=dict(KING_C, localise=8), variant=True,
                 name=L("Повеќе пазари", "Više tržišta", "Disa tregje", "Več trgov", "Multi-market", "多市场")),
 }
