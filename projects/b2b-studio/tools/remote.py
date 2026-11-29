@@ -43,7 +43,7 @@ def put(local, dst):
     return dst
 
 def get(src, local):
-    size = int(india(f"stat -c %s {src}").strip().split()[-1]); CH = 3_000_000; buf = bytearray()
+    size = int(india(f"stat -c %s {src}").strip().split()[-1]); CH = 1_000_000; buf = bytearray()
     for off in range(0, size, CH):
         o = india(f"dd if={src} bs=1M iflag=skip_bytes,count_bytes skip={off} count={min(CH, size - off)} status=none | base64 -w0", 300)
         buf += base64.b64decode(o.strip().split()[-1] if o.strip() else "")
