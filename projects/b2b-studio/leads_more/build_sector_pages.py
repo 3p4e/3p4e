@@ -167,6 +167,13 @@ ANGLE = {"wine_tour": "For a winery we focus on what can be shown everywhere: th
          "beverages_na": "We would focus on your non-alcoholic brands."}
 
 # ------------------------------------------------------------------ build one company
+def pilot_for(c):   # pilot price in the email = the page's price level (catalogue region of the company's ISO country), else the language default
+    if not c.get("iso"): return None
+    cat = json.load(open(f"{P}/offer/catalog.json", encoding="utf-8"))
+    r = next((k for k, v in cat["regions"].items() if c["iso"].upper() in v.get("countries", [])), cat["default_region"])
+    v = cat["regions"][r]["packages"]["squire"]["price"]
+    return f"€{v:,}".replace(",", "." if c["lang"] in ("mk", "sr", "sq") else ",")
+
 def tok_for(k):
     if k not in TOK:
         a = string.ascii_letters + string.digits + "_-"
@@ -228,7 +235,7 @@ def build(c, live=None):
     for x in ("sub_ns", "f_h", "f_p_nv"): ui[x] = ui[x].replace("{sect}", c["sect"]).replace("{name}", name)
     ui["pts"] = [x.replace("{sect}", c["sect"]) for x in ui["pts"]]; ui["sub"] = ui["sub_ns"]
     PV.COMPANIES[k] = lambda: dict(key=k, name=name, lang=lang, accent=ACC.get(c["recipe"], "#f2c14e"), films=[dict(f) for f in films], caps={}, shots=0, stills=0, gifs=0,
-                                   industry=[], tags="", cta_site=None, no_h3=True, ui=ui)
+                                   industry=[], tags="", cta_site=None, no_h3=True, ui=ui, country=c.get("iso"))
     PV.SCRP = f"{WORK}/pv3"; os.makedirs(f"{PV.SCRP}/{k}", exist_ok=True)
     open(f"{PV.SCRP}/{k}/classic.html", "w", encoding="utf-8").write(f'<html lang="{lang}"><body>{offer_section(c)}</body></html>')
     PV.build(k, pub)
@@ -238,7 +245,8 @@ def build(c, live=None):
     land = [f for f in films if f["type"] != "social" and not f.get("concept")]   # hero and email thumbnails: never a concept film
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "3", "-t", "8", "-i", land[0]["src"], "-an", "-vf", "scale=1280:-2", "-c:v", "libx264", "-crf", "27", "-preset", "medium", "-movflags", "+faststart", f"{pub}/hero.mp4"], check=True)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "3", "-i", land[0]["src"], "-frames:v", "1", "-vf", "scale=1280:-2", f"{pub}/hero.jpg"], check=True)
-    e = dict(EM_LED if led else EM[lang]); fm = lambda s: s.format(n=name, sect=c["sect"], p=PILOT[lang], series=c.get("series", ""))
+    e = dict(EM_LED if led else EM[lang]); pp = pilot_for(c) or PILOT[lang]
+    fm = lambda s: s.format(n=name, sect=c["sect"], p=pp, series=c.get("series", ""))
     ang = c.get("angle") or ANGLE.get(c["recipe"], "")   # per-company sentence (cfg) or the recipe angle
     paras = [fm(e["p1"]), fm(e["p2"]) + ((" " + ang) if ang else ""), fm(e["p3"])]
     items = []
