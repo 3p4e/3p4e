@@ -6,6 +6,7 @@ the Mumbai VPS (bigdogma.tech) is reached from the relay with its deploy key.
   remote.py india  '<cmd>' [timeout]          shell on the Mumbai VPS (via the relay)
   remote.py put    <local file> <india path>  chunked upload (checksummed) relay:/opt/stacks/_upload -> Mumbai path
   remote.py get    <india path> <local file>  download a Mumbai file (base64 chunks through the relay)
+  remote.py rget   <relay path> <local file>  download a relay file
 """
 import os, sys, json, base64, hashlib, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -50,8 +51,18 @@ def get(src, local):
     if len(buf) != size: raise SystemExit(f"short read {len(buf)}/{size}")
     open(local, "wb").write(buf); return local
 
+def rget(src, local):
+    """download a relay file (base64 chunks)"""
+    size = int(relay(f"stat -c %s {src}").strip().split()[-1]); CH = 1_000_000; buf = bytearray()
+    for off in range(0, size, CH):
+        o = relay(f"dd if={src} bs=1M iflag=skip_bytes,count_bytes skip={off} count={min(CH, size - off)} status=none | base64 -w0", 300)
+        buf += base64.b64decode(o.strip().split()[-1] if o.strip() else "")
+    if len(buf) != size: raise SystemExit(f"short read {len(buf)}/{size}")
+    open(local, "wb").write(buf); return local
+
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a[0] in ("relay", "india"): print((relay if a[0] == "relay" else india)(a[1], int(a[2]) if len(a) > 2 else 300), end="")
     elif a[0] == "put": print(put(a[1], a[2]))
     elif a[0] == "get": print(get(a[1], a[2]))
+    elif a[0] == "rget": print(rget(a[1], a[2]))
