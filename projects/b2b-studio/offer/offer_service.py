@@ -219,7 +219,7 @@ class H(BaseHTTPRequestHandler):
             q = parse_qs(u.query); cc = ""
             if q.get("site"): r, cc = market(self.headers, self.ip())     # public site: the server picks the market, the browser cannot
             else: r = (q.get("r") or [""])[0]; r = r if r in CATALOG["regions"] else CATALOG["lang_region"].get(l, CATALOG["default_region"])
-            keys = ("currency", "email", "brand", "rank", "ladder", "months_off", "pct", "popular", "ladder_ids", "legacy", "lang_region", "default_region")
+            keys = ("currency", "email", "brand", "rank", "ladder", "months_off", "rel", "cap_pct", "pct", "popular", "ladder_ids", "legacy", "lang_region", "default_region")
             return self.out(200, dict({k: CATALOG[k] for k in keys}, lang=CATALOG["langs"][l], region=r, market=COUNTRY.get(cc, ""), regions={r: CATALOG["regions"][r]}),
                             extra=[("Cache-Control", "private, max-age=600" if q.get("site") else "public, max-age=600"), ("Vary", "X-BD-Country")])
         m = re.fullmatch(r"/api/offer/(BD-OF-\d{4}-\d{6})\.pdf", p)

@@ -45,7 +45,19 @@
     Object.keys(extra).forEach(function (k) { var n = extra[k]; if (!n) return; var a = R.addons[k].price * n * units; asum += a;
       lines.push({ d: T.addons[k] + (n * units > 1 ? " × " + n * units : ""), a: a, k: "addon" }); });
     var off = 0; R.volume.forEach(function (v) { if (!off && asum >= v[0]) off = v[1]; });
+    if (mode === "package" && asum) { var rel = 0, bu = ((st.alt && pk.alt_price) ? pk.alt_price : pk.price) * units;
+      (C.rel || []).forEach(function (r) { if (!rel && asum * 100 >= r[0] * bu) rel = r[1]; }); off = Math.max(off, rel); }
     if (off) lines.push({ d: U.disc_volume + " (−" + off + " %)", a: -r10(asum * off / 100), k: "disc" });
+    if (mode === "alacarte" && pk) {   // monotone: removing an item never makes the selection dearer than the package it came from
+      var un = (st.alt && pk.alt_price) ? pk.alt_price : pk.price, esum = 0;
+      for (var q in st.items) if (st.items[q] > (b[q] || 0)) esum += R.addons[q].price * (st.items[q] - (b[q] || 0)) * units;
+      var eoff = 0; R.volume.forEach(function (v) { if (!eoff && esum >= v[0]) eoff = v[1]; });
+      var mo2 = 0; if (pk.per) C.months_off.forEach(function (m) { if (!mo2 && units >= m[0]) mo2 = m[1]; });
+      var cap = (un - Math.max(10, r10(un * (C.cap_pct || 2) / 100))) * units - (mo2 ? r10(un * units * mo2 / 100) : 0) + esum - (eoff ? r10(esum * eoff / 100) : 0);
+      var cur = lines.reduce(function (s2, l) { return s2 + l.a; }, 0);
+      if (cur > cap) lines.push({ d: U.cap, a: cap - cur, k: "disc" });
+    }
+    if (mode === "package") lines.forEach(function (l) { if (l.k === "disc" && l.a < 0 && l.d.indexOf(U.disc_months) !== 0) saving += -l.a; });
     var net = lines.reduce(function (s, l) { return s + l.a; }, 0);
     C.pct.forEach(function (p) { if (st[p[0]]) lines.push({ d: T.pct[p[0]] + " (+" + p[1] + " %)", a: r10(net * p[1] / 100), k: p[0] }); });
     var total = lines.reduce(function (s, l) { return s + l.a; }, 0);

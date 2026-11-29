@@ -27,8 +27,10 @@ for r, R in cat["regions"].items():
     # KNIGHT: one price for both choices
     assert P["knight"]["alt_price"] == P["knight"]["price"]
     # add-ons identical across packages
-    assert all(tot(dict(pkg=k, units=P[k]["min_units"], opts={"subs": 1}), r) - tot(dict(pkg=k, units=P[k]["min_units"]), r) == R["addons"]["subs"]["price"] * (P[k]["min_units"] if P[k]["per"] else 1)
-               for k in ("squire", "prince", "king", "baron"))
+    for k in ("squire", "prince", "king", "baron"):      # an extra costs its list price, less at most the growth bonus (3 % at this size)
+        lst = R["addons"]["subs"]["price"] * (P[k]["min_units"] if P[k]["per"] else 1)
+        dd = tot(dict(pkg=k, units=P[k]["min_units"], opts={"subs": 1}), r) - tot(dict(pkg=k, units=P[k]["min_units"]), r)
+        assert lst - max(10, lst * 0.03) <= dd <= lst, (r, k, dd, lst)
 B = cat["regions"]["base"]["packages"]
 # base prices (owner summary)
 assert [B[k]["price"] for k in C.LADDER_IDS] == [600, 700, 950, 400, 1550, 1950, 2350, 4000], [B[k]["price"] for k in C.LADDER_IDS]
@@ -36,7 +38,7 @@ assert [B[k]["price"] for k in C.LADDER_IDS] == [600, 700, 950, 400, 1550, 1950,
 assert tot(dict(pkg="squire", express=1, rights=1)) == 600 + 120 + 150
 # 4. volume discount only on à-la-carte add-ons, never on the package (no stacking with the bundle saving)
 assert tot(dict(pkg="king")) == 4000                                              # no volume discount on a KING alone
-assert tot(dict(pkg="king", opts={"film30": 8})) == 4000 + 4000 - 200               # 5 % on the €4,000 of add-ons only
+assert tot(dict(pkg="king", opts={"film30": 8})) == 4000 + 4000 - 400               # extras = 100 % of the package -> 10 % growth bonus, on the extras only
 assert tot(dict(pkg="custom", opts={"film30": 8})) == 4000 - 200                    # EMPEROR: à la carte, same rule
 # 5. BARON commitment
 assert tot(dict(pkg="baron", units=3)) == 1200 and tot(dict(pkg="baron", units=6)) == 2400 - 120 and tot(dict(pkg="baron", units=12)) == 4800 - 480
@@ -50,20 +52,20 @@ assert C.resolve("p1")[0] == "squire" and C.resolve("b5")[0] == "king" and C.res
 def det(sel, r="base"): return C.price(cat, "en", sel, r, detail=True)
 full = dict(hero45=1, spot15=3, clips5=2)
 d = det(dict(pkg="prince", items=full)); assert (d["mode"], d["total"], d["saving"]) == ("package", 2350, 300)                       # as the package
-d = det(dict(pkg="prince", items=dict(full, spot15=5, subs=1))); assert (d["mode"], d["total"]) == ("package", 2350 + 2 * 350 + 80)   # raised: package + extras
-d = det(dict(pkg="prince", items=dict(full, spot15=2))); assert (d["mode"], d["total"], d["saving"]) == ("alacarte", 1000 + 700 + 600, 0)  # lowered: à la carte
+d = det(dict(pkg="prince", items=dict(full, spot15=5, subs=1))); assert (d["mode"], d["total"]) == ("package", 2350 + 2 * 350 + 80 - 40)   # raised: package + extras, 5 % growth bonus (extras 33 % of the package)
+d = det(dict(pkg="prince", items=dict(full, spot15=2))); assert (d["mode"], d["total"], d["saving"]) == ("alacarte", 1000 + 700 + 600 - 70, 0)  # lowered: à la carte list, ladder 3 % (€2,000+), no package bonus
 assert det(dict(pkg="prince", items=dict(full)))["total"] == 2350                                                                      # restored
 assert det(dict(pkg="prince", items=dict(full, hero45=0, spot15=0, clips5=1, film30=1)))["total"] == 800                          # lowered, still >= minimum
 assert bad(dict(pkg="prince", items=dict(clips5=1)))                                                                                # à la carte €300 < €600 minimum
 assert bad(dict(pkg="prince", items=dict(full, spot15=-1))) and bad(dict(pkg="prince", items=dict(full, spot15=99))) and bad(dict(pkg="prince", items=dict(full, zzz=1)))
 assert bad(dict(pkg="prince", items=dict(full, spot15="x"))) and bad(dict(pkg="prince", items=[1, 2]))
 d = det(dict(pkg="custom", items=dict(film30=2))); assert (d["mode"], d["total"]) == ("alacarte", 1000)                              # EMPEROR
-d = det(dict(pkg="baron", units=3, items=dict(clips5=2, cut15=1))); assert (d["mode"], d["total"]) == ("package", 1200 + 900)       # per month extras × months
+d = det(dict(pkg="baron", units=3, items=dict(clips5=2, cut15=1))); assert (d["mode"], d["total"]) == ("package", 1200 + 900 - 70)       # per month extras × months
 d = det(dict(pkg="baron", units=3, items=dict(clips5=1))); assert (d["mode"], d["total"]) == ("alacarte", 900)                       # per month lowered
 d = det(dict(pkg="knight", alt=True, items=dict(interior=3))); assert (d["mode"], d["total"]) == ("package", 950)                     # KNIGHT variant lines
 d = det(dict(pkg="knight", items=dict(interior=3))); assert d["mode"] == "alacarte"                                                 # staging variant needs 5 apartments
 assert det(dict(pkg="king", items=dict(KING := dict(C.PACKAGES["king"]["comps"])), express=1))["total"] == 4800                   # express on the package
-assert det(dict(pkg="prince", opts=dict(spot15=1)))["total"] == 2700                                                                # v3 clients (opts = extras) still priced the same
+assert det(dict(pkg="prince", opts=dict(spot15=1)))["total"] == 2690                                                                # v3 clients (opts = extras) still priced the same
 print("pricing checks ok (ladder strict +10 %, bundle = components − saving, no stacking, v4 raise/lower/restore/tamper)")
 for row in C.table(cat): print("  ", row)
 
@@ -97,3 +99,28 @@ mk("sample_en_prince_lowered.pdf", "en", "intl", dict(pkg="prince", items=dict(h
    dict(company="Example Ltd", name="Jane Smith", email="jane@example.com", country="China"), "BD-OF-2026-900010")
 mk("sample_mk_emperor.pdf", "mk", "base", dict(pkg="custom", items=dict(film30=1, loop=1, subs=2)),
    dict(company="Пример ДООЕЛ", name="Петар Петровски", email="petar@primer.mk", country="Северна Македонија"), "BD-OF-2026-900011")
+
+# 8. v5 bonus rules (owner 2026-11-29): removing an item never raises the price, the bonus returns at the package, grows above it
+def T5(pid, items, r="base"): return C.price(cat, "en", dict(pkg=pid, items=items), r, detail=True)
+pk = C.PACKAGES
+for r, R in cat["regions"].items():
+    for pid, p in R["packages"].items():
+        b = dict(p["comps"]); full = T5(pid, b, r)["total"]; prev = full
+        for k in b:
+            it = dict(b); it[k] -= 1
+            if it[k] <= 0: del it[k]
+            try: t = T5(pid, it, r)["total"]
+            except C.Invalid: continue
+            assert t <= full, ("removal raised the price", r, pid, k, t, full)
+        for n in range(1, 10 - b.get("film30", 0) + 1):            # more extras never cost less
+            t = T5(pid, dict(b, film30=b.get("film30", 0) + n), r)["total"]; assert t >= prev, (r, pid, n); prev = t
+d = T5("king", dict(C.PACKAGES["king"]["comps"], film30=8)); assert d["saving"] > T5("king", dict(C.PACKAGES["king"]["comps"]))["saving"]   # bonus grows above the package
+d = det(dict(pkg="prince", items=dict(hero45=1, spot15=2, clips5=2)));  assert d["total"] <= 2350 and d["saving"] == 0                       # lowered: no bonus, never above the package
+COMBOS = [dict(spot15=5), dict(spot15=6), dict(hero45=4), dict(hero45=5, film30=2), dict(hero45=5, film30=6), dict(hero45=5, film30=10),
+          dict(hero45=5, film30=10, factory=5, store=5), dict(hero45=5, film30=10, factory=5, store=5, timelapse=5, loop=5, recruit=3, interior=10, spot15=20)]
+seen = []
+for it in COMBOS:                                                                                                                          # EMPEROR ladder
+    d = det(dict(pkg="custom", items=it)); lst = sum(ADD[k] * n for k, n in it.items()); pct = next((p for t, p in C.VOLUME if lst >= t), 0)
+    assert d["total"] == lst - C.rh10(lst * pct / 100.0), (it, d["total"], lst, pct); seen.append((lst, pct))
+assert [p for _, p in seen] == sorted(p for _, p in seen) and seen[-1][1] == 18 and seen[0][1] == 0, seen                                 # savings only ever grow
+print("bonus rules ok")
