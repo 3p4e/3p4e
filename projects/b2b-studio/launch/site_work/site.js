@@ -198,7 +198,7 @@
 
   // ---------- pricing buttons preselect the package in the form
   const form = $('#qf');
-  if (form) $$('.plan a[data-pkg]').forEach(a => a.addEventListener('click', () => { const sel = form.querySelector('select'); sel.value = a.dataset.pkg.split('.')[0]; }));
+  if (form) $$('.plan[data-pkg] a.want, .plan a[data-pkg]').forEach(a => a.addEventListener('click', () => { const sel = form.querySelector('select'), k = (a.dataset.pkg || a.closest('[data-pkg]').dataset.pkg).split('.')[0]; if ([...sel.options].some(o => o.value === k)) sel.value = k; }));
 
   // ---------- mailto form (no backend). The form ships `hidden` (and with a mailto: action as a safety net): it is shown only
   // here, after the submit handler is attached, so a blocked or broken site.js can never let a native submit reach the server.

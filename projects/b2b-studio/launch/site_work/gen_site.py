@@ -377,6 +377,9 @@ for _k in RANK_IDS:
     else:
         TX[f"rk.{_k}.n"] = (_mk["packages"][_k]["name"], _en["packages"][_k]["name"])
         for _i, (_a, _b) in enumerate(zip(_mk["packages"][_k]["include"][:-1], _en["packages"][_k]["include"][:-1]), 1): TX[f"rk.{_k}.l{_i}"] = (_a, _b)
+for _k in OC["ladder_ids"]:
+    TX[f"rk.{_k}.o"] = (f'{OC["rank"][_k]} · {_mk["packages"][_k]["name"]}', f'{OC["rank"][_k]} · {_en["packages"][_k]["name"]}')
+TX["rk.custom.o"] = (f'EMPEROR · {_mk["ui"]["custom"]}', f'EMPEROR · {_en["ui"]["custom"]}')
 TX["rk.loading"] = (_ot("mk")["ui"]["loading"], _ot("en")["ui"]["loading"]); TX["rk.onreq"] = (_ot("mk")["ui"]["onreq"], _ot("en")["ui"]["onreq"])
 TX["rk.market"] = (_ot("mk")["ui"]["market"], _ot("en")["ui"]["market"]); TX["rk.cta"] = (_ot("mk")["ui"]["configure"] if "configure" in _ot("mk")["ui"] else "Конфигурирај", "Configure")
 TX["rk.std"] = (_mk["packages"]["squire"]["include"][-1], _en["packages"]["squire"]["include"][-1])
@@ -388,9 +391,11 @@ def rank_tx(l):
     """Rank card strings for one site language, straight from the offer catalogue."""
     T = _ot(RANK_LANGS[l]); out = {"rk.loading": T["ui"]["loading"], "rk.onreq": T["ui"]["onreq"], "rk.market": T["ui"]["market"], "price.terms": OINJ.TERMS[RANK_LANGS[l]],
                                   "rk.std": T["packages"]["squire"]["include"][-1], "rk.custom.n": T["ui"]["custom"], "rk.custom.l1": T["ui"]["custom_d"]}
+    out["rk.custom.o"] = f'EMPEROR · {T["ui"]["custom"]}'
     out["rk.cta"] = dict(mk="Конфигурирај", sr="Konfiguriši", sq="Konfiguro", sl="Prilagodi", en="Configure", zh="配置方案")[RANK_LANGS[l]]
     for k in OC["ladder_ids"]:
         out[f"rk.{k}.n"] = T["packages"][k]["name"]
+        out[f"rk.{k}.o"] = f'{OC["rank"][k]} · {T["packages"][k]["name"]}'
         for i, x in enumerate(T["packages"][k]["include"][:-1], 1): out[f"rk.{k}.l{i}"] = x
     return out
 def rank_card(k):
@@ -401,6 +406,7 @@ def rank_card(k):
             + f'<h3 class="rkn">{OC["rank"][k]}</h3><div class="rks" @="rk.{k}.n"></div><div class="amt" data-price-for="{k}"><span class="ph" @="rk.loading"></span></div>'
             + f'<ul>{lis}</ul><a class="btn {"a" if hot else "b"} want" href="#contact" @="rk.cta"></a></article>')
 RANKCARDS = "".join(rank_card(k) for k in RANK_IDS)
+RANK_OPTS = "".join(f'<option value="{k}" @="rk.{k}.o"></option>' for k in RANK_IDS)
 
 def plan(n, hot=False):
     per = f'<span class="per"><span @="p3.per"></span> · <span @="price.vat"></span></span>' if n == 3 else '<span class="per" @="price.vat"></span>'
@@ -694,7 +700,7 @@ PAGE = f"""<!doctype html>
      <label><span @="fm.email"></span><input name="email" type="email" autocomplete="email" required></label>
      <label><span @="fm.phone"></span><input name="phone" type="tel" autocomplete="tel"></label>
     </div>
-    <label><span @="fm.pkg"></span><select name="package"><option value="p0" @="fm.pkg0"></option><option value="p1" @="p1.n"></option><option value="p2" @="p2.n"></option><option value="p3" @="p3.n"></option><option value="b1" @="b1.n"></option><option value="b2" @="b2.n"></option><option value="b3" @="b3.n"></option><option value="b4" @="b4.n"></option><option value="b5" @="b5.n"></option><option value="b6" @="b6.n"></option></select></label>
+    <label><span @="fm.pkg"></span><select name="package"><option value="p0" @="fm.pkg0"></option>{RANK_OPTS}</select></label>
     <label><span @="fm.msg"></span><textarea name="message" rows="4" required @a="placeholder:fm.msg.ph"></textarea></label>
     <p class="err" role="alert" hidden @="fm.err"></p>
     <button class="btn a" type="submit" @="fm.send"></button>
