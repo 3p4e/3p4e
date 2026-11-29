@@ -39,12 +39,12 @@ def r50(x): return int(round(x / 50.0)) * 50
 
 # ------------------------------------------------------------------ what every film includes
 SEC = L("сек.", "sek.", "sek.", "s", "s", "秒")
-STD = L("секој филм 16:9 + 9:16 · глас на 1 јазик · лиценцирана музика · лого · 2 рунди корекции · права: веб, мрежи, ваши екрани, салони и саеми · испорака 7–10 работни дена по одобрување на клучните кадри",
-        "svaki film 16:9 + 9:16 · glas na 1 jeziku · licencirana muzika · logo · 2 runde izmena · prava: web, mreže, vaši ekrani, saloni i sajmovi · isporuka 7–10 radnih dana od odobrenja ključnih kadrova",
-        "çdo film 16:9 + 9:16 · zë në 1 gjuhë · muzikë e licencuar · logo · 2 raunde korrigjimesh · të drejta: web, rrjete, ekranet tuaja, sallone dhe panaire · dorëzim 7–10 ditë pune pas miratimit të kuadrove kryesore",
-        "vsak film 16:9 + 9:16 · glas v 1 jeziku · licencirana glasba · logotip · 2 kroga popravkov · pravice: splet, omrežja, vaši zasloni, saloni in sejmi · dostava 7–10 delovnih dni po potrditvi ključnih kadrov",
-        "every film in 16:9 + 9:16 · voice-over in 1 language · licensed music · logo · 2 revision rounds · rights: web, social, your own screens, showrooms and trade fairs · delivery 7–10 working days after key-frame approval",
-        "每部影片 16:9 + 9:16 · 1种语言配音 · 正版授权音乐 · 品牌标志 · 2轮修改 · 使用权：网站、社交媒体、自有屏幕、展厅及展会 · 关键画面确认后7–10个工作日交付")
+STD = L("секој филм 16:9 · глас на 1 јазик · лиценцирана музика · лого · 2 рунди корекции · права: веб, мрежи, ваши екрани, салони и саеми · испорака 7–10 работни дена по одобрување на клучните кадри",
+        "svaki film 16:9 · glas na 1 jeziku · licencirana muzika · logo · 2 runde izmena · prava: web, mreže, vaši ekrani, saloni i sajmovi · isporuka 7–10 radnih dana od odobrenja ključnih kadrova",
+        "çdo film 16:9 · zë në 1 gjuhë · muzikë e licencuar · logo · 2 raunde korrigjimesh · të drejta: web, rrjete, ekranet tuaja, sallone dhe panaire · dorëzim 7–10 ditë pune pas miratimit të kuadrove kryesore",
+        "vsak film 16:9 · glas v 1 jeziku · licencirana glasba · logotip · 2 kroga popravkov · pravice: splet, omrežja, vaši zasloni, saloni in sejmi · dostava 7–10 delovnih dni po potrditvi ključnih kadrov",
+        "every film in 16:9 · voice-over in 1 language · licensed music · logo · 2 revision rounds · rights: web, social, your own screens, showrooms and trade fairs · delivery 7–10 working days after key-frame approval",
+        "每部影片 16:9 · 1种语言配音 · 正版授权音乐 · 品牌标志 · 2轮修改 · 使用权：网站、社交媒体、自有屏幕、展厅及展会 · 关键画面确认后7–10个工作日交付")
 UNIT = dict(month=dict(label=L("Број на месеци", "Broj meseci", "Numri i muajve", "Število mesecev", "Number of months", "月数"), unit=L("месец", "mesec", "muaj", "mesec", "month", "月")))
 
 # ------------------------------------------------------------------ shared add-on / component price list (id, base EUR, max, group, label)
@@ -54,7 +54,11 @@ ADDONS = [
  ("hero45", 1000, 5, "film", L("Главен / продажен филм 45 сек.", "Glavni / prodajni film 45 sek.", "Film kryesor / shitjeje 45 sek.", "Glavni / prodajni film 45 s", "Hero / sales film 45 s", "45秒主片 / 销售影片")),
  ("hero60", 200, 5, "film", L("Главен филм 60 наместо 45 сек.", "Glavni film 60 umesto 45 sek.", "Film kryesor 60 në vend të 45 sek.", "Glavni film 60 namesto 45 s", "Hero film 60 s instead of 45 s", "主片延长至60秒")),
  ("spot15", 350, 20, "film", L("Нов спот 15 сек.", "Novi spot 15 sek.", "Spot i ri 15 sek.", "Nov spot 15 s", "New 15 s spot", "新15秒短片")),
- ("cut15", 150, 10, "film", L("Скратена верзија 15 сек. од истиот филм", "Skraćena verzija 15 sek. istog filma", "Version i shkurtuar 15 sek. i të njëjtit film", "Skrajšana različica 15 s istega filma", "15 s cut-down of the same film", "同片15秒精简版")),
+ ("cut15", 90, 20, "film", L("Скратена верзија 15 сек. од истиот филм", "Skraćena verzija 15 sek. istog filma", "Version i shkurtuar 15 sek. i të njëjtit film", "Skrajšana različica 15 s istega filma", "15 s cut-down of the same film", "同片15秒精简版")),
+ ("mobile", 70, 20, "ver", L("Мобилна верзија 9:16 на филм", "Mobilna verzija 9:16 filma", "Version mobil 9:16 i filmit", "Mobilna različica 9:16 filma", "Mobile version (9:16) of a film", "影片竖屏版（9:16）")),
+ ("spin", 90, 30, "film", L("Кратка изведба 6–10 сек. (нов агол или варијанта)", "Kratka izvedba 6–10 sek. (novi ugao ili varijanta)", "Klip i shkurtër 6–10 sek. (kënd i ri ose variant)", "Kratek posnetek 6–10 s (nov kot ali različica)", "Spin-off clip 6–10 s (new angle or variant)", "6–10秒衍生短片（新角度或变体）")),
+ ("kv", 120, 6, "ver", L("Клучни кадри како слики (6 слики, полна резолуција)", "Ključni kadrovi kao slike (6 slika, puna rezolucija)", "Kuadro kryesore si foto (6 imazhe, rezolucion i plotë)", "Ključni kadri kot slike (6 slik, polna ločljivost)", "Key-frame stills delivered (6 images, full resolution)", "关键画面原图交付（6张，原始分辨率）")),
+ ("kfx", 40, 20, "ver", L("3 дополнителни клучни кадри за избор (по филм)", "3 dodatna ključna kadra za izbor (po filmu)", "3 kuadro kryesore shtesë për zgjedhje (për film)", "3 dodatni ključni kadri za izbor (na film)", "3 more key frames to choose from (per film)", "额外3个关键画面供选择（每部影片）")),
  ("clips5", 300, 10, "film", L("5 кратки клипови за мрежи (9:16)", "5 kratkih klipova za mreže (9:16)", "5 klipe të shkurtra për rrjete (9:16)", "5 kratkih posnetkov za omrežja (9:16)", "5 short social clips (9:16)", "5条社交短视频（9:16）")),
  ("factory", 700, 5, "sector", L("Филм од производството / приказна за брендот 45 сек.", "Film iz proizvodnje / priča o brendu 45 sek.", "Film nga prodhimi / historia e markës 45 sek.", "Film iz proizvodnje / zgodba blagovne znamke 45 s", "Production / brand-story film 45 s", "45秒生产 / 品牌故事影片")),
  ("store", 500, 5, "sector", L("Филм од продавница / салон / објект 30 сек.", "Film iz prodavnice / salona / objekta 30 sek.", "Film nga dyqani / salloni / objekti 30 sek.", "Film iz trgovine / salona / objekta 30 s", "Store / showroom / venue film 30 s", "30秒门店 / 展厅 / 场所影片")),
@@ -70,7 +74,6 @@ ADDONS = [
  ("subs", 80, 6, "ver", L("Вградени титлови (по јазик)", "Ugrađeni titlovi (po jeziku)", "Titra të integruara (për gjuhë)", "Vžgani podnapisi (na jezik)", "Burned-in subtitles (per language)", "内嵌字幕（每种语言）")),
  ("formats", 150, 1, "ver", L("Дополнителни формати 1:1 + 4:5", "Dodatni formati 1:1 + 4:5", "Formate shtesë 1:1 + 4:5", "Dodatna formata 1:1 + 4:5", "Extra formats 1:1 + 4:5", "额外画幅 1:1 + 4:5")),
  ("logo", 150, 1, "ver", L("Анимирано лого (интро / крај)", "Animirani logo (uvod / kraj)", "Logo e animuar (hyrje / fund)", "Animiran logotip (uvod / konec)", "Animated logo (intro / outro)", "动态标志（片头 / 片尾）")),
- ("kv", 200, 3, "ver", L("10 клучни визуели / фотографии", "10 ključnih vizuala / fotografija", "10 pamje kryesore / foto", "10 ključnih vizualov / fotografij", "10 key visuals / stills", "10张主视觉 / 静帧")),
  ("rev", 120, 3, "ver", L("Дополнителна рунда корекции", "Dodatna runda izmena", "Raund shtesë korrigjimesh", "Dodatni krog popravkov", "Extra revision round", "额外一轮修改")),
 ]
 PCT = [
@@ -91,32 +94,33 @@ POPULAR = ["film30", "spot15", "clips5", "localise", "subs", "formats"]
 # Ladder (owner 2026-11-28): SQUIRE < HERALD < KNIGHT < BARON (3-month total) < COUNT < DUKE < PRINCE < KING; EMPEROR = custom (à la carte).
 # price(region) = round50( sum(component price in region) × (1 − saving) ), nudged by €50 so the visible saving stays 5–13 %;
 # the saving shown is always à la carte − price.
-PRINCE_C = dict(hero45=1, spot15=3, clips5=2)
-KING_C = dict(PRINCE_C, factory=1, spot15=6, formats=1)
+# Bundles are sets of deliverables, never sectors (owner 2026-11-29). Same items and prices everywhere; kf = key frames the client chooses from, per film.
+PRINCE_C = dict(hero45=1, film30=2, mobile=3, cut15=3, kv=2, spin=6)
+KING_C = dict(hero45=1, film30=4, mobile=5, cut15=5, kv=3, spin=10)
 PACKAGES = {
- "squire": dict(rank="SQUIRE", save=5, comps=dict(film30=1, cut15=1),
-                name=L("Пилот", "Pilot", "Pilot", "Pilot", "Pilot film", "试点影片")),
- "herald": dict(rank="HERALD", save=6, comps=dict(timelapse=1, tlupdate=1, cut15=1),
-                name=L("Тајмлапс проект", "Tajmlaps projekta", "Timelapse projekti", "Projektni časovni zamik", "Project timelapse", "项目延时影片")),
- "knight": dict(rank="KNIGHT", save=7, comps=dict(staging=5), alt=dict(interior=3),
-                name=L("Опремување станови или ентериер", "Opremanje stanova ili enterijer", "Mobilim apartamentesh ose interier", "Opremljanje stanovanj ali notranjost", "Apartment staging or interiors", "公寓软装或室内"),
-                altname=L("3 ентериери пред / потоа", "3 enterijera pre / posle", "3 interiere para / pas", "3 notranjosti prej / potem", "3 interiors before / after", "3个室内前后对比")),
- "baron":  dict(rank="BARON", save=8, comps=dict(clips5=1, cut15=1), per="month", min_units=3, max_units=12,
+ "squire": dict(rank="SQUIRE", save=5, kf=3, comps=dict(film30=1, mobile=1, cut15=1),
+                name=L("Пилот филм", "Pilot film", "Film pilot", "Pilot film", "Pilot film", "试点影片")),
+ "herald": dict(rank="HERALD", save=6, kf=4, comps=dict(film30=1, mobile=1, cut15=1, kv=1),
+                name=L("Пилот + клучни кадри", "Pilot + ključni kadrovi", "Pilot + kuadro kryesore", "Pilot + ključni kadri", "Pilot + key frames", "试点 + 关键画面")),
+ "knight": dict(rank="KNIGHT", save=7, kf=4, comps=dict(film30=1, mobile=1, cut15=1, kv=1, spin=3),
+                name=L("Пилот + кратки клипови", "Pilot + kratki klipovi", "Pilot + klipe të shkurtra", "Pilot + kratki posnetki", "Pilot + spin-offs", "试点 + 衍生短片")),
+ "baron":  dict(rank="BARON", save=8, kf=3, comps=dict(mobile=1, cut15=1, spin=3), per="month", min_units=3, max_units=12,
                 name=L("Месечна содржина", "Mesečni sadržaj", "Përmbajtje mujore", "Mesečna vsebina", "Monthly content", "月度内容")),
- "count":  dict(rank="COUNT", save=9, comps=dict(recruit=1, film30=1, clips5=1, portrait=1),
-                name=L("Бренд на работодавач", "Brend poslodavca", "Marka e punëdhënësit", "Blagovna znamka delodajalca", "Employer brand", "雇主品牌")),
- "duke":   dict(rank="DUKE", save=10, comps=dict(hero45=1, timelapse=1, walk=2, clips5=1),
-                name=L("Девелопер", "Developer", "Zhvillues", "Investitor", "Real-estate developer", "房地产开发商")),
- "prince": dict(rank="PRINCE", save=11, comps=PRINCE_C,
+ "count":  dict(rank="COUNT", save=9, kf=5, comps=dict(film30=2, mobile=2, cut15=2, kv=1, spin=3),
+                name=L("Два филма", "Dva filma", "Dy filma", "Dva filma", "Two films", "双影片")),
+ "duke":   dict(rank="DUKE", save=10, kf=6, comps=dict(hero45=1, film30=1, mobile=2, cut15=2, kv=1, spin=4),
+                name=L("Главен филм + сет", "Glavni film + set", "Film kryesor + set", "Glavni film + paket", "Hero film + set", "主片 + 套装")),
+ "prince": dict(rank="PRINCE", save=11, kf=8, comps=PRINCE_C,
                 name=L("Кампања", "Kampanja", "Fushatë", "Kampanja", "Campaign", "营销活动")),
- "king":   dict(rank="KING", save=12, comps=KING_C,
+ "king":   dict(rank="KING", save=12, kf=10, comps=KING_C,
                 name=L("Сезонска кампања", "Sezonska kampanja", "Fushatë sezonale", "Sezonska kampanja", "Seasonal campaign", "季节性营销活动")),
  # variants (same rank, not on the ladder)
- "led":    dict(rank="PRINCE", save=11, comps=dict(PRINCE_C, loop=1), variant=True,
+ "led":    dict(rank="PRINCE", save=11, kf=8, comps=dict(PRINCE_C, loop=1), variant=True,
                 name=L("LED / екрани", "LED / ekrani", "LED / ekrane", "LED / zasloni", "LED / screen content", "LED / 屏幕内容")),
- "markets": dict(rank="KING", save=12, comps=dict(KING_C, localise=8), variant=True,
+ "markets": dict(rank="KING", save=12, kf=10, comps=dict(KING_C, localise=8), variant=True,
                 name=L("Повеќе пазари", "Više tržišta", "Disa tregje", "Več trgov", "Multi-market", "多市场")),
 }
+KF = L("Клучни кадри за избор: {n} по филм", "Ključni kadrovi za izbor: {n} po filmu", "Kuadro kryesore për zgjedhje: {n} për film", "Ključni kadri za izbor: {n} na film", "Key frames to choose from: {n} per film", "供选择的关键画面：每部影片{n}个")
 LADDER_IDS = ["squire", "herald", "knight", "baron", "count", "duke", "prince", "king"]
 RANK = {k: p["rank"] for k, p in PACKAGES.items()}; RANK["custom"] = "EMPEROR"
 LADDER = ["SQUIRE", "HERALD", "KNIGHT", "BARON", "COUNT", "DUKE", "PRINCE", "KING", "EMPEROR"]
@@ -387,7 +391,7 @@ def build():
     for r, v in REGIONS.items():
         f = v["f"]; pk = {}
         for k, p in PACKAGES.items():
-            pk[k] = dict(rank=p["rank"], price=pkg_price(k, r), alacarte=alacarte(p["comps"], r), save_pct=p["save"], comps=p["comps"],
+            pk[k] = dict(rank=p["rank"], price=pkg_price(k, r), alacarte=alacarte(p["comps"], r), save_pct=p["save"], comps=p["comps"], kf=p["kf"],
                          per=p.get("per"), min_units=p.get("min_units", 1), max_units=p.get("max_units", 1), variant=bool(p.get("variant")),
                          alt_price=pkg_price(k, r) if p.get("alt") else None, alt_comps=p.get("alt"))   # KNIGHT: one price for either choice
         regions[r] = dict(factor=f, countries=v["countries"], packages=pk,
@@ -399,6 +403,7 @@ def build():
         for k, p in PACKAGES.items():
             inc = include(p["comps"], l)
             if p.get("alt"): inc = [inc[0] + f"  {OR[l]}  " + include(p["alt"], l)[0]] + inc[1:]
+            inc.append(KF[l].format(n=p["kf"]))
             if p.get("per"): inc.append(PERMONTH[l])
             P[k] = dict(name=p["name"][l], altname=(p["altname"][l] if p.get("altname") else None), rank=p["rank"], include=inc + [STD[l]])
         langs[l] = dict(packages=P, units=dict(label=UNIT["month"]["label"][l], unit=UNIT["month"]["unit"][l]),

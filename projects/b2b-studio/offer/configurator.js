@@ -280,12 +280,22 @@
     });
     Array.prototype.forEach.call(document.querySelectorAll("[data-bd-market]"), function (e) { e.textContent = U.market + (C.market ? " · " + C.market : ""); });
   }
+  // pitch pages carry static rank cards (price + contents written when the page was built): refresh them from the catalogue so a bundle change reaches every live page
+  function fillCards() {
+    if (SITE) return;
+    Array.prototype.forEach.call(document.querySelectorAll(".card[data-pkg]"), function (c) {
+      var p = c.getAttribute("data-pkg"), pk = R.packages[p], P = T.packages[p]; if (!pk || !P) return;
+      var amt = c.querySelector(".amt"), txt = c.querySelector("p"), m = money(pk.price), u = T.units.unit;
+      if (amt) amt.textContent = pk.per ? (lang === "zh" ? m + " / " + u + U.from_ : U.from_ + " " + m + " / " + u) : m;
+      if (txt) txt.textContent = P.include.slice(0, -1).join(" · ");
+    });
+  }
   var wired = false;
   function load(cb) {
     var want = SITE ? "" : ((me && me.getAttribute("data-region")) || "");   // the public site never asks for a region: the server decides
     fetch(API + "/catalog/" + lang + ".json" + (want ? "?r=" + encodeURIComponent(want) : "") + (SITE ? (want ? "&" : "?") + "site=1" : ""), { credentials: "omit" })
       .then(function (r) { if (!r.ok) throw 0; return r.json(); })
-      .then(function (j) { C = j; T = j.lang; U = T.ui; region = j.region; R = j.regions[region]; fillSite(); if (!wired) { wired = true; wire(); } document.documentElement.classList.add("bdo-ready"); if (cb) cb(); })
+      .then(function (j) { C = j; T = j.lang; U = T.ui; region = j.region; R = j.regions[region]; fillSite(); fillCards(); if (!wired) { wired = true; wire(); } document.documentElement.classList.add("bdo-ready"); if (cb) cb(); })
       .catch(function () { /* keep the mailto buttons / "prices on request" */ });
   }
   function start() {

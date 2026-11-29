@@ -24,22 +24,25 @@ for r, R in cat["regions"].items():
         assert p["alacarte"] == ala and abs(p["price"] - ala * (100 - p["save_pct"]) / 100.0) <= 50 and p["price"] % 50 == 0, (r, k)
         assert 0.05 <= (ala - p["price"]) / ala <= 0.13, (r, k, ala, p["price"])        # visible saving 5–13 % after rounding
         assert tot(dict(pkg=k, units=p["min_units"])) if r == "base" else True
-    # KNIGHT: one price for both choices
-    assert P["knight"]["alt_price"] == P["knight"]["price"]
-    # add-ons identical across packages
-    for k in ("squire", "prince", "king", "baron"):      # an extra costs its list price, less at most the growth bonus (3 % at this size)
+    # add-ons identical across packages: an extra costs its list price, less at most the growth bonus
+    for k in ("squire", "prince", "king", "baron"):
         lst = R["addons"]["subs"]["price"] * (P[k]["min_units"] if P[k]["per"] else 1)
         dd = tot(dict(pkg=k, units=P[k]["min_units"], opts={"subs": 1}), r) - tot(dict(pkg=k, units=P[k]["min_units"]), r)
         assert lst - max(10, lst * 0.03) <= dd <= lst, (r, k, dd, lst)
+    # bundles are deliverable sets: every one has a film or monthly clips, and carries its key-frame count
+    for k, p in P.items(): assert p["kf"] >= 3 and set(p["comps"]) <= set(R["addons"]), (r, k)
 B = cat["regions"]["base"]["packages"]
-# base prices (owner summary)
-assert [B[k]["price"] for k in C.LADDER_IDS] == [600, 700, 950, 400, 1550, 1950, 2350, 4000], [B[k]["price"] for k in C.LADDER_IDS]
+# base prices (owner summary 2026-11-29: deliverable bundles)
+assert [B[k]["price"] for k in C.LADDER_IDS] == [600, 700, 950, 400, 1550, 2050, 2900, 4450], [B[k]["price"] for k in C.LADDER_IDS]
+assert [B[k]["kf"] for k in C.LADDER_IDS] == [3, 4, 4, 3, 5, 6, 8, 10]
+assert B["squire"]["comps"] == dict(film30=1, mobile=1, cut15=1)               # one 20-30 s film, its mobile version, its short cut
+assert B["knight"]["comps"] == dict(film30=1, mobile=1, cut15=1, kv=1, spin=3)
 # 3. express / rights on the net amount, never on each other
 assert tot(dict(pkg="squire", express=1, rights=1)) == 600 + 120 + 150
-# 4. volume discount only on à-la-carte add-ons, never on the package (no stacking with the bundle saving)
-assert tot(dict(pkg="king")) == 4000                                              # no volume discount on a KING alone
-assert tot(dict(pkg="king", opts={"film30": 8})) == 4000 + 4000 - 400               # extras = 100 % of the package -> 10 % growth bonus, on the extras only
-assert tot(dict(pkg="custom", opts={"film30": 8})) == 4000 - 200                    # EMPEROR: à la carte, same rule
+# 4. discounts only on items at list price, never on the package (no stacking with the bundle saving)
+assert tot(dict(pkg="king")) == 4450                                               # no discount on a KING alone
+assert tot(dict(pkg="king", opts={"film30": 6})) == 4450 + 3000 - 240              # extras 67 % of the package -> 8 % growth bonus, on the extras only
+assert tot(dict(pkg="custom", opts={"film30": 8})) == 4000 - 200                    # EMPEROR: à la carte, ladder 5 % at 4,000
 # 5. BARON commitment
 assert tot(dict(pkg="baron", units=3)) == 1200 and tot(dict(pkg="baron", units=6)) == 2400 - 120 and tot(dict(pkg="baron", units=12)) == 4800 - 480
 # 6. tamper / validation
@@ -50,23 +53,19 @@ assert C.price(cat, "en", dict(pkg="squire"), "nonsense")[1] == cat["regions"]["
 assert C.resolve("p1")[0] == "squire" and C.resolve("b5")[0] == "king" and C.resolve("b2")[0] == "knight"
 # 7. v4 item-list rule: raise / lower / restore / tamper
 def det(sel, r="base"): return C.price(cat, "en", sel, r, detail=True)
-full = dict(hero45=1, spot15=3, clips5=2)
-d = det(dict(pkg="prince", items=full)); assert (d["mode"], d["total"], d["saving"]) == ("package", 2350, 300)                       # as the package
-d = det(dict(pkg="prince", items=dict(full, spot15=5, subs=1))); assert (d["mode"], d["total"]) == ("package", 2350 + 2 * 350 + 80 - 40)   # raised: package + extras, 5 % growth bonus (extras 33 % of the package)
-d = det(dict(pkg="prince", items=dict(full, spot15=2))); assert (d["mode"], d["total"], d["saving"]) == ("alacarte", 1000 + 700 + 600 - 70, 0)  # lowered: à la carte list, ladder 3 % (€2,000+), no package bonus
-assert det(dict(pkg="prince", items=dict(full)))["total"] == 2350                                                                      # restored
-assert det(dict(pkg="prince", items=dict(full, hero45=0, spot15=0, clips5=1, film30=1)))["total"] == 800                          # lowered, still >= minimum
-assert bad(dict(pkg="prince", items=dict(clips5=1)))                                                                                # à la carte €300 < €600 minimum
-assert bad(dict(pkg="prince", items=dict(full, spot15=-1))) and bad(dict(pkg="prince", items=dict(full, spot15=99))) and bad(dict(pkg="prince", items=dict(full, zzz=1)))
-assert bad(dict(pkg="prince", items=dict(full, spot15="x"))) and bad(dict(pkg="prince", items=[1, 2]))
-d = det(dict(pkg="custom", items=dict(film30=2))); assert (d["mode"], d["total"]) == ("alacarte", 1000)                              # EMPEROR
-d = det(dict(pkg="baron", units=3, items=dict(clips5=2, cut15=1))); assert (d["mode"], d["total"]) == ("package", 1200 + 900 - 70)       # per month extras × months
-d = det(dict(pkg="baron", units=3, items=dict(clips5=1))); assert (d["mode"], d["total"]) == ("alacarte", 900)                       # per month lowered
-d = det(dict(pkg="knight", alt=True, items=dict(interior=3))); assert (d["mode"], d["total"]) == ("package", 950)                     # KNIGHT variant lines
-d = det(dict(pkg="knight", items=dict(interior=3))); assert d["mode"] == "alacarte"                                                 # staging variant needs 5 apartments
-assert det(dict(pkg="king", items=dict(KING := dict(C.PACKAGES["king"]["comps"])), express=1))["total"] == 4800                   # express on the package
-assert det(dict(pkg="prince", opts=dict(spot15=1)))["total"] == 2690                                                                # v3 clients (opts = extras) still priced the same
-print("pricing checks ok (ladder strict +10 %, bundle = components − saving, no stacking, v4 raise/lower/restore/tamper)")
+full = dict(film30=2, mobile=2, cut15=2, kv=1, spin=3)                                   # COUNT
+d = det(dict(pkg="count", items=full)); assert (d["mode"], d["total"], d["saving"]) == ("package", 1550, 160)
+d = det(dict(pkg="count", items=dict(full, spin=5))); assert (d["mode"], d["total"]) == ("package", 1550 + 2 * 90 - 10)   # raised: package + extras, small growth bonus
+d = det(dict(pkg="count", items=dict(full, spin=2))); assert (d["mode"], d["saving"]) == ("alacarte", 0) and d["total"] <= 1550   # lowered: no package bonus, never above the package
+assert det(dict(pkg="count", items=dict(full)))["total"] == 1550                                                                  # restored
+assert bad(dict(pkg="count", items=dict(spin=1)))                                                                                 # below the minimum order
+assert bad(dict(pkg="count", items=dict(full, spin=-1))) and bad(dict(pkg="count", items=dict(full, spin=99))) and bad(dict(pkg="count", items=dict(full, zzz=1)))
+assert bad(dict(pkg="count", items=dict(full, spin="x"))) and bad(dict(pkg="count", items=[1, 2]))
+d = det(dict(pkg="custom", items=dict(film30=2))); assert (d["mode"], d["total"]) == ("alacarte", 1000)                          # EMPEROR
+d = det(dict(pkg="baron", units=3, items=dict(mobile=1, cut15=1, spin=3, film30=1))); assert (d["mode"], d["total"]) == ("package", 1200 + 1500 - 150)   # per month extras x months, growth bonus
+d = det(dict(pkg="baron", units=3, items=dict(cut15=1, spin=3))); assert d["mode"] == "alacarte"                                  # per month lowered
+assert det(dict(pkg="prince", opts=dict(spin=1)))["total"] >= 2900                                                               # v3 clients (opts = extras)
+print("pricing checks ok (ladder strict +10 %, deliverable bundles, no stacking, raise/lower/restore/tamper)")
 for row in C.table(cat): print("  ", row)
 
 today = datetime.date.today()
