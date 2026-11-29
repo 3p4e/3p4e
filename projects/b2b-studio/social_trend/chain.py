@@ -7,7 +7,7 @@ T = "/workspace/trend"; OUT = "/workspace/trend_out"; os.makedirs(f"{T}/kf", exi
 V = json.load(open(f"{T}/variants.json"))
 src = open("/workspace/v3bundle/ltx_batch.py").read().replace('B = "/workspace/v3bundle"', f'B = "{T}"').replace('OUT = "/workspace/out"', f'OUT = "{OUT}"')
 open(f"{T}/ltx_batch_t.py", "w").write(src)
-BASE = {"negative": "blurry, low detail, deformed, morphing, flicker, jitter, watermark, text, duplicate, cartoon, extra objects, warping, melting geometry, extra limbs, extra fingers, bent staff, two staffs",
+BASE = {"negative": "blurry, low detail, deformed, morphing, flicker, jitter, watermark, text, duplicate, cartoon, extra objects, warping, melting geometry, extra limbs, extra fingers, bent staff, two staffs, broken beam, flickering beam",
         "steps": 8, "cfg": 1.0, "fps": 24.0, "strength": 0.9}
 for v in V["variants"]:
     for tag, seed in (("A", v["seed"]), ("B", v["seed"] + 500)):
