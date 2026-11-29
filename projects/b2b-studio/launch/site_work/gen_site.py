@@ -384,6 +384,7 @@ TX["rk.loading"] = (_ot("mk")["ui"]["loading"], _ot("en")["ui"]["loading"]); TX[
 TX["rk.market"] = (_ot("mk")["ui"]["market"], _ot("en")["ui"]["market"]); TX["rk.cta"] = (_ot("mk")["ui"]["configure"] if "configure" in _ot("mk")["ui"] else "Конфигурирај", "Configure")
 TX["ft.priv"] = ("Приватност", "Privacy")
 TX["ft.acct"] = ("Мој профил", "My account")
+TX["nav.hunt"] = ("Лов на грешки", "Slop Hunt")
 TX["rk.std"] = (_mk["packages"]["squire"]["include"][-1], _en["packages"]["squire"]["include"][-1])
 TX["price.terms"] = (OINJ.TERMS["mk"], OINJ.TERMS["en"])
 TX["price.p"] = ("Секој пакет е составен од ставките од ценовникот, со попуст за пакет. Можете да го зголемите или намалите секој пакет или да составите своја понуда (EMPEROR).",
@@ -528,7 +529,7 @@ PAGE = f"""<!doctype html>
  <div class="wrap">
   <a class="brand" href="#top" @a="aria-label:nav.home"><span class="lfx" aria-hidden="true"><span class="lfx-in"></span></span><span class="bt"><b>BIG</b><b>DOGMA</b><small>AI STUDIO<i class="sep"></i>MK</small></span></a>
   <div class="links" id="menu">
-   <a href="#showreel" @="nav.reel"></a><a href="#films" @="nav.work"></a><a href="{GAL_NAV}" @="nav.gal"></a><a href="#process" @="nav.how"></a><a href="#pricing" @="nav.price"></a><a href="#faq" @="nav.faq"></a><a href="#contact" @="nav.contact"></a>
+   <a href="#showreel" @="nav.reel"></a><a href="#films" @="nav.work"></a><a href="{GAL_NAV}" @="nav.gal"></a><a href="#process" @="nav.how"></a><a href="#pricing" @="nav.price"></a><a href="#faq" @="nav.faq"></a><a href="slophunt.html" @="nav.hunt"></a><a href="#contact" @="nav.contact"></a>
    <a class="btn a mcta" href="#contact" @="nav.cta"></a>
   </div>
   <label class="lang"><span class="sr" @="nav.lang"></span><select class="langsel" @a="aria-label:nav.lang">{LANG_OPTS}</select></label>
@@ -723,7 +724,7 @@ PAGE = f"""<!doctype html>
    </div>
    <div class="fnl"><a href="#showreel" @="nav.reel"></a><a href="#films" @="nav.work"></a><a href="{GAL_NAV}" @="nav.gal"></a><a href="#process" @="nav.how"></a><a href="#pricing" @="nav.price"></a><a href="#faq" @="nav.faq"></a><a href="#contact" @="nav.contact"></a></div>
   </div>
-  <div class="fb"><span @="ft.rights"></span><a href="privacy.html" @="ft.priv"></a><a href="account.html" @="ft.acct"></a><a href="#top" @="ft.top"></a></div>
+  <div class="fb"><span @="ft.rights"></span><a href="privacy.html" @="ft.priv"></a><a href="account.html" @="ft.acct"></a><a href="slophunt.html" @="nav.hunt"></a><a href="#top" @="ft.top"></a></div>
  </div>
 </footer>
 
@@ -815,6 +816,8 @@ for _l in i18n:
         i18n[_l]["meta.title"], i18n[_l]["meta.desc"], i18n[_l]["hero.pill"], i18n[_l]["c.p"], i18n[_l]["c.where.v"], i18n[_l]["logo.alt"] = NOCITY_TX[_l]
 PRIV_L = dict(mk="Приватност", en="Privacy", sq="Privatësia", sr="Privatnost", hr="Privatnost", sl="Zasebnost", bg="Поверителност", zh="隐私")
 for _l in i18n: i18n[_l]["ft.priv"] = PRIV_L.get(_l, "Privacy")
+HUNT_L = dict(mk="Лов на грешки", en="Slop Hunt", sq="Gjueti gabimesh", sr="Lov na greške", hr="Lov na greške", sl="Lov na napake", bg="Лов на грешки", zh="找瑕疵")
+for _l in i18n: i18n[_l]["nav.hunt"] = HUNT_L.get(_l, "Slop Hunt")
 CATALL_L = dict(mk="Сите {n} →", en="All {n} →", sq="Të gjitha {n} →", sr="Svih {n} →", hr="Svih {n} →", sl="Vseh {n} →", bg="Всички {n} →", zh="全部 {n} 部 →")
 MORECAT_L = dict(mk="Уште индустрии", en="More industries", sq="Më shumë industri", sr="Još industrija", hr="Još industrija", sl="Več panog", bg="Още индустрии", zh="更多行业")
 for _l in i18n: i18n[_l]["cf.catall"] = CATALL_L.get(_l, CATALL_L["en"]); i18n[_l]["cf.morecat"] = MORECAT_L.get(_l, MORECAT_L["en"])
@@ -853,7 +856,7 @@ for f in ("mark_data.js", "logo_fx.js", "skins.js", "hdr.js", "hero_bg.js", "ree
 shutil.rmtree(f"{OUT}/logo_fx/hdr", ignore_errors=True); shutil.copytree(f"{WORK}/logo_fx/hdr", f"{OUT}/logo_fx/hdr")
 shutil.copy(f"{S}/brand/fonts/RussoOne-400.ttf", f"{OUT}/russo.ttf")
 for f in ("manrope-cyr.woff2", "manrope-lat.woff2", "manrope-latx.woff2"): shutil.copy(f"{WORK}/fonts/{f}", f"{OUT}/{f}")
-for f in ("site.css", "site.js", "slop.js", "reel.js", "vplay.js", "showreel.js", "robots.txt", "404.html", "privacy.html", "account.html"): shutil.copy(f"{WORK}/{f}", f"{OUT}/{f}")
+for f in ("site.css", "site.js", "slop.js", "reel.js", "vplay.js", "showreel.js", "robots.txt", "404.html", "privacy.html", "account.html", "slophunt.html", "hunt.js"): shutil.copy(f"{WORK}/{f}", f"{OUT}/{f}")
 shutil.copy("/home/user/3p4e/projects/b2b-studio/chat/chat.js", f"{OUT}/chat.js")   # chat avatar widget (chat/chat.py serves /api/chat)
 os.makedirs(f"{OUT}/vendor", exist_ok=True)   # hls.js for adaptive streaming (Apache-2.0)
 for f in ("hls.light.min.js", "README.txt"): shutil.copy(f"{WORK}/vendor/{f}", f"{OUT}/vendor/{f}")

@@ -509,7 +509,7 @@ main>section:not(.hero) :is(h2,h3,p,.eyebrow,.sh,.sp,li){text-shadow:0 1px 14px 
 .grid.vgal .vgh h3 b{color:#f2c14e;font-weight:600;font-size:.85em;margin-left:6px}
 .grid.vgal>li.fc{content-visibility:auto;contain-intrinsic-size:auto 300px}  /* 300+ cards: skip layout/paint until near the viewport */
 /* find the slop (slop.js) */
-.lb .slop{padding:2px 18px 8px}
+.lb .slop{padding:4px 18px 10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}.lb .sl-tx{color:var(--mu);font-size:14px;flex:1;min-width:200px}.lb a.sl-btn{text-decoration:none;display:inline-flex;align-items:center}
 .lb .sl-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .lb .sl-chip{font:600 13px/1 var(--fh,inherit);letter-spacing:.04em;text-transform:uppercase;color:var(--ac);border:1px solid rgba(242,193,78,.45);border-radius:999px;padding:8px 12px}
 .lb .sl-btn{background:var(--ac);color:var(--ink);border:0;border-radius:999px;padding:9px 16px;font-weight:700;font-size:14px;cursor:pointer;min-height:36px}

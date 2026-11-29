@@ -2,7 +2,7 @@
 #   python3 tests/slop_test.py
 import os, sys, json, time, tempfile, subprocess, urllib.request, urllib.error, socket
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-D = tempfile.mkdtemp(); json.dump({"cf_test_1": [10.0, 22.0], "cf_test_2": [5.0]}, open(f"{D}/slop_key.json", "w"))
+D = tempfile.mkdtemp(); json.dump({"cf_test_1": [10.0, 22.0], "cf_test_2": [5.0], "cf_test_3": [[4.0, 3], [15.0, 2]]}, open(f"{D}/slop_key.json", "w"))
 s = socket.socket(); s.bind(("127.0.0.1", 0)); PORT = s.getsockname()[1]; s.close()
 env = dict(os.environ, DATA=D, PORT=str(PORT), COOKIE_SECURE="0", PAGE_PREFIXES="https://pitch.bigdogma.tech/", RATE_10MIN="50", RATE_DAY="50")
 P = subprocess.Popen([sys.executable, f"{HERE}/offer_service.py"], env=env, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
@@ -22,7 +22,7 @@ def chk(c, m):
     if not c: P.kill(); sys.exit("FAIL " + m)
     ok += 1
 try:
-    c, j, _ = call("/slop/status?film=cf_test_1"); chk(c == 200 and j == {"targets": 2, "found": 0, "left": 3, "login": False}, f"status anon {j}")
+    c, j, _ = call("/slop/status?film=cf_test_1"); chk(c == 200 and {k: j[k] for k in ("targets", "found", "left", "login")} == {"targets": 2, "found": 0, "left": 3, "login": False}, f"status anon {j}")
     c, j, _ = call("/slop/claim", {"film": "cf_test_1", "t": 10}); chk(c == 401, "claim needs login")
     c, j, _ = call("/acct/register", {"email": "a@b.co", "password": "short", "consent": True}); chk(c == 400 and j["error"] == "password", "short pw")
     c, j, _ = call("/acct/register", {"email": "a@b.co", "password": "longenough1"}); chk(c == 400 and j["error"] == "consent", "consent")
@@ -52,6 +52,15 @@ try:
     chk(any(l["kind"] == "slop" and l["a"] == -6 for l in pdf["lines"]), "slop line stored")
     raw = urllib.request.urlopen(urllib.request.Request(B + "/slop/status?film=cf_test_1", headers={"Cookie": ck})).read().decode()
     chk("10" not in raw.replace('"left": 0', "") and "22" not in raw, f"no answer times leak {raw}")
+    # Slop Hunt tiers: a 3 % and a 2 % find; the best one is used first, rollover keeps the other
+    c, j, _ = call("/slop/claim", {"film": "cf_test_3", "t": 15.4}, ck); chk(j["hit"] and j["pct"] == 2 and j["credit_pct"] == 2, f"tier 2 {j}")
+    c, j, _ = call("/slop/claim", {"film": "cf_test_3", "t": 4.2}, ck); chk(j["hit"] and j["pct"] == 3 and j["credit_pct"] == 3, f"tier 3 {j}")
+    c, j, _ = call("/slop/hunt", None, ck); f3 = [x for x in j["films"] if x["film"] == "cf_test_3"][0]
+    chk(f3["tiers"] == {"1": [0, 0], "2": [1, 1], "3": [1, 1]} and "4.0" not in json.dumps(j) and "15" not in json.dumps(f3), f"hunt list {f3}")
+    big = dict(body, sel={"pkg": "squire", "items": {"film30": 2, "mobile": 1, "cut15": 1}})
+    c, j, _ = call("", big, ck); chk(j["slop"], f"offer with 3 % {j}")
+    o = json.load(open(f"{D}/offers/{j['number']}.json")); chk(any(l["kind"] == "slop" and "3 %" in l["d"] for l in o["lines"]), "3 % line")
+    c, j, _ = call("/acct/me", None, ck); chk(j["credit_pct"] == 2 and j["unused"] == 1, f"rollover keeps the 2 % find {j}")
     c, j, _ = call("/acct/delete", {"password": "nope-nope-1"}, ck); chk(c == 401, "delete needs password")
     c, j, _ = call("/acct/delete", {"password": "longenough1"}, ck); chk(c == 200, "delete")
     c, j, _ = call("/acct/me", None, ck2); chk(j["email"] is None, "all sessions gone after delete")

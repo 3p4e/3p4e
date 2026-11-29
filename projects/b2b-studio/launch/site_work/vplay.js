@@ -14,7 +14,7 @@
   function hlsUrl(src) {
     try {
       const u = new URL(src, location.href), p = u.pathname;
-      const ok = /\/films\/[^/]+\.mp4$/.test(p) || /\/media\/(showreel|showreel_9x16|howto)\.mp4$/.test(p) ||
+      const ok = /\/films\/(?:hunt\/)?[^/]+\.mp4$/.test(p) || /\/media\/(showreel|showreel_9x16|howto)\.mp4$/.test(p) ||
                  (/^pitch\./.test(u.host) && /^\/[A-Za-z0-9_-]{8,}\/(?:[\w-]+\/)*[^/]+\.mp4$/.test(p));
       if (!ok) return null;
       const m = p.match(/^(.*\/)([^/]+)\.mp4$/); return u.origin + m[1] + 'hls/' + m[2] + '/master.m3u8' + u.search;

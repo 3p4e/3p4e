@@ -121,7 +121,7 @@ def make_offer(body, ip, email=None):
     try: held = not det["quote_only"] and AC.reserve(c0, email, tag)
     finally: c0.close()
     if held:
-        try: det = CAT.price(CATALOG, lang, sel, region, detail=True, slop=True)
+        try: det = CAT.price(CATALOG, lang, sel, region, detail=True, slop=held)
         except Exception: c0 = db(); AC.release(c0, tag); c0.close(); raise
     lines, total, quote_only = det["lines"], det["total"], det["quote_only"]
     c = db()
@@ -256,7 +256,7 @@ class H(BaseHTTPRequestHandler):
     def do_GET(self):
         u = urlparse(self.path); p = u.path
         if p == "/api/offer/health": return self.out(200, {"ok": True, "smtp": smtp_ok(), "telegram": all(tg_cfg())})
-        if p in ("/api/offer/acct/me", "/api/offer/slop/status", "/api/offer/acct/overview"):
+        if p in ("/api/offer/acct/me", "/api/offer/slop/status", "/api/offer/acct/overview", "/api/offer/slop/hunt"):
             c = db()
             try:
                 email = self.who(c)
@@ -264,6 +264,7 @@ class H(BaseHTTPRequestHandler):
                     if not email: return self.out(401, {"error": "login"})
                     r = AC.overview(c, email)
                 elif p.endswith("/me"): r = AC.me(c, email)
+                elif p.endswith("/hunt"): r = AC.hunt(c, DATA, email)
                 else:
                     film = (parse_qs(u.query).get("film") or [""])[0]
                     r = dict(AC.status(c, DATA, email, film) if AC.FILM_RE.match(film) else {"targets": 0, "found": 0, "left": 0}, login=bool(email))

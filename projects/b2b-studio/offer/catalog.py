@@ -224,8 +224,9 @@ def price(cat, lang, sel, region=None, detail=False, slop=False):
     if mode == "package": saving += -sum(l["a"] for l in lines if l["kind"] == "disc" and l["a"] < 0 and not l["d"].startswith(T["ui"]["disc_months"]))
     net = sum(l["a"] for l in lines); floor_net = net
     quote_only = bool(sel.get("quote_only")) and pid == "custom"
-    if slop and not quote_only and net > 0:   # "find the slop" credit: 1 % off the net, one per order (accounts.py decides who has one)
-        x = -max(1, int(net * SLOP_PCT / 100.0 + 0.5)); lines.append(dict(d=f'{T["ui"]["slop"]} (−{SLOP_PCT} %)', q=1, u=x, a=x, kind="slop")); net += x
+    if slop and not quote_only and net > 0:   # "find the slop" credit: the find's tier % (1/2/3) off the net, one per order (accounts.py decides)
+        sp = SLOP_PCT if slop is True else max(1, min(3, int(slop)))
+        x = -max(1, int(net * sp / 100.0 + 0.5)); lines.append(dict(d=f'{T["ui"]["slop"]} (−{sp} %)', q=1, u=x, a=x, kind="slop")); net += x
     for k, pc, _ in PCT:
         if sel.get(k) in (1, True):
             x = rh10(net * pc / 100.0); lines.append(dict(d=f'{T["pct"][k]} (+{pc} %)', q=1, u=x, a=x, kind=k))

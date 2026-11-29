@@ -2,7 +2,8 @@
 # Accounts: e-mail + password (scrypt), session cookie bd_s (HttpOnly, Secure, SameSite=Lax, 30 days; only its SHA-256 is stored).
 # Slop: the answer key ($DATA/slop_key.json, built by build_slop_key.py) is never sent to the browser. A claim {film, t} hits when
 # t is within TOL s of a target not yet found by this account; misses are limited (MISS_FILM per film per day, MISS_DAY in total).
-# Every find is stored; an offer uses ONE unused find (1 % off, one slop discount per order), the rest roll over to later orders.
+# Every find is stored; an offer uses ONE unused find (its tier %, one slop discount per order), the rest roll over to later orders.
+# Slop Hunt tiers (owner 2026-11-29): key entries are [t, pct]; easy (severity 3) 1 %, medium (severity 2) 2 %, hard (severity 1) 3 %.
 import os, re, json, time, hmac, hashlib, secrets, sqlite3
 TOL = 2.5; MISS_FILM = 3; MISS_DAY = 30; SESSION_DAYS = 30; SLOP_PCT = 1
 PW_MIN = 10
@@ -19,6 +20,7 @@ def schema(c):
       create table if not exists miss(email text, film text, ts real); create index if not exists miss_e on miss(email, ts);
       create table if not exists acct_offer(email text, number text primary key);
       create table if not exists ahit(ip text, kind text, ts real); create index if not exists ahit_i on ahit(ip, kind, ts);""")
+    if "pct" not in [r[1] for r in c.execute("pragma table_info(find)")]: c.execute("alter table find add column pct int default 1")
 
 _KEY = {"m": 0, "k": {}}
 def key(data):
@@ -28,6 +30,9 @@ def key(data):
         if m != _KEY["m"]: _KEY["k"] = json.load(open(p)); _KEY["m"] = m
     except FileNotFoundError: _KEY["k"] = {}
     return _KEY["k"]
+def targets(K, film):
+    """[(t, pct)] for a film; old keys hold plain seconds (1 %)."""
+    return [(float(x[0]), int(x[1])) if isinstance(x, (list, tuple)) else (float(x), SLOP_PCT) for x in K.get(film) or []]
 
 def _hash(pw, salt=None):
     salt = salt or secrets.token_bytes(16)
@@ -75,13 +80,25 @@ def logout(c, tok):
 
 def me(c, email):
     if not email: return {"email": None, "finds": 0, "unused": 0, "credit_pct": 0}
-    n = c.execute("select count(*), sum(used_offer is null) from find where email=?", (email,)).fetchone()
-    return {"email": email, "finds": n[0], "unused": n[1] or 0, "credit_pct": SLOP_PCT if (n[1] or 0) else 0}
+    n = c.execute("select count(*), sum(used_offer is null), max(case when used_offer is null then coalesce(pct, 1) end) from find where email=?", (email,)).fetchone()
+    return {"email": email, "finds": n[0], "unused": n[1] or 0, "credit_pct": n[2] or 0}
 
 def status(c, data, email, film):
-    K = key(data); ts = K.get(film) or []
-    found = c.execute("select count(*) from find where email=? and film=?", (email, film)).fetchone()[0] if email else 0
-    return {"targets": len(ts), "found": found, "left": _left(c, email, film) if email else MISS_FILM}
+    K = key(data); ts = targets(K, film)
+    got = {r[0] for r in c.execute("select k from find where email=? and film=?", (email, film))} if email else set()
+    tiers = {str(p): [sum(1 for i, (t, q) in enumerate(ts) if q == p and i in got), sum(1 for t, q in ts if q == p)] for p in (1, 2, 3)}
+    return {"targets": len(ts), "found": len(got), "tiers": tiers, "left": _left(c, email, film) if email else MISS_FILM}
+
+def hunt(c, data, email):
+    """Every hunt film with its tier counts (never the times) and, for a logged-in visitor, what was found."""
+    K = key(data); got = {}
+    if email:
+        for f, k in c.execute("select film, k from find where email=?", (email,)): got.setdefault(f, set()).add(k)
+    out = []
+    for film in sorted(K):
+        ts = targets(K, film); g = got.get(film, set())
+        out.append({"film": film, "tiers": {str(p): [sum(1 for i, (t, q) in enumerate(ts) if q == p and i in g), sum(1 for t, q in ts if q == p)] for p in (1, 2, 3)}})
+    return {"films": out, "me": me(c, email)}
 
 def _left(c, email, film):
     day = time.time() - 86400
@@ -100,18 +117,21 @@ def claim(c, data, email, body):
     try:
         if _left(c, email, film) <= 0: c.execute("rollback"); return dict(status(c, data, email, film), hit=False, limit=True)
         got = {r[0] for r in c.execute("select k from find where email=? and film=?", (email, film))}
-        best = min(((abs(x - t), i) for i, x in enumerate(K[film]) if i not in got and abs(x - t) <= TOL), default=None)
-        if best: c.execute("insert into find values(?,?,?,?,null)", (email, film, best[1], time.time()))
+        ts = targets(K, film)
+        best = min(((abs(x - t), i, p) for i, (x, p) in enumerate(ts) if i not in got and abs(x - t) <= TOL), default=None)
+        if best: c.execute("insert into find(email, film, k, ts, used_offer, pct) values(?,?,?,?,null,?)", (email, film, best[1], time.time(), best[2]))
         else: c.execute("insert into miss values(?,?,?)", (email, film, time.time()))
         c.execute("commit")
     except Exception: c.execute("rollback"); raise
-    return dict(status(c, data, email, film), hit=bool(best), limit=False, credit_pct=me(c, email)["credit_pct"])
+    return dict(status(c, data, email, film), hit=bool(best), pct=best[2] if best else 0, limit=False, credit_pct=me(c, email)["credit_pct"])
 
 def reserve(c, email, tag):
-    """Hold one unused find for an offer being made; True if one was reserved (release() or use() it afterwards)."""
-    if not email: return False
-    cur = c.execute("update find set used_offer=? where rowid=(select rowid from find where email=? and used_offer is null order by ts limit 1)", (tag, email))
-    return cur.rowcount == 1
+    """Hold the best unused find for an offer being made; returns its % (0 if none). release() or use() it afterwards."""
+    if not email: return 0
+    r = c.execute("select rowid, coalesce(pct, 1) from find where email=? and used_offer is null order by coalesce(pct, 1) desc, ts limit 1", (email,)).fetchone()
+    if not r: return 0
+    cur = c.execute("update find set used_offer=? where rowid=? and used_offer is null", (tag, r[0]))
+    return r[1] if cur.rowcount == 1 else 0
 def use(c, tag, number): c.execute("update find set used_offer=? where used_offer=?", (number, tag))
 def release(c, tag): c.execute("update find set used_offer=null where used_offer=?", (tag,))
 
@@ -123,7 +143,7 @@ def overview(c, email):
     if not email: raise Err("login", 401)
     offers = [dict(number=n, ts=ts, pkg=pk, total=tot, url=f"/api/offer/{n}.pdf?k={k}")
               for n, ts, pk, tot, k in c.execute("select o.number, o.ts, o.pkg, o.total, o.k from acct_offer a join offer o on o.number=a.number where a.email=? and o.email != '' order by o.ts desc", (email,))]
-    finds = [dict(film=f, ts=ts, used=u) for f, ts, u in c.execute("select film, ts, used_offer from find where email=? order by ts desc", (email,))]
+    finds = [dict(film=f, ts=ts, used=u, pct=p) for f, ts, u, p in c.execute("select film, ts, used_offer, coalesce(pct, 1) from find where email=? order by ts desc", (email,))]
     return dict(me(c, email), offers=offers, finds=finds)
 
 def delete_account(c, email):
