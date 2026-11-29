@@ -84,3 +84,14 @@ PW=/opt/node-tools/node_modules/playwright node offer/tests/e2e_test.js http://1
 ```
 Fonts: the Docker image installs `fonts-dejavu-core` (Bitstream Vera/DejaVu licence) and `fonts-wqy-zenhei` (GPL with font embedding exception);
 nothing is bundled in the repo. `FONT_DIR` can point to another folder with `DejaVuSans.ttf`, `DejaVuSans-Bold.ttf`, `wqy-zenhei.ttc`.
+
+## v5 (2026-11-29): deliverable bundles, bonus rule, hr / bg
+- Bundles are sets of deliverables (film 20-30 s, mobile 9:16 version, 15 s cut-down, spin-off clips, key-frame stills, hero film), never sectors. Key frames to choose from per film: 3/4/4/3/5/6/8/10 (SQUIRE..KING). Base prices 600 / 700 / 950 / 400 per month / 1,550 / 2,050 / 2,900 / 4,450.
+- Bonus rule (catalog.price + configurator.js, identical): a lowered package has no package bonus and is never dearer than the package (capped 2 % under it); extras above the package earn a growth bonus (3/5/8/10 % when extras reach 10/25/50/100 % of the package price, or the absolute ladder, whichever is better); EMPEROR / a la carte ladder 3 % from 2,000 ... 18 % from 30,000 (x market factor). Discount rounding is half up in `rh10` to match the browser.
+- `configurator.js fillCards()` refreshes the static rank cards of the pitch pages from the catalogue, so a bundle change reaches every live page without republishing it.
+- Croatian and Bulgarian offer texts: `make_langs_extra.py` -> `langs_extra.json` (machine translation of the English catalogue plus a small correction table); `catalog.build()` maps the English structure through it. Re-run after adding catalogue strings.
+- Tests: `python3 tests/make_samples.py <out>` (pricing, monotonicity, EMPEROR ladder, sample PDFs in 8 languages).
+
+## Language films (catfilms/)
+- `sector_ml.py` builds, from a published Macedonian film, a language-neutral picture (neutral end card: brand line + AI disclosure) and a Macedonian and an English audio track; `pack_sector_ml.py` packs them into one HLS stream (`vplay.js` shows a language button and starts in the page language). `OLD=1` handles the older films (card start detected from the video). `make_vtt.py` writes the Macedonian and English subtitles with the same timing.
+- English voice: Kokoro-82M (open source, CPU), translation by `work/vo_en_translate.py` / `old_vo_en.py` (not in the repo: scratchpad).
