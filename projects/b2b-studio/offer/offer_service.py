@@ -210,12 +210,23 @@ def notify(rec):
 
 # ---------------------------------------------------------------- HTTP
 STATIC = {"configurator.js": "application/javascript; charset=utf-8", "configurator.css": "text/css; charset=utf-8"}
+# Visitor IP behind Traefik (and Cloudflare, owner 2026-11-29). Traefik appends the address that connected to it to X-Forwarded-For and
+# drops forwarded headers from peers it does not trust (only Cloudflare's ranges are trusted). Walking from the right, Cloudflare and
+# private hops are skipped; the first other address is the visitor. Cloudflare ranges: https://api.cloudflare.com/client/v4/ips
+import ipaddress as _ipa
+_TRUST = [_ipa.ip_network(n) for n in ("173.245.48.0/20,103.21.244.0/22,103.22.200.0/22,103.31.4.0/22,141.101.64.0/18,108.162.192.0/18,190.93.240.0/20,188.114.96.0/20,197.234.240.0/22,198.41.128.0/17,162.158.0.0/15,104.16.0.0/13,104.24.0.0/14,172.64.0.0/13,131.0.72.0/22,2400:cb00::/32,2606:4700::/32,2803:f800::/32,2405:b500::/32,2405:8100::/32,2a06:98c0::/29,2c0f:f248::/32,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,127.0.0.0/8,fc00::/7,::1/128").split(",")]
+def client_ip(headers, peer):
+    xf = [x.strip() for x in (headers.get("X-Forwarded-For") or "").split(",") if x.strip()]
+    def trusted(a):
+        try: return any(_ipa.ip_address(a) in n for n in _TRUST)
+        except ValueError: return False
+    while len(xf) > 1 and trusted(xf[-1]): xf.pop()
+    return (xf[-1] if xf else (headers.get("X-Real-IP") or peer))[:64]
+
 class H(BaseHTTPRequestHandler):
     server_version = "bd-offer"; sys_version = ""; timeout = 20   # slow clients cannot hold a thread forever
     def log_message(self, f, *a): print(self.address_string(), f % a, flush=True)
-    def ip(self):
-        xr = self.headers.get("X-Real-IP"); xf = self.headers.get("X-Forwarded-For")
-        return (xr or (xf.split(",")[-1].strip() if xf else "") or self.client_address[0])[:64]
+    def ip(self): return client_ip(self.headers, self.client_address[0])
     def cors(self):
         o = self.headers.get("Origin")
         if o and o in CORS: self.send_header("Access-Control-Allow-Origin", o); self.send_header("Vary", "Origin"); self.send_header("Access-Control-Allow-Headers", "Content-Type")
