@@ -35,7 +35,7 @@ label.bdo-row{cursor:pointer}
 .bdo-tot{flex:1;min-width:160px;display:flex;flex-direction:column}
 .bdo-tot span{font:600 11px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mu)}
 .bdo-tot b{font:400 28px/1.15 R,"Russo One",M,Inter,sans-serif;color:var(--g)}
-.bdo-tot small{color:var(--mu);font-size:11.5px}.bdo-tot small.bdo-warn{color:#ff9b7a}
+.bdo-tot small{color:var(--mu);font-size:11.5px}.bdo-tot small.bdo-warn{color:#ffd98a}
 .bdo-go,.bdo-back{border:0;border-radius:999px;padding:13px 22px;font:700 15px/1 Inter,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-height:48px}
 .bdo-go{background:var(--g);color:#111}.bdo-go:disabled{opacity:.4;cursor:not-allowed}
 .bdo-back{background:transparent;color:var(--fg);border:1px solid var(--ln)}
@@ -44,8 +44,8 @@ label.bdo-row{cursor:pointer}
 .bdo-form .bdo-fld:last-of-type,.bdo-form .bdo-row{grid-column:1/-1}
 .bdo-fld input,.bdo-fld textarea{width:100%;background:#141418;border:1px solid var(--ln);border-radius:10px;color:var(--fg);padding:11px 12px;font:400 15px/1.3 Inter,sans-serif}
 .bdo-fld textarea{resize:vertical}
-.bdo-fld [aria-invalid=true]{border-color:#ff7a59}
-.bdo-err{color:#ff9b7a;font-style:normal;font-size:12px;min-height:0}
+.bdo-fld [aria-invalid=true]{border-color:#ffd98a;box-shadow:0 0 0 3px rgba(255,217,138,.18)}
+.bdo-err{color:#ffd98a;font-weight:600;font-style:normal;font-size:12px;min-height:0}
 .bdo-hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
 .bdo-sum{margin:16px 0 8px;padding:12px 14px;border:1px solid var(--ln);border-radius:12px;font-size:13px}
 .bdo-sum ul{list-style:none;margin:6px 0 0;padding:0}.bdo-sum li{display:flex;justify-content:space-between;gap:10px;padding:3px 0;color:var(--mu)}.bdo-sum li span:last-child{color:var(--fg);white-space:nowrap}
@@ -81,8 +81,8 @@ label.bdo-row{cursor:pointer}
 .bdo-tag{align-self:flex-start;background:rgba(242,193,78,.15);color:var(--g);border-radius:6px;padding:2px 6px;font:600 11px/1.2 Inter,sans-serif}
 .bdo-up{color:var(--mu);font-size:12px}.bdo-lt{text-align:right;font-size:14px;color:var(--fg);white-space:nowrap}
 .bdo-inpkg{background:linear-gradient(90deg,rgba(242,193,78,.06),transparent)}
-.bdo-low .bdo-tag{background:rgba(255,122,89,.15);color:#ff9b7a}
-.bdo-notice{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:6px 0 4px;padding:10px 12px;border:1px solid rgba(255,122,89,.45);border-radius:12px;background:rgba(255,122,89,.08);font-size:13px}
+.bdo-low .bdo-tag{background:rgba(79,216,200,.16);color:#6fe3d6}
+.bdo-notice{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:6px 0 4px;padding:10px 12px;border:1px solid rgba(79,216,200,.5);border-radius:12px;background:rgba(79,216,200,.09);font-size:13px;color:#e8fbf8}
 .bdo-restore{padding:10px 16px;font-size:14px;min-height:40px}
 .bdo-note{color:var(--mu);font-size:12px;line-height:1.45;margin:12px 0 0}
 .bdo-tot small.bdo-save{color:#8fd19e}
