@@ -12,7 +12,9 @@ REP = {int(a.split("=")[0]): a.split("=", 1)[1] for a in sys.argv[5:]}
 SITE = os.environ.get("SITE", "/opt/stacks/bigdogma-site/site/films"); MAST = os.environ.get("MAST", "/opt/bd_masters/catfilms_v3")
 FONTS = os.environ.get("FONTS", "/opt/bd_work/regen/fonts"); HLS = os.environ.get("HLS", SITE + "/hls")   # on the GPU box: HLS=https://bigdogma.tech/films/hls
 social = FID.split("_")[-1] == "social"; W, H = (720, 1280) if social else (1280, 720); XE = 0.04 if social else 0.5; SH = 5.0
-main = N * SH - (N - 1) * XE; cs = main - 0.5; cd = DUR - cs
+main = N * SH - (N - 1) * XE; cs = main - 0.5
+if os.environ.get("CS"): cs = float(os.environ["CS"])   # card start detected from the film (explainers have other shot timing)
+cd = DUR - cs
 ENC = ["-c:v", "libx264", "-crf", "17", "-preset", "medium", "-pix_fmt", "yuv420p", "-r", "24"]
 def run(a): subprocess.run(a, check=True)
 os.makedirs(OUT, exist_ok=True); T = f"{OUT}/t_{FID}"; os.makedirs(T, exist_ok=True)
