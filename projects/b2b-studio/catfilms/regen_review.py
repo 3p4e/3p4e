@@ -10,6 +10,7 @@ a = sys.argv[1:]; opt = lambda k, d=None: a[a.index(k) + 1] if k in a else d
 R = json.load(open(a[0]))["shots"]; CL, OUT, C = a[1], a[2], a[3]
 FILMS = opt("--films", "/workspace/films"); HLS = opt("--hls", os.environ.get("HLS", "https://bigdogma.tech/films/hls"))
 only = set(open(opt("--only")).read().split()) if opt("--only") else None
+SKIP = set(open(opt("--skip")).read().split()) if opt("--skip") else set()   # e.g. shots that failed regen_match.py
 os.makedirs(OUT, exist_ok=True)
 def run(x): subprocess.run(x, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 def base(fid): p = f"{FILMS}/{fid}.mp4"; return p if os.path.exists(p) else f"{HLS}/{fid}/master.m3u8"
@@ -20,7 +21,8 @@ PER = 3 if C == "AB" else 4
 rows, idx = [], {}
 for k in keys:
     s = R[k]; W = (400 if C == "AB" else 200) if not s["social"] else (160 if C == "AB" else 112); tmp = f"{OUT}/_r_{k}"; parts = []
-    d = s["defects"][0]; t = d["t"]; tc = min(4.9, max(0.1, t - s["start"]))   # first defect of the shot (rows stay comparable)
+    d = s["defects"][0]; t = max(d["t"], s["start"] + 0.6); tc = min(4.9, max(0.1, t - s["start"]))   # first defect, after the incoming crossfade
+    if k in SKIP: continue
     try:
         if C == "AB":   # original | A | B at the defect second
             frame(base(s["film"]), t, W, f"{tmp}_o.png"); parts.append(f"{tmp}_o.png")
