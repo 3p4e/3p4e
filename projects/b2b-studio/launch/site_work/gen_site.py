@@ -163,17 +163,17 @@ TX = {
  "a2": ("Не. Доволни се идеја, неколку фотографии или рендери, вашето лого и кратко објаснување. Ако веќе имате фотографии од производ или објект, ги користиме како појдовна точка.",
         "No. An idea, a few photos or renders, your logo and a short explanation are enough. If you already have photos of a product or site, we use them as the starting point."),
  "q3": ("Колку трае изработката?", "How long does it take?"),
- "a3": ("Пилот-филмот е готов за 7–10 дена од одобрувањето на клучните кадри. За пакетот Лансирање и за месечна содржина рокот го договараме според обемот.",
-        "A pilot film is ready 7–10 days after you approve the key frames. For the Launch package and monthly content we agree the timeline based on the scope."),
+ "a3": ("Филмот е готов 7–10 работни дена по одобрувањето на клучните кадри (експресно: 5). Вклучени се два круга измени.",
+        "A film is delivered 7–10 working days after you approve the key frames (express: 5). Two revision rounds are included."),
  "q4": ("Можеме ли да ги користиме нашите производи и лого?", "Can we use our own products and logo?"),
  "a4": ("Да. Вашето лого, боите и завршниот кадар се дел од секој филм, а производите ги поставуваме врз основа на ваши фотографии. Секој клучен кадар го одобрувате пред анимацијата, па на екранот оди само она што сте го потврдиле.",
         "Yes. Your logo, colours and end card are part of every film, and we build your products from your own photos. You approve every key frame before animation, so only what you have signed off goes on screen."),
  "q5": ("Кој ги има правата и дали видеото е означено како AI?", "Who owns the rights, and is the video labelled as AI?"),
- "a5": ("Добивате право на користење на веб, социјални мрежи и екрани; ТВ и платени кампањи по договор. Секое видео е јасно означено како изработено со вештачка интелигенција, како што бараат и платформите (Meta, TikTok, YouTube).",
-        "You get usage rights for web, social media and screens; TV and paid campaigns by agreement. Every video is clearly labelled as made with artificial intelligence, as the platforms (Meta, TikTok, YouTube) also require."),
+ "a5": ("Добивате неексклузивно, трајно право на користење на веб, социјални мрежи, ваши екрани, салони и саеми; ТВ, билборди и кино со проширени права. Секое видео е јасно означено како изработено со вештачка интелигенција, како што бараат и платформите (Meta, TikTok, YouTube).",
+        "You get non-exclusive, perpetual usage rights for web, social media, your own screens, showrooms and trade fairs; TV, outdoor and cinema with extended rights. Every video is clearly labelled as made with artificial intelligence, as the platforms (Meta, TikTok, YouTube) also require."),
  "q6": ("На кои јазици работите?", "Which languages do you work in?"),
- "a6": ("Глас и титлови на македонски, српски и албански, за пазарите во Македонија, Србија, Албанија и Косово. Англиски титлови по барање.",
-        "Voice-over and subtitles in Macedonian, Serbian and Albanian, for markets in North Macedonia, Serbia, Albania and Kosovo. English subtitles on request."),
+ "a6": ("Глас на македонски и англиски (кинески за дел од филмовите), со титлови. Други јазици по барање: секој готов филм може да се локализира на нов јазик.",
+        "Voice-over in Macedonian and English (Chinese for selected films), with subtitles. Other languages on request: every finished film can be localised into a new language."),
  "c.e": ("Контакт", "Contact"),
  "c.h": ("Да го направиме вашиот прв AI филм", "Let's make your first AI film"),
  "c.p": ("Следен чекор: 15 минути разговор, онлајн. Кажете ни што продавате и каде сакате да го прикажете.",
@@ -815,6 +815,9 @@ for _l in i18n:
         i18n[_l]["meta.title"], i18n[_l]["meta.desc"], i18n[_l]["hero.pill"], i18n[_l]["c.p"], i18n[_l]["c.where.v"], i18n[_l]["logo.alt"] = NOCITY_TX[_l]
 PRIV_L = dict(mk="Приватност", en="Privacy", sq="Privatësia", sr="Privatnost", hr="Privatnost", sl="Zasebnost", bg="Поверителност", zh="隐私")
 for _l in i18n: i18n[_l]["ft.priv"] = PRIV_L.get(_l, "Privacy")
+CATALL_L = dict(mk="Сите {n} →", en="All {n} →", sq="Të gjitha {n} →", sr="Svih {n} →", hr="Svih {n} →", sl="Vseh {n} →", bg="Всички {n} →", zh="全部 {n} 部 →")
+MORECAT_L = dict(mk="Уште индустрии", en="More industries", sq="Më shumë industri", sr="Još industrija", hr="Još industrija", sl="Več panog", bg="Още индустрии", zh="更多行业")
+for _l in i18n: i18n[_l]["cf.catall"] = CATALL_L.get(_l, CATALL_L["en"]); i18n[_l]["cf.morecat"] = MORECAT_L.get(_l, MORECAT_L["en"])
 ACCT_L = dict(mk="Мој профил", en="My account", sr="Moj nalog", hr="Moj račun", sl="Moj račun", sq="Llogaria ime", bg="Моят профил", zh="我的账户")
 for _l in i18n: i18n[_l]["ft.acct"] = ACCT_L.get(_l, "My account")
 open(f"{OUT}/i18n.js", "w", encoding="utf-8").write("window.BD_I18N=" + json.dumps(i18n, ensure_ascii=False, separators=(",", ":")) + ";\n")
