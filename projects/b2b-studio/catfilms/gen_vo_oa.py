@@ -45,6 +45,8 @@ def tts(line, tr, voice, tone):
     return "FAIL"
 
 films = ([json.load(open(p, encoding="utf-8")) for p in sorted(glob.glob(f"{HERE}/plan_more/cf_*.json"))] if MORE else [json.load(open(p, encoding="utf-8")) for p in sorted(glob.glob(f"{HERE}/plan_regen/*.json"))] if REGEN else [f for p in sorted(glob.glob(f"{HERE}/plan/*.json")) for f in json.load(open(p, encoding="utf-8"))["films"] if f.get("batch") == "v3"])
+if os.environ.get("FREE"):   # three remade site films (plan_free)
+    OUT = f"{S}/work/vo_free"; os.makedirs(OUT, exist_ok=True); films = [json.load(open(p, encoding="utf-8")) for p in sorted(glob.glob(f"{HERE}/plan_free/*.json"))]
 only = set(sys.argv[1:]); voices = json.load(open(f"{OUT}/voices.json")) if os.path.exists(f"{OUT}/voices.json") else {}
 jobs = []
 for k, f in enumerate(films):

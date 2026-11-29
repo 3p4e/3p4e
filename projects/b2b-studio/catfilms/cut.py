@@ -6,7 +6,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); S = "/tmp/claude-0/-home-user
 CLIPS, OUT = sys.argv[1], sys.argv[2]; ONLY = set(sys.argv[3:]); os.makedirs(OUT, exist_ok=True); T = f"{OUT}/tmp"; os.makedirs(T, exist_ok=True)
 REGEN = bool(os.environ.get("REGEN")); MORE = bool(os.environ.get("MORE")); VO, MUS = f"{S}/catfilms/" + ("vo_regen" if REGEN else "vo"), f"{S}/catfilms/music"
 FREE = bool(os.environ.get("FREE"))
-if FREE: VO, MUS = "/dev/shm/r2/vo_free", "/dev/shm/r2/music_free"   # three remade site films (plan_free)
+if FREE: VO, MUS = f"{S}/work/vo_free", f"{S}/work/music_free"   # three remade site films (plan_free)
 if MORE: VO, MUS = "/dev/shm/r2/vo_more", "/dev/shm/r2/music"   # the 74 new sector films (plan_more), round-2 render
 FH = f"{S}/brand/fonts/Oswald-600.ttf"; FR = f"{S}/brand/fonts/Oswald-400.ttf"
 ENC = ["-c:v", "libx264", "-crf", "20", "-preset", "medium", "-pix_fmt", "yuv420p", "-r", "24"]
@@ -31,7 +31,7 @@ def card(f, W, H, d, out):
     run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", f"color=c=0x0b0b0d:s={W}x{H}:r=24:d={d:.2f}", "-vf",
          f"drawbox=x=(iw-160)/2:y={top - 34}:w=160:h=4:color=0xf2c14e:t=fill,{vf}", "-an"] + ENC + [out])
 def cut(f):
-    n = len(f["shots"]); clips = [f"{CLIPS}/{f['id']}_s{i}.mp4" for i in range(1, n + 1)]
+    n = f["shots"] if isinstance(f["shots"], int) else len(f["shots"]); clips = [f"{CLIPS}/{f['id']}_s{i}.mp4" for i in range(1, n + 1)]
     if not all(os.path.exists(c) for c in clips): return "wait"
     v = f["type"] == "social"; W, H = (720, 1280) if v else (1280, 720); X = 0.0 if v else 0.5; SH = 5.0
     lines = [f"{VO}/{f['id']}_l{i}.wav" for i in range(1, len(f["vo_mk"]) + 1)]

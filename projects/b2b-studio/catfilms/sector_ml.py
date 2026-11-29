@@ -57,6 +57,8 @@ def one(f):
     for x in glob.glob(f"{T}/{fid}*"): os.remove(x)
     return f"OK {total:.1f}s tempo {tempo:.2f}"
 films = [json.load(open(p, encoding="utf-8")) for p in sorted(glob.glob(f"{HERE}/plan_more/cf_*.json"))]
+DONE = set(open(f"{os.path.dirname(OUT)}/ml_done.txt").read().split()) if os.path.exists(f"{os.path.dirname(OUT)}/ml_done.txt") else set()   # already swapped live
 for f in films:
     if ONLY and f["id"] not in ONLY: continue
+    if f["id"] in DONE: continue
     r = one(f); print(f["id"], r, flush=True)
