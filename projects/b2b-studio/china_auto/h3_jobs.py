@@ -1,25 +1,32 @@
 #!/usr/bin/env python3
 """H3 (MiniMax-H3 FL2VA, local SGLang on the GPU box) jobs for the Chinese vehicle-maker concept films (owner 2026-11-29).
-Each brand: 4 clips of 5 s, each starting from one of the maker's own official photos (first frame), with a camera move and
-vehicle motion that suits the photo; engine/ambient sound only. Same request shape as foton_action/run_jobs.py.
-  h3_jobs.py <leads.json> <images dir (<key>_<n>.jpg, 1280x720 cover crops)> > jobs.json
+Each brand: 4 clips of 5 s, each starting from one of the maker's own official photos (first frame). Prompts follow
+VIDEO_STANDARD_PRACTICE.md §2: camera move + ONE vehicle action + "holds on the final frame" + style + sound; the move is chosen
+per photo by its composition (shots.json, written after looking at the photos), the vehicle never leaves the frame, no people.
+  h3_jobs.py <leads.json> <shots.json> > jobs.json
+shots.json: {"<key>_<n>": {"file": "<key>_<n>.jpg", "comp": "front34|side|rear34|front|wide", "terrain": "road|gravel|sand|snow|mud|city|studio", "note": "optional extra"}}
 """
-import json, sys, os
-L = json.load(open(sys.argv[1])); D = sys.argv[2]
-MOVES = [
-    "The {m} drives slowly towards the camera and passes it; the camera tracks alongside at the same speed, wheels turning, light catching the body lines.",
-    "Slow cinematic push-in on the {m} as it starts to move forward; dust and small stones lift from the tyres, the suspension works over the uneven ground.",
-    "The camera orbits gently around the parked {m}; the headlights switch on and the vehicle pulls away out of frame.",
-    "Low tracking shot: the {m} accelerates along the road with confident, stable motion; the background slides past with natural motion blur.",
-]
-STYLE = " Photorealistic automotive commercial cinematography, the vehicle keeps exactly its real design, badges, proportions and colour, stable shapes, no extra vehicles, no text. Natural engine and ambient sound only, no speech, no music."
+import json, sys
+L = {c["key"]: c for c in json.load(open(sys.argv[1]))}; SH = json.load(open(sys.argv[2]))
+# one action per composition; the vehicle stays in frame and ends composed (moderate motion: violent action morphs shapes)
+MOVE = {
+    "front34": "Slow low push-in toward the {m}. The {m} rolls forward a few metres toward the camera at walking pace, wheels turning, light gliding along the bonnet and body lines. The {m} filling the frame in a clean three-quarter view holds on the final frame.",
+    "front":   "Slow low dolly back in front of the {m} as it drives steadily toward the camera, headlights on. The {m} centred, head-on and close, holds on the final frame.",
+    "side":    "Smooth tracking shot alongside the {m} at the same speed as it drives past the landscape, wheels turning, the background sliding by with gentle motion blur. The {m} in clean side profile, centred, holds on the final frame.",
+    "rear34":  "Slow crane rise behind the {m} as it drives away along the {t}, tail lights glowing. The {m} small against the wide landscape, still in frame, holds on the final frame.",
+    "wide":    "Slow aerial glide toward the {m} driving along the {t} through the landscape. The {m} in the centre of the wide view holds on the final frame.",
+}
+TERR = {"road": "road", "gravel": "gravel track", "sand": "sandy track", "snow": "snowy road", "mud": "dirt track", "city": "city street", "studio": "road"}
+SOUND = {"road": "Natural engine and tyre sound", "gravel": "Natural engine and gravel crunch", "sand": "Natural engine and sand sound",
+         "snow": "Natural engine and snow crunch", "mud": "Natural engine and mud sound", "city": "Natural engine and quiet city ambience", "studio": "Natural engine sound"}
 jobs = []
-for i, c in enumerate(L):
-    k = c["key"]
-    imgs = sorted(f for f in os.listdir(D) if f.startswith(k + "_") and f.endswith(".jpg"))[:4]
-    for n, f in enumerate(imgs):
-        jobs.append({"id": f"{k}_{n + 1}", "task": "fl2va", "seed": 7300 + i * 10 + n,
-                     "prompt": MOVES[n % 4].format(m=c["model"]) + STYLE,
-                     "conds": [{"type": "image", "uri": f"file:///data/minimax-h3/{f}", "role": "keyframe", "frame_index": 0}]})
-json.dump(jobs, sys.stdout, indent=1)
+for i, (sid, s) in enumerate(sorted(SH.items())):
+    key = sid.rsplit("_", 1)[0]; c = L[key]; m = c["model"]; t = s.get("terrain", "road")
+    fid = (f"the {m} exactly as in the first frame: same grille, headlights, badges, body lines, wheels and colour")
+    p = (MOVE[s["comp"]].format(m=m, t=TERR[t]) + (" " + s["note"] if s.get("note") else "") +
+         f" Keep {fid}; only one vehicle, no people, no added text or captions."
+         f" Photorealistic automotive commercial cinematography, crisp detail, calm confident pacing. {SOUND[t]} only, no music, no speech.")
+    jobs.append({"id": sid, "task": "fl2va", "seed": 7300 + 10 * list(L).index(key) + int(sid.rsplit("_", 1)[1]),
+                 "prompt": p, "conds": [{"type": "image", "uri": f"file:///data/minimax-h3/{s['file']}", "role": "keyframe", "frame_index": 0}]})
+json.dump(jobs, sys.stdout, indent=1, ensure_ascii=False)
 print(len(jobs), "jobs", file=sys.stderr)
