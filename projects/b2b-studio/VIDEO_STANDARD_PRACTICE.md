@@ -10,13 +10,14 @@ the detailed files are linked where they still matter. Owner rules come first, t
 - **AI disclosure from frame 1** on every published or pitch film; end card states the film is AI-made (MK: "Демо филм. Сите кадри се генерирани со AI.").
 - **Uncommissioned brand films are concepts:** end card "Concept film · not commissioned by <brand>", never on bigdogma.tech, only on the brand's private page.
 - **No emails without explicit approval;** no private data (tokens, addresses) in the repo; never print secrets.
-- **Rendering route:** own open models on rented boxes (LTX-2.5, MiniMax H3). Hosted generators (Higgsfield etc.) are not the default
-  (owner 2026-11-29: "why higgsfield, rent a box and do it with H3"); use them only when the owner asks.
+- **Rendering route: LTX-2.5 on a rented box for ALL generations** (owner 2026-11-29: "kill the expensive h3 boxes and we go with ltx 2.5
+  for all generations now"). H3 only if the owner asks again for a specific job. Hosted generators (Higgsfield etc.) are not used
+  unless the owner asks ("why higgsfield, rent a box").
 
 ## 1. Which engine for what
 | Engine | Use | Box | Speed / cost (measured) | Output rules |
 |---|---|---|---|---|
-| LTX-2.5 (ComfyUI, `render/setup_full.sh`, `render/ltx_batch.py`) | all public films (site gallery, sector films, regen) | 1× 48 GB (RTX 6000 Ada / A40) | ~88 s per 5 s clip; ~$0.57/h; 378 clips + setup ≈ $6.70 | public-safe, any territory |
+| LTX-2.5 (ComfyUI, `render/setup_full.sh`, `render/ltx_batch.py`) | **default for every generation** (site, sector films, regen, brand concept films) | 1× 48 GB (RTX 6000 Ada / A40) | ~88 s per 5 s clip; ~$0.57/h; 378 clips + setup ≈ $6.70 | public-safe, any territory |
 | MiniMax H3 FL2VA (SGLang, `--model-variant fl2va --tp-size 2 --performance-mode speed`) | premium company films, pickups/action, anything needing native engine/ambient sound | 2× ≥80–96 GB in an **allowed territory** (not EU/UK/US/KR; used: Japan, Norway) | ~7.5 min per 5 s 768p clip (8/h); setup ≈ 40 min (image ~30 GB + FL2VA weights) ; $3.2/h | licence: §6 |
 | Qwen-Image-Edit-2509 (fp8 + Lightning 8-step) | keyframe edits | LTX box | seconds per image | do **not** describe the defect in the edit text (it draws the defect; the slop-regen edits were dropped for this) |
 | Keyframes from a reference photo (Gemini image / gpt-image when keys allow) | put a real product (vehicle, pack) into a new scene before motion | API | — | product must match the official photo exactly; logos/packs on end cards come from official files, never AI |
@@ -76,6 +77,14 @@ Motion prompt = **camera move + one clear action with physical cause + "X holds 
 - `ltx_batch` skips outputs > 100 KB; cancel a candidate by symlinking it to an existing clip.
 - Cloudflare (since 29 Nov) answers 403 to the default Python/urllib user agent: send a browser User-Agent from every script.
 - Destroy the box as soon as clips are pulled and verified; report spend (credit before − after).
+- Lessons of 29 Nov (three H3 rentals wasted ~$4 without a clip):
+  - Image `lmsysorg/sglang` never brought up SSH; use `pytorch/pytorch:<ver>-cuda12.x-cudnn9-devel` with `runtype "ssh_direct ssh_proxy"`,
+    an onstart that starts sshd only if absent, and attach the relay key per instance (`POST /instances/{id}/ssh/`).
+  - Pick offers with `direct_port_count >= 1` and connect to `public_ipaddr:<22/tcp HostPort>`: the `ssh*.vast.ai` proxy reset or timed out
+    repeatedly (and it sits in the US, which matters for H3 material).
+  - Credit falls faster than `dph_total`: count bandwidth (`inet_down_cost` per GB; H3 FL2VA weights ~125 GB) and the start-up minutes of every rental.
+  - `ltx_batch.py` jobs.json needs top-level `negative`, `steps` (8), `cfg` (1.0), `fps` (24), `strength` besides `jobs`.
+  - Do not start `setup_full.sh` while the onstart is still downloading the same files (two aria2 on one file): wait for the download marker.
 
 ## 8. Shipping films to the site and pages
 - Swap with `catfilms/regen_swap.sh` (rename to `/opt/bd_work/hls_pre_regen/`, refuse incomplete HLS); `films/hunt/` are hard links to the
