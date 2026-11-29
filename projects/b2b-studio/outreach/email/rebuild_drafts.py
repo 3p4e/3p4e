@@ -32,7 +32,7 @@ def pilot(region, lang):
     return f"€{v:,}".replace(",", "." if lang in ("mk", "sr", "sq") else ",")
 CYR = dict(zip("абвгдѓеѐжзѕијклљмнњопрстќуфхцчџш", ["a","b","v","g","d","gj","e","e","zh","z","dz","i","j","k","l","lj","m","n","nj","o","p","r","s","t","kj","u","f","h","c","ch","dz","sh"]))
 def key(name):
-    n = "".join(CYR.get(ch, ch) for ch in name.lower()).translate(str.maketrans("čćšžđëçðı", "ccszdecdi"))
+    n = "".join(CYR.get(ch, ch) for ch in name.lower()).translate(str.maketrans("čćšžđëçðıíöóúáéýþæø", "ccszdecdiiooaaeyþao")).replace("þ", "th")
     return re.sub(r"[^a-z0-9]+", "_", n).strip("_") or "x"
 index = []
 for tok, pg in sorted(pages.items(), key=lambda x: x[1]["name"].lower()):
