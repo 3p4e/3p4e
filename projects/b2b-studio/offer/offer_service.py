@@ -6,6 +6,7 @@
 #   GET  /api/offer/static/configurator.js|configurator.css
 #   GET  /api/offer/health
 #   POST /api/offer/acct/register|login {email, password[, consent]}  POST acct/logout  POST acct/delete {password}  GET acct/me
+#   GET  /api/offer/acct/overview  (offers made while logged in + finds)
 #   GET  /api/offer/slop/status?film=<id>   POST /api/offer/slop/claim {film, t}   ("find the slop", accounts.py; key in $DATA/slop_key.json)
 #   python3 offer_service.py reissue BD-OF-2026-000001     re-renders the stored offer's PDF (same number, same key)
 #   python3 offer_service.py purge                          GDPR retention: deletes offers older than RETENTION_DAYS (730), IPs after IP_DAYS (30)
@@ -137,6 +138,7 @@ def make_offer(body, ip, email=None):
                    include=include, units=sel.get("units"), consent=dict(ts=time.time(), version=CONSENT_VERSION), sel=sel, lines=lines, total=total, quote_only=quote_only, client=client, brief=brief)   # IP only in the db (dropped after IP_DAYS)
         json.dump(rec, open(f"{DATA}/offers/{number}.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         c.execute("insert into offer values(?,?,?,?,?,?,?,?,?,?,?)", (number, k, rec["ts"], ip, lang, page, pid, total, client["email"], client["company"], json.dumps(rec, ensure_ascii=False)))
+        AC.link_offer(c, email, number)
         if held: AC.use(c, tag, number)     # the number is recorded: the find is spent on it (reissue re-renders the same lines)
         render(rec)   # if this fails, the number stays recorded and `reissue` can render it later
     finally: c.close()
@@ -254,11 +256,14 @@ class H(BaseHTTPRequestHandler):
     def do_GET(self):
         u = urlparse(self.path); p = u.path
         if p == "/api/offer/health": return self.out(200, {"ok": True, "smtp": smtp_ok(), "telegram": all(tg_cfg())})
-        if p in ("/api/offer/acct/me", "/api/offer/slop/status"):
+        if p in ("/api/offer/acct/me", "/api/offer/slop/status", "/api/offer/acct/overview"):
             c = db()
             try:
                 email = self.who(c)
-                if p.endswith("/me"): r = AC.me(c, email)
+                if p.endswith("/overview"):
+                    if not email: return self.out(401, {"error": "login"})
+                    r = AC.overview(c, email)
+                elif p.endswith("/me"): r = AC.me(c, email)
                 else:
                     film = (parse_qs(u.query).get("film") or [""])[0]
                     r = dict(AC.status(c, DATA, email, film) if AC.FILM_RE.match(film) else {"targets": 0, "found": 0, "left": 0}, login=bool(email))

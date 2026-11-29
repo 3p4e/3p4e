@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>My account · BIG DOGMA · AI STUDIO | MK</title>
+<link rel="icon" type="image/png" sizes="32x32" href="i32.png">
+<style>
+:root{--bg:#0d0d0f;--sf:#15151a;--tx:#ececf1;--mu:#a9a9b4;--ac:#f2c14e;--ln:rgba(255,255,255,.12);--er:#ff8a7a}
+@media (prefers-color-scheme:light){:root{--bg:#fff;--sf:#f5f5f7;--tx:#17171a;--mu:#55555e;--ac:#8a5d00;--ln:rgba(0,0,0,.14);--er:#b3261e}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:40px 16px 80px}
+a{color:var(--ac)}h1{font-size:1.9rem;line-height:1.2;margin:.3em 0 .2em}h2{font-size:1.15rem;margin:1.8em 0 .5em;color:var(--ac)}
+.brand{letter-spacing:.08em;font-weight:700;font-size:.9rem;color:var(--mu)}
+.mu{color:var(--mu)}.card{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:18px}
+label{display:block;font-size:.9rem;color:var(--mu);margin:12px 0 5px}
+input[type=email],input[type=password]{width:100%;background:var(--bg);color:var(--tx);border:1px solid var(--ln);border-radius:10px;padding:11px 12px;font-size:16px}
+.ck{display:flex;gap:8px;align-items:flex-start;line-height:1.4}
+.tabs{display:flex;gap:6px;margin-bottom:6px}.tabs button{flex:1;background:none;color:var(--tx);border:1px solid var(--ln);border-radius:10px;padding:9px;cursor:pointer;font:inherit}
+.tabs button[aria-pressed=true]{border-color:var(--ac);color:var(--ac)}
+.btn{background:var(--ac);color:#111;border:0;border-radius:10px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer;margin-top:14px}
+.lnk{background:none;border:0;color:var(--mu);text-decoration:underline;cursor:pointer;font:inherit;font-size:.95rem;padding:4px 0;margin-right:18px}
+.err{color:var(--er);min-height:1.2em;margin:10px 0 0;font-size:.95rem}
+table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--ln);vertical-align:top}th{color:var(--mu);font-weight:600}
+td.r,th.r{text-align:right;white-space:nowrap}
+.tw{overflow-x:auto}
+.sw{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 4px}.sw button{background:none;border:1px solid var(--ln);color:var(--tx);border-radius:999px;padding:4px 11px;cursor:pointer;font:inherit;font-size:.85rem}
+.sw button[aria-pressed=true]{background:var(--ac);color:#111;border-color:var(--ac)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body><main>
+<div class="brand">BIG DOGMA · AI STUDIO | MK</div>
+<div class="sw" role="group" aria-label="Language"></div>
+<h1 data-t="title"></h1>
+<p class="mu" data-t="intro"></p>
+
+<div id="out" class="card" hidden>
+ <div class="tabs" role="group"><button type="button" data-m="log" aria-pressed="true"></button><button type="button" data-m="reg" aria-pressed="false"></button></div>
+ <form id="f" novalidate>
+  <label for="em" data-t="email"></label><input type="email" id="em" autocomplete="email" maxlength="200" required>
+  <label for="pw" data-t="pw"></label><input type="password" id="pw" autocomplete="current-password" minlength="10" maxlength="200" required>
+  <label class="ck" id="ckl" hidden><input type="checkbox" id="ok"> <span><span data-t="consent"></span> <a href="privacy.html" data-t="priv"></a></span></label>
+  <p class="err" id="err" role="alert"></p>
+  <button class="btn" type="submit" data-t="go"></button>
+ </form>
+</div>
+
+<div id="in" hidden>
+ <p><span data-t="as"></span> <b id="who"></b></p>
+ <p id="credit"></p>
+ <h2 data-t="h_off"></h2><div class="tw" id="offers"></div>
+ <h2 data-t="h_find"></h2><div class="tw" id="finds"></div>
+ <h2 data-t="h_acc"></h2>
+ <button type="button" class="lnk" id="lo" data-t="out"></button><button type="button" class="lnk" id="del" data-t="del"></button>
+ <form id="df" class="card" hidden novalidate>
+  <p data-t="del_q"></p><label for="dpw" data-t="pw0"></label><input type="password" id="dpw" autocomplete="current-password" maxlength="200">
+  <p class="err" id="derr" role="alert"></p><button class="btn" type="submit" data-t="del_go"></button>
+ </form>
+</div>
+<p style="margin-top:2.5em"><a href="./">← bigdogma.tech</a> · <a href="privacy.html" data-t="priv"></a></p>
+</main>
+<script src="i18n.js"></script>
+<script>
+(function () {
+  var API = '/api/offer';
+  var S = {
+    en: { n: 'English', title: 'My account', intro: 'Your offers and the AI mistakes you found in our films. Each find gives 1 % off one order.', email: 'E-mail', pw: 'Password (at least 10 characters)', pw0: 'Password',
+      log: 'Log in', reg: 'Create account', go: 'Continue', consent: 'I agree that my e-mail and my finds are stored for this account.', priv: 'Privacy', as: 'Logged in as',
+      credit: 'Unused finds: {u}. Your next offer gets 1 % off.', nocredit: 'No unused finds. Find a mistake in a film on bigdogma.tech to get 1 % off.',
+      h_off: 'My offers', h_find: 'My finds', h_acc: 'Account', none_off: 'No offers made while logged in yet.', none_find: 'No finds yet.',
+      c_num: 'Offer', c_date: 'Date', c_pkg: 'Package', c_tot: 'Total', pdf: 'PDF', quote: 'custom quote', c_film: 'Film', c_used: 'Used on', unused: 'not used yet',
+      out: 'Log out', del: 'Delete account', del_q: 'This deletes your account and your finds for good. Offers already issued are kept as the privacy notice says.', del_go: 'Delete my account', deleted: 'Your account was deleted.',
+      e_exists: 'This e-mail already has an account: log in.', e_login: 'Wrong e-mail or password.', e_password: 'Password: at least 10 characters.', e_email: 'Check the e-mail address.', e_consent: 'Please tick the box.', e_rate: 'Too many attempts. Try again later.', e_x: 'Something went wrong. Try again.' },
+    mk: { n: 'Македонски', title: 'Мој профил', intro: 'Вашите понуди и АИ грешките што сте ги пронашле во нашите филмови. Секоја пронајдена дава 1 % попуст на една нарачка.', email: 'Е-пошта', pw: 'Лозинка (најмалку 10 знаци)', pw0: 'Лозинка',
+      log: 'Најава', reg: 'Отвори профил', go: 'Продолжи', consent: 'Се согласувам мојата е-пошта и пронајдените грешки да се чуваат за овој профил.', priv: 'Приватност', as: 'Најавени како',
+      credit: 'Неискористени: {u}. Следната понуда добива 1 % попуст.', nocredit: 'Нема неискористени. Најдете грешка во филм на bigdogma.tech за 1 % попуст.',
+      h_off: 'Мои понуди', h_find: 'Пронајдени грешки', h_acc: 'Профил', none_off: 'Сè уште нема понуди направени со најава.', none_find: 'Сè уште нема пронајдени.',
+      c_num: 'Понуда', c_date: 'Датум', c_pkg: 'Пакет', c_tot: 'Вкупно', pdf: 'PDF', quote: 'понуда по мерка', c_film: 'Филм', c_used: 'Искористено на', unused: 'неискористено',
+      out: 'Одјава', del: 'Избриши профил', del_q: 'Ова трајно ги брише профилот и пронајдените грешки. Веќе издадените понуди се чуваат како што пишува во известувањето за приватност.', del_go: 'Избриши го мојот профил', deleted: 'Профилот е избришан.',
+      e_exists: 'Оваа е-пошта веќе има профил: најавете се.', e_login: 'Погрешна е-пошта или лозинка.', e_password: 'Лозинка: најмалку 10 знаци.', e_email: 'Проверете ја е-поштата.', e_consent: 'Ве молиме штиклирајте.', e_rate: 'Премногу обиди. Обидете се подоцна.', e_x: 'Нешто не успеа. Обидете се повторно.' },
+    sr: { n: 'Srpski', title: 'Moj nalog', intro: 'Vaše ponude i AI greške koje ste pronašli u našim filmovima. Svaka pronađena daje 1 % popusta na jednu porudžbinu.', email: 'E-pošta', pw: 'Lozinka (najmanje 10 znakova)', pw0: 'Lozinka',
+      log: 'Prijava', reg: 'Otvori nalog', go: 'Nastavi', consent: 'Slažem se da se moja e-pošta i pronađene greške čuvaju za ovaj nalog.', priv: 'Privatnost', as: 'Prijavljeni kao',
+      credit: 'Neiskorišćeno: {u}. Sledeća ponuda dobija 1 % popusta.', nocredit: 'Nema neiskorišćenih. Pronađite grešku u filmu na bigdogma.tech za 1 % popusta.',
+      h_off: 'Moje ponude', h_find: 'Pronađene greške', h_acc: 'Nalog', none_off: 'Još nema ponuda napravljenih uz prijavu.', none_find: 'Još nema pronađenih.',
+      c_num: 'Ponuda', c_date: 'Datum', c_pkg: 'Paket', c_tot: 'Ukupno', pdf: 'PDF', quote: 'ponuda po meri', c_film: 'Film', c_used: 'Iskorišćeno na', unused: 'nije iskorišćeno',
+      out: 'Odjava', del: 'Obriši nalog', del_q: 'Ovo trajno briše nalog i pronađene greške. Već izdate ponude se čuvaju kako piše u obaveštenju o privatnosti.', del_go: 'Obriši moj nalog', deleted: 'Nalog je obrisan.',
+      e_exists: 'Ova e-pošta već ima nalog: prijavite se.', e_login: 'Pogrešna e-pošta ili lozinka.', e_password: 'Lozinka: najmanje 10 znakova.', e_email: 'Proverite e-poštu.', e_consent: 'Molimo označite polje.', e_rate: 'Previše pokušaja. Pokušajte kasnije.', e_x: 'Nešto nije uspelo. Pokušajte ponovo.' },
+    hr: { n: 'Hrvatski', title: 'Moj račun', intro: 'Vaše ponude i AI greške koje ste pronašli u našim filmovima. Svaka pronađena daje 1 % popusta na jednu narudžbu.', email: 'E-pošta', pw: 'Lozinka (najmanje 10 znakova)', pw0: 'Lozinka',
+      log: 'Prijava', reg: 'Otvori račun', go: 'Nastavi', consent: 'Slažem se da se moja e-pošta i pronađene greške čuvaju za ovaj račun.', priv: 'Privatnost', as: 'Prijavljeni kao',
+      credit: 'Neiskorišteno: {u}. Sljedeća ponuda dobiva 1 % popusta.', nocredit: 'Nema neiskorištenih. Pronađite grešku u filmu na bigdogma.tech za 1 % popusta.',
+      h_off: 'Moje ponude', h_find: 'Pronađene greške', h_acc: 'Račun', none_off: 'Još nema ponuda napravljenih uz prijavu.', none_find: 'Još nema pronađenih.',
+      c_num: 'Ponuda', c_date: 'Datum', c_pkg: 'Paket', c_tot: 'Ukupno', pdf: 'PDF', quote: 'ponuda po mjeri', c_film: 'Film', c_used: 'Iskorišteno na', unused: 'nije iskorišteno',
+      out: 'Odjava', del: 'Obriši račun', del_q: 'Ovo trajno briše račun i pronađene greške. Već izdane ponude čuvaju se kako piše u obavijesti o privatnosti.', del_go: 'Obriši moj račun', deleted: 'Račun je obrisan.',
+      e_exists: 'Ova e-pošta već ima račun: prijavite se.', e_login: 'Pogrešna e-pošta ili lozinka.', e_password: 'Lozinka: najmanje 10 znakova.', e_email: 'Provjerite e-poštu.', e_consent: 'Molimo označite polje.', e_rate: 'Previše pokušaja. Pokušajte kasnije.', e_x: 'Nešto nije uspjelo. Pokušajte ponovno.' },
+    sl: { n: 'Slovenščina', title: 'Moj račun', intro: 'Vaše ponudbe in napake AI, ki ste jih našli v naših filmih. Vsaka najdena prinese 1 % popusta na eno naročilo.', email: 'E-pošta', pw: 'Geslo (vsaj 10 znakov)', pw0: 'Geslo',
+      log: 'Prijava', reg: 'Ustvari račun', go: 'Naprej', consent: 'Strinjam se, da se moj e-naslov in najdbe hranijo za ta račun.', priv: 'Zasebnost', as: 'Prijavljeni kot',
+      credit: 'Neporabljene najdbe: {u}. Naslednja ponudba dobi 1 % popusta.', nocredit: 'Ni neporabljenih najdb. Poiščite napako v filmu na bigdogma.tech za 1 % popusta.',
+      h_off: 'Moje ponudbe', h_find: 'Moje najdbe', h_acc: 'Račun', none_off: 'Še ni ponudb, narejenih ob prijavi.', none_find: 'Še ni najdb.',
+      c_num: 'Ponudba', c_date: 'Datum', c_pkg: 'Paket', c_tot: 'Skupaj', pdf: 'PDF', quote: 'ponudba po meri', c_film: 'Film', c_used: 'Porabljeno pri', unused: 'še ni porabljeno',
+      out: 'Odjava', del: 'Izbriši račun', del_q: 'S tem trajno izbrišete račun in najdbe. Že izdane ponudbe se hranijo, kot piše v obvestilu o zasebnosti.', del_go: 'Izbriši moj račun', deleted: 'Račun je izbrisan.',
+      e_exists: 'Ta e-naslov že ima račun: prijavite se.', e_login: 'Napačen e-naslov ali geslo.', e_password: 'Geslo: vsaj 10 znakov.', e_email: 'Preverite e-naslov.', e_consent: 'Prosimo, označite polje.', e_rate: 'Preveč poskusov. Poskusite pozneje.', e_x: 'Nekaj ni uspelo. Poskusite znova.' },
+    sq: { n: 'Shqip', title: 'Llogaria ime', intro: 'Ofertat tuaja dhe gabimet e AI që keni gjetur në filmat tanë. Çdo gjetje jep 1 % zbritje në një porosi.', email: 'E-mail', pw: 'Fjalëkalimi (të paktën 10 shenja)', pw0: 'Fjalëkalimi',
+      log: 'Hyr', reg: 'Krijo llogari', go: 'Vazhdo', consent: 'Pajtohem që e-maili dhe gjetjet e mia të ruhen për këtë llogari.', priv: 'Privatësia', as: 'Keni hyrë si',
+      credit: 'Gjetje të papërdorura: {u}. Oferta e radhës merr 1 % zbritje.', nocredit: 'Asnjë gjetje e papërdorur. Gjeni një gabim në një film në bigdogma.tech për 1 % zbritje.',
+      h_off: 'Ofertat e mia', h_find: 'Gjetjet e mia', h_acc: 'Llogaria', none_off: 'Ende asnjë ofertë e bërë me hyrje.', none_find: 'Ende asnjë gjetje.',
+      c_num: 'Oferta', c_date: 'Data', c_pkg: 'Paketa', c_tot: 'Gjithsej', pdf: 'PDF', quote: 'ofertë sipas kërkesës', c_film: 'Filmi', c_used: 'Përdorur në', unused: 'e papërdorur',
+      out: 'Dil', del: 'Fshi llogarinë', del_q: 'Kjo fshin përgjithmonë llogarinë dhe gjetjet. Ofertat e lëshuara ruhen siç shkruan në njoftimin e privatësisë.', del_go: 'Fshi llogarinë time', deleted: 'Llogaria u fshi.',
+      e_exists: 'Ky e-mail ka tashmë llogari: hyni.', e_login: 'E-mail ose fjalëkalim i gabuar.', e_password: 'Fjalëkalimi: të paktën 10 shenja.', e_email: 'Kontrolloni e-mailin.', e_consent: 'Ju lutemi shënoni kutinë.', e_rate: 'Shumë përpjekje. Provoni më vonë.', e_x: 'Diçka nuk shkoi. Provoni përsëri.' },
+    bg: { n: 'Български', title: 'Моят профил', intro: 'Вашите оферти и грешките на ИИ, които сте открили в нашите филми. Всяка находка дава 1 % отстъпка за една поръчка.', email: 'Имейл', pw: 'Парола (поне 10 знака)', pw0: 'Парола',
+      log: 'Вход', reg: 'Създай профил', go: 'Продължи', consent: 'Съгласен съм имейлът и находките ми да се съхраняват за този профил.', priv: 'Поверителност', as: 'Влезли сте като',
+      credit: 'Неизползвани находки: {u}. Следващата оферта получава 1 % отстъпка.', nocredit: 'Няма неизползвани находки. Открийте грешка във филм на bigdogma.tech за 1 % отстъпка.',
+      h_off: 'Моите оферти', h_find: 'Моите находки', h_acc: 'Профил', none_off: 'Все още няма оферти, направени с вход.', none_find: 'Все още няма находки.',
+      c_num: 'Оферта', c_date: 'Дата', c_pkg: 'Пакет', c_tot: 'Общо', pdf: 'PDF', quote: 'индивидуална оферта', c_film: 'Филм', c_used: 'Използвана за', unused: 'неизползвана',
+      out: 'Изход', del: 'Изтрий профила', del_q: 'Това изтрива завинаги профила и находките. Вече издадените оферти се пазят, както е описано в известието за поверителност.', del_go: 'Изтрий моя профил', deleted: 'Профилът е изтрит.',
+      e_exists: 'Този имейл вече има профил: влезте.', e_login: 'Грешен имейл или парола.', e_password: 'Парола: поне 10 знака.', e_email: 'Проверете имейла.', e_consent: 'Моля, отметнете полето.', e_rate: 'Твърде много опити. Опитайте по-късно.', e_x: 'Нещо се обърка. Опитайте отново.' },
+    zh: { n: '中文', title: '我的账户', intro: '您的报价单，以及您在我们影片中找到的 AI 瑕疵。每找到一处，一笔订单优惠 1 %。', email: '电子邮箱', pw: '密码（至少 10 个字符）', pw0: '密码',
+      log: '登录', reg: '注册账户', go: '继续', consent: '我同意为此账户保存我的邮箱和发现记录。', priv: '隐私', as: '当前登录：',
+      credit: '未使用的发现：{u}。下一份报价优惠 1 %。', nocredit: '暂无未使用的发现。在 bigdogma.tech 的影片中找到瑕疵即可享受 1 % 优惠。',
+      h_off: '我的报价单', h_find: '我的发现', h_acc: '账户', none_off: '暂无登录状态下生成的报价单。', none_find: '暂无发现。',
+      c_num: '报价单', c_date: '日期', c_pkg: '套餐', c_tot: '合计', pdf: 'PDF', quote: '定制报价', c_film: '影片', c_used: '已用于', unused: '尚未使用',
+      out: '退出登录', del: '删除账户', del_q: '这将永久删除您的账户和发现记录。已开具的报价单按隐私声明保存。', del_go: '删除我的账户', deleted: '账户已删除。',
+      e_exists: '该邮箱已有账户，请登录。', e_login: '邮箱或密码错误。', e_password: '密码至少 10 个字符。', e_email: '请检查邮箱地址。', e_consent: '请勾选此项。', e_rate: '尝试次数过多，请稍后再试。', e_x: '出错了，请重试。' }
+  };
+  var ORDER = ['mk', 'en', 'sq', 'sr', 'hr', 'sl', 'bg', 'zh'];
+  var lang = (location.search.match(/[?&]lang=(\w\w)/) || [])[1];
+  if (!S[lang]) { try { lang = localStorage.getItem('bd_lang'); } catch (e) {} }
+  if (!S[lang]) lang = (navigator.language || 'en').slice(0, 2); if (!S[lang]) lang = 'en';
+  var $ = function (s) { return document.querySelector(s); }, mode = 'log', data = null, RANK = {};
+  function t(k, o) { var s = S[lang][k] != null ? S[lang][k] : S.en[k]; for (var x in (o || {})) s = s.split('{' + x + '}').join(o[x]); return s || ''; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function money(n) { var s = Math.abs(n).toLocaleString('en').replace(/,/g, (lang === 'en' || lang === 'zh') ? ',' : '.'); return '€' + s; }
+  function day(ts) { return new Date(ts * 1000).toISOString().slice(0, 10); }
+  function film(id) { var D = window.BD_I18N || {}; return (D[lang] && D[lang][id + '.t']) || (D.en && D.en[id + '.t']) || id; }
+  function post(p, b) { return fetch(API + p, { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b) })
+    .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j._code = r.status; return j; }); }); }
+  function paint() {
+    document.documentElement.lang = lang;
+    [].forEach.call(document.querySelectorAll('[data-t]'), function (e) { e.textContent = t(e.dataset.t); });
+    [].forEach.call(document.querySelectorAll('.tabs button'), function (b) { b.textContent = t(b.dataset.m); b.setAttribute('aria-pressed', String(b.dataset.m === mode)); });
+    $('#ckl').hidden = mode !== 'reg'; $('#pw').setAttribute('autocomplete', mode === 'reg' ? 'new-password' : 'current-password');
+    var sw = $('.sw'); sw.textContent = ''; ORDER.forEach(function (l) { var b = document.createElement('button'); b.type = 'button'; b.textContent = S[l].n; b.setAttribute('aria-pressed', String(l === lang)); b.onclick = function () { lang = l; try { localStorage.setItem('bd_lang', l); } catch (e) {} paint(); }; sw.appendChild(b); });
+    if (!data) return;
+    $('#who').textContent = data.email;
+    $('#credit').textContent = data.unused ? t('credit', { u: data.unused }) : t('nocredit');
+    $('#offers').innerHTML = !data.offers.length ? '<p class="mu">' + esc(t('none_off')) + '</p>' :
+      '<table><thead><tr><th>' + esc(t('c_num')) + '</th><th>' + esc(t('c_date')) + '</th><th>' + esc(t('c_pkg')) + '</th><th class="r">' + esc(t('c_tot')) + '</th><th></th></tr></thead><tbody>' +
+      data.offers.map(function (o) { return '<tr><td>' + esc(o.number) + '</td><td>' + day(o.ts) + '</td><td>' + esc(RANK[o.pkg] || o.pkg) + '</td><td class="r">' + (o.total ? money(o.total) : esc(t('quote'))) +
+        '</td><td><a href="' + esc(o.url) + '" download="' + esc(o.number) + '.pdf">' + esc(t('pdf')) + '</a></td></tr>'; }).join('') + '</tbody></table>';
+    $('#finds').innerHTML = !data.finds.length ? '<p class="mu">' + esc(t('none_find')) + '</p>' :
+      '<table><thead><tr><th>' + esc(t('c_film')) + '</th><th>' + esc(t('c_date')) + '</th><th>' + esc(t('c_used')) + '</th></tr></thead><tbody>' +
+      data.finds.map(function (f) { return '<tr><td>' + esc(film(f.film)) + '</td><td>' + day(f.ts) + '</td><td>' + esc(f.used && !/^hold:/.test(f.used) ? f.used : t('unused')) + '</td></tr>'; }).join('') + '</tbody></table>';
+  }
+  function load() {
+    fetch(API + '/acct/overview', { credentials: 'same-origin' }).then(function (r) { return r.status === 401 ? null : r.json(); })
+      .then(function (j) { data = j; $('#out').hidden = !!j; $('#in').hidden = !j; paint(); })
+      .catch(function () { $('#out').hidden = false; paint(); });
+  }
+  fetch(API + '/catalog/en.json').then(function (r) { return r.json(); }).then(function (c) { RANK = c.rank || {}; if (data) paint(); }).catch(function () {});
+  [].forEach.call(document.querySelectorAll('.tabs button'), function (b) { b.onclick = function () { mode = b.dataset.m; $('#err').textContent = ''; paint(); }; });
+  $('#f').addEventListener('submit', function (e) {
+    e.preventDefault(); var em = $('#em').value.trim(), pw = $('#pw').value, er = $('#err'); er.textContent = '';
+    if (!/^[^@\s<>]+@[^@\s<>]+\.[A-Za-z]{2,}$/.test(em)) { er.textContent = t('e_email'); return; }
+    if (pw.length < 10) { er.textContent = t('e_password'); return; }
+    if (mode === 'reg' && !$('#ok').checked) { er.textContent = t('e_consent'); return; }
+    post(mode === 'reg' ? '/acct/register' : '/acct/login', { email: em, password: pw, consent: mode === 'reg' ? true : undefined }).then(function (j) {
+      if (j._code !== 200) { er.textContent = t('e_' + (j.error || 'x')) || t('e_x'); if (j.error === 'exists') { mode = 'log'; paint(); } return; }
+      $('#pw').value = ''; load();
+    }).catch(function () { er.textContent = t('e_x'); });
+  });
+  $('#lo').onclick = function () { post('/acct/logout', {}).then(function () { data = null; load(); }); };
+  $('#del').onclick = function () { $('#df').hidden = false; $('#dpw').focus(); };
+  $('#df').addEventListener('submit', function (e) {
+    e.preventDefault(); var er = $('#derr'); er.textContent = '';
+    post('/acct/delete', { password: $('#dpw').value }).then(function (j) {
+      if (j._code !== 200) { er.textContent = t(j.error === 'rate' ? 'e_rate' : 'e_login'); return; }
+      data = null; $('#df').hidden = true; load(); setTimeout(function () { $('#err').textContent = t('deleted'); }, 300);
+    }).catch(function () { er.textContent = t('e_x'); });
+  });
+  paint(); load();
+})();
+</script>
+</body></html>

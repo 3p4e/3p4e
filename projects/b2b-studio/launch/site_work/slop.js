@@ -5,49 +5,49 @@
 (function () {
   var API = '/api/offer';
   var S = {
-    en: { chip: 'Find the slop {n}/{N}', btn: 'Slop here', hint: 'Spot an AI mistake? Pause on it and press "Slop here". Each find = 1 % off one order.',
+    en: { acc: 'My account', chip: 'Find the slop {n}/{N}', btn: 'Slop here', hint: 'Spot an AI mistake? Pause on it and press "Slop here". Each find = 1 % off one order.',
       hit: 'Found! 1 % off your next order.', miss: 'Not there. {k} tries left today for this film.', limit: 'No tries left for this film today.', all: 'All found in this film. Thank you!',
       title: 'Log in to collect your find', reg: 'Create account', log: 'Log in', email: 'E-mail', pw: 'Password (at least 10 characters)', go: 'Continue', cancel: 'Cancel',
       consent: 'I agree that my e-mail and my finds are stored for this account.', priv: 'Privacy', out: 'Log out', have: 'Unused finds: {u} (1 % off your next order)',
       e_exists: 'This e-mail already has an account: log in.', e_login: 'Wrong e-mail or password.', e_password: 'Password: at least 10 characters.', e_email: 'Check the e-mail address.',
       e_consent: 'Please tick the box.', e_rate: 'Too many attempts. Try again later.', e_x: 'Something went wrong. Try again.', swap_r: 'No account yet? Create one', swap_l: 'Already have an account? Log in' },
-    mk: { chip: 'Најди ја грешката {n}/{N}', btn: 'Грешка тука', hint: 'Забележавте АИ грешка? Паузирајте на неа и притиснете „Грешка тука“. Секоја пронајдена = 1 % попуст на една нарачка.',
+    mk: { acc: 'Мој профил', chip: 'Најди ја грешката {n}/{N}', btn: 'Грешка тука', hint: 'Забележавте АИ грешка? Паузирајте на неа и притиснете „Грешка тука“. Секоја пронајдена = 1 % попуст на една нарачка.',
       hit: 'Пронајдено! 1 % попуст на следната нарачка.', miss: 'Не е тука. Уште {k} обиди денес за овој филм.', limit: 'Нема повеќе обиди за овој филм денес.', all: 'Сите се пронајдени во овој филм. Ви благодариме!',
       title: 'Најавете се за да ја зачувате грешката', reg: 'Отвори профил', log: 'Најава', email: 'Е-пошта', pw: 'Лозинка (најмалку 10 знаци)', go: 'Продолжи', cancel: 'Откажи',
       consent: 'Се согласувам мојата е-пошта и пронајдените грешки да се чуваат за овој профил.', priv: 'Приватност', out: 'Одјава', have: 'Неискористени: {u} (1 % попуст на следната нарачка)',
       e_exists: 'Оваа е-пошта веќе има профил: најавете се.', e_login: 'Погрешна е-пошта или лозинка.', e_password: 'Лозинка: најмалку 10 знаци.', e_email: 'Проверете ја е-поштата.',
       e_consent: 'Ве молиме штиклирајте.', e_rate: 'Премногу обиди. Обидете се подоцна.', e_x: 'Нешто не успеа. Обидете се повторно.', swap_r: 'Немате профил? Отворете', swap_l: 'Веќе имате профил? Најавете се' },
-    sr: { chip: 'Pronađi grešku {n}/{N}', btn: 'Greška ovde', hint: 'Primetili ste AI grešku? Pauzirajte na njoj i pritisnite „Greška ovde“. Svaka pronađena = 1 % popusta na jednu porudžbinu.',
+    sr: { acc: 'Moj nalog', chip: 'Pronađi grešku {n}/{N}', btn: 'Greška ovde', hint: 'Primetili ste AI grešku? Pauzirajte na njoj i pritisnite „Greška ovde“. Svaka pronađena = 1 % popusta na jednu porudžbinu.',
       hit: 'Pronađeno! 1 % popusta na sledeću porudžbinu.', miss: 'Nije tu. Još {k} pokušaja danas za ovaj film.', limit: 'Nema više pokušaja za ovaj film danas.', all: 'Sve je pronađeno u ovom filmu. Hvala!',
       title: 'Prijavite se da sačuvate pronađenu grešku', reg: 'Otvori nalog', log: 'Prijava', email: 'E-pošta', pw: 'Lozinka (najmanje 10 znakova)', go: 'Nastavi', cancel: 'Otkaži',
       consent: 'Slažem se da se moja e-pošta i pronađene greške čuvaju za ovaj nalog.', priv: 'Privatnost', out: 'Odjava', have: 'Neiskorišćeno: {u} (1 % popusta na sledeću porudžbinu)',
       e_exists: 'Ova e-pošta već ima nalog: prijavite se.', e_login: 'Pogrešna e-pošta ili lozinka.', e_password: 'Lozinka: najmanje 10 znakova.', e_email: 'Proverite e-poštu.',
       e_consent: 'Molimo označite polje.', e_rate: 'Previše pokušaja. Pokušajte kasnije.', e_x: 'Nešto nije uspelo. Pokušajte ponovo.', swap_r: 'Nemate nalog? Otvorite ga', swap_l: 'Već imate nalog? Prijavite se' },
-    hr: { chip: 'Pronađi grešku {n}/{N}', btn: 'Greška ovdje', hint: 'Primijetili ste AI grešku? Pauzirajte na njoj i pritisnite „Greška ovdje”. Svaka pronađena = 1 % popusta na jednu narudžbu.',
+    hr: { acc: 'Moj račun', chip: 'Pronađi grešku {n}/{N}', btn: 'Greška ovdje', hint: 'Primijetili ste AI grešku? Pauzirajte na njoj i pritisnite „Greška ovdje”. Svaka pronađena = 1 % popusta na jednu narudžbu.',
       hit: 'Pronađeno! 1 % popusta na sljedeću narudžbu.', miss: 'Nije tu. Još {k} pokušaja danas za ovaj film.', limit: 'Nema više pokušaja za ovaj film danas.', all: 'Sve je pronađeno u ovom filmu. Hvala!',
       title: 'Prijavite se da spremite pronađenu grešku', reg: 'Otvori račun', log: 'Prijava', email: 'E-pošta', pw: 'Lozinka (najmanje 10 znakova)', go: 'Nastavi', cancel: 'Odustani',
       consent: 'Slažem se da se moja e-pošta i pronađene greške čuvaju za ovaj račun.', priv: 'Privatnost', out: 'Odjava', have: 'Neiskorišteno: {u} (1 % popusta na sljedeću narudžbu)',
       e_exists: 'Ova e-pošta već ima račun: prijavite se.', e_login: 'Pogrešna e-pošta ili lozinka.', e_password: 'Lozinka: najmanje 10 znakova.', e_email: 'Provjerite e-poštu.',
       e_consent: 'Molimo označite polje.', e_rate: 'Previše pokušaja. Pokušajte kasnije.', e_x: 'Nešto nije uspjelo. Pokušajte ponovno.', swap_r: 'Nemate račun? Otvorite ga', swap_l: 'Već imate račun? Prijavite se' },
-    sl: { chip: 'Najdi napako {n}/{N}', btn: 'Napaka tukaj', hint: 'Ste opazili napako AI? Ustavite posnetek na njej in pritisnite »Napaka tukaj«. Vsaka najdena = 1 % popusta na eno naročilo.',
+    sl: { acc: 'Moj račun', chip: 'Najdi napako {n}/{N}', btn: 'Napaka tukaj', hint: 'Ste opazili napako AI? Ustavite posnetek na njej in pritisnite »Napaka tukaj«. Vsaka najdena = 1 % popusta na eno naročilo.',
       hit: 'Najdeno! 1 % popusta na naslednje naročilo.', miss: 'Ni tukaj. Danes še {k} poskusov za ta film.', limit: 'Za ta film danes ni več poskusov.', all: 'V tem filmu je vse najdeno. Hvala!',
       title: 'Prijavite se, da shranite najdbo', reg: 'Ustvari račun', log: 'Prijava', email: 'E-pošta', pw: 'Geslo (vsaj 10 znakov)', go: 'Naprej', cancel: 'Prekliči',
       consent: 'Strinjam se, da se moj e-naslov in najdbe hranijo za ta račun.', priv: 'Zasebnost', out: 'Odjava', have: 'Neporabljene najdbe: {u} (1 % popusta na naslednje naročilo)',
       e_exists: 'Ta e-naslov že ima račun: prijavite se.', e_login: 'Napačen e-naslov ali geslo.', e_password: 'Geslo: vsaj 10 znakov.', e_email: 'Preverite e-naslov.',
       e_consent: 'Prosimo, označite polje.', e_rate: 'Preveč poskusov. Poskusite pozneje.', e_x: 'Nekaj ni uspelo. Poskusite znova.', swap_r: 'Še nimate računa? Ustvarite ga', swap_l: 'Že imate račun? Prijavite se' },
-    sq: { chip: 'Gjej gabimin {n}/{N}', btn: 'Gabim këtu', hint: 'Vutë re një gabim të AI? Ndaleni videon aty dhe shtypni “Gabim këtu”. Çdo gabim i gjetur = 1 % zbritje në një porosi.',
+    sq: { acc: 'Llogaria ime', chip: 'Gjej gabimin {n}/{N}', btn: 'Gabim këtu', hint: 'Vutë re një gabim të AI? Ndaleni videon aty dhe shtypni “Gabim këtu”. Çdo gabim i gjetur = 1 % zbritje në një porosi.',
       hit: 'U gjet! 1 % zbritje në porosinë e radhës.', miss: 'Nuk është aty. Edhe {k} përpjekje sot për këtë film.', limit: 'Nuk ka më përpjekje për këtë film sot.', all: 'U gjetën të gjitha në këtë film. Faleminderit!',
       title: 'Hyni për ta ruajtur gjetjen', reg: 'Krijo llogari', log: 'Hyr', email: 'E-mail', pw: 'Fjalëkalimi (të paktën 10 shenja)', go: 'Vazhdo', cancel: 'Anulo',
       consent: 'Pajtohem që e-maili dhe gjetjet e mia të ruhen për këtë llogari.', priv: 'Privatësia', out: 'Dil', have: 'Gjetje të papërdorura: {u} (1 % zbritje në porosinë e radhës)',
       e_exists: 'Ky e-mail ka tashmë llogari: hyni.', e_login: 'E-mail ose fjalëkalim i gabuar.', e_password: 'Fjalëkalimi: të paktën 10 shenja.', e_email: 'Kontrolloni e-mailin.',
       e_consent: 'Ju lutemi shënoni kutinë.', e_rate: 'Shumë përpjekje. Provoni më vonë.', e_x: 'Diçka nuk shkoi. Provoni përsëri.', swap_r: 'Nuk keni llogari? Krijoni një', swap_l: 'Keni llogari? Hyni' },
-    bg: { chip: 'Открий грешката {n}/{N}', btn: 'Грешка тук', hint: 'Забелязахте грешка на ИИ? Спрете видеото на нея и натиснете „Грешка тук“. Всяка открита = 1 % отстъпка за една поръчка.',
+    bg: { acc: 'Моят профил', chip: 'Открий грешката {n}/{N}', btn: 'Грешка тук', hint: 'Забелязахте грешка на ИИ? Спрете видеото на нея и натиснете „Грешка тук“. Всяка открита = 1 % отстъпка за една поръчка.',
       hit: 'Открито! 1 % отстъпка за следващата поръчка.', miss: 'Не е тук. Още {k} опита днес за този филм.', limit: 'Няма повече опити за този филм днес.', all: 'Всичко в този филм е открито. Благодарим!',
       title: 'Влезте, за да запазите находката', reg: 'Създай профил', log: 'Вход', email: 'Имейл', pw: 'Парола (поне 10 знака)', go: 'Продължи', cancel: 'Отказ',
       consent: 'Съгласен съм имейлът и находките ми да се съхраняват за този профил.', priv: 'Поверителност', out: 'Изход', have: 'Неизползвани находки: {u} (1 % отстъпка за следващата поръчка)',
       e_exists: 'Този имейл вече има профил: влезте.', e_login: 'Грешен имейл или парола.', e_password: 'Парола: поне 10 знака.', e_email: 'Проверете имейла.',
       e_consent: 'Моля, отметнете полето.', e_rate: 'Твърде много опити. Опитайте по-късно.', e_x: 'Нещо се обърка. Опитайте отново.', swap_r: 'Нямате профил? Създайте', swap_l: 'Имате профил? Влезте' },
-    zh: { chip: '找瑕疵 {n}/{N}', btn: '这里有瑕疵', hint: '发现 AI 瑕疵？在该处暂停并点击“这里有瑕疵”。每找到一处 = 一笔订单优惠 1 %。',
+    zh: { acc: '我的账户', chip: '找瑕疵 {n}/{N}', btn: '这里有瑕疵', hint: '发现 AI 瑕疵？在该处暂停并点击“这里有瑕疵”。每找到一处 = 一笔订单优惠 1 %。',
       hit: '找到了！下一笔订单优惠 1 %。', miss: '不在这里。本片今天还可尝试 {k} 次。', limit: '本片今天的尝试次数已用完。', all: '本片的瑕疵已全部找到，谢谢！',
       title: '登录以保存您的发现', reg: '注册账户', log: '登录', email: '电子邮箱', pw: '密码（至少 10 个字符）', go: '继续', cancel: '取消',
       consent: '我同意为此账户保存我的邮箱和发现记录。', priv: '隐私', out: '退出登录', have: '未使用的发现：{u}（下一笔订单优惠 1 %）',
@@ -72,7 +72,7 @@
     if (!st || !st.targets) { box.hidden = true; return; }
     box.hidden = false; chip.textContent = t('chip', { n: st.found, N: st.targets });
     btn.textContent = t('btn'); btn.disabled = st.found >= st.targets;
-    acct.textContent = ''; if (me.email) acct.appendChild(el('button', { type: 'button', 'class': 'sl-out', text: t('out'), onclick: logout }));
+    acct.textContent = ''; if (me.email) { acct.appendChild(el('a', { 'class': 'sl-out', href: 'account.html?lang=' + L(), text: t('acc') })); acct.appendChild(el('button', { type: 'button', 'class': 'sl-out', text: t('out'), onclick: logout })); }
     if (!msg.dataset.k) msg.textContent = st.found >= st.targets ? t('all') : (me.unused ? t('have', { u: me.unused }) : t('hint'));
   }
   function say(k, o) { msg.dataset.k = k; msg.textContent = t(k, o); }

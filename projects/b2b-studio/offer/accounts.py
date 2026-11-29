@@ -17,6 +17,7 @@ def schema(c):
       create table if not exists sess(h text primary key, email text not null, exp real);
       create table if not exists find(email text, film text, k int, ts real, used_offer text, unique(email, film, k));
       create table if not exists miss(email text, film text, ts real); create index if not exists miss_e on miss(email, ts);
+      create table if not exists acct_offer(email text, number text primary key);
       create table if not exists ahit(ip text, kind text, ts real); create index if not exists ahit_i on ahit(ip, kind, ts);""")
 
 _KEY = {"m": 0, "k": {}}
@@ -114,6 +115,17 @@ def reserve(c, email, tag):
 def use(c, tag, number): c.execute("update find set used_offer=? where used_offer=?", (number, tag))
 def release(c, tag): c.execute("update find set used_offer=null where used_offer=?", (tag,))
 
+def link_offer(c, email, number):
+    """Offers made while logged in belong to the account (no e-mail verification yet, so never matched by the client e-mail)."""
+    if email: c.execute("insert or ignore into acct_offer values(?,?)", (email, number))
+
+def overview(c, email):
+    if not email: raise Err("login", 401)
+    offers = [dict(number=n, ts=ts, pkg=pk, total=tot, url=f"/api/offer/{n}.pdf?k={k}")
+              for n, ts, pk, tot, k in c.execute("select o.number, o.ts, o.pkg, o.total, o.k from acct_offer a join offer o on o.number=a.number where a.email=? and o.email != '' order by o.ts desc", (email,))]
+    finds = [dict(film=f, ts=ts, used=u) for f, ts, u in c.execute("select film, ts, used_offer from find where email=? order by ts desc", (email,))]
+    return dict(me(c, email), offers=offers, finds=finds)
+
 def delete_account(c, email):
-    for t in ("sess", "find", "miss"): c.execute(f"delete from {t} where email=?", (email,))
+    for t in ("sess", "find", "miss", "acct_offer"): c.execute(f"delete from {t} where email=?", (email,))
     c.execute("delete from acct where email=?", (email,))

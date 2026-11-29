@@ -46,6 +46,8 @@ try:
     c, j, _ = call("", body, ck); chk(c == 200 and not j["slop"] and j["total"] == 600, f"offer 3 no find left {j}")
     c, j, _ = call("", body); chk(not j["slop"], "anonymous offer")
     c, j, _ = call("/acct/me", None, ck); chk(j["unused"] == 0 and j["credit_pct"] == 0, f"spent {j}")
+    c, j, _ = call("/acct/overview", None, ck); chk(c == 200 and len(j["offers"]) == 3 and len(j["finds"]) == 2 and all(f["used"] for f in j["finds"]) and "k=" in j["offers"][0]["url"], f"overview {j}")
+    c, j, _ = call("/acct/overview"); chk(c == 401, "overview needs login")
     pdf = json.load(open(f"{D}/offers/BD-OF-{time.strftime('%Y')}-000001.json"))
     chk(any(l["kind"] == "slop" and l["a"] == -6 for l in pdf["lines"]), "slop line stored")
     raw = urllib.request.urlopen(urllib.request.Request(B + "/slop/status?film=cf_test_1", headers={"Cookie": ck})).read().decode()
