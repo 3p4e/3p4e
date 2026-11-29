@@ -12,6 +12,7 @@ SW = ('<span class="lsw" style="display:inline-flex;gap:8px;align-items:center;w
       'font:600 13px/1 Inter,system-ui,sans-serif"><b style="color:var(--ac,#f2c14e)">{cur}</b><span style="opacity:.4">|</span>'
       '<a href="{href}" lang="{hl}" style="color:inherit;text-decoration:none">{other}</a></span>')
 REDIR = "<script>if(/[?&]lang=zh/.test(location.search))location.replace('zh.html'+location.hash)</script>"
+UAH = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) bigdogma-build"}   # Cloudflare refuses the default Python agent
 LAT = re.compile(r"[A-Za-z]{2,}")
 
 def strip_switch(h):
@@ -66,7 +67,7 @@ def apply(h, items):
     return re.sub(r'<html lang="\w+"', '<html lang="zh"', h, count=1)
 
 def twin(tok):
-    en = strip_switch(urllib.request.urlopen(f"https://pitch.bigdogma.tech/{tok}/", timeout=60).read().decode("utf-8"))
+    en = strip_switch(urllib.request.urlopen(urllib.request.Request(f"https://pitch.bigdogma.tech/{tok}/", headers=UAH), timeout=60).read().decode("utf-8"))
     company = re.sub(r"^BIG DOGMA\s*×\s*", "", html.unescape(re.search(r"<title>(.*?)</title>", en, re.S).group(1))).strip()
     items = segments(en); translate(items, company); zh = apply(en, items)
     miss = [x for x in items if x not in C]
@@ -91,5 +92,5 @@ if __name__ == "__main__":
            "tar xf - -C $R; for t in " + toks + "; do chmod a+r $R/$t/index.html $R/$t/zh.html; done; echo uploaded'; rm -f /opt/stacks/_upload/zh_twin.tar")
     print(subprocess.run(["python3", f"{S}/rsh.py", cmd, "600"], cwd=S, capture_output=True, text=True).stdout.strip().splitlines()[-1:])
     for tok in sys.argv[1:]:
-        codes = [urllib.request.urlopen(f"https://pitch.bigdogma.tech/{tok}/{p}", timeout=60).status for p in ("", "zh.html")]
+        codes = [urllib.request.urlopen(urllib.request.Request(f"https://pitch.bigdogma.tech/{tok}/{p}", headers=UAH), timeout=60).status for p in ("", "zh.html")]
         print("live", tok, codes, flush=True)

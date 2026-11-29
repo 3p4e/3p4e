@@ -3,7 +3,7 @@
 One 16:9 film per brand from 4 AI clips (MAGI-2 / Seedance, animated from the maker's official images): 0.5 s crossfades,
 an "AI concept" disclosure from frame 1 (same rule as foton_v2/cut_v2.py), a studio music bed (ACE-Step, owned outright) with fades,
 and an end card: model, "Concept film · not commissioned by <brand>", BIG DOGMA · AI STUDIO | MK.
-  cut_auto.py <out.mp4> <music.wav> "<model>" "<brand>" clip1.mp4 clip2.mp4 [...]
+  cut_auto.py <out.mp4> <music.wav> "<model>" "<brand>" clip1.mp4[@seconds] clip2.mp4 [...]   (@3.0 = use only the first 3 s: cut before late shape drift)
 """
 import os, sys, subprocess, tempfile
 OUT, MUS, MODEL, BRAND, CLIPS = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4], sys.argv[5:]
@@ -21,8 +21,9 @@ vf = ",".join(f"drawtext=fontfile={f}:text='{esc(t)}':fontsize={s}:fontcolor={c}
 run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", f"color=c=0x0b0b0d:s={W}x{H}:r=24:d={CARD}", "-vf",
      f"drawbox=x=(iw-180)/2:y={H // 2 - 110}:w=180:h=5:color=0xf2c14e:t=fill,{vf}", "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p", f"{T}/card.mp4"])
 parts = [f"{T}/c{i}.mp4" for i in range(len(CLIPS))]
-for c, p in zip(CLIPS, parts):   # normalise: 1920x1080 cover, 24 fps, no audio
-    run(["ffmpeg", "-v", "error", "-y", "-i", c, "-an", "-vf", f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps=24,setsar=1",
+for c, p in zip(CLIPS, parts):   # normalise: 1920x1080 cover, 24 fps, no audio; optional trim
+    c, _, cut = c.partition("@")
+    run(["ffmpeg", "-v", "error", "-y", "-i", c] + (["-t", cut] if cut else []) + ["-an", "-vf", f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps=24,setsar=1",
          "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p", p])
 parts.append(f"{T}/card.mp4"); ds = [dur(p) for p in parts]
 ins = sum([["-i", p] for p in parts], []); fc = []; last = "[0:v]"; off = 0
