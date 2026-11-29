@@ -113,6 +113,7 @@
   function rerender(id) { render(id ? '[data-f="' + id + '"]' : null); }
   function totalBar(foot, btn) {
     var c = compute();
+    if (!st.quote) foot.appendChild(slopNote());
     foot.appendChild(el("div", { "class": "bdo-tot", "aria-live": "polite" }, [el("span", { text: U.total }),
       el("b", { text: st.quote ? "—" : money(c.total) }),
       st.quote ? el("small", { text: U.nopriceq }) : !c.ok ? el("small", { "class": "bdo-warn", text: U.below + " (" + U.minorder + ": " + money(c.floor) + ")" })
@@ -292,12 +293,28 @@
       if (txt) txt.textContent = P.include.slice(0, -1).join(" · ");
     });
   }
-  var wired = false, SLOPC = 0;
-  function credit() {   // logged-in visitor with an unused slop find -> 1 % line (cookie is HttpOnly; the server answers)
+  var wired = false, SLOPC = 0, LOGGED = false;
+  // Slop Hunt note above the total (owner 2026-11-29: the discount line alone was not noticed)
+  var SN = { en: ["Your Slop Hunt discount ({p} %) is applied to this offer.", "Found an AI mistake in Slop Hunt? Log in and the discount is applied here.", "Log in", "Play Slop Hunt"],
+    mk: ["Вашиот попуст од Лов на грешки ({p} %) е вклучен во оваа понуда.", "Најдовте АИ грешка во Лов на грешки? Најавете се и попустот се пресметува тука.", "Најава", "Играј Лов на грешки"],
+    sr: ["Vaš popust iz Lova na greške ({p} %) je uračunat u ovu ponudu.", "Pronašli ste AI grešku u Lovu na greške? Prijavite se i popust se računa ovde.", "Prijava", "Igraj Lov na greške"],
+    hr: ["Vaš popust iz Lova na greške ({p} %) uračunat je u ovu ponudu.", "Pronašli ste AI grešku u Lovu na greške? Prijavite se i popust se računa ovdje.", "Prijava", "Igraj Lov na greške"],
+    sl: ["Vaš popust iz Lova na napake ({p} %) je upoštevan v tej ponudbi.", "Ste v Lovu na napake našli napako AI? Prijavite se in popust se upošteva tukaj.", "Prijava", "Igraj Lov na napake"],
+    sq: ["Zbritja juaj nga Gjuetia e gabimeve ({p} %) është përfshirë në këtë ofertë.", "Gjetët një gabim të AI në Gjuetinë e gabimeve? Hyni dhe zbritja llogaritet këtu.", "Hyr", "Luaj Gjuetinë e gabimeve"],
+    bg: ["Вашата отстъпка от Лов на грешки ({p} %) е включена в тази оферта.", "Открихте грешка на ИИ в Лов на грешки? Влезте и отстъпката се прилага тук.", "Вход", "Играй Лов на грешки"],
+    zh: ["您的找瑕疵优惠（{p} %）已计入本报价。", "在找瑕疵中发现了 AI 瑕疵？登录后优惠将在此自动计入。", "登录", "玩找瑕疵"] };
+  function slopNote() {
+    var t = SN[lang] || SN.en, base = (SITE ? "" : "https://bigdogma.tech/"), lq = "?lang=" + lang;
+    if (SLOPC) return el("p", { "class": "bdo-slop on" }, [t[0].replace("{p}", SLOPC)]);
+    return el("p", { "class": "bdo-slop" }, [t[1] + " ", LOGGED ? el("a", { href: base + "slophunt.html" + lq, target: "_blank", rel: "noopener", text: t[3] })
+      : el("a", { href: base + "account.html" + lq, target: "_blank", rel: "noopener", text: t[2] })]);
+  }
+  function credit() {   // logged-in visitor with an unused slop find -> the find's % line (cookie is HttpOnly; the server answers)
     if (!window.fetch) return;
     fetch(API + "/acct/me", { credentials: "same-origin" }).then(function (r) { return r.ok ? r.json() : {}; })
-      .then(function (j) { var c = j.credit_pct || 0; if (c !== SLOPC) { SLOPC = c; if (dlg) render(); } }).catch(function () {});
+      .then(function (j) { var c = j.credit_pct || 0, lg = !!j.email; if (c !== SLOPC || lg !== LOGGED) { SLOPC = c; LOGGED = lg; if (dlg) render(); } }).catch(function () {});
   }
+  window.addEventListener("focus", function () { if (dlg) credit(); });   // back from logging in on another tab
   window.addEventListener("bd-acct", credit);
   function load(cb) {
     var want = SITE ? "" : ((me && me.getAttribute("data-region")) || "");   // the public site never asks for a region: the server decides

@@ -29,4 +29,17 @@
   });
   window.addEventListener('bd-film-closed', function () { film = null; box.hidden = true; });
   new MutationObserver(function () { if (!box.hidden) paint(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+
+  // Header account chip (owner 2026-11-29: no visible log-in on the site): "Log in" or "My account · −N %" (best unused Slop Hunt find)
+  var AC = { en: ['Log in', 'My account'], mk: ['Најава', 'Мој профил'], sr: ['Prijava', 'Moj nalog'], hr: ['Prijava', 'Moj račun'], sl: ['Prijava', 'Moj račun'],
+    sq: ['Hyr', 'Llogaria ime'], bg: ['Вход', 'Моят профил'], zh: ['登录', '我的账户'] }, me = null;
+  var chip = document.createElement('a'); chip.className = 'acct-chip';
+  function paintChip() {
+    var t = AC[L()] || AC.en; chip.href = 'account.html?lang=' + L(); chip.textContent = me && me.email ? t[1] + (me.credit_pct ? ' · −' + me.credit_pct + ' %' : '') : t[0];
+    chip.classList.toggle('has', !!(me && me.credit_pct));
+  }
+  var navLang = document.querySelector('.nav .lang'); if (navLang) navLang.parentNode.insertBefore(chip, navLang);
+  function loadMe() { fetch('/api/offer/acct/me', { credentials: 'same-origin' }).then(function (r) { return r.json(); }).then(function (j) { me = j; paintChip(); }).catch(function () { paintChip(); }); }
+  paintChip(); loadMe(); window.addEventListener('focus', loadMe); window.addEventListener('bd-acct', loadMe);
+  new MutationObserver(paintChip).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 })();

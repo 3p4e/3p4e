@@ -531,3 +531,6 @@ main>section:not(.hero) :is(h2,h3,p,.eyebrow,.sh,.sp,li){text-shadow:0 1px 14px 
 .grid.vgal .vgall{grid-column:1/-1;list-style:none;margin:-4px 0 6px}
 .grid.vgal .vgall .btn{padding:8px 16px;font-size:.92rem}
 .grid>li{min-width:0}
+
+.acct-chip{font-size:13px;font-weight:600;color:var(--fg,#f4f2ec);text-decoration:none;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 12px;white-space:nowrap}.acct-chip:hover{border-color:#f2c14e}.acct-chip.has{border-color:#5cc78a;color:#5cc78a}
+@media(max-width:900px){.acct-chip{padding:5px 9px;font-size:12px}}

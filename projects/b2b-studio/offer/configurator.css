@@ -100,3 +100,5 @@ label.bdo-row{cursor:pointer}
   .bdo-go{flex:1}
 }
 @media (prefers-reduced-motion:reduce){.bdo-ov,.bdo-box{animation:none}}
+
+.bdo-slop{flex-basis:100%;margin:0 0 6px;font:13px/1.4 Inter,sans-serif;color:var(--mu)}.bdo-slop a{color:#f2c14e}.bdo-slop.on{color:#5cc78a;font-weight:700}
