@@ -1,0 +1,29 @@
+{
+ "shots": [
+  "Vertical smartphone video, static camera at chest height. {who} stands in {room}. He holds {prop} horizontally at arm's length toward the camera with both hands, completely still; the two energy beams glow and hum softly. He stares straight into the lens with a deadpan, unimpressed expression; only the eyes blink. The gold glow of the beams lights the face, realistic smartphone video look, sharp focus on the face. The still, staring pose holds on the final frame.",
+  "Static vertical smartphone video. In one sudden move the left hand lets go and the right hand spins {prop} in front of the body; the two glowing beams draw one bright, clean circle of golden light around the steady right hand at the centre, sparks of light trailing. The face stays calm and unimpressed, lit by the spinning glow. Realistic motion blur, one rigid straight {propname}. The bright spinning circle holds on the final frame.",
+  "Static vertical smartphone video. The spin slows and both hands catch {prop} cleanly and bring it back to horizontal toward the camera, exactly like the opening pose, the beams still glowing; then a tiny smug smile at the lens. The calm final pose with the small smile holds on the final frame."
+ ],
+ "variants": [
+  {
+   "id": "azl_bridge",
+   "who": "az_demon_hunter, a bald man with a completely hairless smooth shaved head, clean-shaven, pointed elven ears, natural grey-green eyes, a faint silver moon tattoo with a crescent on the forehead and two thin lines through each eye, wearing a fitted dark charcoal flight suit,",
+   "room": "the dark bridge of a starship with warm gold consoles and stars behind him",
+   "prop": "a double-ended energy staff, a short black metal grip with a glowing warm-gold energy beam at each end,",
+   "propname": "energy staff",
+   "seed": 8750
+  },
+  {
+   "id": "azl_radiant",
+   "who": "az_demon_hunter, a bald man with a completely hairless smooth shaved head, clean-shaven, pointed elven ears, natural grey-green eyes, a faint silver moon tattoo with a crescent on the forehead and two thin lines through each eye, his moon tattoo blazing with white and pale-blue light and his eyes glowing white, wearing a black flight jacket,",
+   "room": "a vast hazy starship hangar with a dark spacecraft and rows of gold landing lights",
+   "prop": "a double-ended energy staff, a short black metal grip with a glowing warm-gold energy beam at each end,",
+   "propname": "energy staff",
+   "seed": 8850
+  }
+ ],
+ "lora": {
+  "name": "az_paladin_lora.safetensors",
+  "strength": 0.95
+ }
+}

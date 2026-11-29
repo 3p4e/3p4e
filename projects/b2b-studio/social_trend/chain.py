@@ -10,6 +10,7 @@ open(f"{T}/ltx_batch_t.py", "w").write(src)
 BASE = {"negative": "blurry, low detail, deformed, morphing, flicker, jitter, watermark, text, duplicate, cartoon, extra objects, warping, melting geometry, extra limbs, extra fingers, bent staff, two staffs, broken beam, flickering beam",
         "steps": 8, "cfg": 1.0, "fps": 24.0, "strength": 0.9}
 import shutil
+if V.get("lora"): BASE["lora"] = V["lora"]   # character LoRA for the whole set (e.g. AZ, trigger in the prompts)
 for v in V["variants"]:
     if v.get("start"): shutil.copy(f"{T}/{v['start']}", f"{T}/kf/{v['start']}")
     for tag, seed in (("A", v["seed"]), ("B", v["seed"] + 500)):
