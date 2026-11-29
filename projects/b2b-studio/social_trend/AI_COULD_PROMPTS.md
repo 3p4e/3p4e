@@ -26,3 +26,9 @@ Risk to watch in review (VIDEO_STANDARD_PRACTICE.md §3): hands on the staff and
 | v2_hangar | a man in his late twenties with a short beard, wearing a black flight jacket, | a vast hangar bay with soft haze, a sleek dark spacecraft behind him and rows of warm gold landing lights | a double-ended energy staff, a short black metal grip with a glowing warm-gold energy beam at each end, |
 | v3_corridor | a woman in her fifties with a silver bob, wearing a black officer's uniform, | a futuristic corridor of dark hexagonal panels lined with warm gold light strips | a double-ended energy staff, a short black metal grip with a glowing warm-gold energy beam at each end, |
 | v4_outpost | a young man with short dark hair, wearing a dark armoured exploration suit without a helmet, | the edge of an outpost on a red desert planet at dusk, a glowing dome behind him and two moons in the sky | a double-ended energy staff, a short black metal grip with a glowing warm-gold energy beam at each end, |
+
+## AZ stunt show-off (owner 2026-11-29: "with the LoRA AZ face, an energy-blade stunt / posture show-off like the reference video")
+Character from the trained LTX-2.5 LoRA `az_paladin_lora.safetensors` (trigger `az_demon_hunter`, strength 0.95; copied from the Agent Zero
+container on KVM4, SHA256 2f3021ba…9bdad) plus the Azulon canon line. Four chained shots: hold → spin → flourish (figure-eight around the body
+and behind the back, ribbons of gold light) → pose (low ready stance, staff diagonal, beam to camera, small smug smile). Scenes: starship bridge
+(dormant tattoo) and hangar (Radiant: tattoo blazing white/blue, eyes glowing). Variants file: `variants_azlora.json`.
