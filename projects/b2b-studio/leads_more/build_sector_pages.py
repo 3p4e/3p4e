@@ -9,7 +9,7 @@ from html.parser import HTMLParser
 from concurrent.futures import ThreadPoolExecutor
 P = "/home/user/3p4e/projects/b2b-studio"; sys.path.insert(0, f"{P}/cut"); sys.path.insert(0, f"{P}/outreach/email")
 import pitch_v3 as PV, new_pitches as N, bd_email as M
-S = "/tmp/claude-0/-home-user-3p4e/50442171-da10-52d9-9948-b5cc07f6bc8a/scratchpad"; LM = f"{S}/leads_more"
+S = "/tmp/claude-0/-home-user-3p4e/50442171-da10-52d9-9948-b5cc07f6bc8a/scratchpad"; LM = os.environ.get("LEADS_MORE", f"{S}/leads_more")   # private cfg/tokens/drafts dir
 OUT = os.environ.get("PUB_MORE", "/dev/shm/pub_more"); WORK = "/dev/shm/pub_more_work"; SITE = "https://bigdogma.tech"
 CFG = json.load(open(f"{LM}/cfg.json", encoding="utf-8")); TOKF = f"{LM}/tokens.json"
 TOK = json.load(open(TOKF)) if os.path.exists(TOKF) else {}
@@ -19,7 +19,7 @@ XL = PV.XL
 PLAN = {}
 for fn in sorted(os.listdir(f"{P}/catfilms/plan")):
     for f in json.load(open(f"{P}/catfilms/plan/{fn}", encoding="utf-8"))["films"]: PLAN[f["id"]] = dict(f, cat=fn[:-5])
-for fn in sorted(os.listdir(f"{P}/catfilms/plan_more")):   # the later films of each category (same fields), used only if live on the site
+for fn in sorted(os.listdir(f"{P}/catfilms/plan_more") if os.path.isdir(f"{P}/catfilms/plan_more") else []):   # the later films of each category (same fields), used only if live on the site
     if fn.startswith("cf_") and fn.endswith(".json"):
         f = json.load(open(f"{P}/catfilms/plan_more/{fn}", encoding="utf-8")); PLAN.setdefault(f["id"], f)
 CATS = {}
@@ -64,8 +64,9 @@ def recipe(r, local_ok=False, live=None, own=None):
     ids = ids[:8]; assert len(ids) >= 4, (r, ids)
     return sorted(ids, key=lambda i: PLAN[i]["type"] == "social")   # landscape films first (hero, email thumbs), vertical social clips last
 
+UAH = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) bigdogma-build"}   # Cloudflare (since 29 Nov) refuses the default Python agent
 def head(url):
-    try: return urllib.request.urlopen(urllib.request.Request(url, method="HEAD"), timeout=30).status
+    try: return urllib.request.urlopen(urllib.request.Request(url, method="HEAD", headers=UAH), timeout=30).status
     except Exception as e: return getattr(e, "code", 0)
 
 # ------------------------------------------------------------------ page strings (overrides on cut/pitch_v3 T) and offer texts
@@ -207,7 +208,9 @@ def build(c, live=None):
     k = c["key"]; lang = c["lang"]; name = c["name"]; tok = tok_for(k); pub = f"{OUT}/{tok}"; page_url = f"https://pitch.bigdogma.tech/{tok}/"
     shutil.rmtree(pub, ignore_errors=True); os.makedirs(f"{pub}/email")
     _stem = re.sub(r"[^\w]+", " ", c["name"]).split()[0][:5]; _own = re.compile(r"\b" + re.escape(_stem), re.I) if len(_stem) >= 4 and _stem.lower() not in ("mount", "grand", "royal", "green", "group", "sport", "hotel", "energ", "solar", "wine", "city") else None
-    ids = recipe(c["recipe"], c["country"] == "MK", LIVE, _own); c["pk"] = PK.get(c["recipe"], ["b5", "b6"])
+    if c.get("no_own_filter"): _own = None   # company name is a common word (e.g. "Property One"): the filter would drop unrelated films
+    if c.get("films"): REC[c["recipe"]] = c["films"]   # per-company film list (cfg), e.g. a personalised page
+    ids = recipe(c["recipe"], c["country"] == "MK", LIVE, _own); c["pk"] = c.get("pk") or PK.get(c["recipe"], ["b5", "b6"])
     films = []
     for fid in ids:
         u = f"{SITE}/films/{fid}"; assert LIVE[fid], fid
@@ -221,7 +224,7 @@ def build(c, live=None):
             u = f"{SITE}/films/{fid}"; t, l = ftitle(lang, PLAN[fid])
             films.append(dict(id=fid, t=f"{CL[0]}: {t}", l=CL[1].format(n=name), src=u + ".mp4", poster=u + ".jpg", type=PLAN[fid]["type"], concept=True))
     led = c["recipe"] == "led"
-    ui = dict(UI_LED if led else UI[lang])
+    ui = dict(UI_LED if led else UI[lang]); ui.update(c.get("ui", {}))   # per-company page lines (cfg)
     for x in ("sub_ns", "f_h", "f_p_nv"): ui[x] = ui[x].replace("{sect}", c["sect"]).replace("{name}", name)
     ui["pts"] = [x.replace("{sect}", c["sect"]) for x in ui["pts"]]; ui["sub"] = ui["sub_ns"]
     PV.COMPANIES[k] = lambda: dict(key=k, name=name, lang=lang, accent=ACC.get(c["recipe"], "#f2c14e"), films=[dict(f) for f in films], caps={}, shots=0, stills=0, gifs=0,
@@ -236,11 +239,12 @@ def build(c, live=None):
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "3", "-t", "8", "-i", land[0]["src"], "-an", "-vf", "scale=1280:-2", "-c:v", "libx264", "-crf", "27", "-preset", "medium", "-movflags", "+faststart", f"{pub}/hero.mp4"], check=True)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "3", "-i", land[0]["src"], "-frames:v", "1", "-vf", "scale=1280:-2", f"{pub}/hero.jpg"], check=True)
     e = dict(EM_LED if led else EM[lang]); fm = lambda s: s.format(n=name, sect=c["sect"], p=PILOT[lang], series=c.get("series", ""))
-    paras = [fm(e["p1"]), fm(e["p2"]) + ((" " + ANGLE[c["recipe"]]) if c["recipe"] in ANGLE else ""), fm(e["p3"])]
+    ang = c.get("angle") or ANGLE.get(c["recipe"], "")   # per-company sentence (cfg) or the recipe angle
+    paras = [fm(e["p1"]), fm(e["p2"]) + ((" " + ang) if ang else ""), fm(e["p3"])]
     items = []
     for f in land[:2]:
         tmp = f"{WORK}/{f['id']}.jpg"
-        if not os.path.exists(tmp): urllib.request.urlretrieve(f["poster"], tmp)
+        if not os.path.exists(tmp): open(tmp, "wb").write(urllib.request.urlopen(urllib.request.Request(f["poster"], headers=UAH), timeout=60).read())
         N.thumb(tmp, f"{pub}/email/{f['id']}.jpg")
         items.append(dict(title=f["t"], meta=f'{PV.T[lang]["ind_types"][f["type"]]} · {e["ex"]}', img=f"{page_url}email/{f['id']}.jpg", href=page_url + "#films"))
     content = dict(lang=lang, subject=fm(e["subject"]), preheader=fm(e["pre"]), greeting=e["greeting"], paras=paras, films=items, cta=dict(label=e["cta"], href=page_url),
