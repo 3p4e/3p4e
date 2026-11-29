@@ -194,7 +194,7 @@ def build(key, out):
     _nav = [x for x in s['nav'] if x[0] != 'shots' or c['shots']]
     navl = "".join(f'<a href="#{a}">{E(b)}</a>' for a, b in _nav)
     page = f'''<!doctype html><html lang="{c["lang"]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>BIG DOGMA × {name}</title><link rel="icon" href="icon.png">
+<meta name="robots" content="noindex,nofollow"><title>BIG DOGMA × {name}</title><meta name="description" content="{E(s["lead"])[:300]}"><meta property="og:title" content="BIG DOGMA × {name}"><meta property="og:description" content="{E(s["lead"])[:300]}"><link rel="icon" href="icon.png">
 <style>
 @font-face{{font-family:R;src:url(russo.ttf) format("truetype");font-display:swap}}
 @font-face{{font-family:M;src:url({SITE}/manrope-cyr.woff2) format("woff2");unicode-range:U+0400-04FF;font-display:swap}}
@@ -230,7 +230,7 @@ body.lock{{overflow:hidden}}a{{color:inherit}}img,video{{max-width:100%;display:
 #splash .shade{{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,.35),rgba(0,0,0,.82) 75%)}}
 .sp-in{{position:relative;z-index:2;max-width:760px;padding:90px 20px 30px}}
 .for{{text-transform:uppercase;letter-spacing:.3em;font-size:13px;color:var(--ac);margin:0 0 10px;font-weight:700}}
-#splash h1{{font:400 clamp(34px,6vw,76px)/1.05 R,sans-serif;margin:0 0 18px;text-shadow:0 4px 40px rgba(0,0,0,.8)}}
+#splash h1,#splash .sph{{font:400 clamp(34px,6vw,76px)/1.05 R,sans-serif;margin:0 0 18px;text-shadow:0 4px 40px rgba(0,0,0,.8)}}
 .lead{{font-size:clamp(16px,1.7vw,19px);color:#e8e8ec;margin:0 auto 18px;max-width:58ch}}
 .pts{{list-style:none;padding:0;margin:0 0 28px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}}.pts li{{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:7px 14px;font-size:14px;backdrop-filter:blur(6px)}}
 .note{{font-size:12.5px;color:var(--mu);margin-top:22px}}#burst{{position:fixed;inset:0;width:100%;height:100%;z-index:40;pointer-events:none}}
@@ -280,7 +280,7 @@ dialog .x{{position:absolute;right:0;top:-44px;background:none;border:0;color:#f
 <nav class="nav"><div class="wrap"><a class="brand" href="#top" aria-label="BIG DOGMA"><span class="lfx" aria-hidden="true"><span class="lfx-in"></span></span><span class="bt"><b>BIG</b><b>DOGMA</b><small>AI STUDIO<i class="sep"></i>MK</small></span></a>
 <div class="links">{navl}</div><a class="btn a want" href="{mailto}">{E(s["cta"])}</a></div></nav>
 <div id="splash" role="dialog" aria-label="BIG DOGMA × {name}"><video muted playsinline autoplay></video><video muted playsinline style="opacity:0"></video><div class="shade"></div>
-<div class="sp-in"><p class="for">{E(s["for_"])}</p><h1>{name}</h1><p class="lead">{E(s["lead"])}</p><ul class="pts">{pts}</ul>
+<div class="sp-in"><p class="for">{E(s["for_"])}</p><p class="sph">{name}</p><p class="lead">{E(s["lead"])}</p><ul class="pts">{pts}</ul>
 <button class="btn a" id="enter" type="button">{E(s["enter"])}</button><p class="note">{E(s["scroll"])} · bigdogma.tech</p></div></div>
 <canvas id="burst" aria-hidden="true"></canvas>
 <main id="top">
@@ -304,7 +304,7 @@ dialog .x{{position:absolute;right:0;top:-44px;background:none;border:0;color:#f
 <ul class="grid" id="bdg">{bdc}</ul><div class="more-wrap"><button type="button" class="btn b bdmore" hidden>{ {"mk": "Покажи уште", "sr": "Prikaži još", "sq": "Shfaq më shumë", "zh": "显示更多"}.get(c["lang"], "Show more") } <b></b></button></div></div></section>
 <section class="end"><div class="wrap"><h2 class="sh rv">{E(s["end_h"])}</h2><p class="sp rv" style="margin:0 auto 26px">{E(s["end_p"])}</p><div class="btns"><a class="btn a want" href="{mailto}">{E(s["cta"])}</a><a class="btn b" href="mailto:{MAIL}">{E(s["mail"])}: {MAIL}</a></div></div></section>
 </main>
-<footer><div class="wrap">{E(s["legal"])}<br>© 2026 BIG DOGMA · AI STUDIO | MK · <a href="{SITE}">bigdogma.tech</a> · <a href="classic.html">classic</a></div></footer>
+<footer><div class="wrap">{E(s["legal"])}<br>© 2026 BIG DOGMA · AI STUDIO | MK · <a href="{SITE}">bigdogma.tech</a></div></footer>
 <dialog id="lb"><button class="x" type="button" aria-label="{E(s["close"])}">×</button><video controls playsinline controlslist="nodownload noplaybackrate" disablepictureinpicture></video><p></p></dialog>
 <script>window.H3V=false;{"window.NOH3=true;window.H3T={};" if c.get("no_h3") else "window.H3T=" + json.dumps({"ad": s["h3_ad"], "film": s["h3_film"], "ai": s["ai_film"], "mark": SITE + "/media/h3_mark.png"}, ensure_ascii=False) + ";"}</script>
 <script src="{SITE}/vplay.js"></script><script>window.DOGMA_HDR_BASE="{SITE}/logo_fx/hdr/";window.DOGMA_INTRO={json.dumps(intro)};(function(){{var c=navigator.connection||{{}};if(innerWidth<760||/(^|-)2g|3g/.test(c.effectiveType||""))window.DOGMA_INTRO=window.DOGMA_INTRO.map(function(u){{return u.replace("/lite/intro/","/lite480/intro/")}})}})();window.DOGMA_HERO={{intro:{json.dumps(bg_clips)}}};window.BDBG_WAIT=true;window.BD_CHAT={{company:{json.dumps(name)}}};</script><script src="{SITE}/logo_fx/hero_bg.js?v=202611281933"></script><script src="{SITE}/chat.js" defer></script>

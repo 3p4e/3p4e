@@ -56,7 +56,7 @@ def build():
                    f'<div class="b"><i class="ai">AI</i><i>Кадар {k:02d}</i></div><figcaption><span>{CAPS[k - 1]}</span></figcaption></figure>' for k in range(1, len(SHOTS) + 1))
     html = (f'<!doctype html><html lang="mk"><head><meta charset="utf-8"><title>Македонски Телеком</title><style>:root{{--ac:#e20074}}</style></head><body>'
             f'<header><h1>Концепт-видео за <em>Македонски Телеком</em></h1></header><section id="films">{arts}</section><section id="shots">{figs}</section>{offer}</body></html>')
-    open(f"{SRC}/classic.html", "w", encoding="utf-8").write(html); shutil.copy(f"{SRC}/classic.html", f"{W}/classic.html")
+    open(f"{SRC}/classic.html", "w", encoding="utf-8").write(html)   # work copy only, not deployed (owner 2026-11-29)
     files = sorted(os.path.relpath(p, W).replace("x/", "") for p in glob.glob(f"{W}/**/*", recursive=True) if os.path.isfile(p))
     open(f"{SRC}/files.txt", "w").write(" ".join(files)); print("built", TOK, len(files), "files", sum(os.path.getsize(p) for p in glob.glob(f"{W}/**/*", recursive=True) if os.path.isfile(p)) // 1048576, "MB")
 
