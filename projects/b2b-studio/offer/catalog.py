@@ -386,7 +386,7 @@ def include(comps, l):
     lab = {a[0]: a[4][l] for a in ADDONS}
     return [(lab[k].replace("5", str(5 * n), 1) if k == "clips5" else f"{n} × {lab[k]}" if n > 1 else lab[k]) for k, n in comps.items()]
 
-def build():
+def build_core():
     regions = {}
     for r, v in REGIONS.items():
         f = v["f"]; pk = {}
@@ -411,6 +411,21 @@ def build():
     return dict(version=3, currency="EUR", validity_days=30, email="inf.unit@bigdogma.tech", site="bigdogma.tech", brand="BIG DOGMA · AI STUDIO | MK",
                 issuer="Blagoj N., Founder", regions=regions, langs=langs, months_off=MONTHS_OFF, rel=[[r, p] for r, p in REL_TIERS], cap_pct=CAP_PCT, popular=POPULAR, pct=[[k, p] for k, p, _ in PCT],
                 rank=RANK, ladder=LADDER, ladder_ids=LADDER_IDS, legacy=LEGACY, lang_region=LANG_REGION, default_region=DEFAULT_REGION)
+
+EXTRA = os.path.join(HERE, "langs_extra.json")
+def _map(o, tr, lg):
+    if isinstance(o, str): return tr.get(o, {}).get(lg, o)
+    if isinstance(o, dict): return {k: _map(v, tr, lg) for k, v in o.items()}
+    if isinstance(o, list): return [_map(v, tr, lg) for v in o]
+    return o
+def build():
+    """Catalogue with the 6 hand-written languages plus Croatian and Bulgarian (machine translated once, langs_extra.json)."""
+    cat = build_core()
+    if os.path.exists(EXTRA):
+        tr = json.load(open(EXTRA, encoding="utf-8"))
+        for lg in ("hr", "bg"): cat["langs"][lg] = _map(cat["langs"]["en"], tr, lg)
+        cat["lang_region"] = dict(cat["lang_region"], hr="hr", bg="base")
+    return cat
 
 def fmt(n, lang):
     s = f"{abs(int(n)):,}"

@@ -507,3 +507,4 @@ main>section:not(.hero) :is(h2,h3,p,.eyebrow,.sh,.sp,li){text-shadow:0 1px 14px 
 .grid.vgal .vgh:first-child{margin-top:4px;border-top:0;padding-top:0}
 .grid.vgal .vgh h3{margin:0;font-size:1.15rem;letter-spacing:.02em}
 .grid.vgal .vgh h3 b{color:#f2c14e;font-weight:600;font-size:.85em;margin-left:6px}
+.grid.vgal>li.fc{content-visibility:auto;contain-intrinsic-size:auto 300px}  /* 300+ cards: skip layout/paint until near the viewport */

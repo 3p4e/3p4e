@@ -10,7 +10,7 @@
   var me = document.getElementById("bd-offer-js") || document.currentScript;
   var API = ((me && me.getAttribute("data-api")) || "/api/offer").replace(/\/$/, "");
   var SITE = !!(me && me.getAttribute("data-site"));
-  var LANGS = ["mk", "sr", "sq", "sl", "en", "zh"], MAPL = { hr: "sr", bs: "sr", me: "sr", bg: "en" };
+  var LANGS = ["mk", "sr", "sq", "sl", "en", "zh", "hr", "bg"], MAPL = { bs: "sr", me: "sr" };
   function pageLang() { var l = (document.documentElement.getAttribute("lang") || "en").slice(0, 2).toLowerCase(); l = MAPL[l] || l; return LANGS.indexOf(l) < 0 ? "en" : l; }
   var lang = pageLang();
   var MAIL = "inf.unit@bigdogma.tech";

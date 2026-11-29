@@ -33,6 +33,11 @@ TERMS = L("Испорака 7–10 работни дена по одобрува
 ON_REQUEST = L("Цена на барање", "Cena na upit", "Çmimi sipas kërkesës", "Cena po povpraševanju", "Price on request", "价格面议")
 ASK = L("Побарај понуда", "Zatraži ponudu", "Kërko ofertë", "Zahtevaj ponudbo", "Ask for an offer", "询价")
 # card blurbs that replace the catalogue line for some sectors (finance / telecom: no "production or store film")
+# Croatian and Bulgarian (site only; pitch pages are mk / sr / sq / sl / en / zh)
+TERMS["hr"] = "Isporuka 7–10 radnih dana nakon odobrenja ključnih kadrova · 2 kruga izmjena · prava: web, mreže, vaši zasloni, saloni i sajmovi (TV / jumbo plakati / kino +25 %) · svaki film generira AI i označen je · cijene u eurima, PDV se ne obračunava · ponuda vrijedi 30 dana."
+TERMS["bg"] = "Доставка 7–10 работни дни след одобрение на ключовите кадри · 2 кръга корекции · права: уеб, социални мрежи, вашите екрани, шоуруми и изложения (ТВ / билбордове / кино +25 %) · всеки филм е генериран с AI и е означен · цени в евро, без ДДС · офертата е валидна 30 дни."
+ON_REQUEST["hr"] = "Cijena na upit"; ON_REQUEST["bg"] = "Цена при запитване"
+ASK["hr"] = "Zatražite ponudu"; ASK["bg"] = "Поискайте оферта"
 BLURB = {
  "finance_king": L("Бренд филм 45 сек. · главен филм 45 сек. · 6 спотови 15 сек. за производи и услуги · 10 кратки клипови · 16:9, 9:16, 1:1 и 4:5",
                    "Brend film 45 sek. · glavni film 45 sek. · 6 spotova 15 sek. za proizvode i usluge · 10 kratkih klipova · 16:9, 9:16, 1:1 i 4:5",

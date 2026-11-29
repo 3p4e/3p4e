@@ -382,17 +382,18 @@ for _k in OC["ladder_ids"]:
 TX["rk.custom.o"] = (f'EMPEROR · {_mk["ui"]["custom"]}', f'EMPEROR · {_en["ui"]["custom"]}')
 TX["rk.loading"] = (_ot("mk")["ui"]["loading"], _ot("en")["ui"]["loading"]); TX["rk.onreq"] = (_ot("mk")["ui"]["onreq"], _ot("en")["ui"]["onreq"])
 TX["rk.market"] = (_ot("mk")["ui"]["market"], _ot("en")["ui"]["market"]); TX["rk.cta"] = (_ot("mk")["ui"]["configure"] if "configure" in _ot("mk")["ui"] else "Конфигурирај", "Configure")
+TX["ft.priv"] = ("Приватност", "Privacy")
 TX["rk.std"] = (_mk["packages"]["squire"]["include"][-1], _en["packages"]["squire"]["include"][-1])
 TX["price.terms"] = (OINJ.TERMS["mk"], OINJ.TERMS["en"])
 TX["price.p"] = ("Секој пакет е составен од ставките од ценовникот, со попуст за пакет. Можете да го зголемите или намалите секој пакет или да составите своја понуда (EMPEROR).",
                  "Every package is built from the items on our price list, with a package discount. Raise or lower any package, or build your own offer (EMPEROR).")
-RANK_LANGS = {"mk": "mk", "en": "en", "sq": "sq", "sr": "sr", "sl": "sl", "zh": "zh", "hr": "sr", "bg": "en"}   # site language -> catalogue language
+RANK_LANGS = {"mk": "mk", "en": "en", "sq": "sq", "sr": "sr", "sl": "sl", "zh": "zh", "hr": "hr", "bg": "bg"}   # site language -> catalogue language
 def rank_tx(l):
     """Rank card strings for one site language, straight from the offer catalogue."""
     T = _ot(RANK_LANGS[l]); out = {"rk.loading": T["ui"]["loading"], "rk.onreq": T["ui"]["onreq"], "rk.market": T["ui"]["market"], "price.terms": OINJ.TERMS[RANK_LANGS[l]],
                                   "rk.std": T["packages"]["squire"]["include"][-1], "rk.custom.n": T["ui"]["custom"], "rk.custom.l1": T["ui"]["custom_d"]}
     out["rk.custom.o"] = f'EMPEROR · {T["ui"]["custom"]}'
-    out["rk.cta"] = dict(mk="Конфигурирај", sr="Konfiguriši", sq="Konfiguro", sl="Prilagodi", en="Configure", zh="配置方案")[RANK_LANGS[l]]
+    out["rk.cta"] = dict(mk="Конфигурирај", sr="Konfiguriši", sq="Konfiguro", sl="Prilagodi", en="Configure", zh="配置方案", hr="Konfiguriraj", bg="Конфигурирай")[RANK_LANGS[l]]
     for k in OC["ladder_ids"]:
         out[f"rk.{k}.n"] = T["packages"][k]["name"]
         out[f"rk.{k}.o"] = f'{OC["rank"][k]} · {T["packages"][k]["name"]}'
@@ -505,6 +506,7 @@ PAGE = f"""<!doctype html>
 <meta property="og:url" content="{SITE_URL}/">
 <meta property="og:locale" content="mk_MK"><meta property="og:locale:alternate" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{{"@context":"https://schema.org","@graph":[{{"@type":"Organization","@id":"{SITE_URL}/#org","name":"BIG DOGMA · AI STUDIO | MK","url":"{SITE_URL}/","logo":"{SITE_URL}/media/logo.png","email":"inf.unit@bigdogma.tech","founder":{{"@type":"Person","name":"Blagoj N."}},"description":"Online AI video studio: ads and branded films with no filming."}},{{"@type":"WebSite","@id":"{SITE_URL}/#site","url":"{SITE_URL}/","name":"BIG DOGMA","publisher":{{"@id":"{SITE_URL}/#org"}},"inLanguage":["mk","en","sq","sr","hr","sl","bg","zh"]}}]}}</script>
 <link rel="icon" type="image/png" sizes="32x32" href="i32.png"><link rel="icon" type="image/png" sizes="64x64" href="i64.png"><link rel="apple-touch-icon" href="icon.png">
 <link rel="preload" href="manrope-cyr.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="russo.ttf" as="font" type="font/ttf" crossorigin>
@@ -720,7 +722,7 @@ PAGE = f"""<!doctype html>
    </div>
    <div class="fnl"><a href="#showreel" @="nav.reel"></a><a href="#films" @="nav.work"></a><a href="{GAL_NAV}" @="nav.gal"></a><a href="#process" @="nav.how"></a><a href="#pricing" @="nav.price"></a><a href="#faq" @="nav.faq"></a><a href="#contact" @="nav.contact"></a></div>
   </div>
-  <div class="fb"><span @="ft.rights"></span><a href="#top" @="ft.top"></a></div>
+  <div class="fb"><span @="ft.rights"></span><a href="privacy.html" @="ft.priv"></a><a href="#top" @="ft.top"></a></div>
  </div>
 </footer>
 
@@ -810,6 +812,8 @@ NOCITY_TX = {   # owner 2026-11-28: online studio, no city anywhere; brand line 
 for _l in i18n:
     if _l in NOCITY_TX:
         i18n[_l]["meta.title"], i18n[_l]["meta.desc"], i18n[_l]["hero.pill"], i18n[_l]["c.p"], i18n[_l]["c.where.v"], i18n[_l]["logo.alt"] = NOCITY_TX[_l]
+PRIV_L = dict(mk="Приватност", en="Privacy", sq="Privatësia", sr="Privatnost", hr="Privatnost", sl="Zasebnost", bg="Поверителност", zh="隐私")
+for _l in i18n: i18n[_l]["ft.priv"] = PRIV_L.get(_l, "Privacy")
 open(f"{OUT}/i18n.js", "w", encoding="utf-8").write("window.BD_I18N=" + json.dumps(i18n, ensure_ascii=False, separators=(",", ":")) + ";\n")
 
 # fx layer: copy, with three small adaptations (re-read the HUD prompt per run so the language toggle reaches it,
@@ -843,14 +847,14 @@ for f in ("mark_data.js", "logo_fx.js", "skins.js", "hdr.js", "hero_bg.js", "ree
 shutil.rmtree(f"{OUT}/logo_fx/hdr", ignore_errors=True); shutil.copytree(f"{WORK}/logo_fx/hdr", f"{OUT}/logo_fx/hdr")
 shutil.copy(f"{S}/brand/fonts/RussoOne-400.ttf", f"{OUT}/russo.ttf")
 for f in ("manrope-cyr.woff2", "manrope-lat.woff2", "manrope-latx.woff2"): shutil.copy(f"{WORK}/fonts/{f}", f"{OUT}/{f}")
-for f in ("site.css", "site.js", "reel.js", "vplay.js", "showreel.js", "robots.txt", "404.html"): shutil.copy(f"{WORK}/{f}", f"{OUT}/{f}")
+for f in ("site.css", "site.js", "reel.js", "vplay.js", "showreel.js", "robots.txt", "404.html", "privacy.html"): shutil.copy(f"{WORK}/{f}", f"{OUT}/{f}")
 shutil.copy("/home/user/3p4e/projects/b2b-studio/chat/chat.js", f"{OUT}/chat.js")   # chat avatar widget (chat/chat.py serves /api/chat)
 os.makedirs(f"{OUT}/vendor", exist_ok=True)   # hls.js for adaptive streaming (Apache-2.0)
 for f in ("hls.light.min.js", "README.txt"): shutil.copy(f"{WORK}/vendor/{f}", f"{OUT}/vendor/{f}")
 os.makedirs(f"{OUT}/media", exist_ok=True); shutil.copy(f"{WORK}/h3_mark.png", f"{OUT}/media/h3_mark.png")   # the MiniMax H3 mark for H3 thumbnails (site + pitch pages)
 import datetime
 open(f"{OUT}/sitemap.xml", "w").write(f'''<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{SITE_URL}/</loc><lastmod>{datetime.date.today()}</lastmod></url></urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{SITE_URL}/</loc><lastmod>{datetime.date.today()}</lastmod></url><url><loc>{SITE_URL}/privacy.html</loc><lastmod>{datetime.date.today()}</lastmod></url></urlset>
 ''')
 pub = page + open(f"{OUT}/i18n.js", encoding="utf-8").read()
 bad = ["example.mk", "example.com", "XXX", "googleapis", "gstatic"] + [x for x, f in (("tel:", "phone"), ("WhatsApp", "whatsapp"), ("wa.me", "whatsapp")) if not CONTACT[f]]

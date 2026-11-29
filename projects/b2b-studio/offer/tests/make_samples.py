@@ -99,6 +99,10 @@ mk("sample_en_prince_lowered.pdf", "en", "intl", dict(pkg="prince", items=dict(h
 mk("sample_mk_emperor.pdf", "mk", "base", dict(pkg="custom", items=dict(film30=1, loop=1, subs=2)),
    dict(company="Пример ДООЕЛ", name="Петар Петровски", email="petar@primer.mk", country="Северна Македонија"), "BD-OF-2026-900011")
 
+mk("sample_hr_knight_hr.pdf", "hr", "hr", dict(pkg="knight", items=dict(C.PACKAGES["knight"]["comps"], spin=5)),
+   dict(company="Primjer d.o.o.", name="Ivan Horvat", email="ivan@primjer.hr", country="Hrvatska"), "BD-OF-2026-900012")
+mk("sample_bg_prince_bg.pdf", "bg", "base", dict(pkg="prince", items=dict(C.PACKAGES["prince"]["comps"])),
+   dict(company="Пример ООД", name="Иван Петров", email="ivan@primer.bg", country="България"), "BD-OF-2026-900013")
 # 8. v5 bonus rules (owner 2026-11-29): removing an item never raises the price, the bonus returns at the package, grows above it
 def T5(pid, items, r="base"): return C.price(cat, "en", dict(pkg=pid, items=items), r, detail=True)
 pk = C.PACKAGES
