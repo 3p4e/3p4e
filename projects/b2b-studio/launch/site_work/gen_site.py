@@ -304,7 +304,7 @@ if SITE_V2:   # VGAL: every category under its own heading, all videos visible
         _parts += _cards
     CF_CARDS = "\n".join(_parts)
 FILM_JSON = FILM_JSON[:-1] + "".join(", " + json.dumps({"id": i, "src": u(p + ".mp4"), "poster": u(p + ".jpg"), "sub": {}}) for i, p, _n, _t in BD) + "]"
-FILM_JSON = FILM_JSON[:-1] + "".join(", " + json.dumps({"id": f["id"], "src": u(f"films/{f['id']}.mp4"), "poster": u(f"films/{f['id']}.jpg"), "sub": {}}) for f in CF) + "]"
+FILM_JSON = FILM_JSON[:-1] + "".join(", " + json.dumps({"id": f["id"], "src": u(f"films/{f['id']}.mp4"), "poster": u(f"films/{f['id']}.jpg"), "sub": {L: u(f"subs/{f['id']}.{L}.vtt") for L in ("mk", "en") if os.path.exists(f"{OUT}/subs/{f['id']}.{L}.vtt")}}) for f in CF) + "]"
 MARQ = "".join(f'<span @="m{i}"></span>' for i in range(1, 10))
 CHECK = '<svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 # ------------------------------------------------------------------ showreel v2 (owner 2026-11-28): rotating player over every non-branded film
