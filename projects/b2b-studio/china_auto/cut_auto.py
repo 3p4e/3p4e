@@ -9,13 +9,13 @@ import os, sys, subprocess, tempfile
 OUT, MUS, MODEL, BRAND, CLIPS = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4], sys.argv[5:]
 HERE = os.path.dirname(os.path.abspath(__file__)); F = f"{HERE}/../brand/fonts"
 FH, FR = f"{F}/Oswald-700.ttf", f"{F}/Oswald-400.ttf"
-W, H, XF, CARD = 1920, 1080, 0.5, 3.5
+W, H, XF, CARD = (1080, 1920, 0.5, 3.5) if os.environ.get("VERTICAL") else (1920, 1080, 0.5, 3.5)   # VERTICAL=1: native 9:16 Reel
 def run(a): subprocess.run(a, check=True)
 def dur(f): return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f], capture_output=True, text=True).stdout)
 def esc(t): return t.replace("\\", "\\\\").replace("'", "’").replace(":", "\\:").replace("%", "\\%").replace(",", "\\,")
 T = tempfile.mkdtemp(dir="/dev/shm")
 # end card
-lines = [(FH, MODEL, 76, "white", H // 2 - 70, .15), (FR, f"Concept film · not commissioned by {BRAND}", 30, "0xbdbdbd", H // 2 + 30, .35),
+lines = [(FH, MODEL, 76 if W > H else 84, "white", H // 2 - 70, .15), (FR, f"Concept film · not commissioned by {BRAND}", 30 if W > H else 34, "0xbdbdbd", H // 2 + 30, .35),
          (FR, "BIG DOGMA · AI STUDIO | MK", 34, "0xf2c14e", H // 2 + 95, .55)]
 vf = ",".join(f"drawtext=fontfile={f}:text='{esc(t)}':fontsize={s}:fontcolor={c}:x=(w-tw)/2:y={y}:alpha='min(1,max(0,(t-{a})/0.3))'" for f, t, s, c, y, a in lines)
 run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", f"color=c=0x0b0b0d:s={W}x{H}:r=24:d={CARD}", "-vf",

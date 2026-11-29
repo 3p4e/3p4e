@@ -217,7 +217,7 @@ def build(c, live=None):
     _stem = re.sub(r"[^\w]+", " ", c["name"]).split()[0][:5]; _own = re.compile(r"\b" + re.escape(_stem), re.I) if len(_stem) >= 4 and _stem.lower() not in ("mount", "grand", "royal", "green", "group", "sport", "hotel", "energ", "solar", "wine", "city") else None
     if c.get("no_own_filter"): _own = None   # company name is a common word (e.g. "Property One"): the filter would drop unrelated films
     if c.get("films"): REC[c["recipe"]] = c["films"]   # per-company film list (cfg), e.g. a personalised page
-    ids = recipe(c["recipe"], c["country"] == "MK", LIVE, _own); c["pk"] = c.get("pk") or PK.get(c["recipe"], ["b5", "b6"])
+    ids = [] if c.get("no_examples") else recipe(c["recipe"], c["country"] == "MK", LIVE, _own);   # no_examples (owner 2026-11-29): only the company's own films c["pk"] = c.get("pk") or PK.get(c["recipe"], ["b5", "b6"])
     films = []
     for fid in ids:
         u = f"{SITE}/films/{fid}"; assert LIVE[fid], fid
@@ -232,7 +232,7 @@ def build(c, live=None):
             films.append(dict(id=fid, t=f"{CL[0]}: {t}", l=CL[1].format(n=name), src=u + ".mp4", poster=u + ".jpg", type=PLAN[fid]["type"], concept=True))
     # owner 2026-11-29 (Chinese vehicle makers): concept films made for the company lead the page; files live in the token folder
     for i, o in enumerate(c.get("own_films", [])):
-        films.insert(i, dict(id=o["id"], t=o["t"], l=o["l"], src=f"films/{o['id']}.mp4", poster=f"films/{o['id']}.jpg", type="commercial",
+        films.insert(i, dict(id=o["id"], t=o["t"], l=o["l"], src=f"films/{o['id']}.mp4", poster=f"films/{o['id']}.jpg", type=o.get("type", "commercial"),
                              local=o["mp4"], local_poster=o["jpg"], own=True))
     led = c["recipe"] == "led"
     ui = dict(UI_LED if led else UI[lang]); ui.update(c.get("ui", {}))   # per-company page lines (cfg)
