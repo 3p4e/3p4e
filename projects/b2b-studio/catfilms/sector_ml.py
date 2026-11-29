@@ -19,10 +19,12 @@ def layout(lines, main):
     return starts, t
 def card_start(src, total):
     """Where the dark end card begins in a published film (blackdetect: the card is a near-black frame with a little text); None if not found."""
-    r = subprocess.run(["ffmpeg", "-nostdin", "-i", src, "-vf", "blackdetect=d=1.2:pix_th=0.16:pic_th=0.93", "-an", "-f", "null", "-"], capture_output=True, text=True).stderr
-    segs = [(float(a), float(b)) for a, b in re.findall(r"black_start:([\d.]+) black_end:([\d.]+)", r)]
-    segs = [x for x in segs if x[1] >= total - 0.15 and x[0] > total * 0.45]
-    return segs[0][0] if segs else None
+    for pic in (0.93, 0.85):   # second pass: cards with more text (fewer dark pixels)
+        r = subprocess.run(["ffmpeg", "-nostdin", "-i", src, "-vf", f"blackdetect=d=1.0:pix_th=0.16:pic_th={pic}", "-an", "-f", "null", "-"], capture_output=True, text=True).stderr
+        segs = [(float(a), float(b)) for a, b in re.findall(r"black_start:([\d.]+) black_end:([\d.]+)", r)]
+        segs = [x for x in segs if x[1] >= total - 0.15 and x[0] > total * 0.45]
+        if segs: return segs[0][0]
+    return max(total * 0.6, total - 4.0)   # not found: treat the last 4 s as the card
 def neutral_card(W, H, d, out):
     v = H > W; cy = H // 2 - (30 if v else 20)
     L = [(FH, "BIG DOGMA", 84 if v else 72, "white", cy, .15), (FR, "AI STUDIO | MK", 40 if v else 32, "0xf2c14e", cy + (110 if v else 88), .5),
