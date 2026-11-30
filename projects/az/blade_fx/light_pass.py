@@ -5,7 +5,7 @@ reference frame i is mapped with the same scale/offset onto render frame i. Blad
 kept only as elongated components near a white core (drops red clothing). Redrawn as white core + red glow, screen-blended.
 Blade states follow the reference itself (one blade, second one ignites in part 2 at ~1.45 s).
 usage: light_pass.py <ref.mp4> <render.mp4> <out.mp4> [--debug sheet.jpg]"""
-import sys, subprocess, cv2, numpy as np
+import sys, json, subprocess, cv2, numpy as np
 
 def blade_mask(f):
     """white-hot blade core (all channels near 255) that has red/orange glow next to it; rods are redrawn clean,
@@ -96,11 +96,37 @@ def frames(p):
         if not ok: return out, c.get(5)
         out.append(f)
 
+def fill_gaps(det, maxgap=6):
+    """frames where detection found no blade, between two frames that have the same number of rods, get the rods
+    interpolated (motion blur / shade make the reference blade invisible for a few frames)"""
+    has = [len(r) > 0 for _, r in det]
+    for j in range(len(det)):
+        if has[j] or det[j][0].any(): continue
+        p_ = next((k for k in range(j - 1, max(-1, j - maxgap - 1), -1) if has[k]), None)
+        n_ = next((k for k in range(j + 1, min(len(det), j + maxgap + 1)) if has[k]), None)
+        if p_ is None or n_ is None or len(det[p_][1]) != len(det[n_][1]): continue
+        t = (j - p_) / (n_ - p_); rods = []
+        for ra in det[p_][1]:
+            rb = min(det[n_][1], key=lambda r: np.hypot(*((r[0] + r[1]) / 2 - (ra[0] + ra[1]) / 2)))
+            # keep the endpoints paired the same way round
+            if np.hypot(*(rb[0] - ra[0])) > np.hypot(*(rb[1] - ra[0])): rb = (rb[1], rb[0], rb[2], not rb[3])
+            rods.append((ra[0] * (1 - t) + rb[0] * t, ra[1] * (1 - t) + rb[1] * t, ra[2], ra[3]))
+        det[j] = (det[j][0], rods)
+    return det
+
 def main():
     ref, ren, out = sys.argv[1:4]; dbg = sys.argv[sys.argv.index("--debug") + 1] if "--debug" in sys.argv else None
+    mp = json.load(open(sys.argv[sys.argv.index("--map") + 1])) if "--map" in sys.argv else None
+    asp = sys.argv[sys.argv.index("--aspect") + 1] if "--aspect" in sys.argv else None
     R, _ = frames(ref); A, fps = frames(ren)
-    H, W = A[0].shape[:2]; rh, rw = R[0].shape[:2]; s = min(W / rw, H / rh); ox, oy = (W - rw * s) / 2, (H - rh * s) / 2
-    T = np.float32([[s, 0, ox], [0, s, oy]])
+    H, W = A[0].shape[:2]; rh, rw = R[0].shape[:2]
+    def T_at(i):
+        if mp and asp == "v":
+            sv = mp["v"]["s"]; x0 = mp["v"]["x0"][min(i, len(mp["v"]["x0"]) - 1)]
+            return np.float32([[sv, 0, -x0 * sv], [0, sv, mp["v"]["oy"]]]), sv
+        if mp and asp == "h":
+            return np.float32([[mp["h"]["s"], 0, mp["h"]["ox"]], [0, mp["h"]["s"], mp["h"]["oy"]]]), mp["h"]["s"]
+        s_ = min(W / rw, H / rh); return np.float32([[s_, 0, (W - rw * s_) / 2], [0, s_, (H - rh * s_) / 2]]), s_
     p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(fps), "-i", "-",
                           "-c:v", "libx264", "-crf", "16", "-pix_fmt", "yuv420p", out], stdin=subprocess.PIPE)
     shots = []
@@ -124,11 +150,13 @@ def main():
             q = np.zeros_like(m); cv2.line(q, tuple(int(v) for v in r_[0]), tuple(int(v) for v in r_[1]), 1, 3)
             if persists(j, q): kept.append(r_)
         det[j] = (keep, kept)
+    det = fill_gaps(det)
     for i, a in enumerate(A):
         m, rods = det[min(i, len(det) - 1)]
+        T, s = T_at(i)
         M = cv2.warpAffine(m.astype(np.float32), T, (W, H), flags=cv2.INTER_LINEAR)
         for ra, rb, w, ha in rods:
-            A2, B2 = snap(a, T[:, :2] @ ra + T[:, 2], T[:, :2] @ rb + T[:, 2], ha, H)
+            A2, B2 = T[:, :2] @ ra + T[:, 2], T[:, :2] @ rb + T[:, 2]
             cv2.line(M, tuple(int(round(q * 4)) for q in A2), tuple(int(round(q * 4)) for q in B2), 1.0,
                      max(3, int(round(w * s * 1.15))), cv2.LINE_AA, shift=2)
         o = render(a, M, H); p.stdin.write(o.tobytes())
