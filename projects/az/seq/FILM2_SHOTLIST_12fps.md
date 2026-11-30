@@ -2,8 +2,24 @@
 Two screen recordings of one 16:9 film (content area 1214×558 inside the recording; the app UI around it is ignored).
 Part A 0–46.6 s, part B 0–50.5 s (B 50.5–53.4 is the paused player and is not part of the film). B starts where A ends
 (the screaming-skull shot), so the film runs about 97 s. The lead talks or sings to camera in many shots (lip-sync performance).
-Remake rule (proposed, waiting for the owner's answer): same structure, timing and camera; AZ as the lead in our own costume, and
-our own creature and effect designs. No copy of the original lead's face, thorn crown or robe.
+Remake rule (owner approved 30 Nov, "your call on the details"): same structure, timing and camera; AZ as the lead; our own
+creature and effect designs. No copy of the original lead's face, thorn crown or robe.
+
+## Owner decisions (30 Nov)
+- Costume: a long robe similar in spirit (pale, flowing) but our own design, with armour plates; unique, not a copy.
+- Head: no crown. A semicircular halo floating behind his head, radial in shape, its pattern and style matching the robe plates.
+- Lip sync only in shots with actual speech/singing (A8, A12, A14, A20, B10, B18), each reframed as a face close-up.
+  First a test to see whether LTX-2.5 audio-to-video lip sync holds up on AZ.
+- Soundtrack: an original score and song made by us for this film, cleared for commercial use. Tool: ACE-Step 1.5
+  (MIT licence, open weights, runs on the GPU box); lyrics written by us; the film's cut points set the musical sections.
+  Not YuE2 (non-commercial licence). The original film's audio is not used.
+
+## Build order
+1. Look development: robe + plates + radial halo (3 options as stills of AZ, Qwen-Image on the box) -> owner picks one.
+2. Soundtrack: lyrics + structure on the 97 s cut, ACE-Step 1.5 takes -> owner picks one.
+3. Lip-sync test: one close-up (A8) with LTX-2.5 audio-to-video on the picked song -> owner decides.
+4. Creatures and effects: our own designs (stills first).
+5. Full render of the 60 shots, edit to the new soundtrack, 16:9 (+ 9:16 cut-down).
 
 | # | Time | Shot | Action |
 |---|---|---|---|
