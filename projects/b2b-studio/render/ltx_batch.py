@@ -12,7 +12,7 @@ UNET = "ltx-2.5-22b-distilled-transformer-comfy-int8-convrot.safetensors"
 TE = "gemma4-12b-with-proj-ltx-2.5-comfy-int8-convrot.safetensors"; VVAE = "ltx-2.5-video-vae-bf16.safetensors"
 def log(*a): print(time.strftime("%H:%M:%S"), *a, flush=True)
 def graph(j):
-    # optional character LoRA (owner 2026-11-29: AZ, trigger az_demon_hunter): cfg/job "lora": {"name": "<file in models/loras>", "strength": 0.95}
+    # optional character LoRA: cfg/job "lora": {"name": "<file in models/loras>", "strength": 0.95}
     L = j.get("lora") or cfg.get("lora"); M = ["2l", 0] if L else ["2", 0]
     for k in (("start", "end") if j.get("end") else ("start",) if j.get("start") else ()): shutil.copy(f"{B}/kf/{j[k]}", f"/workspace/ComfyUI/input/{j[k]}")
     return {

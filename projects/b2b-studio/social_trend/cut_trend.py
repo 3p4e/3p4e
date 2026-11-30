@@ -4,7 +4,7 @@ straight cuts (each shot starts on the previous shot's last frame), caption "AI 
 an "AI-generated" label from frame 1 (studio rule), studio music bed, end card BIG DOGMA · AI STUDIO | MK. 1080x1920, -14 LUFS.
   cut_trend.py <out.mp4> <music.wav> s1.mp4 s2.mp4 s3.mp4 [s4.mp4 ...]"""
 import os, sys, subprocess, tempfile
-OUT, MUS, S = sys.argv[1], sys.argv[2], sys.argv[3:]   # 3 shots (hold, spin, catch) or more (AZ stunt: hold, spin, flourish, pose)
+OUT, MUS, S = sys.argv[1], sys.argv[2], sys.argv[3:]   # 3 shots (hold, spin, catch) or more
 F = f"{os.path.dirname(os.path.abspath(__file__))}/../brand/fonts"; FH, FR = f"{F}/Oswald-700.ttf", f"{F}/Oswald-400.ttf"
 W, H, CARD = 1080, 1920, 2.5
 def run(a): subprocess.run(a, check=True)
