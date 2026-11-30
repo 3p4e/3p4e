@@ -31,3 +31,11 @@ Choreography and timing only; our own character (AZ), gold blades, original sett
 | 26 | P2 18.37–19.50 | 1.1 | Close-up | Ignition again (loop to shot 01); from P2 19.62 the edit repeats shots 03–04 |
 
 Total ≈ 38 s. 9:16 and 16:9 rendered natively (no crops, no split screen).
+
+## Blade states (owner 30 Nov, checked at full resolution)
+Red blades. The joined hilt (about 55 cm) is used throughout; each blade is about 1.7x the joined hilt (about 92 cm), on one line with it.
+- Shots 01–14 and the first part of 15 (part 1 + part 2 0.00–1.37 s): **one blade** lit; the other end is bare silver hilt.
+- Part 2 ≈1.45 s (inside shot 15, during the wide-stance hold): **second blade ignites**.
+- Shots 16–25: **both blades** lit (double wedges in every spin). Shot 18 (feet) shows no blade.
+- Shot 26 (ignition close-up, loop): one blade, same as shot 01.
+- Ignition close-ups (01, 26) use the same joined hilt held upright, lower end out of frame.
