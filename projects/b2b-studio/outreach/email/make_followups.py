@@ -4,7 +4,8 @@ follow-up per company in its own language and in the same design: subject "Re: <
 tiles, a pilot line and a polite way out. Nothing is sent here; send only after owner approval (send_drafts.py on the new dir).
   make_followups.py <sent drafts dir> <out dir> [--skip k1,k2] [--fix key=to[|cc1,cc2]]"""
 import sys, os, re, json, html as H
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import bd_email as M
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import bd_email as M, bd_email_v2 as M2
+V2 = "--design" in sys.argv and sys.argv[sys.argv.index("--design") + 1] == "v2"
 SRC, OUT = sys.argv[1], sys.argv[2]; a = sys.argv[3:]
 opt = lambda k: a[a.index(k) + 1] if k in a else ""
 SKIP = set(filter(None, opt("--skip").split(","))); FIX = {}
@@ -28,6 +29,16 @@ T = {
             p2="Nëse drejtimi ju intereson, mjafton një përgjigje. Nga fotot ose render-at tuaja krijojmë një film të parë pilot për 7–10 ditë, nga {p}, dhe asgjë nuk publikohet pa miratimin tuaj me shkrim.",
             p3="Nëse kjo nuk është me interes për {n} tani, mjafton një përgjigje e shkurtër dhe nuk do t'ju shkruajmë më. Nëse marketingun e ndjek dikush tjetër, do t'ju isha mirënjohës nëse ia përcillni këtë mesazh."),
 }
+V2T = {
+ "en": dict(eyebrow="FOLLOW-UP", headline="Your films are still waiting.", ps="P.S.", alt="Private page for {n}: play the films",
+            facts=[("from {p}", "pilot film"), ("7–10 days", "to your first film"), ("2 min", "to watch the page")]),
+ "mk": dict(eyebrow="ПОТСЕТУВАЊЕ", headline="Вашите филмови сè уште чекаат.", ps="П.С.", alt="Приватна страница за {n}: пуштете ги филмовите",
+            facts=[("од {p}", "пилот-филм"), ("7–10 дена", "до првиот филм"), ("2 мин", "за преглед на страницата")]),
+ "sr": dict(eyebrow="PODSETNIK", headline="Vaši filmovi i dalje čekaju.", ps="P.S.", alt="Privatna stranica za {n}: pustite filmove",
+            facts=[("od {p}", "pilot-film"), ("7–10 dana", "do prvog filma"), ("2 min", "za pregled stranice")]),
+ "sq": dict(eyebrow="KUJTESË", headline="Filmat tuaj ende ju presin.", ps="P.S.", alt="Faqe private për {n}: shikoni filmat",
+            facts=[("nga {p}", "film pilot"), ("7–10 ditë", "deri te filmi i parë"), ("2 min", "për të parë faqen")]),
+}
 X = json.load(open(f"{SRC}/index.json")); os.makedirs(OUT, exist_ok=True); rows = []
 TILE = re.compile(r'<img src="([^"]+/email/([a-z0-9_]+)\.jpg)"[^>]*></a><p class="xfg"[^>]*>([^<]*)</p><p class="xmu"[^>]*>([^<]*)</p>')
 for r in X:
@@ -47,7 +58,12 @@ for r in X:
     c = dict(lang=r["lang"], subject="Re: " + r["subject"], preheader=fm(tx["pre"]), greeting=greeting, paras=[fm(tx["p1"]), fm(tx["p2"]), fm(tx["p3"])],
              films=films, cta=dict(label=cta, href=r["page"]), note=None, sign=dict(name=name, role=role), closing=closing, optout=optout,
              video_word={"mk": "видео"}.get(r["lang"], "video"))
-    html, text = M.render(c)
+    if V2:
+        v = V2T[r["lang"]]
+        c.update(eyebrow=v["eyebrow"], headline=v["headline"], hero=dict(img=r["page"] + "email/fu_hero.jpg", alt=v["alt"].format(n=n)),
+                 paras=[fm(tx["p1"]), fm(tx["p2"])], ps=v["ps"] + " " + fm(tx["p3"]), facts=[(a.format(p=r["pilot"]), b) for a, b in v["facts"]])
+        html, text = M2.render(c)
+    else: html, text = M.render(c)
     open(f"{OUT}/{k}.html", "w", encoding="utf-8").write(html); open(f"{OUT}/{k}.txt", "w", encoding="utf-8").write(c["subject"] + "\n\n" + text + "\n")
     rows.append(dict(r, subject=c["subject"], to=to, cc=cc, wave="followup1"))
 json.dump(rows, open(f"{OUT}/index.json", "w"), ensure_ascii=False, indent=1)
