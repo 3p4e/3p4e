@@ -7,19 +7,18 @@ BASE = "http://127.0.0.1:8188"; C = "/workspace/ComfyUI"; AZ = "/workspace/ds2/i
 UNET = "qwen_image_edit_2509_fp8_e4m3fn.safetensors"; TE = "qwen_2.5_vl_7b_fp8_scaled.safetensors"; VAE = "qwen_image_vae.safetensors"
 LORA = "Qwen-Image-Edit-2509-Lightning-8steps-V1.0-bf16.safetensors"
 def log(*a): print(time.strftime("%H:%M:%S"), *a, flush=True)
-shutil.copy(AZ, f"{C}/input/az_face.png")
 for e in json.load(open(sys.argv[1])):
     if os.path.exists(e["dst"]): continue
-    nm = os.path.basename(e["src"]); shutil.copy(e["src"], f"{C}/input/{nm}")
+    nm = os.path.basename(os.path.dirname(e["src"]))+"_"+os.path.basename(e["src"]); shutil.copy(e["src"], f"{C}/input/{nm}")
     from PIL import Image; w, h = Image.open(e["src"]).size
-    g = {"1": {"class_type": "LoadImage", "inputs": {"image": nm}}, "1b": {"class_type": "LoadImage", "inputs": {"image": "az_face.png"}},
+    g = {"1": {"class_type": "LoadImage", "inputs": {"image": nm}},
      "2": {"class_type": "UNETLoader", "inputs": {"unet_name": UNET, "weight_dtype": "default"}},
      "3": {"class_type": "LoraLoaderModelOnly", "inputs": {"model": ["2", 0], "lora_name": LORA, "strength_model": 1.0}},
      "4": {"class_type": "ModelSamplingAuraFlow", "inputs": {"model": ["3", 0], "shift": 3.0}},
      "5": {"class_type": "CLIPLoader", "inputs": {"clip_name": TE, "type": "qwen_image"}},
      "6": {"class_type": "VAELoader", "inputs": {"vae_name": VAE}},
-     "7": {"class_type": "TextEncodeQwenImageEditPlus", "inputs": {"clip": ["5", 0], "prompt": e["prompt"], "vae": ["6", 0], "image1": ["1", 0], "image2": ["1b", 0]}},
-     "8": {"class_type": "TextEncodeQwenImageEditPlus", "inputs": {"clip": ["5", 0], "prompt": "", "vae": ["6", 0], "image1": ["1", 0], "image2": ["1b", 0]}},
+     "7": {"class_type": "TextEncodeQwenImageEditPlus", "inputs": {"clip": ["5", 0], "prompt": e["prompt"], "vae": ["6", 0], "image1": ["1", 0]}},
+     "8": {"class_type": "TextEncodeQwenImageEditPlus", "inputs": {"clip": ["5", 0], "prompt": "", "vae": ["6", 0], "image1": ["1", 0]}},
      "9": {"class_type": "VAEEncode", "inputs": {"pixels": ["1", 0], "vae": ["6", 0]}},
      "10": {"class_type": "KSampler", "inputs": {"model": ["4", 0], "positive": ["7", 0], "negative": ["8", 0], "latent_image": ["9", 0], "seed": 7,
             "steps": 8, "cfg": 1.0, "sampler_name": "euler", "scheduler": "simple", "denoise": 1.0}},
