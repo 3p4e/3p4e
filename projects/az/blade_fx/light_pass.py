@@ -38,9 +38,13 @@ def blade_mask(f):
         if el < 2.5: continue                                         # round blobs are never blades
         if ev[1] / ev[0] >= 5 and w <= 12:                    # clean blade: a rod with rounded ends
             a = mu + ax * np.percentile(pr, 0.5); b = mu + ax * np.percentile(pr, 99.5); w = min(max(w, 3.0), 7.0)
+            if np.hypot(*(b - a)) < 0.05 * f.shape[0]: continue      # short dashes are reflections, not blades
             cand.append((float(np.hypot(*(b - a))) * gf, ("rod", (a, b, w, skin_near(f, a) >= skin_near(f, b)))))
         else:                                                  # motion smear: smooth hull of the streak
-            cand.append((float(pr.max() - pr.min()) * gf, ("smear", cv2.convexHull(pts.astype(np.int32)))))
+            hull = cv2.convexHull(pts.astype(np.int32))
+            if cv2.contourArea(hull) > 0.02 * f.shape[0] * f.shape[1] or pr.max() - pr.min() < 0.06 * f.shape[0]: continue
+            if len(xs) < 0.35 * cv2.contourArea(hull): continue       # a smear fills its hull; scattered bright bits do not
+            cand.append((float(pr.max() - pr.min()) * gf, ("smear", hull)))
     for _, (k, v_) in sorted(cand, key=lambda c: -c[0])[:2]:           # the staff has two blades at most
         if k == "rod": rods.append(v_)
         else: cv2.fillConvexPoly(keep, v_, 1, cv2.LINE_AA)
@@ -100,8 +104,28 @@ def main():
     p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(fps), "-i", "-",
                           "-c:v", "libx264", "-crf", "16", "-pix_fmt", "yuv420p", out], stdin=subprocess.PIPE)
     shots = []
+    det = [blade_mask(r) for r in R]
+    pres = []
+    for m, rods in det:                                         # where blades are, per reference frame (dilated)
+        q = m.copy()
+        for ra, rb, w, _ in rods: cv2.line(q, tuple(int(v) for v in ra), tuple(int(v) for v in rb), 1, 3)
+        pres.append(cv2.dilate(q, np.ones((25, 25), np.uint8)))
+    def persists(j, q):                                         # a blade must also be near a blade in a neighbouring frame
+        nb = [pres[k] for k in (j - 1, j + 1) if 0 <= k < len(pres)]
+        return any((q & p).any() for p in nb)
+    for j, (m, rods) in enumerate(det):
+        n_, lab_, _, _ = cv2.connectedComponentsWithStats(m, 8)
+        keep = np.zeros_like(m)
+        for c in range(1, n_):
+            q = (lab_ == c).astype(np.uint8)
+            if persists(j, q): keep |= q
+        kept = []
+        for r_ in rods:
+            q = np.zeros_like(m); cv2.line(q, tuple(int(v) for v in r_[0]), tuple(int(v) for v in r_[1]), 1, 3)
+            if persists(j, q): kept.append(r_)
+        det[j] = (keep, kept)
     for i, a in enumerate(A):
-        m, rods = blade_mask(R[min(i, len(R) - 1)])
+        m, rods = det[min(i, len(det) - 1)]
         M = cv2.warpAffine(m.astype(np.float32), T, (W, H), flags=cv2.INTER_LINEAR)
         for ra, rb, w, ha in rods:
             A2, B2 = snap(a, T[:, :2] @ ra + T[:, 2], T[:, :2] @ rb + T[:, 2], ha, H)
