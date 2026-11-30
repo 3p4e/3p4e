@@ -1,0 +1,118 @@
+#!/usr/bin/env python3
+"""AZ energy-staff light pass: red energy blades taken frame by frame from the reference segment.
+The motion-transfer render keeps the reference geometry (clay = reference padded to the target size), so a blade found in
+reference frame i is mapped with the same scale/offset onto render frame i. Blade = bright red/orange glow plus white core,
+kept only as elongated components near a white core (drops red clothing). Redrawn as white core + red glow, screen-blended.
+Blade states follow the reference itself (one blade, second one ignites in part 2 at ~1.45 s).
+usage: light_pass.py <ref.mp4> <render.mp4> <out.mp4> [--debug sheet.jpg]"""
+import sys, subprocess, cv2, numpy as np
+
+def blade_mask(f):
+    """white-hot blade core (all channels near 255) that has red/orange glow next to it; rods are redrawn clean,
+    fast-swing smears keep their (convex) streak shape. The app watermark / sky have no red glow and drop out."""
+    hsv = cv2.cvtColor(f, cv2.COLOR_BGR2HSV); h, s, v = cv2.split(hsv)
+    mn = f.min(2); core = (mn >= 232).astype(np.uint8)
+    glow = (((h <= 22) | (h >= 165)) & (s >= 60) & (v >= 180)).astype(np.uint8)
+    near = cv2.dilate(glow, np.ones((9, 9), np.uint8))
+    # thin bright lines survive a top-hat, large overexposed areas (sky, sunlit ground) do not
+    th = cv2.morphologyEx(mn, cv2.MORPH_TOPHAT, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (17, 17)))
+    thin = ((th >= 35) & (mn >= 215)).astype(np.uint8)
+    nc, lc, sc, _ = cv2.connectedComponentsWithStats(core, 8)
+    ok_core = np.isin(lc, [j for j in range(1, nc) if sc[j, 4] <= 4000 and sc[j, 2] < 0.45 * f.shape[1]]).astype(np.uint8)
+    m = cv2.morphologyEx(thin | ok_core, cv2.MORPH_CLOSE, np.ones((3, 3), np.uint8))
+    n, lab, st, _ = cv2.connectedComponentsWithStats(m, 8)
+    keep = np.zeros_like(m); rods = []; cand = []
+    for i in range(1, n):
+        if st[i, 4] < 15: continue
+        ys, xs = np.nonzero(lab == i)
+        x0, y0, bw, bh = st[i, :4]; pad = 6
+        sub = (lab[max(0, y0 - pad):y0 + bh + pad, max(0, x0 - pad):x0 + bw + pad] == i).astype(np.uint8)
+        edge = (sub - cv2.erode(sub, np.ones((3, 3), np.uint8))) > 0                       # border of the bright shape
+        gf = float(near[max(0, y0 - pad):y0 + bh + pad, max(0, x0 - pad):x0 + bw + pad][edge].mean())
+        if gf < 0.5: continue                                         # a blade is wrapped in saturated red glow
+        pts = np.vstack([xs, ys]).T.astype(np.float32)
+        mu = pts.mean(0); ev, evec = np.linalg.eigh(np.cov(pts.T) + np.eye(2) * 1e-3); ax, nx = evec[:, 1], evec[:, 0]
+        pr = (pts - mu) @ ax; w = float(np.percentile(np.abs((pts - mu) @ nx), 90)) * 2
+        el = ev[1] / ev[0]
+        if st[i, 4] < 400 and (el < 25 or w > 7): continue             # small bits must be thin lines (no sun speckles)
+        if el < 2.5: continue                                         # round blobs are never blades
+        if ev[1] / ev[0] >= 5 and w <= 12:                    # clean blade: a rod with rounded ends
+            a = mu + ax * np.percentile(pr, 0.5); b = mu + ax * np.percentile(pr, 99.5); w = min(max(w, 3.0), 7.0)
+            cand.append((float(np.hypot(*(b - a))) * gf, ("rod", (a, b, w, skin_near(f, a) >= skin_near(f, b)))))
+        else:                                                  # motion smear: smooth hull of the streak
+            cand.append((float(pr.max() - pr.min()) * gf, ("smear", cv2.convexHull(pts.astype(np.int32)))))
+    for _, (k, v_) in sorted(cand, key=lambda c: -c[0])[:2]:           # the staff has two blades at most
+        if k == "rod": rods.append(v_)
+        else: cv2.fillConvexPoly(keep, v_, 1, cv2.LINE_AA)
+    return keep, rods
+
+def skin_near(f, p, r=16):
+    x, y = int(p[0]), int(p[1]); y0, x0 = max(0, y - r), max(0, x - r); hsv = cv2.cvtColor(f[y0:y + r, x0:x + r], cv2.COLOR_BGR2HSV)
+    h, s, v = cv2.split(hsv); return int(((h <= 25) & (s >= 40) & (s <= 170) & (v >= 80) & (v <= 228)).sum())
+
+def snap(img, A, B, hilt_a, H):
+    """move the blade onto the AZ render's own pole (straight edges near the blade path, same angle) and stretch the tip
+    over the pole's end; falls back to the reference line when no pole is found"""
+    d = B - A; L = float(np.hypot(*d))
+    if L < 12: return A, B
+    d /= L; n = np.array([-d[1], d[0]])
+    g = cv2.Canny(cv2.cvtColor(img, cv2.COLOR_BGR2GRAY), 40, 120)
+    cor = np.zeros_like(g); P, Q = A - d * 0.35 * L, B + d * 0.35 * L
+    cv2.line(cor, tuple(int(v) for v in P), tuple(int(v) for v in Q), 255, max(8, int(0.05 * H)))
+    ls = cv2.HoughLinesP(g & cor, 1, np.pi / 180, 18, minLineLength=max(10, 0.3 * L), maxLineGap=10)
+    if ls is None: return A, B
+    offs, prj = [], []
+    for x1, y1, x2, y2 in np.asarray(ls).reshape(-1, 4):
+        u = np.array([x2 - x1, y2 - y1], float); u /= np.hypot(*u) + 1e-6
+        if abs(u @ d) < np.cos(np.radians(10)): continue
+        for q in ((x1, y1), (x2, y2)):
+            q = np.array(q, float) - A; offs.append(q @ n); prj.append(q @ d)
+    if not offs: return A, B
+    o = float(np.clip(np.median(offs), -0.04 * H, 0.04 * H)); A2, B2 = A + n * o, B + n * o
+    if hilt_a: B2 = A2 + d * float(np.clip(max(prj), L, 1.35 * L))
+    else:      A2 = B2 - d * float(np.clip(L - min(prj), L, 1.35 * L))
+    return A2, B2
+
+def render(img, M, H):
+    """img uint8 BGR, M float mask 0..1 at img size"""
+    t = max(2.0, H / 360)
+    k = max(3, int(t * 1.5)) | 1
+    core = cv2.GaussianBlur(cv2.erode((M > 0.5).astype(np.float32), np.ones((k, k))), (0, 0), 0.5 * t)
+    g1 = cv2.GaussianBlur(M, (0, 0), 1.6 * t); g2 = cv2.GaussianBlur(M, (0, 0), 5 * t)
+    red = np.array([0.16, 0.12, 1.0], np.float32)       # BGR
+    L = (np.clip(g1 * 1.6, 0, 1)[..., None] * red * 0.95 + np.clip(g2 * 2.2, 0, 1)[..., None] * red * 0.55
+         + np.clip(core * 1.5, 0, 1)[..., None] * np.array([0.88, 0.9, 1.0], np.float32))
+    L = np.clip(L, 0, 1); x = img.astype(np.float32) / 255
+    return (255 * (1 - (1 - x) * (1 - L))).clip(0, 255).astype(np.uint8)
+
+def frames(p):
+    c = cv2.VideoCapture(p); out = []
+    while True:
+        ok, f = c.read()
+        if not ok: return out, c.get(5)
+        out.append(f)
+
+def main():
+    ref, ren, out = sys.argv[1:4]; dbg = sys.argv[sys.argv.index("--debug") + 1] if "--debug" in sys.argv else None
+    R, _ = frames(ref); A, fps = frames(ren)
+    H, W = A[0].shape[:2]; rh, rw = R[0].shape[:2]; s = min(W / rw, H / rh); ox, oy = (W - rw * s) / 2, (H - rh * s) / 2
+    T = np.float32([[s, 0, ox], [0, s, oy]])
+    p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(fps), "-i", "-",
+                          "-c:v", "libx264", "-crf", "16", "-pix_fmt", "yuv420p", out], stdin=subprocess.PIPE)
+    shots = []
+    for i, a in enumerate(A):
+        m, rods = blade_mask(R[min(i, len(R) - 1)])
+        M = cv2.warpAffine(m.astype(np.float32), T, (W, H), flags=cv2.INTER_LINEAR)
+        for ra, rb, w, ha in rods:
+            A2, B2 = snap(a, T[:, :2] @ ra + T[:, 2], T[:, :2] @ rb + T[:, 2], ha, H)
+            cv2.line(M, tuple(int(round(q * 4)) for q in A2), tuple(int(round(q * 4)) for q in B2), 1.0,
+                     max(3, int(round(w * s * 1.15))), cv2.LINE_AA, shift=2)
+        o = render(a, M, H); p.stdin.write(o.tobytes())
+        if dbg and i % max(1, len(A) // 6) == 0 and len(shots) < 6:
+            r = cv2.warpAffine(R[min(i, len(R) - 1)], T, (W, H), borderValue=(60, 60, 60))
+            shots.append(np.vstack([cv2.resize(r, (W // 3, H // 3)), cv2.resize(o, (W // 3, H // 3))]))
+    p.stdin.close(); p.wait()
+    if dbg and shots: cv2.imwrite(dbg, np.hstack(shots), [cv2.IMWRITE_JPEG_QUALITY, 85])
+
+if __name__ == "__main__":
+    main()

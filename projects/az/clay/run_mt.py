@@ -51,6 +51,7 @@ for i in range(120):
 KP=("Turn this grey render into a realistic daylight photograph, keeping exactly the same man, face, head shape, pose, hands, staff position, camera angle "
     "and framing. He is a bald man with light stubble in a charcoal sleeveless training shirt and black trousers. The staff is a brushed-silver metal staff hilt. "
     "The background becomes a sunny park with tall dark-green trees, blue sky and a pale gravel path. Natural colours, sharp focus.")
+KP+=os.environ.get("KP_EXTRA","")  # e.g. fill instruction for frames whose grey padding bands survived
 jobs=[{"src":f"{O}/kf_in/{sid}_{a}.png","dst":f"{O}/kf/{sid}_{a}.png","prompt":KP} for sid,a in JOBS if os.path.exists(f"{O}/kf_in/{sid}_{a}.png")]
 json.dump(jobs,open(f"{O}/kf_jobs.json","w")); subprocess.run(["python3",f"{C}/kf_edit.py",f"{O}/kf_jobs.json"])
 subprocess.run(["pkill","-f","[m]ain.py --listen"]); time.sleep(5)
