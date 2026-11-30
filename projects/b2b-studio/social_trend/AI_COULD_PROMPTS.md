@@ -1,6 +1,8 @@
 # "AI could never…" → "AI could." Vertical trend videos (owner 2026-11-29)
 
 ## Reference analysed (owner's screen recording of an Instagram Reel, 19.6 s, 9:16)
+> Corrected 30 Nov: the Reel is a raw → lit transformation (real moves with a plain stick, then the same moves in a dark room with glowing
+> blades and light-wedge trails). Full analysis of all blade references, what AI can/cannot do and the light-pass method: `ENERGY_BLADES_REFERENCE.md`.
 - Phone locked off at chest height, ordinary living room (grey walls, carpet, wooden chest of drawers), natural light.
 - 0–10 s: a woman holds a long decorated staff horizontally at arm's length toward the lens, dead still, deadpan stare (the tension).
 - 10–19 s: sudden fast one-hand spin of the staff in front of her body (propeller blur), then a clean catch; face stays unimpressed.

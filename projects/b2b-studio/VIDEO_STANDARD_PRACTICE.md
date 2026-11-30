@@ -33,6 +33,7 @@ Motion prompt = **camera move + one clear action with physical cause + "X holds 
   These are exactly where the slop audit found the defects (§3).
 - Same seed series per company (e.g. 7300 + 10·i + n) so reruns are comparable; never reuse a seed that produced a defect.
 - Keyframe first, motion second: approve the still (it carries composition, product identity, light), then animate it.
+- Energy blades / fast prop motion: AI renders the motion unlit, the light is added in post (`social_trend/ENERGY_BLADES_REFERENCE.md`, tools in `social_trend/blade_fx/`).
 - Reference prompts that worked: `foton_action/shots.py` (vehicle action), `H3_EXTRA_PROMPTS.md` (calm commercial), `LTX_PROMPTS.md` (stage films).
 
 ## 3. What goes wrong (slop audit + regeneration, 29 Nov)
