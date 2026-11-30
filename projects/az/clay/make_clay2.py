@@ -24,6 +24,14 @@ def erase_blades(f):
     glow = ((((h <= 22) | (h >= 165)) & (s >= 60) & (v >= 180)) | (f.min(2) >= 232)).astype(np.uint8)
     near = cv2.dilate(q, np.ones((15, 15), np.uint8))
     q = cv2.dilate(q, np.ones((7, 7), np.uint8)) | (glow & near)
+    # inclusive pass for wide swing smears the light-pass filters reject: any white-hot area wrapped in red glow
+    wh = (f.min(2) >= 222).astype(np.uint8); rg = cv2.dilate((((h <= 22) | (h >= 165)) & (s >= 60) & (v >= 170)).astype(np.uint8), np.ones((15, 15), np.uint8))
+    n_, lab, st, _ = cv2.connectedComponentsWithStats(wh, 8)
+    for i in range(1, n_):
+        if st[i, 4] < 20 or st[i, 4] > 0.10 * f.shape[0] * f.shape[1]: continue
+        c = lab == i
+        if rg[c].mean() > 0.5: q[c] = 1
+    q = cv2.dilate(q, np.ones((5, 5), np.uint8))
     return cv2.inpaint(f, q * 255, 7, cv2.INPAINT_TELEA) if q.any() else f
 
 clean = [erase_blades(f) for f in fr]
