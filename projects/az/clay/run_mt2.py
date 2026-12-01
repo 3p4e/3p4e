@@ -60,24 +60,10 @@ jobs=[{"src":f"{O}/kf_in/{sid}_v.png","dst":f"{O}/kf/{sid}_v.png","prompt":KP} f
 json.dump(jobs,open(f"{O}/kf_jobs.json","w")); subprocess.run(["python3",f"{C}/kf_edit.py",f"{O}/kf_jobs.json"])
 # 3b 16:9 first frames from the 9:16 ones (same pose and look in both formats): place the 9:16 frame where its crop sits
 #    in the 16:9 frame, let Qwen extend the park to the sides, paste the original centre back with a soft seam
-import cv2, numpy as np
-os.makedirs(f"{O}/kf_canvas",exist_ok=True); os.makedirs(f"{O}/kf_raw",exist_ok=True)
-KH=("Extend this park photograph to the left and to the right: continue the sunny park with tall dark-green trees, blue sky, grass and the pale gravel path "
-    "into the grey areas, matching the light and perspective. The man and everything in the centre stay exactly as they are.")
-place={}
-for sid,a in JOBS:
-    if a!="h" or not os.path.exists(f"{O}/kf/{sid}_v.png"): continue
-    mp=json.load(open(f"{CO}/c{sid}_map.json")); rw,rh=mp["ref"]; sh=mp["h"]["s"]; ox,oy=mp["h"]["ox"],mp["h"]["oy"]
-    cw=704/mp["v"]["s"]; x=int(round(ox+mp["v"]["x0"][0]*sh)); w=int(round(cw*sh)); hgt=int(round(rh*sh)); y=int(round(oy))
-    can=cv2.imread(f"{O}/kf_in/{sid}_h.png"); v=cv2.resize(cv2.imread(f"{O}/kf/{sid}_v.png"),(w,hgt),interpolation=cv2.INTER_AREA)
-    can[y:y+hgt,x:x+w]=v; cv2.imwrite(f"{O}/kf_canvas/{sid}_h.png",can); place[sid]=(x,y,w,hgt)
-jobs=[{"src":f"{O}/kf_canvas/{sid}_h.png","dst":f"{O}/kf_raw/{sid}_h.png","prompt":KH} for sid in place]
-json.dump(jobs,open(f"{O}/kf_jobs_h.json","w")); subprocess.run(["python3",f"{C}/kf_edit.py",f"{O}/kf_jobs_h.json"])
-for sid,(x,y,w,hgt) in place.items():
-    if not os.path.exists(f"{O}/kf_raw/{sid}_h.png") or os.path.exists(f"{O}/kf/{sid}_h.png"): continue
-    out=cv2.imread(f"{O}/kf_raw/{sid}_h.png").astype(np.float32); can=cv2.imread(f"{O}/kf_canvas/{sid}_h.png").astype(np.float32)
-    m=np.zeros(out.shape[:2],np.float32); f=24; m[y:y+hgt,x+f:x+w-f]=1; m=cv2.GaussianBlur(m,(0,0),f/2)[...,None]
-    cv2.imwrite(f"{O}/kf/{sid}_h.png",(can*m+out*(1-m)).clip(0,255).astype(np.uint8))
+VPY=f"{W}/LTX-2/.venv/bin/python"     # has OpenCV; the run itself uses the ComfyUI python
+subprocess.run([VPY,f"{C}/kf_h.py","prep",O,CO,",".join(sid for sid,a in JOBS if a=="h")])
+subprocess.run(["python3",f"{C}/kf_edit.py",f"{O}/kf_jobs_h.json"])
+subprocess.run([VPY,f"{C}/kf_h.py","merge",O,CO,",".join(sid for sid,a in JOBS if a=="h")])
 log("KF_H_DONE")
 subprocess.run(["pkill","-f","[m]ain.py --listen"]); time.sleep(5)
 # 4 final
