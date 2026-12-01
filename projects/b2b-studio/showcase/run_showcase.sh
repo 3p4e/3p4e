@@ -30,6 +30,7 @@ for f in "$@"; do mkdir -p $S/kf/$f $S/refs/$f
   python3 $S/kf_showcase.py $S/films/$f $S/kf/$f $S/refs/$f >> /workspace/showcase_kf.log 2>&1 || L KF_FAIL $f
   touch $S/kf/$f/KF_DONE; L KF_DONE $f $(ls $S/kf/$f/*.png 2>/dev/null | wc -l)
 done
+python3 -c "import cv2" 2>/dev/null || pip install -q opencv-python-headless   # /venv/main has no cv2 (1 Dec)
 python3 $S/kf_sheet.py $S/kf "$@" >> /workspace/showcase_kf.log 2>&1; L KF_SHEET
 [ -f $S/HOLD ] && { L HOLD_FOR_REVIEW; while [ -f $S/HOLD ]; do sleep 30; done; }      # touch HOLD before starting to review keyframes first
 # 3. renders: distilled jobs first, then dev (one model switch per film)
