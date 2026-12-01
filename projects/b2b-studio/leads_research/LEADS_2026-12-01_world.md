@@ -28,6 +28,6 @@ Source URLs per lead: in the session record; available on request.
 
 Added by the owner (1 Dec, 18:58): #18 WHALEY-LED, joins the flexible/creative LED makers group (pitch with the LED-maker angle: a
 showcase film where their own curved/cylinder screens are the hero). Contact note: the site (whaley-led.com, About + Contact pages)
-publishes no email address — only WhatsApp, WeChat Work and a quote form. The Facebook page lists a support@ address; by our outreach
-rule (address published on the company's own site) use the site's quote form first, or confirm the Facebook address before any email.
+publishes no email address — only WhatsApp, WeChat Work and a quote form. The Facebook page lists a support@ address; the owner approved using it (1 Dec, 19:15), stored with the private contacts on the server
+(`/opt/bd_work/private/leads_contacts_2026-12-01.json`).
 Contact details are kept with the private outreach contacts on the server, not in the repo.
