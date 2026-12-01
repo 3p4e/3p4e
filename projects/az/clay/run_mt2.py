@@ -3,7 +3,7 @@
 1 clay (make_clay.py)  2 grey pass: IC-LoRA Layout-to-Render + AZ LoRA, no image  3 first frame: Qwen colourises the grey
 pass's frame 0 (ComfyUI)  4 final: same + that first frame.  Output /workspace/mt/final/<id>_<v|h>.mp4"""
 import json, os, subprocess, time, urllib.request
-W="/workspace"; H=f"{W}/hf"; C=f"{W}/clay"; O=os.environ.get("MT_OUT",f"{W}/mt2"); CO=f"{C}/out2"; [os.makedirs(f"{O}/{d}",exist_ok=True) for d in ("grey","kf_in","kf","final")]; os.makedirs(CO,exist_ok=True)
+W="/workspace"; H=f"{W}/hf"; C=f"{W}/clay"; O=os.environ.get("MT_OUT",f"{W}/mt2"); CO=os.environ.get("CO_DIR",f"{C}/out2"); [os.makedirs(f"{O}/{d}",exist_ok=True) for d in ("grey","kf_in","kf","final")]; os.makedirs(CO,exist_ok=True)
 S=json.load(open(f"{C}/shots.json"))
 CLOSE={"01","02","08","24","26"}
 ACT={"01":"holds the grip upright in both fists at chest height just below his chin, staring into the lens","02":"sweeps his forearm across his face",
@@ -60,6 +60,21 @@ KP+=os.environ.get("KP_EXTRA","")  # e.g. fill instruction for frames whose grey
 jobs=[{"src":f"{O}/kf_in/{sid}_{a}.png","dst":f"{O}/kf/{sid}_{a}.png","prompt":KP} for sid,a in JOBS if os.path.exists(f"{O}/kf_in/{sid}_{a}.png")]
 json.dump(jobs,open(f"{O}/kf_jobs.json","w")); subprocess.run(["python3",f"{C}/kf_edit.py",f"{O}/kf_jobs.json"])
 log("KF_H_DONE")
+# v3: AZ's face into every first frame (Qwen edit with the approved Soul close-ups as identity reference); the LTX pass then
+# carries it (draft 2 + v8 test: the first frame sets the face, not the LoRA)
+if os.environ.get("FACE_REFS"):
+    os.makedirs(f"{O}/kf_face",exist_ok=True); os.makedirs(f"{O}/kf_orig",exist_ok=True)
+    FP=("Give the man in image 1 the face and head of the man in images 2 and 3: a bald man with a smooth closely shaved head and "
+        "light dark stubble, his eyes, nose, mouth and jaw. Keep the pose, hands, the grip in his hands, clothes, camera angle, framing, "
+        "light and background of image 1 exactly as they are. Realistic photograph.")
+    fj=[{"src":f"{O}/kf/{sid}_{a}.png","dst":f"{O}/kf_face/{sid}_{a}.png","prompt":FP,"seed":11} for sid,a in JOBS if os.path.exists(f"{O}/kf/{sid}_{a}.png")]
+    json.dump(fj,open(f"{O}/kf_face_jobs.json","w"))
+    subprocess.run(["python3",f"{C}/kf_face.py",f"{O}/kf_face_jobs.json"],env={**os.environ,"REFS":os.environ["FACE_REFS"]})
+    import shutil
+    for j in fj:
+        if os.path.exists(j["dst"]):
+            b=os.path.basename(j["src"]); shutil.copy(j["src"],f"{O}/kf_orig/{b}"); shutil.copy(j["dst"],j["src"])
+    log("KF_FACE_DONE",sum(os.path.exists(j["dst"]) for j in fj),"/",len(fj))
 subprocess.run(["pkill","-f","[m]ain.py --listen"]); time.sleep(5)
 # 4 final
 for sid,a in JOBS:

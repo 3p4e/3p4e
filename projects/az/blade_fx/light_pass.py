@@ -119,6 +119,7 @@ def main():
     mp = json.load(open(sys.argv[sys.argv.index("--map") + 1])) if "--map" in sys.argv else None
     asp = sys.argv[sys.argv.index("--aspect") + 1] if "--aspect" in sys.argv else None
     R, _ = frames(ref); A, fps = frames(ren)
+    if mp and mp.get("cut"): R = [R[mp["cut"]]] * mp["cut"] + R[mp["cut"]:]        # v3: same freeze as the guide
     H, W = A[0].shape[:2]; rh, rw = R[0].shape[:2]
     def T_at(i):
         if mp and asp == "v":
@@ -154,9 +155,24 @@ def main():
             if persists(j, q): kept.append(r_)
         det[j] = (keep, kept)
     det = fill_gaps(det)
+    OFF = [np.zeros(2, np.float32)] * len(A)
+    if "--anchor" in sys.argv:                                  # v3: blades follow the rendered hands, the reference gives angle/length
+        sys.path.insert(0, "/workspace/clay"); import head_kp
+        rw_ = head_kp.wrists(R, 2); aw = head_kp.wrists(A, 2)
+        raw = []
+        for i in range(len(A)):
+            j = min(i, len(R) - 1); r_ = rw_[j - j % 2] if j - j % 2 < len(rw_) else None; a_ = aw[i - i % 2]
+            if r_ is None or a_ is None: raw.append(None); continue
+            T0, _ = T_at(i); raw.append(np.array(a_, np.float32) - (T0[:, :2] @ np.array(r_, np.float32) + T0[:, 2]))
+        idx = [i for i, v in enumerate(raw) if v is not None]
+        if idx:
+            F = np.array([raw[min(idx, key=lambda k: abs(k - i))] for i in range(len(A))], np.float32)
+            F = np.array([np.median(F[max(0, i - 3):i + 4], axis=0) for i in range(len(F))], np.float32)
+            lim = 0.25 * max(W, H); n_ = np.linalg.norm(F, axis=1, keepdims=True)
+            OFF = list(np.where(n_ > lim, F * lim / np.maximum(n_, 1e-6), F))
     for i, a in enumerate(A):
         m, rods = det[min(i, len(det) - 1)]
-        T, s = T_at(i)
+        T, s = T_at(i); T = T.copy(); T[:, 2] += OFF[i]
         M = cv2.warpAffine(m.astype(np.float32), T, (W, H), flags=cv2.INTER_LINEAR)
         for ra, rb, w, ha in rods:
             A2, B2 = T[:, :2] @ ra + T[:, 2], T[:, :2] @ rb + T[:, 2]
