@@ -143,7 +143,7 @@
     // rank switcher + Package reset
     var bar = el("div", { "class": "bdo-rankbar" });
     var tabs = el("div", { "class": "bdo-ranks2", role: "radiogroup", "aria-label": U.opts });
-    var ids = C.ladder_ids.slice(); if (pk && pk.variant) ids.splice(ids.indexOf(st.pkg === "led" ? "prince" : "king") + 1, 0, st.pkg); ids.push("custom");
+    var ids = C.ladder_ids.slice(); if (pk && pk.variant) ids.splice(ids.indexOf(String(C.rank[st.pkg] || "KING").toLowerCase()) + 1, 0, st.pkg); ids.push("custom");
     ids.forEach(function (p) {
       var on = st.pkg === p;
       tabs.appendChild(el("button", { type: "button", role: "radio", "aria-checked": on ? "true" : "false", "class": on ? "on" : "", "data-f": "pk-" + p, title: p === "custom" ? U.custom : T.packages[p].name,

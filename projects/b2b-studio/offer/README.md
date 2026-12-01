@@ -1,4 +1,4 @@
-# Offer configurator v3 + offer PDF (pitch pages)
+# Offer configurator v4 + offer PDF (pitch pages)
 
 **Find the slop (29 Nov 2026, live).** Visitor accounts (e-mail + scrypt password, HttpOnly cookie `bd_s` on .bigdogma.tech) in `accounts.py`.
 On bigdogma.tech, films with a known AI mistake show "Find the slop n/N" + "Slop here" (`launch/site_work/slop.js`). The answer key
@@ -7,7 +7,15 @@ On bigdogma.tech, films with a known AI mistake show "Find the slop n/N" + "Slop
 After a shot is regenerated: rebuild the key with `--drop film:t` and copy it to the data dir (earned finds stay valid). Tests: `python3 tests/slop_test.py`.
 Account deletion: `POST /api/offer/acct/delete {password}` or by hand: `accounts.delete_account(db, email)`.
 
-**v3 (28 Nov 2026, local, not deployed): the court-rank ladder.**
+**v4 (1 Dec 2026, owner-approved restructure; catalog version 4, backup of v3 in `catalog.v3.json`): the ladder grows by films.**
+- Every film is one item delivered in 16:9 and native vertical 9:16 (no separate "mobile" line; old selections that send `mobile` are accepted and ignored).
+- 6 full-resolution stills per film are included ("value €30 per film"); `kv` is now "6 extra stills" at €30.
+- Base prices (region factor × base, round €50; SQUIRE keeps its v3 regional prices): SQUIRE 600 (1 film) · HERALD 950 (2) · KNIGHT 1,350 (3) ·
+  BARON 750 / month (2 per month, min. 3 months) · COUNT 1,850 (4, 1 hero 45 s) · DUKE 2,500 (6) · PRINCE 3,300 (8) · KING 4,800 (12).
+  Variants keep their v3 offset: LED 3,750 · launch kit 1,450 · explainer pack 1,500 · multi-market 5,850.
+- Saving shown = à la carte (same list prices) − package price; floor €350 per film. 2 revision rounds per film, extra rounds paid.
+
+**v3 (28 Nov 2026): the court-rank ladder.**
 - SQUIRE < HERALD < KNIGHT < BARON < COUNT < DUKE < PRINCE < KING; EMPEROR = custom.
 - Every rank = items from ONE shared add-on list minus a visible 5–12 % package saving, rounded to €50. LED = PRINCE variant, multi-market = KING variant.
 - Prices by region (base MK/AL/XK/BA/ME/BG ×1.0, rs ×1.15, hr ×1.3, si ×1.45, em TR/GE/AM/MD/UA ×1.25, intl ×1.5, west UK/CH/NO/IS/DE… ×2.0).
@@ -93,7 +101,7 @@ Fonts: the Docker image installs `fonts-dejavu-core` (Bitstream Vera/DejaVu lice
 nothing is bundled in the repo. `FONT_DIR` can point to another folder with `DejaVuSans.ttf`, `DejaVuSans-Bold.ttf`, `wqy-zenhei.ttc`.
 
 ## v5 (2026-11-29): deliverable bundles, bonus rule, hr / bg
-- Bundles are sets of deliverables (film 20-30 s, mobile 9:16 version, 15 s cut-down, spin-off clips, key-frame stills, hero film), never sectors. Key frames to choose from per film: 3/4/4/3/5/6/8/10 (SQUIRE..KING). Base prices 600 / 700 / 950 / 400 per month / 1,550 / 2,050 / 2,900 / 4,450.
+- (v3, superseded by v4 above) Bundles are sets of deliverables (film 20-30 s, mobile 9:16 version, 15 s cut-down, spin-off clips, key-frame stills, hero film), never sectors. Key frames to choose from per film: 3/4/4/3/5/6/8/10 (SQUIRE..KING). Base prices 600 / 700 / 950 / 400 per month / 1,550 / 2,050 / 2,900 / 4,450.
 - Bonus rule (catalog.price + configurator.js, identical): a lowered package has no package bonus and is never dearer than the package (capped 2 % under it); extras above the package earn a growth bonus (3/5/8/10 % when extras reach 10/25/50/100 % of the package price, or the absolute ladder, whichever is better); EMPEROR / a la carte ladder 3 % from 2,000 ... 18 % from 30,000 (x market factor). Discount rounding is half up in `rh10` to match the browser.
 - `configurator.js fillCards()` refreshes the static rank cards of the pitch pages from the catalogue, so a bundle change reaches every live page without republishing it.
 - Croatian and Bulgarian offer texts: `make_langs_extra.py` -> `langs_extra.json` (machine translation of the English catalogue plus a small correction table); `catalog.build()` maps the English structure through it. Re-run after adding catalogue strings.

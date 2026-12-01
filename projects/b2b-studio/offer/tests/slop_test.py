@@ -42,7 +42,7 @@ try:
     body = {"lang": "en", "page": "https://pitch.bigdogma.tech/abcdefgh12/", "region": "base", "consent": True, "sel": {"pkg": "squire"},
             "client": {"company": "X", "name": "Y", "email": "y@x.co", "country": "MK"}}
     c, j, _ = call("", body, ck); chk(c == 200 and j["slop"] and j["total"] == 594, f"offer 1 {j}")
-    c, j, _ = call("", dict(body, sel={"pkg": "squire", "items": {"film30": 1, "mobile": 1, "cut15": 1, "kv": 1}}), ck); chk(j["slop"], f"offer 2 uses the rolled-over find {j}")
+    c, j, _ = call("", dict(body, sel={"pkg": "squire", "items": {"film30": 1, "cut15": 1, "kv": 1}}), ck); chk(j["slop"], f"offer 2 uses the rolled-over find {j}")
     c, j, _ = call("", body, ck); chk(c == 200 and not j["slop"] and j["total"] == 600, f"offer 3 no find left {j}")
     c, j, _ = call("", body); chk(not j["slop"], "anonymous offer")
     c, j, _ = call("/acct/me", None, ck); chk(j["unused"] == 0 and j["credit_pct"] == 0, f"spent {j}")
@@ -57,7 +57,7 @@ try:
     c, j, _ = call("/slop/claim", {"film": "cf_test_3", "t": 4.2}, ck); chk(j["hit"] and j["pct"] == 3 and j["credit_pct"] == 3, f"tier 3 {j}")
     c, j, _ = call("/slop/hunt", None, ck); f3 = [x for x in j["films"] if x["film"] == "cf_test_3"][0]
     chk(f3["tiers"] == {"1": [0, 0], "2": [1, 1], "3": [1, 1]} and "4.0" not in json.dumps(j) and "15" not in json.dumps(f3), f"hunt list {f3}")
-    big = dict(body, sel={"pkg": "squire", "items": {"film30": 2, "mobile": 1, "cut15": 1}})
+    big = dict(body, sel={"pkg": "squire", "items": {"film30": 2, "cut15": 1}})
     c, j, _ = call("", big, ck); chk(j["slop"], f"offer with 3 % {j}")
     o = json.load(open(f"{D}/offers/{j['number']}.json")); chk(any(l["kind"] == "slop" and "3 %" in l["d"] for l in o["lines"]), "3 % line")
     c, j, _ = call("/acct/me", None, ck); chk(j["credit_pct"] == 2 and j["unused"] == 1, f"rollover keeps the 2 % find {j}")
