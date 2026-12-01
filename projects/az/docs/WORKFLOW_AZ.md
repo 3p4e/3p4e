@@ -53,7 +53,9 @@ key to the instance → wait for SSH → clean venv with torch pinned to the box
 → dry-run imports (`preprocess_data.py --help`, `generate.py --help`) → run (`wan_test.sh`, `gen_only.sh`) → relay puller
 (`pullwan2.sh`) → review → destroy. Wan-Animate replace needs, beyond requirements.txt: decord, peft, onnxruntime, pandas,
 matplotlib, loguru, sentencepiece, SAM-2 (`SAM2_BUILD_CUDA=0`), moviepy, hydra-core, omegaconf, einops, librosa/soundfile
-(`wan` imports its speech module).
+(`wan` imports its speech module). Without flash-attn, patch `wan/modules/animate/clip.py` to the SDPA-fallback `attention()`
+(`box/patch_wan_clip.sh`). On a 48 GB card 1280×720 replace runs out of memory (45 GB at the first chunk) even with
+`--offload_model True --convert_model_dtype --t5_cpu`: use 960×540 there or a 96 GB card for 720p.
 
 ## 7. Costs today (AZ)
 Vast: draft 5/6 box (RTX PRO 6000, until 12:30), 3 short failed rentals (≈ cents), Wan test box (RTX PRO 5000, $0.70/h).
