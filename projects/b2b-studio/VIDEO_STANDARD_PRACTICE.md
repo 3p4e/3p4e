@@ -1,0 +1,142 @@
+# Video standard practice (consolidated 2026-11-29, updated 2026-12-01)
+
+How BIG DOGMA · AI STUDIO | MK makes, checks, fixes and ships AI films. It replaces the scattered notes as the place to start;
+the detailed files are linked where they still matter. Owner rules come first, then the lessons the work has taught.
+
+## 0. Owner rules that bind every film
+- **The studio has no city.** Studio line everywhere: `BIG DOGMA · AI STUDIO | MK`. A client's own tagline or project name may name a
+  place (e.g. "Влези дома, во Скопје.", "Порта Скопје"); the studio line never does.
+- **Replace a live film only if the new version is better.** Back up before every update; swaps rename, never overwrite.
+- **AI disclosure from frame 1** on every published or pitch film; end card states the film is AI-made (MK: "Демо филм. Сите кадри се генерирани со AI.").
+- **Uncommissioned brand films are concepts:** end card "Concept film · not commissioned by <brand>", never on bigdogma.tech, only on the brand's private page.
+- **No emails without explicit approval;** no private data (tokens, addresses) in the repo; never print secrets.
+- **Rendering route: LTX-2.5 on a rented box for ALL generations** (owner 2026-11-29: "kill the expensive h3 boxes and we go with ltx 2.5
+  for all generations now"). H3 only if the owner asks again for a specific job. Hosted generators (Higgsfield etc.) are not used
+  unless the owner asks ("why higgsfield, rent a box"). **Exception (owner 1 Dec): Higgsfield is allowed for the AZ project's Soul
+  character and its reference images** (§9).
+- **Send only what passes (owner 1 Dec: "send it only when it passes").** Review every shot yourself, frame-checked, before anything
+  reaches the owner; a draft with known defects is not sent "for a look".
+- **Prompts in positive wording only** (owner 1 Dec): describe what should be there, never "no X" — negatives draw the thing (a "no
+  sword" prompt drew swords).
+- **Pull every generated asset off a box before it is destroyed** (owner 1 Dec, after LoRAs v6/v7 were lost): §7.
+- **Separate projects stay separate:** AZ material lives in `projects/az/`, carries no BIG DOGMA branding; AZ videos are commercial,
+  so only commercially licensed tools (no non-commercial face-swap models).
+- **Reference films are for choreography, camera and look only:** never copy a franchise character's likeness, costume or graphics.
+
+## 1. Which engine for what
+| Engine | Use | Box | Speed / cost (measured) | Output rules |
+|---|---|---|---|---|
+| LTX-2.5 (ComfyUI, `render/setup_full.sh`, `render/ltx_batch.py`) | **default for every generation** (site, sector films, regen, brand concept films) | 1× 48 GB (RTX 6000 Ada / A40) | ~88 s per 5 s clip; ~$0.57/h; 378 clips + setup ≈ $6.70 | public-safe, any territory |
+| MiniMax H3 FL2VA (SGLang, `--model-variant fl2va --tp-size 2 --performance-mode speed`) | premium company films, pickups/action, anything needing native engine/ambient sound | 2× ≥80–96 GB in an **allowed territory** (not EU/UK/US/KR; used: Japan, Norway) | ~7.5 min per 5 s 768p clip (8/h); setup ≈ 40 min (image ~30 GB + FL2VA weights) ; $3.2/h | licence: §6 |
+| Qwen-Image-Edit-2509 (fp8 + Lightning 8-step) | keyframe edits | LTX box | seconds per image | do **not** describe the defect in the edit text (it draws the defect; the slop-regen edits were dropped for this) |
+| Keyframes from a reference photo (Gemini image / gpt-image when keys allow) | put a real product (vehicle, pack) into a new scene before motion | API | — | product must match the official photo exactly; logos/packs on end cards come from official files, never AI |
+
+## 2. Prompts (what works)
+Motion prompt = **camera move + one clear action with physical cause + "X holds on the final frame." + style tail + sound tail.**
+- One subject, one action per 5 s clip. Moderate motion: violent action (jumps, explosions of water/sand) is where shapes morph;
+  get energy from the camera and the edit (speed ramps, beat cuts in `foton_action/action_cut.py`), not from the prompt.
+- End on a stable composed frame ("... holds on the final frame"): it gives clean cut points and hides end-of-clip drift.
+- Style tail: `Photorealistic commercial cinematography, crisp detail, <pacing>.` Sound tail (H3): `Natural <engine/ambient> sound only, no music, no speech.`
+- Product fidelity line for brands: name the exact model and its visible features (grille, lights, body lines, colour); ask for "no other vehicles", "no added text or captions".
+- Avoid in frame: close hands, people handling small objects, faces near machines/objects, mirrors/reflections of people, readable text, crowds.
+  These are exactly where the slop audit found the defects (§3).
+- Same seed series per company (e.g. 7300 + 10·i + n) so reruns are comparable; never reuse a seed that produced a defect.
+- Keyframe first, motion second: approve the still (it carries composition, product identity, light), then animate it.
+- Fast prop motion (staffs, swords): AI renders the motion unlit; any light effect on the prop is added in post.
+- Reference prompts that worked: `foton_action/shots.py` (vehicle action), `H3_EXTRA_PROMPTS.md` (calm commercial), `LTX_PROMPTS.md` (stage films).
+
+## 3. What goes wrong (slop audit + regeneration, 29 Nov)
+- Audit (two-pass vision check, frame-verified): **140 site films** had severity 2–3 defects; 189 shots were regenerated.
+- Defect types, most frequent first: malformed hands/fingers; faces appearing in objects (pots, machines, stone); objects morphing
+  between frames (bottles, tools, lamps, wooden boxes); duplicated/ghosted people; vehicles changing shape; gibberish text.
+- Regeneration result: **A** (original keyframe, new seed) accepted for 88 shots (47 %); **B** (edited keyframe) only 14 of 21 visual
+  candidates survived motion checks; the rest kept the original. New seeds fix a lot; keyframe edits rarely beat a new seed.
+- A defect that is fine on one frame can morph two frames later: **never accept a clip on a single frame.**
+
+## 4. Review protocol (every new clip, every replacement)
+1. Sheet at the defect second: original | A | B, 400 px, 3 shots per page (`catfilms/regen_review.py`), sampled after the incoming crossfade.
+2. For every candidate that looks better: a **5-frame strip across the whole clip** (fps 1.2, tile 6×1). Reject on any morph, ghost, extra limb, vanishing object.
+3. Plan sanity: compare the clip's first frame with the live film at the shot position (`catfilms/regen_match.py`, correlation < 0.5 = stale shot plan, never splice).
+4. Owner rule decides ties: keep the original.
+5. After the swap, verify against the files, not the notes: per-shot frame difference live vs backup (`shotdiff`) — the record in
+   `catfilms/regen_picks.json` was verified this way (A 88, B 14, kept 87).
+
+## 5. Editing, splicing, end cards, audio
+- **Splice by overlay**, never by re-cutting: the live film is the base, each new shot is laid over its window k·(5−XE) with a 0.5 s alpha fade
+  (`catfilms/splice_shots.py`); untouched parts stay bit-identical in look (PSNR ~46–48 dB). Re-cutting drifted 2 frames.
+- Card start: shot formula (16:9 XE 0.5, social 0.04) **unless** the film's own dark card starts elsewhere (explainers): detect with
+  blackdetect on the last 12 s (`catfilms/final_batch.py`); skip films whose card would overlap a replaced shot.
+- End card: client tagline (kept) + `BIG DOGMA · AI STUDIO | MK` + AI note; `CARD_LINE` env in the splice. Duration must equal live ±0.05 s.
+- Audio: films −16 LUFS integrated, TP ≤ −1.5 dBTP, 48 kHz; social/concept reels −14 LUFS. Music beds: ACE-Step (MIT, owned outright,
+  `music/`), 0.8 s fade in, 2.5 s out, ducked under VO. MK/EN (and 中文 for Chinese clients) as separate HLS audio tracks (`foton_v2/pack_multilang.py`).
+
+## 6. MiniMax H3 licence handling (binding)
+- Run the weights only on a box in the Applicable Territory (worldwide minus EU, UK, USA, South Korea).
+- H3 clips and anything derived from them never pass through or rest on machines in those territories: **not the KVM4 relay (Germany)**,
+  not this cloud container. Move them box → Mumbai directly (Mumbai pulls over SSH); review them on the box/Mumbai or let the owner review.
+- Display only via the geo-gated path `pitch.bigdogma.tech/<token>/h3/` (files in `/opt/h3/web/<token>/`, nginx 404 for blocked IPs,
+  list built monthly by `/opt/h3/tools/build_geo.py`). Credit "Made with MiniMax H3", label AI, no downloads, not as email attachments,
+  never on bigdogma.tech. Clean masters stay clean; anything handed out comes from `/opt/h3/marked/`. Rules file: `cut/h3_geo/README_H3_LICENCE.txt`.
+- Studio revenue cap (US$20M/yr) and pass-through clause: `MINIMAX_H3_LICENCE_AND_PLAN.md`.
+
+## 7. Boxes (Vast) — operating rules learned the hard way
+- Check credit before renting; estimate setup + clips × rate; hard self-destroy in the onstart (`/workspace/DRAINED` or a time cap).
+- Territory filter on offers for H3; `inet_down` ≥ 1.5 Gbps (weights 100+ GB); reliability ≥ 0.97.
+- The Vast SSH banner pollutes stdout: strip before the tar header when streaming files out.
+- `pkill -f <pattern>` matches the command line that contains it: kill by a script file or a bracket pattern (`pgrep -f "final_batc[h]"`).
+- `ltx_batch` skips outputs > 100 KB; cancel a candidate by symlinking it to an existing clip.
+- Cloudflare (since 29 Nov) answers 403 to the default Python/urllib user agent: send a browser User-Agent from every script.
+- Destroy the box as soon as clips are pulled and verified; report spend (credit before − after).
+- Lessons of 29 Nov (three H3 rentals wasted ~$4 without a clip):
+  - Image `lmsysorg/sglang` never brought up SSH; use `pytorch/pytorch:<ver>-cuda12.x-cudnn9-devel` with `runtype "ssh_direct ssh_proxy"`,
+    an onstart that starts sshd only if absent, and attach the relay key per instance (`POST /instances/{id}/ssh/`).
+  - Pick offers with `direct_port_count >= 1` and connect to `public_ipaddr:<22/tcp HostPort>`: the `ssh*.vast.ai` proxy reset or timed out
+    repeatedly (and it sits in the US, which matters for H3 material).
+  - Credit falls faster than `dph_total`: count bandwidth (`inet_down_cost` per GB; H3 FL2VA weights ~125 GB) and the start-up minutes of every rental.
+  - `ltx_batch.py` jobs.json needs top-level `negative`, `steps` (8), `cfg` (1.0), `fps` (24), `strength` besides `jobs`.
+  - Do not start `setup_full.sh` while the onstart is still downloading the same files (two aria2 on one file): wait for the download marker.
+- Lessons of 30 Nov–1 Dec (AZ boxes, `projects/az/box/`):
+  - **Asset safety first.** A watchdog destroyed a box with two trained LoRAs on it. Now: every stage writes a marker to a log; the relay
+    pulls each asset as soon as it exists, with a sha256 match before it counts (`sync_relay.sh`); the watchdog warns at TIMEUP and destroys
+    only at the hard cap or on `DRAINED`; extend the rental rather than lose an unpulled asset. Pack all renders/keyframes/guides into
+    one tarball at the end of a run so nothing is left behind.
+  - Run box scripts with an explicit PATH (conda first): system `python3` there lacks yaml/cv2; run cv2 steps with the LTX venv python.
+  - Upload scripts to the box as files (base64 through the relay), never as long quoted one-liners: nested quoting broke repeatedly.
+  - `rent.py` prints no keys; instance api keys and tokens never go to stdout or logs.
+  - ltx-trainer: delete stale preprocessed data when the dataset changes; set `allow_stale_preprocessed` only when only the model path changed.
+  - Banned territories also filter the plain LTX boxes when H3 material may touch them.
+
+## 9. Real-person likeness (AZ, 30 Nov–1 Dec)
+What it took to put one real person's face on generated video, in order of what moved the needle:
+1. **Higgsfield Soul ID (`soul_2`)** trained on ≤20 of the person's photos (25 credits, ~0.12 credit per 2k image) gave the closest
+   likeness of everything tried — far beyond LTX LoRAs v4–v7. **Describe the defining traits in every prompt** ("bald, smooth closely
+   shaved head, light stubble"): without them the Soul invents hair. It is weaker at distance (full-body, night) and does not learn
+   tattoos — tattoos come from the real photos. Soul IDs cannot be exported; use them for stills, first frames and as a synthetic
+   dataset.
+2. **LTX LoRA from Soul stills + real photos** (v8: 66 real/crops + 33 reviewed Soul images, rank 64, attn + ff, 3000 steps on the
+   distilled transformer, trigger word). Review the Soul images before training: drop off-brief ones (props, wrong clothing, blown light).
+3. What did not work: raising first-frame strength or LoRA strength (faces go round/plastic, hair appears at 1.0+), dev + distilled
+   LoRA, heavy retouching of the dataset (v7 was worse than v6), skin-colour head masks (walls count as skin; use keypoints).
+- Exclude every photo the person rejects, entirely (images and their crops).
+- Compare likeness on a sheet: real photos on top, generations below, grouped by framing; judge front, three-quarter, profile, smile.
+
+## 10. Motion transfer from a reference clip (IC-LoRA layout, `projects/az/clay/`)
+- Guide = grey "clay" from depth (Depth-Anything-V2-Small → normals → lambert). Erase glowing props (blades) from the reference
+  before depth, inpaint, and add them back in post from the reference's own detection — the render never sees the prop.
+- Smooth the reference performer's head in the depth map (RT-DETR person box + ViTPose face keypoints, median over neighbouring
+  frames) so the guide keeps head position and turn but not the face; the LoRA supplies the face.
+- Never pad: 9:16 = full-height crop following the subject (depth centroid, smoothed); 16:9 = full-width crop following the head
+  (head in the upper 30 %). Grey bars and mirrored/blurred fills both failed. Write the crop map per shot so post effects land in place.
+- First frames: colourise the clay frame (Qwen-Image-Edit-2509) with a positive prompt; first-frame strength 0.5 so the LoRA sets the face.
+- Prop wording: name the prop by size and look ("a short dark metal grip, the size of a flashlight handle"); words like "staff",
+  "sword" or "double hilt with rings" summon swords.
+- Light pass for energy blades: white core (min channel ≥ 232) with red glow nearby, top-hat for thin lines, best two candidates,
+  persistence across neighbours, gap interpolation, convex hull for smears; screen-blend a white core + red glow.
+
+## 8. Shipping films to the site and pages
+- Swap with `catfilms/regen_swap.sh` (rename to `/opt/bd_work/hls_pre_regen/`, refuse incomplete HLS); `films/hunt/` are hard links to the
+  originals and must stay unchanged (md5 check). Purge Cloudflare after every change. Watch Mumbai disk (move old backups to the relay as tar, counted).
+- Pitch pages: `leads_more/build_sector_pages.py` (private cfg outside the repo): sector example films, per-company angle and page line,
+  own concept films first (`own_films`), price level by the company's ISO country (catalogue region), English + 中文 twin (`cut/zh_twin.py`) for Chinese clients.
+  Audit every page live (`tools/site_audit.js`): no errors, no 404, no overflow at 375 px.
+- Outreach drafts: address published on the company's own site (re-checked), MX record exists, hook verified with a source URL; sends only in approved waves (`outreach/email/send_drafts.py`).

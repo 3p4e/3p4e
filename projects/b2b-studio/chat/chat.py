@@ -154,10 +154,23 @@ def rows(sid, after=0, roles=("user", "ai", "human", "sys")):
         return [dict(id=r["id"], role=r["role"], text=r["text"]) for r in d.execute(
             f"select * from msg where sid=? and id>? and role in ({','.join('?' * len(roles))}) order by id", (sid, after, *roles))]
 
+# Visitor IP behind Traefik (and Cloudflare, owner 2026-11-29). Traefik appends the address that connected to it to X-Forwarded-For and
+# drops forwarded headers from peers it does not trust (only Cloudflare's ranges are trusted). Walking from the right, Cloudflare and
+# private hops are skipped; the first other address is the visitor. Cloudflare ranges: https://api.cloudflare.com/client/v4/ips
+import ipaddress as _ipa
+_TRUST = [_ipa.ip_network(n) for n in ("173.245.48.0/20,103.21.244.0/22,103.22.200.0/22,103.31.4.0/22,141.101.64.0/18,108.162.192.0/18,190.93.240.0/20,188.114.96.0/20,197.234.240.0/22,198.41.128.0/17,162.158.0.0/15,104.16.0.0/13,104.24.0.0/14,172.64.0.0/13,131.0.72.0/22,2400:cb00::/32,2606:4700::/32,2803:f800::/32,2405:b500::/32,2405:8100::/32,2a06:98c0::/29,2c0f:f248::/32,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,127.0.0.0/8,fc00::/7,::1/128").split(",")]
+def client_ip(headers, peer):
+    xf = [x.strip() for x in (headers.get("X-Forwarded-For") or "").split(",") if x.strip()]
+    def trusted(a):
+        try: return any(_ipa.ip_address(a) in n for n in _TRUST)
+        except ValueError: return False
+    while len(xf) > 1 and trusted(xf[-1]): xf.pop()
+    return (xf[-1] if xf else (headers.get("X-Real-IP") or peer))[:64]
+
 class H(BaseHTTPRequestHandler):
     server_version = "bdchat"
     def log_message(self, *a): pass   # no access log (visitors' IPs, the setup key)
-    def ip(self): return (self.headers.get("X-Forwarded-For") or self.client_address[0]).split(",")[0].strip()
+    def ip(self): return client_ip(self.headers, self.client_address[0])
     def send(self, code, body, ctype="application/json; charset=utf-8"):
         b = body if isinstance(body, bytes) else (json.dumps(body, ensure_ascii=False) if not isinstance(body, str) else body).encode()
         self.send_response(code); self.send_header("Content-Type", ctype); self.send_header("Cache-Control", "no-store")

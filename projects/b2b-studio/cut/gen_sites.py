@@ -366,7 +366,7 @@ import subprocess as _sp
 for _cid, _tok in tokens.items():
     _d = f"{ROOT}/{_tok}"
     if not os.path.exists(f"{_d}/index.html"): continue
-    shutil.copy(f"{_d}/index.html", f"{_d}/classic.html")
+    # the old page is kept only in the work folder (pv3/<cid>/classic.html), never in the deployed token folder (owner 2026-11-29)
     _w = f"{S}/pv3/{_cid}"; os.makedirs(_w, exist_ok=True); shutil.copy(f"{_d}/index.html", f"{_w}/classic.html")
     open(f"{_w}/files.txt", "w").write(" ".join(sorted(os.listdir(_d)) + (sorted(os.listdir(f"{_d}/x")) if os.path.isdir(f"{_d}/x") else [])))
     _sp.run(["/usr/bin/python3", f"{REPO}/cut/pitch_v3.py", "foton" if _cid.startswith("05_foton") else _cid, _d], check=True)

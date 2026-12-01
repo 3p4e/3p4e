@@ -1,0 +1,41 @@
+{
+ "shots": [
+  "Vertical smartphone video, static camera at chest height. {who} stands in {room}. They hold {prop} horizontally at arm's length toward the camera with both hands, completely still; the two energy beams glow and hum softly. They stare straight into the lens with a deadpan, unimpressed expression; only the eyes blink. The gold glow of the beams lights the face, realistic smartphone video look, sharp focus on the face. The still, staring pose holds on the final frame.",
+  "Static vertical smartphone video. In one sudden move the left hand lets go and the right hand spins {prop} in front of the body; the two glowing beams draw one bright, clean circle of golden light around the steady right hand at the centre, sparks of light trailing. The face stays calm and unimpressed, lit by the spinning glow. Realistic motion blur, one rigid straight {propname}. The bright spinning circle holds on the final frame.",
+  "Static vertical smartphone video. The spin slows and both hands catch {prop} cleanly and bring it back to horizontal toward the camera, exactly like the opening pose, the beams still glowing; then a tiny smug smile at the lens. The calm final pose with the small smile holds on the final frame."
+ ],
+ "variants": [
+  {
+   "id": "v1_bridge",
+   "who": "A woman in her thirties with dark curly hair tied back, wearing a fitted dark grey flight suit,",
+   "room": "the dark bridge of a starship, consoles glowing with warm gold light and abstract displays, stars drifting past a wide window behind her",
+   "prop": "a double-ended energy staff, a short black metal grip with a glowing warm-gold energy beam at each end,",
+   "propname": "energy staff",
+   "seed": 8100
+  },
+  {
+   "id": "v2_hangar",
+   "who": "A man in his late twenties with a short beard, wearing a black flight jacket,",
+   "room": "a vast hangar bay with soft haze, a sleek dark spacecraft behind him and rows of warm gold landing lights",
+   "prop": "a double-ended energy staff, a short black metal grip with a glowing warm-gold energy beam at each end,",
+   "propname": "energy staff",
+   "seed": 8110
+  },
+  {
+   "id": "v3_corridor",
+   "who": "A woman in her fifties with a silver bob, wearing a black officer's uniform,",
+   "room": "a futuristic corridor of dark hexagonal panels lined with warm gold light strips",
+   "prop": "a double-ended energy staff, a short black metal grip with a glowing warm-gold energy beam at each end,",
+   "propname": "energy staff",
+   "seed": 8120
+  },
+  {
+   "id": "v4_outpost",
+   "who": "A young man with short dark hair, wearing a dark armoured exploration suit without a helmet,",
+   "room": "the edge of an outpost on a red desert planet at dusk, a glowing dome behind him and two moons in the sky",
+   "prop": "a double-ended energy staff, a short black metal grip with a glowing warm-gold energy beam at each end,",
+   "propname": "energy staff",
+   "seed": 8130
+  }
+ ]
+}

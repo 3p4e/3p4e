@@ -1,0 +1,621 @@
+{
+ "negative": "worst quality, blurry, distorted face, deformed hands, extra limbs, duplicate staff",
+ "steps": 8,
+ "cfg": 1.0,
+ "fps": 24,
+ "strength": 0.9,
+ "lora": {
+  "name": "az_real_lora.safetensors",
+  "strength": 0.9
+ },
+ "jobs": [
+  {
+   "id": "s01_v_11",
+   "w": 704,
+   "h": 1280,
+   "frames": 97,
+   "seed": 11,
+   "prompt": "Vertical 9:16 video. Extreme close-up. azrl man, a lean bald man in a charcoal sleeveless training shirt, black trousers and black boots holds a straight matte black metal staff about 1.7 metres long vertically in front of his face with both fists at chin height; the staff covers the middle of his face. He stares straight into the lens, completely still, only his eyes blink. Shallow depth of field, a sunny park with tall leafy trees and a pale gravel clearing, bright natural daylight, real camera footage."
+  },
+  {
+   "id": "s01_v_23",
+   "w": 704,
+   "h": 1280,
+   "frames": 97,
+   "seed": 23,
+   "prompt": "Vertical 9:16 video. Extreme close-up. azrl man, a lean bald man in a charcoal sleeveless training shirt, black trousers and black boots holds a straight matte black metal staff about 1.7 metres long vertically in front of his face with both fists at chin height; the staff covers the middle of his face. He stares straight into the lens, completely still, only his eyes blink. Shallow depth of field, a sunny park with tall leafy trees and a pale gravel clearing, bright natural daylight, real camera footage."
+  },
+  {
+   "id": "s01_h_11",
+   "w": 1280,
+   "h": 704,
+   "frames": 97,
+   "seed": 11,
+   "prompt": "Horizontal 16:9 cinematic video. Extreme close-up. azrl man, a lean bald man in a charcoal sleeveless training shirt, black trousers and black boots holds a straight matte black metal staff about 1.7 metres long vertically in front of his face with both fists at chin height; the staff covers the middle of his face. He stares straight into the lens, completely still, only his eyes blink. Shallow depth of field, a sunny park with tall leafy trees and a pale gravel clearing, bright natural daylight, real camera footage."
+  },
+  {
+   "id": "s01_h_23",
+   "w": 1280,
+   "h": 704,
+   "frames": 97,
+   "seed": 23,
+   "prompt": "Horizontal 16:9 cinematic video. Extreme close-up. azrl man, a lean bald man in a charcoal sleeveless training shirt, black trousers and black boots holds a straight matte black metal staff about 1.7 metres long vertically in front of his face with both fists at chin height; the staff covers the middle of his face. He stares straight into the lens, completely still, only his eyes blink. Shallow depth of field, a sunny park with tall leafy trees and a pale gravel clearing, bright natural daylight, real camera footage."
+  },
+  {
+   "id": "s02_v_11",
+   "w": 704,
+   "h": 1280,
+   "frames": 97,
+   "seed": 11,
+   "prompt": "Vertical 9:16 video. Waist-up medium shot, static camera. azrl man, a lean bald man in a charcoal sleeveless training shirt, black trousers and black boots grips a straight matte black metal staff about 1.7 metres long in both hands and swings it horizontally from his left side to his right side in one fast powerful stroke, his torso rotating with the swing, then stops. a sunny park with tall leafy trees and a pale gravel clearing, bright natural daylight, real camera footage."
+  },
+  {
+   "id": "s02_v_23",
+   "w": 704,
+   "h": 1280,
+   "frames": 97,
+   "seed": 23,
+   "prompt": "Vertical 9:16 video. Waist-up medium shot, static camera. azrl man, a lean bald man in a charcoal sleeveless training shirt, black trousers and black boots grips a straight matte black metal staff about 1.7 metres long in both hands and swings it horizontally from his left side to his right side in one fast powerful stroke, his torso rotating with the swing, then stops. a sunny park with tall leafy trees and a pale gravel clearing, bright natural daylight, real camera footage."
+  },
+  {
+   "id": "s02_h_11",
+   "w": 1280,
+   "h": 704,
+   "frames": 97,
+   "seed": 11,
+   "prompt": "Horizontal 16:9 cinematic video. Waist-up medium shot, static camera. azrl man, a lean bald man in a charcoal sleeveless training shirt, black trousers and black boots grips a straight matte black metal staff about 1.7 metres long in both hands and swings it horizontally from his left side to his right side in one fast powerful stroke, his torso rotating with the swing, then stops. a sunny park with tall leafy trees and a pale gravel clearing, bright natural daylight, real camera footage."
+  },
+  {
+   "id": "s02_h_23",
+   "w": 1280,
+   "h": 704,
+   "frames": 97,
+   "seed": 23,
+   "prompt": "Horizontal 16:9 cinematic video. Waist-up medium shot, static camera. azrl man, a lean bald man in a charcoal sleeveless training shirt, black trousers and black boots grips a straight matte black metal staff about 1.7 metres long in both hands and swings it horizontally from his left side to his right side in one fast powerful stroke, his torso rotating with the swing, then stops. a sunny park with tall leafy trees and a pale gravel clearing, bright natural daylight, real camera footage."
+  },
+  {
+   "id": "s03_v_11",
+   "w": 704,
+   "h": 1280,
+   "frames": 97,
+   "seed": 11,
+   "prompt": "Vertical 9:16 video. Waist-up medium shot, static camera. azrl man, a lean bald man in a charcoal sleeveless training shirt, black trousers and black boots holds a straight matte black metal staff about 1.7 metres long horizontally across his chest, then pushes it out to his right side at full arm's length and looks along it with a focused stare. a sunny park with tall leafy trees and a pale gravel clearing, bright natural daylight, real camera footage."
+  },
+  {
+   "id": "s03_v_23",
+   "w": 704,
+   "h": 1280,
+   "frames": 97,
+   "seed": 23,
+   "prompt": "Vertical 9:16 video. Waist-up medium shot, static camera. azrl man, a lean bald man in a charcoal sleeveless training shirt, black trousers and black boots holds a straight matte black metal staff about 1.7 metres long horizontally across his chest, then pushes it out to his right side at full arm's length and looks along it with a focused stare. a sunny park with tall leafy trees and a pale gravel clearing, bright natural daylight, real camera footage."
+  },
+  {
+   "id": "s03_h_11",
+   "w": 1280,
+   "h": 704,
+   "frames": 97,
+   "seed": 11,
+   "prompt": "Horizontal 16:9 cinematic video. Waist-up medium shot, static camera. azrl man, a lean bald man in a charcoal sleeveless training shirt, black trousers and black boots holds a straight matte black metal staff about 1.7 metres long horizontally across his chest, then pushes it out to his right side at full arm's length and looks along it with a focused stare. a sunny park with tall leafy trees and a pale gravel clearing, bright natural daylight, real camera footage."
+  },
+  {
+   "id": "s03_h_23",
+   "w": 1280,
+   "h": 704,
+   "frames": 97,
+   "seed": 23,
+   "prompt": "Horizontal 16:9 cinematic video. Waist-up medium shot, static camera. azrl man, a lean bald man in a charcoal sleeveless training shirt, black trousers and black boots holds a straight matte black metal staff about 1.7 metres long horizontally across his chest, then pushes it out to his right side at full arm's length and looks along it with a focused stare. a sunny park with tall leafy trees and a pale gravel clearing, bright natural daylight, real camera footage."
+  },
+  {
+   "id": "s04_v_11",
+   "w": 704,
+   "h": 1280,
+   "frames": 97,
+   "seed": 11,
+   "prompt": "Vertical 9:16 video. Medium-wide shot, static camera. azrl man, a lean bald man in a charcoal sleeveless training shirt, black trousers and black boots sinks into a low fighting stance and raises a straight matte black metal staff about 1.7 metres long diagonally above his head in a guard position, then twists his torso to the left, the staff following the turn. a sunny park with tall leafy trees and a pale gravel clearing, bright natural daylight, real camera footage."
+  },
+  {
+   "id": "s04_v_23",
+   "w": 704,
+   "h": 1280,
+   "frames": 97,
+   "seed": 23,
+   "prompt": "Vertical 9:16 video. Medium-wide shot, static camera. azrl man, a lean bald man in a charcoal sleeveless training shirt, black trousers and black boots sinks into a low fighting stance and raises a straight matte black metal staff about 1.7 metres long diagonally above his head in a guard position, then twists his torso to the left, the staff following the turn. a sunny park with tall leafy trees and a pale gravel clearing, bright natural daylight, real camera footage."
+  },
+  {
+   "id": "s04_h_11",
+   "w": 1280,
+   "h": 704,
+   "frames": 97,
+   "seed": 11,
+   "prompt": "Horizontal 16:9 cinematic video. Medium-wide shot, static camera. azrl man, a lean bald man in a charcoal sleeveless training shirt, black trousers and black boots sinks into a low fighting stance and raises a straight matte black metal staff about 1.7 metres long diagonally above his head in a guard position, then twists his torso to the left, the staff following the turn. a sunny park with tall leafy trees and a pale gravel clearing, bright natural daylight, real camera footage."
+  },
+  {
+   "id": "s04_h_23",
+   "w": 1280,
+   "h": 704,
+   "frames": 97,
+   "seed": 23,
+   "prompt": "Horizontal 16:9 cinematic video. Medium-wide shot, static camera. azrl man, a lean bald man in a charcoal sleeveless training shirt, black trousers and black boots sinks into a low fighting stance and raises a straight matte black metal staff about 1.7 metres long diagonally above his head in a guard position, then twists his torso to the left, the staff following the turn. a sunny park with tall leafy trees and a pale gravel clearing, bright natural daylight, real camera footage."
+  },
+  {
+   "id": "s05_v_11",
+   "w": 704,
+   "h": 1280,
+   "frames": 97,
+   "seed": 11,
+   "prompt": "Vertical 9:16 video. Wide full-body shot, static camera at eye level, normal lens. In the middle of the clearing azrl man, a lean bald man in a charcoal sleeveless training shirt, black trousers and black boots twirls a straight matte black metal staff about 1.7 metres long in front of his body with his right hand: the staff rotates end over end around his fist like a propeller, two full turns per second, while he steps sideways. a sunny park with tall leafy trees and a pale gravel clearing, bright natural daylight, real camera footage."
+  },
+  {
+   "id": "s05_v_23",
+   "w": 704,
+   "h": 1280,
+   "frames": 97,
+   "seed": 23,
+   "prompt": "Vertical 9:16 video. Wide full-body shot, static camera at eye level, normal lens. In the middle of the clearing azrl man, a lean bald man in a charcoal sleeveless training shirt, black trousers and black boots twirls a straight matte black metal staff about 1.7 metres long in front of his body with his right hand: the staff rotates end over end around his fist like a propeller, two full turns per second, while he steps sideways. a sunny park with tall leafy trees and a pale gravel clearing, bright natural daylight, real camera footage."
+  },
+  {
+   "id": "s05_h_11",
+   "w": 1280,
+   "h": 704,
+   "frames": 97,
+   "seed": 11,
+   "prompt": "Horizontal 16:9 cinematic video. Wide full-body shot, static camera at eye level, normal lens. In the middle of the clearing azrl man, a lean bald man in a charcoal sleeveless training shirt, black trousers and black boots twirls a straight matte black metal staff about 1.7 metres long in front of his body with his right hand: the staff rotates end over end around his fist like a propeller, two full turns per second, while he steps sideways. a sunny park with tall leafy trees and a pale gravel clearing, bright natural daylight, real camera footage."
+  },
+  {
+   "id": "s05_h_23",
+   "w": 1280,
+   "h": 704,
+   "frames": 97,
+   "seed": 23,
+   "prompt": "Horizontal 16:9 cinematic video. Wide full-body shot, static camera at eye level, normal lens. In the middle of the clearing azrl man, a lean bald man in a charcoal sleeveless training shirt, black trousers and black boots twirls a straight matte black metal staff about 1.7 metres long in front of his body with his right hand: the staff rotates end over end around his fist like a propeller, two full turns per second, while he steps sideways. a sunny park with tall leafy trees and a pale gravel clearing, bright natural daylight, real camera footage."
+  },
+  {
+   "id": "s06_v_11",
+   "w": 704,
+   "h": 1280,
+   "frames": 97,
+   "seed": 11,
+   "prompt": "Vertical 9:16 video. Handheld close shot. azrl man, a lean bald man in a charcoal sleeveless training shirt, black trousers and black boots steps toward the camera twirling a straight matte black metal staff about 1.7 metres long with his right hand; the staff rotates end over end past the lens while he turns his body. Fast energetic motion, slight motion blur. a sunny park with tall leafy trees and a pale gravel clearing, bright natural daylight, real camera footage."
+  },
+  {
+   "id": "s06_v_23",
+   "w": 704,
+   "h": 1280,
+   "frames": 97,
+   "seed": 23,
+   "prompt": "Vertical 9:16 video. Handheld close shot. azrl man, a lean bald man in a charcoal sleeveless training shirt, black trousers and black boots steps toward the camera twirling a straight matte black metal staff about 1.7 metres long with his right hand; the staff rotates end over end past the lens while he turns his body. Fast energetic motion, slight motion blur. a sunny park with tall leafy trees and a pale gravel clearing, bright natural daylight, real camera footage."
+  },
+  {
+   "id": "s06_h_11",
+   "w": 1280,
+   "h": 704,
+   "frames": 97,
+   "seed": 11,
+   "prompt": "Horizontal 16:9 cinematic video. Handheld close shot. azrl man, a lean bald man in a charcoal sleeveless training shirt, black trousers and black boots steps toward the camera twirling a straight matte black metal staff about 1.7 metres long with his right hand; the staff rotates end over end past the lens while he turns his body. Fast energetic motion, slight motion blur. a sunny park with tall leafy trees and a pale gravel clearing, bright natural daylight, real camera footage."
+  },
+  {
+   "id": "s06_h_23",
+   "w": 1280,
+   "h": 704,
+   "frames": 97,
+   "seed": 23,
+   "prompt": "Horizontal 16:9 cinematic video. Handheld close shot. azrl man, a lean bald man in a charcoal sleeveless training shirt, black trousers and black boots steps toward the camera twirling a straight matte black metal staff about 1.7 metres long with his right hand; the staff rotates end over end past the lens while he turns his body. Fast energetic motion, slight motion blur. a sunny park with tall leafy trees and a pale gravel clearing, bright natural daylight, real camera footage."
+  },
+  {
+   "id": "s07_v_11",
+   "w": 704,
+   "h": 1280,
+   "frames": 97,
+   "seed": 11,
+   "prompt": "Vertical 9:16 video. Wide full-body shot, static camera, normal lens. azrl man, a lean bald man in a charcoal sleeveless training shirt, black trousers and black boots twirls a straight matte black metal staff about 1.7 metres long rapidly in front of him, then steps forward and cuts two fast diagonal slashes, the staff sweeping from high right to low left and back. a sunny park with tall leafy trees and a pale gravel clearing, bright natural daylight, real camera footage."
+  },
+  {
+   "id": "s07_v_23",
+   "w": 704,
+   "h": 1280,
+   "frames": 97,
+   "seed": 23,
+   "prompt": "Vertical 9:16 video. Wide full-body shot, static camera, normal lens. azrl man, a lean bald man in a charcoal sleeveless training shirt, black trousers and black boots twirls a straight matte black metal staff about 1.7 metres long rapidly in front of him, then steps forward and cuts two fast diagonal slashes, the staff sweeping from high right to low left and back. a sunny park with tall leafy trees and a pale gravel clearing, bright natural daylight, real camera footage."
+  },
+  {
+   "id": "s07_h_11",
+   "w": 1280,
+   "h": 704,
+   "frames": 97,
+   "seed": 11,
+   "prompt": "Horizontal 16:9 cinematic video. Wide full-body shot, static camera, normal lens. azrl man, a lean bald man in a charcoal sleeveless training shirt, black trousers and black boots twirls a straight matte black metal staff about 1.7 metres long rapidly in front of him, then steps forward and cuts two fast diagonal slashes, the staff sweeping from high right to low left and back. a sunny park with tall leafy trees and a pale gravel clearing, bright natural daylight, real camera footage."
+  },
+  {
+   "id": "s07_h_23",
+   "w": 1280,
+   "h": 704,
+   "frames": 97,
+   "seed": 23,
+   "prompt": "Horizontal 16:9 cinematic video. Wide full-body shot, static camera, normal lens. azrl man, a lean bald man in a charcoal sleeveless training shirt, black trousers and black boots twirls a straight matte black metal staff about 1.7 metres long rapidly in front of him, then steps forward and cuts two fast diagonal slashes, the staff sweeping from high right to low left and back. a sunny park with tall leafy trees and a pale gravel clearing, bright natural daylight, real camera footage."
+  },
+  {
+   "id": "s08_v_11",
+   "w": 704,
+   "h": 1280,
+   "frames": 97,
+   "seed": 11,
+   "prompt": "Vertical 9:16 video. Wide full-body shot, static camera. azrl man, a lean bald man in a charcoal sleeveless training shirt, black trousers and black boots crouches low with a straight matte black metal staff about 1.7 metres long held close to the ground, then springs up and spins his whole body around once, the staff swinging around with him at waist height. a sunny park with tall leafy trees and a pale gravel clearing, bright natural daylight, real camera footage."
+  },
+  {
+   "id": "s08_v_23",
+   "w": 704,
+   "h": 1280,
+   "frames": 97,
+   "seed": 23,
+   "prompt": "Vertical 9:16 video. Wide full-body shot, static camera. azrl man, a lean bald man in a charcoal sleeveless training shirt, black trousers and black boots crouches low with a straight matte black metal staff about 1.7 metres long held close to the ground, then springs up and spins his whole body around once, the staff swinging around with him at waist height. a sunny park with tall leafy trees and a pale gravel clearing, bright natural daylight, real camera footage."
+  },
+  {
+   "id": "s08_h_11",
+   "w": 1280,
+   "h": 704,
+   "frames": 97,
+   "seed": 11,
+   "prompt": "Horizontal 16:9 cinematic video. Wide full-body shot, static camera. azrl man, a lean bald man in a charcoal sleeveless training shirt, black trousers and black boots crouches low with a straight matte black metal staff about 1.7 metres long held close to the ground, then springs up and spins his whole body around once, the staff swinging around with him at waist height. a sunny park with tall leafy trees and a pale gravel clearing, bright natural daylight, real camera footage."
+  },
+  {
+   "id": "s08_h_23",
+   "w": 1280,
+   "h": 704,
+   "frames": 97,
+   "seed": 23,
+   "prompt": "Horizontal 16:9 cinematic video. Wide full-body shot, static camera. azrl man, a lean bald man in a charcoal sleeveless training shirt, black trousers and black boots crouches low with a straight matte black metal staff about 1.7 metres long held close to the ground, then springs up and spins his whole body around once, the staff swinging around with him at waist height. a sunny park with tall leafy trees and a pale gravel clearing, bright natural daylight, real camera footage."
+  },
+  {
+   "id": "s09_v_11",
+   "w": 704,
+   "h": 1280,
+   "frames": 97,
+   "seed": 11,
+   "prompt": "Vertical 9:16 video. Waist-up medium shot, static camera. azrl man, a lean bald man in a charcoal sleeveless training shirt, black trousers and black boots holds a straight matte black metal staff about 1.7 metres long diagonally behind his back with his right hand, extends his open left palm toward the camera and slowly curls his fingers twice in a 'come at me' gesture, confident half smile. a sunny park with tall leafy trees and a pale gravel clearing, bright natural daylight, real camera footage."
+  },
+  {
+   "id": "s09_v_23",
+   "w": 704,
+   "h": 1280,
+   "frames": 97,
+   "seed": 23,
+   "prompt": "Vertical 9:16 video. Waist-up medium shot, static camera. azrl man, a lean bald man in a charcoal sleeveless training shirt, black trousers and black boots holds a straight matte black metal staff about 1.7 metres long diagonally behind his back with his right hand, extends his open left palm toward the camera and slowly curls his fingers twice in a 'come at me' gesture, confident half smile. a sunny park with tall leafy trees and a pale gravel clearing, bright natural daylight, real camera footage."
+  },
+  {
+   "id": "s09_h_11",
+   "w": 1280,
+   "h": 704,
+   "frames": 97,
+   "seed": 11,
+   "prompt": "Horizontal 16:9 cinematic video. Waist-up medium shot, static camera. azrl man, a lean bald man in a charcoal sleeveless training shirt, black trousers and black boots holds a straight matte black metal staff about 1.7 metres long diagonally behind his back with his right hand, extends his open left palm toward the camera and slowly curls his fingers twice in a 'come at me' gesture, confident half smile. a sunny park with tall leafy trees and a pale gravel clearing, bright natural daylight, real camera footage."
+  },
+  {
+   "id": "s09_h_23",
+   "w": 1280,
+   "h": 704,
+   "frames": 97,
+   "seed": 23,
+   "prompt": "Horizontal 16:9 cinematic video. Waist-up medium shot, static camera. azrl man, a lean bald man in a charcoal sleeveless training shirt, black trousers and black boots holds a straight matte black metal staff about 1.7 metres long diagonally behind his back with his right hand, extends his open left palm toward the camera and slowly curls his fingers twice in a 'come at me' gesture, confident half smile. a sunny park with tall leafy trees and a pale gravel clearing, bright natural daylight, real camera footage."
+  },
+  {
+   "id": "s10_v_11",
+   "w": 704,
+   "h": 1280,
+   "frames": 97,
+   "seed": 11,
+   "prompt": "Vertical 9:16 video. Wide full-body shot, static camera. azrl man, a lean bald man in a charcoal sleeveless training shirt, black trousers and black boots performs a spinning hook kick, his body turning a full circle with his right leg extended, holding a straight matte black metal staff about 1.7 metres long out to the side in his right hand, then lands balanced. a sunny park with tall leafy trees and a pale gravel clearing, bright natural daylight, real camera footage."
+  },
+  {
+   "id": "s10_v_23",
+   "w": 704,
+   "h": 1280,
+   "frames": 97,
+   "seed": 23,
+   "prompt": "Vertical 9:16 video. Wide full-body shot, static camera. azrl man, a lean bald man in a charcoal sleeveless training shirt, black trousers and black boots performs a spinning hook kick, his body turning a full circle with his right leg extended, holding a straight matte black metal staff about 1.7 metres long out to the side in his right hand, then lands balanced. a sunny park with tall leafy trees and a pale gravel clearing, bright natural daylight, real camera footage."
+  },
+  {
+   "id": "s10_h_11",
+   "w": 1280,
+   "h": 704,
+   "frames": 97,
+   "seed": 11,
+   "prompt": "Horizontal 16:9 cinematic video. Wide full-body shot, static camera. azrl man, a lean bald man in a charcoal sleeveless training shirt, black trousers and black boots performs a spinning hook kick, his body turning a full circle with his right leg extended, holding a straight matte black metal staff about 1.7 metres long out to the side in his right hand, then lands balanced. a sunny park with tall leafy trees and a pale gravel clearing, bright natural daylight, real camera footage."
+  },
+  {
+   "id": "s10_h_23",
+   "w": 1280,
+   "h": 704,
+   "frames": 97,
+   "seed": 23,
+   "prompt": "Horizontal 16:9 cinematic video. Wide full-body shot, static camera. azrl man, a lean bald man in a charcoal sleeveless training shirt, black trousers and black boots performs a spinning hook kick, his body turning a full circle with his right leg extended, holding a straight matte black metal staff about 1.7 metres long out to the side in his right hand, then lands balanced. a sunny park with tall leafy trees and a pale gravel clearing, bright natural daylight, real camera footage."
+  },
+  {
+   "id": "s11_v_11",
+   "w": 704,
+   "h": 1280,
+   "frames": 97,
+   "seed": 11,
+   "prompt": "Vertical 9:16 video. Medium shot, static camera. azrl man, a lean bald man in a charcoal sleeveless training shirt, black trousers and black boots rolls a straight matte black metal staff about 1.7 metres long behind his neck across his shoulders from one hand to the other and catches it in front of his chest. a sunny park with tall leafy trees and a pale gravel clearing, bright natural daylight, real camera footage."
+  },
+  {
+   "id": "s11_v_23",
+   "w": 704,
+   "h": 1280,
+   "frames": 97,
+   "seed": 23,
+   "prompt": "Vertical 9:16 video. Medium shot, static camera. azrl man, a lean bald man in a charcoal sleeveless training shirt, black trousers and black boots rolls a straight matte black metal staff about 1.7 metres long behind his neck across his shoulders from one hand to the other and catches it in front of his chest. a sunny park with tall leafy trees and a pale gravel clearing, bright natural daylight, real camera footage."
+  },
+  {
+   "id": "s11_h_11",
+   "w": 1280,
+   "h": 704,
+   "frames": 97,
+   "seed": 11,
+   "prompt": "Horizontal 16:9 cinematic video. Medium shot, static camera. azrl man, a lean bald man in a charcoal sleeveless training shirt, black trousers and black boots rolls a straight matte black metal staff about 1.7 metres long behind his neck across his shoulders from one hand to the other and catches it in front of his chest. a sunny park with tall leafy trees and a pale gravel clearing, bright natural daylight, real camera footage."
+  },
+  {
+   "id": "s11_h_23",
+   "w": 1280,
+   "h": 704,
+   "frames": 97,
+   "seed": 23,
+   "prompt": "Horizontal 16:9 cinematic video. Medium shot, static camera. azrl man, a lean bald man in a charcoal sleeveless training shirt, black trousers and black boots rolls a straight matte black metal staff about 1.7 metres long behind his neck across his shoulders from one hand to the other and catches it in front of his chest. a sunny park with tall leafy trees and a pale gravel clearing, bright natural daylight, real camera footage."
+  },
+  {
+   "id": "s12_v_11",
+   "w": 704,
+   "h": 1280,
+   "frames": 97,
+   "seed": 11,
+   "prompt": "Vertical 9:16 video. Medium-wide shot, static camera. azrl man, a lean bald man in a charcoal sleeveless training shirt, black trousers and black boots stands in a deep wide stance, knees bent, holding a straight matte black metal staff about 1.7 metres long horizontally at chest height with both hands, perfectly still, staring at the camera. Only his breathing moves. a sunny park with tall leafy trees and a pale gravel clearing, bright natural daylight, real camera footage."
+  },
+  {
+   "id": "s12_v_23",
+   "w": 704,
+   "h": 1280,
+   "frames": 97,
+   "seed": 23,
+   "prompt": "Vertical 9:16 video. Medium-wide shot, static camera. azrl man, a lean bald man in a charcoal sleeveless training shirt, black trousers and black boots stands in a deep wide stance, knees bent, holding a straight matte black metal staff about 1.7 metres long horizontally at chest height with both hands, perfectly still, staring at the camera. Only his breathing moves. a sunny park with tall leafy trees and a pale gravel clearing, bright natural daylight, real camera footage."
+  },
+  {
+   "id": "s12_h_11",
+   "w": 1280,
+   "h": 704,
+   "frames": 97,
+   "seed": 11,
+   "prompt": "Horizontal 16:9 cinematic video. Medium-wide shot, static camera. azrl man, a lean bald man in a charcoal sleeveless training shirt, black trousers and black boots stands in a deep wide stance, knees bent, holding a straight matte black metal staff about 1.7 metres long horizontally at chest height with both hands, perfectly still, staring at the camera. Only his breathing moves. a sunny park with tall leafy trees and a pale gravel clearing, bright natural daylight, real camera footage."
+  },
+  {
+   "id": "s12_h_23",
+   "w": 1280,
+   "h": 704,
+   "frames": 97,
+   "seed": 23,
+   "prompt": "Horizontal 16:9 cinematic video. Medium-wide shot, static camera. azrl man, a lean bald man in a charcoal sleeveless training shirt, black trousers and black boots stands in a deep wide stance, knees bent, holding a straight matte black metal staff about 1.7 metres long horizontally at chest height with both hands, perfectly still, staring at the camera. Only his breathing moves. a sunny park with tall leafy trees and a pale gravel clearing, bright natural daylight, real camera footage."
+  },
+  {
+   "id": "s13_v_11",
+   "w": 704,
+   "h": 1280,
+   "frames": 97,
+   "seed": 11,
+   "prompt": "Vertical 9:16 video. Wide full-body shot, static camera, normal lens. azrl man, a lean bald man in a charcoal sleeveless training shirt, black trousers and black boots twirls a straight matte black metal staff about 1.7 metres long in figure-eight loops on both sides of his body, switching hands, the staff rotating end over end, two full turns per second. a sunny park with tall leafy trees and a pale gravel clearing, bright natural daylight, real camera footage."
+  },
+  {
+   "id": "s13_v_23",
+   "w": 704,
+   "h": 1280,
+   "frames": 97,
+   "seed": 23,
+   "prompt": "Vertical 9:16 video. Wide full-body shot, static camera, normal lens. azrl man, a lean bald man in a charcoal sleeveless training shirt, black trousers and black boots twirls a straight matte black metal staff about 1.7 metres long in figure-eight loops on both sides of his body, switching hands, the staff rotating end over end, two full turns per second. a sunny park with tall leafy trees and a pale gravel clearing, bright natural daylight, real camera footage."
+  },
+  {
+   "id": "s13_h_11",
+   "w": 1280,
+   "h": 704,
+   "frames": 97,
+   "seed": 11,
+   "prompt": "Horizontal 16:9 cinematic video. Wide full-body shot, static camera, normal lens. azrl man, a lean bald man in a charcoal sleeveless training shirt, black trousers and black boots twirls a straight matte black metal staff about 1.7 metres long in figure-eight loops on both sides of his body, switching hands, the staff rotating end over end, two full turns per second. a sunny park with tall leafy trees and a pale gravel clearing, bright natural daylight, real camera footage."
+  },
+  {
+   "id": "s13_h_23",
+   "w": 1280,
+   "h": 704,
+   "frames": 97,
+   "seed": 23,
+   "prompt": "Horizontal 16:9 cinematic video. Wide full-body shot, static camera, normal lens. azrl man, a lean bald man in a charcoal sleeveless training shirt, black trousers and black boots twirls a straight matte black metal staff about 1.7 metres long in figure-eight loops on both sides of his body, switching hands, the staff rotating end over end, two full turns per second. a sunny park with tall leafy trees and a pale gravel clearing, bright natural daylight, real camera footage."
+  },
+  {
+   "id": "s14_v_11",
+   "w": 704,
+   "h": 1280,
+   "frames": 97,
+   "seed": 11,
+   "prompt": "Vertical 9:16 video. Handheld close shot from the side. azrl man, a lean bald man in a charcoal sleeveless training shirt, black trousers and black boots whirls a straight matte black metal staff about 1.7 metres long around his body very close to the camera, the staff rotating end over end, his face visible between the turns. Fast motion. a sunny park with tall leafy trees and a pale gravel clearing, bright natural daylight, real camera footage."
+  },
+  {
+   "id": "s14_v_23",
+   "w": 704,
+   "h": 1280,
+   "frames": 97,
+   "seed": 23,
+   "prompt": "Vertical 9:16 video. Handheld close shot from the side. azrl man, a lean bald man in a charcoal sleeveless training shirt, black trousers and black boots whirls a straight matte black metal staff about 1.7 metres long around his body very close to the camera, the staff rotating end over end, his face visible between the turns. Fast motion. a sunny park with tall leafy trees and a pale gravel clearing, bright natural daylight, real camera footage."
+  },
+  {
+   "id": "s14_h_11",
+   "w": 1280,
+   "h": 704,
+   "frames": 97,
+   "seed": 11,
+   "prompt": "Horizontal 16:9 cinematic video. Handheld close shot from the side. azrl man, a lean bald man in a charcoal sleeveless training shirt, black trousers and black boots whirls a straight matte black metal staff about 1.7 metres long around his body very close to the camera, the staff rotating end over end, his face visible between the turns. Fast motion. a sunny park with tall leafy trees and a pale gravel clearing, bright natural daylight, real camera footage."
+  },
+  {
+   "id": "s14_h_23",
+   "w": 1280,
+   "h": 704,
+   "frames": 97,
+   "seed": 23,
+   "prompt": "Horizontal 16:9 cinematic video. Handheld close shot from the side. azrl man, a lean bald man in a charcoal sleeveless training shirt, black trousers and black boots whirls a straight matte black metal staff about 1.7 metres long around his body very close to the camera, the staff rotating end over end, his face visible between the turns. Fast motion. a sunny park with tall leafy trees and a pale gravel clearing, bright natural daylight, real camera footage."
+  },
+  {
+   "id": "s15_v_11",
+   "w": 704,
+   "h": 1280,
+   "frames": 97,
+   "seed": 11,
+   "prompt": "Vertical 9:16 video. Low-angle close-up at ground level of black boots stepping quickly across pale gravel, small stones scattering, the end of a straight matte black metal staff about 1.7 metres long touching the ground for a moment. a sunny park with tall leafy trees and a pale gravel clearing, bright natural daylight, real camera footage."
+  },
+  {
+   "id": "s15_h_11",
+   "w": 1280,
+   "h": 704,
+   "frames": 97,
+   "seed": 11,
+   "prompt": "Horizontal 16:9 cinematic video. Low-angle close-up at ground level of black boots stepping quickly across pale gravel, small stones scattering, the end of a straight matte black metal staff about 1.7 metres long touching the ground for a moment. a sunny park with tall leafy trees and a pale gravel clearing, bright natural daylight, real camera footage."
+  },
+  {
+   "id": "s16_v_11",
+   "w": 704,
+   "h": 1280,
+   "frames": 97,
+   "seed": 11,
+   "prompt": "Vertical 9:16 video. Wide full-body shot, static camera. azrl man, a lean bald man in a charcoal sleeveless training shirt, black trousers and black boots advances toward the camera with spinning slashes: he twirls a straight matte black metal staff about 1.7 metres long end over end, cuts down diagonally, steps, and cuts again. a sunny park with tall leafy trees and a pale gravel clearing, bright natural daylight, real camera footage."
+  },
+  {
+   "id": "s16_v_23",
+   "w": 704,
+   "h": 1280,
+   "frames": 97,
+   "seed": 23,
+   "prompt": "Vertical 9:16 video. Wide full-body shot, static camera. azrl man, a lean bald man in a charcoal sleeveless training shirt, black trousers and black boots advances toward the camera with spinning slashes: he twirls a straight matte black metal staff about 1.7 metres long end over end, cuts down diagonally, steps, and cuts again. a sunny park with tall leafy trees and a pale gravel clearing, bright natural daylight, real camera footage."
+  },
+  {
+   "id": "s16_h_11",
+   "w": 1280,
+   "h": 704,
+   "frames": 97,
+   "seed": 11,
+   "prompt": "Horizontal 16:9 cinematic video. Wide full-body shot, static camera. azrl man, a lean bald man in a charcoal sleeveless training shirt, black trousers and black boots advances toward the camera with spinning slashes: he twirls a straight matte black metal staff about 1.7 metres long end over end, cuts down diagonally, steps, and cuts again. a sunny park with tall leafy trees and a pale gravel clearing, bright natural daylight, real camera footage."
+  },
+  {
+   "id": "s16_h_23",
+   "w": 1280,
+   "h": 704,
+   "frames": 97,
+   "seed": 23,
+   "prompt": "Horizontal 16:9 cinematic video. Wide full-body shot, static camera. azrl man, a lean bald man in a charcoal sleeveless training shirt, black trousers and black boots advances toward the camera with spinning slashes: he twirls a straight matte black metal staff about 1.7 metres long end over end, cuts down diagonally, steps, and cuts again. a sunny park with tall leafy trees and a pale gravel clearing, bright natural daylight, real camera footage."
+  },
+  {
+   "id": "s17_v_11",
+   "w": 704,
+   "h": 1280,
+   "frames": 97,
+   "seed": 11,
+   "prompt": "Vertical 9:16 video. Wide full-body shot, static camera. azrl man, a lean bald man in a charcoal sleeveless training shirt, black trousers and black boots spins a straight matte black metal staff about 1.7 metres long around his fist, drops into a low sweeping kick close to the ground, rises and slashes upward. a sunny park with tall leafy trees and a pale gravel clearing, bright natural daylight, real camera footage."
+  },
+  {
+   "id": "s17_v_23",
+   "w": 704,
+   "h": 1280,
+   "frames": 97,
+   "seed": 23,
+   "prompt": "Vertical 9:16 video. Wide full-body shot, static camera. azrl man, a lean bald man in a charcoal sleeveless training shirt, black trousers and black boots spins a straight matte black metal staff about 1.7 metres long around his fist, drops into a low sweeping kick close to the ground, rises and slashes upward. a sunny park with tall leafy trees and a pale gravel clearing, bright natural daylight, real camera footage."
+  },
+  {
+   "id": "s17_h_11",
+   "w": 1280,
+   "h": 704,
+   "frames": 97,
+   "seed": 11,
+   "prompt": "Horizontal 16:9 cinematic video. Wide full-body shot, static camera. azrl man, a lean bald man in a charcoal sleeveless training shirt, black trousers and black boots spins a straight matte black metal staff about 1.7 metres long around his fist, drops into a low sweeping kick close to the ground, rises and slashes upward. a sunny park with tall leafy trees and a pale gravel clearing, bright natural daylight, real camera footage."
+  },
+  {
+   "id": "s17_h_23",
+   "w": 1280,
+   "h": 704,
+   "frames": 97,
+   "seed": 23,
+   "prompt": "Horizontal 16:9 cinematic video. Wide full-body shot, static camera. azrl man, a lean bald man in a charcoal sleeveless training shirt, black trousers and black boots spins a straight matte black metal staff about 1.7 metres long around his fist, drops into a low sweeping kick close to the ground, rises and slashes upward. a sunny park with tall leafy trees and a pale gravel clearing, bright natural daylight, real camera footage."
+  },
+  {
+   "id": "s18_v_11",
+   "w": 704,
+   "h": 1280,
+   "frames": 97,
+   "seed": 11,
+   "prompt": "Vertical 9:16 video. Medium-wide shot, static camera. azrl man, a lean bald man in a charcoal sleeveless training shirt, black trousers and black boots holds a low stance with a straight matte black metal staff about 1.7 metres long raised horizontally above his head in both hands, tilted slightly, perfectly still, glaring at the camera. a sunny park with tall leafy trees and a pale gravel clearing, bright natural daylight, real camera footage."
+  },
+  {
+   "id": "s18_v_23",
+   "w": 704,
+   "h": 1280,
+   "frames": 97,
+   "seed": 23,
+   "prompt": "Vertical 9:16 video. Medium-wide shot, static camera. azrl man, a lean bald man in a charcoal sleeveless training shirt, black trousers and black boots holds a low stance with a straight matte black metal staff about 1.7 metres long raised horizontally above his head in both hands, tilted slightly, perfectly still, glaring at the camera. a sunny park with tall leafy trees and a pale gravel clearing, bright natural daylight, real camera footage."
+  },
+  {
+   "id": "s18_h_11",
+   "w": 1280,
+   "h": 704,
+   "frames": 97,
+   "seed": 11,
+   "prompt": "Horizontal 16:9 cinematic video. Medium-wide shot, static camera. azrl man, a lean bald man in a charcoal sleeveless training shirt, black trousers and black boots holds a low stance with a straight matte black metal staff about 1.7 metres long raised horizontally above his head in both hands, tilted slightly, perfectly still, glaring at the camera. a sunny park with tall leafy trees and a pale gravel clearing, bright natural daylight, real camera footage."
+  },
+  {
+   "id": "s18_h_23",
+   "w": 1280,
+   "h": 704,
+   "frames": 97,
+   "seed": 23,
+   "prompt": "Horizontal 16:9 cinematic video. Medium-wide shot, static camera. azrl man, a lean bald man in a charcoal sleeveless training shirt, black trousers and black boots holds a low stance with a straight matte black metal staff about 1.7 metres long raised horizontally above his head in both hands, tilted slightly, perfectly still, glaring at the camera. a sunny park with tall leafy trees and a pale gravel clearing, bright natural daylight, real camera footage."
+  },
+  {
+   "id": "s19_v_11",
+   "w": 704,
+   "h": 1280,
+   "frames": 97,
+   "seed": 11,
+   "prompt": "Vertical 9:16 video. Close-up of the face of azrl man, a lean bald man in a charcoal sleeveless training shirt, black trousers and black boots. He looks down, then slowly lifts his eyes to the camera with an intense, calm stare. Warm golden light glows on his face from below left, as if from a light source just out of frame. Shallow depth of field, a sunny park with tall leafy trees and a pale gravel clearing, bright natural daylight, real camera footage."
+  },
+  {
+   "id": "s19_v_23",
+   "w": 704,
+   "h": 1280,
+   "frames": 97,
+   "seed": 23,
+   "prompt": "Vertical 9:16 video. Close-up of the face of azrl man, a lean bald man in a charcoal sleeveless training shirt, black trousers and black boots. He looks down, then slowly lifts his eyes to the camera with an intense, calm stare. Warm golden light glows on his face from below left, as if from a light source just out of frame. Shallow depth of field, a sunny park with tall leafy trees and a pale gravel clearing, bright natural daylight, real camera footage."
+  },
+  {
+   "id": "s19_h_11",
+   "w": 1280,
+   "h": 704,
+   "frames": 97,
+   "seed": 11,
+   "prompt": "Horizontal 16:9 cinematic video. Close-up of the face of azrl man, a lean bald man in a charcoal sleeveless training shirt, black trousers and black boots. He looks down, then slowly lifts his eyes to the camera with an intense, calm stare. Warm golden light glows on his face from below left, as if from a light source just out of frame. Shallow depth of field, a sunny park with tall leafy trees and a pale gravel clearing, bright natural daylight, real camera footage."
+  },
+  {
+   "id": "s19_h_23",
+   "w": 1280,
+   "h": 704,
+   "frames": 97,
+   "seed": 23,
+   "prompt": "Horizontal 16:9 cinematic video. Close-up of the face of azrl man, a lean bald man in a charcoal sleeveless training shirt, black trousers and black boots. He looks down, then slowly lifts his eyes to the camera with an intense, calm stare. Warm golden light glows on his face from below left, as if from a light source just out of frame. Shallow depth of field, a sunny park with tall leafy trees and a pale gravel clearing, bright natural daylight, real camera footage."
+  },
+  {
+   "id": "s20_v_11",
+   "w": 704,
+   "h": 1280,
+   "frames": 97,
+   "seed": 11,
+   "prompt": "Vertical 9:16 video. Extreme wide shot, static camera. azrl man, a lean bald man in a charcoal sleeveless training shirt, black trousers and black boots stands small in the middle of the sunny gravel clearing holding a straight matte black metal staff about 1.7 metres long upright at his side, tall trees all around. a sunny park with tall leafy trees and a pale gravel clearing, bright natural daylight, real camera footage."
+  },
+  {
+   "id": "s20_h_11",
+   "w": 1280,
+   "h": 704,
+   "frames": 97,
+   "seed": 11,
+   "prompt": "Horizontal 16:9 cinematic video. Extreme wide shot, static camera. azrl man, a lean bald man in a charcoal sleeveless training shirt, black trousers and black boots stands small in the middle of the sunny gravel clearing holding a straight matte black metal staff about 1.7 metres long upright at his side, tall trees all around. a sunny park with tall leafy trees and a pale gravel clearing, bright natural daylight, real camera footage."
+  }
+ ]
+}

@@ -3,8 +3,9 @@
 # and @a="attr:key;attr2:key2" (attributes). MK is rendered into the HTML, both languages go to i18n.js.
 # Run:  /usr/bin/python3 gen_site.py    (media is built separately by build_media.py)
 import os, re, json, html, shutil, subprocess, hashlib, glob
+SITE_V2 = os.environ.get("SITE_V2") == "1"   # owner 2026-11-28: new showreel, video gallery and pricing only in the v2 build until approved
 S = "/tmp/claude-0/-home-user-3p4e/50442171-da10-52d9-9948-b5cc07f6bc8a/scratchpad"
-OUT = f"{S}/launch/site"; WORK = f"{S}/launch/site_work"
+OUT = os.environ.get("SITE_OUT", f"{S}/launch/site"); WORK = os.environ.get("SITE_WORK", f"{S}/launch/site_work")   # env overrides: build a preview elsewhere
 SITE_URL = "https://bigdogma.tech"
 E = html.escape
 import sys; sys.path.insert(0, f"{S}/launch/site_work"); import gallery_data as G
@@ -55,9 +56,9 @@ def mmss(s): s = int(s); return f"{s // 60}:{s % 60:02d}"
 
 # ------------------------------------------------------------------ copy
 TX = {
- "meta.title": ("BIG DOGMA · AI видео студио, Скопје", "BIG DOGMA · AI video studio, Skopje"),
- "meta.desc": ("AI видео за вашиот бизнис: реклами и брендирани филмови без снимање, готови за 7–10 дена по одобрување на клучните кадри. AI студио од Скопје за Македонија, Србија, Албанија и Косово.",
-               "AI video for your business: ads and branded films with no filming, ready 7–10 days after key-frame approval. An AI studio in Skopje for North Macedonia, Serbia, Albania and Kosovo."),
+ "meta.title": ("BIG DOGMA · AI STUDIO | MK", "BIG DOGMA · AI STUDIO | MK"),
+ "meta.desc": ("AI видео за вашиот бизнис: реклами и брендирани филмови без снимање, готови за 7–10 дена по одобрување на клучните кадри. Онлајн AI студио за Македонија, Србија, Албанија и Косово.",
+               "AI video for your business: ads and branded films with no filming, ready 7–10 days after key-frame approval. An online AI studio for North Macedonia, Serbia, Albania and Kosovo."),
  "skip": ("Прескокнете до содржината", "Skip to content"),
  "pre.skip": ("Прескокнете", "Skip"),
  "nav.label": ("Главна навигација", "Main navigation"),
@@ -71,7 +72,7 @@ TX = {
  "hud.gen": ("Генерирање…", "Generating…"), "hud.done": ("Готово ✓", "Done ✓"),
  "hud.text": ("Лого филм: знакот BD излеан во злато, издлабен во мраз, нацртан со огномет, тетовиран на кожа. Секој кадар е генериран со AI.",
               "Logo film: the BD mark cast in gold, carved in ice, drawn by fireworks, tattooed on skin. Every shot generated with AI."),
- "hero.pill": ("AI видео студио · Скопје", "AI video studio · Skopje"),
+ "hero.pill": ("AI STUDIO | MK", "AI STUDIO | MK"),
  "hero.h1": ("AI видео за <em>вашиот бизнис</em>", "AI video for <em>your business</em>"),
  "hero.sub": ("Готова реклама за 7–10 дена по одобрување на клучните кадри, без снимање.", "A finished ad 7–10 days after you approve the key frames, with no filming."),
  "hero.cta1": ("Погледнете го шоурилот", "Watch the showreel"), "hero.cta2": ("Побарајте понуда", "Get a quote"),
@@ -162,23 +163,23 @@ TX = {
  "a2": ("Не. Доволни се идеја, неколку фотографии или рендери, вашето лого и кратко објаснување. Ако веќе имате фотографии од производ или објект, ги користиме како појдовна точка.",
         "No. An idea, a few photos or renders, your logo and a short explanation are enough. If you already have photos of a product or site, we use them as the starting point."),
  "q3": ("Колку трае изработката?", "How long does it take?"),
- "a3": ("Пилот-филмот е готов за 7–10 дена од одобрувањето на клучните кадри. За пакетот Лансирање и за месечна содржина рокот го договараме според обемот.",
-        "A pilot film is ready 7–10 days after you approve the key frames. For the Launch package and monthly content we agree the timeline based on the scope."),
+ "a3": ("Филмот е готов 7–10 работни дена по одобрувањето на клучните кадри (експресно: 5). Вклучени се два круга измени.",
+        "A film is delivered 7–10 working days after you approve the key frames (express: 5). Two revision rounds are included."),
  "q4": ("Можеме ли да ги користиме нашите производи и лого?", "Can we use our own products and logo?"),
  "a4": ("Да. Вашето лого, боите и завршниот кадар се дел од секој филм, а производите ги поставуваме врз основа на ваши фотографии. Секој клучен кадар го одобрувате пред анимацијата, па на екранот оди само она што сте го потврдиле.",
         "Yes. Your logo, colours and end card are part of every film, and we build your products from your own photos. You approve every key frame before animation, so only what you have signed off goes on screen."),
  "q5": ("Кој ги има правата и дали видеото е означено како AI?", "Who owns the rights, and is the video labelled as AI?"),
- "a5": ("Добивате право на користење на веб, социјални мрежи и екрани; ТВ и платени кампањи по договор. Секое видео е јасно означено како изработено со вештачка интелигенција, како што бараат и платформите (Meta, TikTok, YouTube).",
-        "You get usage rights for web, social media and screens; TV and paid campaigns by agreement. Every video is clearly labelled as made with artificial intelligence, as the platforms (Meta, TikTok, YouTube) also require."),
+ "a5": ("Добивате неексклузивно, трајно право на користење на веб, социјални мрежи, ваши екрани, салони и саеми; ТВ, билборди и кино со проширени права. Секое видео е јасно означено како изработено со вештачка интелигенција, како што бараат и платформите (Meta, TikTok, YouTube).",
+        "You get non-exclusive, perpetual usage rights for web, social media, your own screens, showrooms and trade fairs; TV, outdoor and cinema with extended rights. Every video is clearly labelled as made with artificial intelligence, as the platforms (Meta, TikTok, YouTube) also require."),
  "q6": ("На кои јазици работите?", "Which languages do you work in?"),
- "a6": ("Глас и титлови на македонски, српски и албански, за пазарите во Македонија, Србија, Албанија и Косово. Англиски титлови по барање.",
-        "Voice-over and subtitles in Macedonian, Serbian and Albanian, for markets in North Macedonia, Serbia, Albania and Kosovo. English subtitles on request."),
+ "a6": ("Глас на македонски и англиски (кинески за дел од филмовите), со титлови. Други јазици по барање: секој готов филм може да се локализира на нов јазик.",
+        "Voice-over in Macedonian and English (Chinese for selected films), with subtitles. Other languages on request: every finished film can be localised into a new language."),
  "c.e": ("Контакт", "Contact"),
  "c.h": ("Да го направиме вашиот прв AI филм", "Let's make your first AI film"),
- "c.p": ("Следен чекор: 15 минути разговор, во живо во Скопје или онлајн. Кажете ни што продавате и каде сакате да го прикажете.",
-         "Next step: a 15-minute call, in person in Skopje or online. Tell us what you sell and where you want to show it."),
+ "c.p": ("Следен чекор: 15 минути разговор, онлајн. Кажете ни што продавате и каде сакате да го прикажете.",
+         "Next step: a 15-minute call, online. Tell us what you sell and where you want to show it."),
  "c.phone": ("Телефон", "Phone"), "c.mail": ("Е-пошта", "Email"), "c.wa": ("WhatsApp", "WhatsApp"), "c.wa.v": ("Пишете ни порака", "Send us a message"),
- "c.web": ("Веб", "Web"), "c.where": ("Студио", "Studio"), "c.where.v": ("Скопје, Македонија", "Skopje, North Macedonia"),
+ "c.web": ("Веб", "Web"), "c.where": ("Студио", "Studio"), "c.where.v": ("Онлајн студио", "Online studio"),
  "fm.h": ("Побарајте понуда", "Request a quote"),
  "fm.name": ("Име и презиме", "Full name"), "fm.company": ("Компанија", "Company"), "fm.email": ("Е-пошта", "Email"), "fm.phone": ("Телефон (по желба)", "Phone (optional)"),
  "fm.pkg": ("Пакет", "Package"), "fm.pkg0": ("Сè уште не знам", "Not sure yet"),
@@ -192,7 +193,7 @@ TX = {
            "AI-generated video · Видео изработено со вештачка интелигенција. All films and shots on this page are studio demo concepts generated with AI; they do not show real sites, products or people."),
  "ft.rights": ("© 2026 BIG DOGMA · AI STUDIO | MK", "© 2026 BIG DOGMA · AI STUDIO | MK"),
  "ft.top": ("Нагоре", "Back to top"),
- "logo.alt": ("BIG DOGMA, AI студио, Скопје", "BIG DOGMA, AI studio, Skopje"),
+ "logo.alt": ("BIG DOGMA · AI STUDIO | MK", "BIG DOGMA · AI STUDIO | MK"),
 }
 for k, f in (("c.phone", "phone"), ("c.wa", "whatsapp"), ("c.wa.v", "whatsapp"), ("c.web", "web")):
     if not CONTACT[f]: TX.pop(k)
@@ -250,7 +251,10 @@ LANG_OPTS = "".join(f'<option value="{l}" lang="{l}">{l.upper()}</option>' for l
 CF_PLAN = "/home/user/3p4e/projects/b2b-studio/catfilms/plan"
 CF_CATS, CF = [], []
 for _p in sorted(glob.glob(f"{CF_PLAN}/*.json"), key=lambda p: json.load(open(p))["mk"]):
-    _d = json.load(open(_p)); _fs = [f for f in _d["films"] if os.path.exists(f"{OUT}/films/{f['id']}.mp4")]
+    _d = json.load(open(_p))
+    # round-2 sector films (catfilms/plan_more, local only: prompts stay out of git) join their category once cut and encoded
+    _d["films"] = _d["films"] + [json.load(open(q, encoding="utf-8")) for q in sorted(glob.glob(f"{CF_PLAN}_more/cf_{_d['key']}_*.json"))]
+    _fs = [f for f in _d["films"] if os.path.exists(f"{OUT}/films/{f['id']}.mp4")]
     if not _fs: continue
     CF_CATS.append((_d["key"], _d["mk"], _d["en"], len(_fs))); TX[f"cc.{_d['key']}"] = (_d["mk"], _d["en"])
     for f in _fs:
@@ -282,13 +286,131 @@ def _cfdur(fid): return _probe(f"{OUT}/films/{fid}.mp4")
 CF_CARDS = "\n".join(f"""<li class="fc rv{' vt' if f['type'] == 'social' else ''}" data-c="{f['cat']}"><a href="{u(f'films/{f["id"]}.mp4')}" data-film="{f['id']}">
 <span class="im"><img src="{u(f'films/{f["id"]}.jpg')}" @a="alt:{f['id']}.alt" loading="lazy" decoding="async"><span class="ct" @="ty.{f['type']}"></span><span class="pl" aria-hidden="true"></span><span class="du">{mmss(_cfdur(f['id']))}</span></span>
 <span class="tx"><span class="h3" @="{f['id']}.t"></span><span class="ln" @="{f['id']}.l"></span></span><span class="sr" @="work.play"></span></a></li>""" for f in CF)
+_CF_BY = {}
+for _ln in CF_CARDS.split("\n<li "):
+    _ln = _ln if _ln.startswith("<li ") else "<li " + _ln
+    _m = re.search(r'data-c="([^"]+)"', _ln); _CF_BY.setdefault(_m.group(1) if _m else "", []).append(_ln)
 CF_CARDS = CF_CARDS + "\n" + "\n".join(f"""<li class="fc rv" data-c="bd"><a href="{u(p + '.mp4')}" data-film="{i}">
 <span class="im"><img src="{u(p + '.jpg')}" @a="alt:{i}.alt" loading="lazy" decoding="async"><span class="ct" @="ty.{t}"></span><span class="pl" aria-hidden="true"></span><span class="du">{mmss(_probe(f"{OUT}/{p}.mp4"))}</span></span>
 <span class="tx"><span class="h3" @="{i}.t"></span><span class="ln" @="{i}.l"></span></span><span class="sr" @="work.play"></span></a></li>""" for i, p, _n, t in BD)
+if SITE_V2:   # VGAL: every category under its own heading, all videos visible
+    _bd_cards = [c for c in CF_CARDS.split("\n<li ") if 'data-c="bd"' in c]
+    _bd_cards = [c if c.startswith("<li ") else "<li " + c for c in _bd_cards]
+    _parts = []
+    for _k, _mk, _en, _n in CF_CATS:
+        _cards = _bd_cards if _k == "bd" else _CF_BY.get(_k, [])
+        if not _cards: continue
+        _parts.append(f'<li class="vgh" data-c="{_k}"><h3><span @="cc.{_k}"></span> <b>{len(_cards)}</b></h3></li>')
+        _parts += _cards
+    CF_CARDS = "\n".join(_parts)
 FILM_JSON = FILM_JSON[:-1] + "".join(", " + json.dumps({"id": i, "src": u(p + ".mp4"), "poster": u(p + ".jpg"), "sub": {}}) for i, p, _n, _t in BD) + "]"
-FILM_JSON = FILM_JSON[:-1] + "".join(", " + json.dumps({"id": f["id"], "src": u(f"films/{f['id']}.mp4"), "poster": u(f"films/{f['id']}.jpg"), "sub": {}}) for f in CF) + "]"
+FILM_JSON = FILM_JSON[:-1] + "".join(", " + json.dumps({"id": f["id"], "src": u(f"films/{f['id']}.mp4"), "poster": u(f"films/{f['id']}.jpg"), "sub": {L: u(f"subs/{f['id']}.{L}.vtt") for L in ("mk", "en") if os.path.exists(f"{OUT}/subs/{f['id']}.{L}.vtt")}}) for f in CF) + "]"
 MARQ = "".join(f'<span @="m{i}"></span>' for i in range(1, 10))
 CHECK = '<svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+# ------------------------------------------------------------------ showreel v2 (owner 2026-11-28): rotating player over every non-branded film
+# industry films (cf_*) + sector / timelapse demos; BD logo films are not in it. n industries is counted at build time.
+N_IND = len([c for c in CF_CATS if c[0] != "bd"]) or len({f[0] for f in FILMS})
+SHOWREEL_JSON = json.dumps([{"id": f[0], "src": u(f"films/{f[0]}.mp4"), "poster": u(f"films/{f[0]}.jpg"), "cat": f[1]} for f in FILMS]
+                           + [{"id": f["id"], "src": u(f"films/{f['id']}.mp4"), "poster": u(f"films/{f['id']}.jpg"), "cat": f["cat"]} for f in CF], ensure_ascii=False)
+N_REEL = len(FILMS) + len(CF)
+REEL_TX = {   # headline + one line, 8 languages (no durations, no "56 seconds", no note about Macedonian on-screen text)
+ "mk": ("Секој кадар е AI. Без камера, без екипа, без локација.", f"Филмови од {N_IND} индустрии, нов секој пат кога ќе дојдете."),
+ "en": ("Every frame is AI. No camera, no crew, no location.", f"Films from {N_IND} industries, a new one every time you visit."),
+ "sq": ("Çdo kuadër është AI. Pa kamerë, pa ekip, pa lokacion.", f"Filma nga {N_IND} industri, një i ri sa herë që vini."),
+ "sr": ("Svaki kadar je AI. Bez kamere, bez ekipe, bez lokacije.", f"Filmovi iz {N_IND} industrija, novi svaki put kad dođete."),
+ "hr": ("Svaki kadar je AI. Bez kamere, bez ekipe, bez lokacije.", f"Filmovi iz {N_IND} industrija, novi svaki put kad dođete."),
+ "sl": ("Vsak kader je UI. Brez kamere, brez ekipe, brez lokacije.", f"Filmi iz {N_IND} panog, nov ob vsakem obisku."),
+ "bg": ("Всеки кадър е AI. Без камера, без екип, без локация.", f"Филми от {N_IND} индустрии, нов при всяко посещение."),
+ "zh": ("每一帧都由AI生成。无需摄影机、摄制组或外景。", f"来自{N_IND}个行业的影片，每次访问都会播放新的一部。"),
+}
+REEL_UI = {"reel.prev": ("Претходен филм", "Previous film"), "reel.next": ("Следен филм", "Next film"), "reel.snd": ("Звук", "Sound"), "reel.play": ("Пушти", "Play")}
+if SITE_V2: TX.update({"reel.h": REEL_TX["mk"][:1] + REEL_TX["en"][:1], "reel.p": (REEL_TX["mk"][1], REEL_TX["en"][1])}); TX.update(REEL_UI)
+REEL_UI_X = {"sq": ("Filmi i mëparshëm", "Filmi tjetër", "Zëri", "Luaj"), "sr": ("Prethodni film", "Sledeći film", "Zvuk", "Pusti"), "hr": ("Prethodni film", "Sljedeći film", "Zvuk", "Pokreni"),
+             "sl": ("Prejšnji film", "Naslednji film", "Zvok", "Predvajaj"), "bg": ("Предишен филм", "Следващ филм", "Звук", "Пусни"), "zh": ("上一部", "下一部", "声音", "播放")}
+
+REEL_HTML = (f'''  <div class="sreel rv" id="sreel">
+   <div class="vw"><video muted playsinline preload="none" disablepictureinpicture @a="aria-label:reel.vid"></video>
+    <button type="button" class="sr-play" @a="aria-label:reel.play"><span aria-hidden="true">▶</span></button></div>
+   <div class="sr-bar">
+    <div class="sr-meta"><span class="sr-c"></span><b class="sr-t"></b></div>
+    <div class="sr-ctl"><span class="sr-n" aria-hidden="true"></span>
+     <button type="button" class="sr-prev" @a="aria-label:reel.prev"><span aria-hidden="true">‹</span></button>
+     <button type="button" class="sr-snd" aria-pressed="false" @a="aria-label:reel.snd"><span aria-hidden="true">♪</span></button>
+     <button type="button" class="sr-next" @a="aria-label:reel.next"><span aria-hidden="true">›</span></button></div>
+   </div>
+  </div>
+''') if SITE_V2 else (f'''  <article class="film rv">
+   <div class="vw"><video controls playsinline controlslist="nodownload noplaybackrate" disablepictureinpicture preload="none" poster="{u('media/showreel.jpg')}" src="{u('media/showreel.mp4')}" @a="aria-label:reel.vid"></video></div>
+   <div class="meta"><h3 @="reel.t"></h3><span class="du">0:56</span>
+    <div class="seg" role="group" @a="aria-label:reel.fmt"><button type="button" class="on" data-src="{u('media/showreel.mp4')}" data-poster="{u('media/showreel.jpg')}" @="reel.h169"></button><button type="button" data-v="1" data-src="{u('media/showreel_9x16.mp4')}" data-poster="{u('media/showreel_9x16.jpg')}" @="reel.v916"></button></div>
+   </div>
+  </article>
+''')
+REEL_JS = (f'<script>window.BD_SHOWREEL={SHOWREEL_JSON};</script><script src="showreel.js?v={{V}}" defer></script>') if SITE_V2 else ''
+GAL_NAV = '#industries' if SITE_V2 else '#gallery'
+VG_CLS, VG_ATTR = (' vgal', ' data-all="1"') if SITE_V2 else ('', '')
+GAL_SECTION = '' if SITE_V2 else (f'''<section id="gallery" class="alt gal-s">
+ <div class="wrap">
+  <div class="eyebrow rv" @="gal.e"></div>
+  <h2 class="sh rv" @="gal.h"></h2>
+  <p class="sp rv" @="gal.p"></p>
+  <div class="chips gchips rv" role="group" @a="aria-label:gal.filter">{GAL_CHIPS}</div>
+  <ul class="gw" id="gw">
+{GAL}
+  </ul>
+  <div class="gmore"><button type="button" class="btn b" id="gmore" hidden @="gal.more"></button></div>
+  <p class="hint rv" @="ai.note"></p>
+ </div>
+</section>''')
+# ------------------------------------------------------------------ v4 offer: court-rank ladder + configurator (offer/catalog.py is the only source)
+# Prices are NOT in the HTML: the offer service picks the visitor's market from its IP (server side) and configurator.js fills
+# [data-price-for]; without JS the cards say "Prices on request". Rank names stay English in every language.
+OFFER = "/home/user/3p4e/projects/b2b-studio/offer"
+sys.path.insert(0, OFFER); import catalog as OCAT, inject as OINJ
+OC = OCAT.build()
+RANK_IDS = OC["ladder_ids"] + ["custom"]
+def _ot(l): return OC["langs"][l]
+for _k in RANK_IDS:
+    _mk, _en = _ot("mk"), _ot("en")
+    if _k == "custom":
+        TX["rk.custom.n"] = (_mk["ui"]["custom"], _en["ui"]["custom"]); TX["rk.custom.l1"] = (_mk["ui"]["custom_d"], _en["ui"]["custom_d"])
+    else:
+        TX[f"rk.{_k}.n"] = (_mk["packages"][_k]["name"], _en["packages"][_k]["name"])
+        for _i, (_a, _b) in enumerate(zip(_mk["packages"][_k]["include"][:-1], _en["packages"][_k]["include"][:-1]), 1): TX[f"rk.{_k}.l{_i}"] = (_a, _b)
+for _k in OC["ladder_ids"]:
+    TX[f"rk.{_k}.o"] = (f'{OC["rank"][_k]} · {_mk["packages"][_k]["name"]}', f'{OC["rank"][_k]} · {_en["packages"][_k]["name"]}')
+TX["rk.custom.o"] = (f'EMPEROR · {_mk["ui"]["custom"]}', f'EMPEROR · {_en["ui"]["custom"]}')
+TX["rk.loading"] = (_ot("mk")["ui"]["loading"], _ot("en")["ui"]["loading"]); TX["rk.onreq"] = (_ot("mk")["ui"]["onreq"], _ot("en")["ui"]["onreq"])
+TX["rk.market"] = (_ot("mk")["ui"]["market"], _ot("en")["ui"]["market"]); TX["rk.cta"] = (_ot("mk")["ui"]["configure"] if "configure" in _ot("mk")["ui"] else "Конфигурирај", "Configure")
+TX["ft.priv"] = ("Приватност", "Privacy")
+TX["ft.acct"] = ("Мој профил", "My account")
+TX["nav.hunt"] = ("Лов на грешки", "Slop Hunt")
+TX["rk.std"] = (_mk["packages"]["squire"]["include"][-1], _en["packages"]["squire"]["include"][-1])
+TX["price.terms"] = (OINJ.TERMS["mk"], OINJ.TERMS["en"])
+TX["price.p"] = ("Секој пакет е составен од ставките од ценовникот, со попуст за пакет. Можете да го зголемите или намалите секој пакет или да составите своја понуда (EMPEROR).",
+                 "Every package is built from the items on our price list, with a package discount. Raise or lower any package, or build your own offer (EMPEROR).")
+RANK_LANGS = {"mk": "mk", "en": "en", "sq": "sq", "sr": "sr", "sl": "sl", "zh": "zh", "hr": "hr", "bg": "bg"}   # site language -> catalogue language
+def rank_tx(l):
+    """Rank card strings for one site language, straight from the offer catalogue."""
+    T = _ot(RANK_LANGS[l]); out = {"rk.loading": T["ui"]["loading"], "rk.onreq": T["ui"]["onreq"], "rk.market": T["ui"]["market"], "price.terms": OINJ.TERMS[RANK_LANGS[l]],
+                                  "rk.std": T["packages"]["squire"]["include"][-1], "rk.custom.n": T["ui"]["custom"], "rk.custom.l1": T["ui"]["custom_d"]}
+    out["rk.custom.o"] = f'EMPEROR · {T["ui"]["custom"]}'
+    out["rk.cta"] = dict(mk="Конфигурирај", sr="Konfiguriši", sq="Konfiguro", sl="Prilagodi", en="Configure", zh="配置方案", hr="Konfiguriraj", bg="Конфигурирай")[RANK_LANGS[l]]
+    for k in OC["ladder_ids"]:
+        out[f"rk.{k}.n"] = T["packages"][k]["name"]
+        out[f"rk.{k}.o"] = f'{OC["rank"][k]} · {T["packages"][k]["name"]}'
+        for i, x in enumerate(T["packages"][k]["include"][:-1], 1): out[f"rk.{k}.l{i}"] = x
+    return out
+def rank_card(k):
+    n = 1 if k == "custom" else len(OC["langs"]["en"]["packages"][k]["include"]) - 1
+    lis = "".join(f'<li>{CHECK}<span @="rk.{k}.l{i}"></span></li>' for i in range(1, n + 1))
+    hot = k == "prince"
+    return (f'<article class="plan sm rk rv{" hot" if hot else ""}" data-pkg="{k}" data-rank="{OC["rank"][k]}">' + ('<span class="tag" @="p2.tag"></span>' if hot else "")
+            + f'<h3 class="rkn">{OC["rank"][k]}</h3><div class="rks" @="rk.{k}.n"></div><div class="amt" data-price-for="{k}"><span class="ph" @="rk.loading"></span></div>'
+            + f'<ul>{lis}</ul><a class="btn {"a" if hot else "b"} want" href="#contact" @="rk.cta"></a></article>')
+RANKCARDS = "".join(rank_card(k) for k in RANK_IDS)
+RANK_OPTS = "".join(f'<option value="{k}" @="rk.{k}.o"></option>' for k in RANK_IDS)
+
 def plan(n, hot=False):
     per = f'<span class="per"><span @="p3.per"></span> · <span @="price.vat"></span></span>' if n == 3 else '<span class="per" @="price.vat"></span>'
     tag = '<span class="tag" @="p2.tag"></span>' if hot else ""
@@ -386,6 +508,7 @@ PAGE = f"""<!doctype html>
 <meta property="og:url" content="{SITE_URL}/">
 <meta property="og:locale" content="mk_MK"><meta property="og:locale:alternate" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{{"@context":"https://schema.org","@graph":[{{"@type":"Organization","@id":"{SITE_URL}/#org","name":"BIG DOGMA · AI STUDIO | MK","url":"{SITE_URL}/","logo":"{SITE_URL}/media/logo.png","email":"inf.unit@bigdogma.tech","founder":{{"@type":"Person","name":"Blagoj N."}},"description":"Online AI video studio: ads and branded films with no filming."}},{{"@type":"WebSite","@id":"{SITE_URL}/#site","url":"{SITE_URL}/","name":"BIG DOGMA","publisher":{{"@id":"{SITE_URL}/#org"}},"inLanguage":["mk","en","sq","sr","hr","sl","bg","zh"]}}]}}</script>
 <link rel="icon" type="image/png" sizes="32x32" href="i32.png"><link rel="icon" type="image/png" sizes="64x64" href="i64.png"><link rel="apple-touch-icon" href="icon.png">
 <link rel="preload" href="manrope-cyr.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="russo.ttf" as="font" type="font/ttf" crossorigin>
@@ -406,7 +529,7 @@ PAGE = f"""<!doctype html>
  <div class="wrap">
   <a class="brand" href="#top" @a="aria-label:nav.home"><span class="lfx" aria-hidden="true"><span class="lfx-in"></span></span><span class="bt"><b>BIG</b><b>DOGMA</b><small>AI STUDIO<i class="sep"></i>MK</small></span></a>
   <div class="links" id="menu">
-   <a href="#showreel" @="nav.reel"></a><a href="#films" @="nav.work"></a><a href="#gallery" @="nav.gal"></a><a href="#process" @="nav.how"></a><a href="#pricing" @="nav.price"></a><a href="#faq" @="nav.faq"></a><a href="#contact" @="nav.contact"></a>
+   <a href="#showreel" @="nav.reel"></a><a href="#films" @="nav.work"></a><a href="{GAL_NAV}" @="nav.gal"></a><a href="#process" @="nav.how"></a><a href="#pricing" @="nav.price"></a><a href="#faq" @="nav.faq"></a><a href="slophunt.html" @="nav.hunt"></a><a href="#contact" @="nav.contact"></a>
    <a class="btn a mcta" href="#contact" @="nav.cta"></a>
   </div>
   <label class="lang"><span class="sr" @="nav.lang"></span><select class="langsel" @a="aria-label:nav.lang">{LANG_OPTS}</select></label>
@@ -447,13 +570,7 @@ PAGE = f"""<!doctype html>
   <div class="eyebrow rv" @="reel.e"></div>
   <h2 class="sh rv" @="reel.h"></h2>
   <p class="sp rv" @="reel.p"></p>
-  <article class="film rv">
-   <div class="vw"><video controls playsinline controlslist="nodownload noplaybackrate" disablepictureinpicture preload="none" poster="{u('media/showreel.jpg')}" src="{u('media/showreel.mp4')}" @a="aria-label:reel.vid"></video></div>
-   <div class="meta"><h3 @="reel.t"></h3><span class="du">0:56</span>
-    <div class="seg" role="group" @a="aria-label:reel.fmt"><button type="button" class="on" data-src="{u('media/showreel.mp4')}" data-poster="{u('media/showreel.jpg')}" @="reel.h169"></button><button type="button" data-v="1" data-src="{u('media/showreel_9x16.mp4')}" data-poster="{u('media/showreel_9x16.jpg')}" @="reel.v916"></button></div>
-   </div>
-  </article>
-  <p class="hint rv" @="reel.note"></p>
+{REEL_HTML}  <p class="hint rv" @="reel.note"></p>
  </div>
 </section>
 
@@ -479,7 +596,7 @@ PAGE = f"""<!doctype html>
   <h2 class="sh rv" @="cf.h"></h2>
   <p class="sp rv" @="cf.p"></p>
   <div class="chips cchips rv" role="group" @a="aria-label:cf.filter">{CF_CHIPS}</div>
-  <ul class="grid" id="cgrid">
+  <ul class="grid{VG_CLS}" id="cgrid"{VG_ATTR}>
 {CF_CARDS}
   </ul>
   <div class="more-wrap"><button type="button" class="btn b cmore" hidden><span @="cf.more"></span> <b></b></button></div>
@@ -499,19 +616,7 @@ PAGE = f"""<!doctype html>
  </div>
 </section>
 
-<section id="gallery" class="alt gal-s">
- <div class="wrap">
-  <div class="eyebrow rv" @="gal.e"></div>
-  <h2 class="sh rv" @="gal.h"></h2>
-  <p class="sp rv" @="gal.p"></p>
-  <div class="chips gchips rv" role="group" @a="aria-label:gal.filter">{GAL_CHIPS}</div>
-  <ul class="gw" id="gw">
-{GAL}
-  </ul>
-  <div class="gmore"><button type="button" class="btn b" id="gmore" hidden @="gal.more"></button></div>
-  <p class="hint rv" @="ai.note"></p>
- </div>
-</section>
+{GAL_SECTION}
 
 <section id="i2v" class="i2v-s">
  <div class="wrap">
@@ -563,10 +668,10 @@ PAGE = f"""<!doctype html>
   <div class="eyebrow rv" @="price.e"></div>
   <h2 class="sh rv" @="price.h"></h2>
   <p class="sp rv" @="price.p"></p>
-  <div class="plans">{plan(1)}{plan(2, True)}{plan(3)}</div>
-  <h3 class="bh rv" @="bund.h"></h3>
-  <p class="sp rv" @="bund.p"></p>
-  <div class="plans bundles">{BUNDLES}</div>
+  <p class="mkt rv" data-bd-market><span @="rk.market"></span></p>
+  <noscript><p class="terms" @="rk.onreq"></p></noscript>
+  <div class="plans bundles ranks">{RANKCARDS}</div>
+  <p class="terms rv" @="rk.std"></p>
   <p class="terms rv" @="price.terms"></p>
  </div>
 </section>
@@ -599,7 +704,7 @@ PAGE = f"""<!doctype html>
      <label><span @="fm.email"></span><input name="email" type="email" autocomplete="email" required></label>
      <label><span @="fm.phone"></span><input name="phone" type="tel" autocomplete="tel"></label>
     </div>
-    <label><span @="fm.pkg"></span><select name="package"><option value="p0" @="fm.pkg0"></option><option value="p1" @="p1.n"></option><option value="p2" @="p2.n"></option><option value="p3" @="p3.n"></option><option value="b1" @="b1.n"></option><option value="b2" @="b2.n"></option><option value="b3" @="b3.n"></option><option value="b4" @="b4.n"></option><option value="b5" @="b5.n"></option><option value="b6" @="b6.n"></option></select></label>
+    <label><span @="fm.pkg"></span><select name="package"><option value="p0" @="fm.pkg0"></option>{RANK_OPTS}</select></label>
     <label><span @="fm.msg"></span><textarea name="message" rows="4" required @a="placeholder:fm.msg.ph"></textarea></label>
     <p class="err" role="alert" hidden @="fm.err"></p>
     <button class="btn a" type="submit" @="fm.send"></button>
@@ -617,9 +722,9 @@ PAGE = f"""<!doctype html>
    <div class="fc2">
     {FOOT_CT}
    </div>
-   <div class="fnl"><a href="#showreel" @="nav.reel"></a><a href="#films" @="nav.work"></a><a href="#gallery" @="nav.gal"></a><a href="#process" @="nav.how"></a><a href="#pricing" @="nav.price"></a><a href="#faq" @="nav.faq"></a><a href="#contact" @="nav.contact"></a></div>
+   <div class="fnl"><a href="#showreel" @="nav.reel"></a><a href="#films" @="nav.work"></a><a href="{GAL_NAV}" @="nav.gal"></a><a href="#process" @="nav.how"></a><a href="#pricing" @="nav.price"></a><a href="#faq" @="nav.faq"></a><a href="#contact" @="nav.contact"></a></div>
   </div>
-  <div class="fb"><span @="ft.rights"></span><a href="#top" @="ft.top"></a></div>
+  <div class="fb"><span @="ft.rights"></span><a href="privacy.html" @="ft.priv"></a><a href="account.html" @="ft.acct"></a><a href="slophunt.html" @="nav.hunt"></a><a href="#top" @="ft.top"></a></div>
  </div>
 </footer>
 
@@ -635,8 +740,10 @@ PAGE = f"""<!doctype html>
 
 <script>window.BD_FILMS={FILM_JSON};window.BD_CONTACT={CT_JS};</script>
 <script src="i18n.js?v={{V}}"></script>
-<script src="dogma_logo.js?v={{V}}"></script><script src="mark.js?v={{V}}"></script><script src="fx.js?v={{V}}"></script><script src="reel.js?v={{V}}"></script><script src="vplay.js?v={{V}}"></script><script src="site.js?v={{V}}"></script>
+<script src="dogma_logo.js?v={{V}}"></script><script src="mark.js?v={{V}}"></script><script src="fx.js?v={{V}}"></script><script src="reel.js?v={{V}}"></script><script src="vplay.js?v={{V}}"></script><script src="site.js?v={{V}}"></script><script src="slop.js?v={{V}}"></script>
 <script src="logo_fx/mark_data.js?v={{V}}"></script><script src="logo_fx/logo_fx.js?v={{V}}"></script><script src="logo_fx/hdr/list.js?v={{V}}"></script><script src="logo_fx/reel_bb.js?v={{V}}"></script><script src="logo_fx/hdr.js?v={{V}}"></script>
+<link rel="stylesheet" id="bd-offer-css" href="/api/offer/static/configurator.css?v={OINJ.VERSION}"><script defer id="bd-offer-js" src="/api/offer/static/configurator.js?v={OINJ.VERSION}" data-api="/api/offer" data-site="1"></script>
+{REEL_JS}
 <script>window.DOGMA_HERO={HERO_JSON};</script><script src="logo_fx/hero_bg.js?v={{V}}"></script><script src="chat.js?v={{V}}" defer></script>
 </body>
 </html>
@@ -681,6 +788,41 @@ for _l in ("sq", "sr", "hr", "sl", "bg", "zh"): i18n[_l] = {k: _X.get(_l, {}).ge
 _P = json.load(open(f"{WORK}/prices_by_lang.json", encoding="utf-8")) if os.path.exists(f"{WORK}/prices_by_lang.json") else {}
 for _l, _kv in _P.items():
     if _l in i18n: i18n[_l].update({k: v for k, v in _kv.items() if k in TX})
+for _l in i18n: i18n[_l].update(rank_tx(_l))
+VG_TX = {"mk": ("Видео галерија", "Видео галерија", "Сите наши AI филмови по индустрија. Изберете индустрија или разгледајте ги сите.", "Видео галерија"),
+ "en": ("Video gallery", "Video gallery", "All our AI films by industry. Pick an industry or browse them all.", "Video gallery"),
+ "sq": ("Galeria e videove", "Galeria e videove", "Të gjithë filmat tanë AI sipas industrisë. Zgjidhni një industri ose shikojini të gjithë.", "Galeria e videove"),
+ "sr": ("Video galerija", "Video galerija", "Svi naši AI filmovi po industriji. Izaberite industriju ili pogledajte sve.", "Video galerija"),
+ "hr": ("Video galerija", "Video galerija", "Svi naši AI filmovi po industriji. Odaberite industriju ili pogledajte sve.", "Video galerija"),
+ "sl": ("Video galerija", "Video galerija", "Vsi naši AI filmi po panogah. Izberite panogo ali si oglejte vse.", "Video galerija"),
+ "bg": ("Видео галерия", "Видео галерия", "Всички наши AI филми по индустрии. Изберете индустрия или разгледайте всички.", "Видео галерия"),
+ "zh": ("视频库", "视频库", "按行业浏览我们的全部AI影片。选择一个行业，或浏览全部。", "视频库")}
+for _l in (i18n if SITE_V2 else ()):
+    i18n[_l]["cf.e"], i18n[_l]["cf.h"], i18n[_l]["cf.p"], i18n[_l]["nav.gal"] = VG_TX[_l]
+for _l in (i18n if SITE_V2 else ()):   # showreel copy in all 8 languages (v2 build only)
+    i18n[_l]["reel.h"], i18n[_l]["reel.p"] = REEL_TX[_l]
+    if _l in REEL_UI_X: i18n[_l].update(dict(zip(("reel.prev", "reel.next", "reel.snd", "reel.play"), REEL_UI_X[_l])))   # v4: rank cards from the offer catalogue (prices come from the offer service)
+NOCITY_TX = {   # owner 2026-11-28: online studio, no city anywhere; brand line only
+ "mk": ("BIG DOGMA · AI STUDIO | MK", "AI видео за вашиот бизнис: реклами и брендирани филмови без снимање, готови за 7–10 дена по одобрување на клучните кадри. Онлајн AI студио за Македонија, Балканот и Европа.", "AI STUDIO | MK", "Следен чекор: 15 минути онлајн разговор. Кажете ни што продавате и каде сакате да го прикажете.", "Онлајн студио", "BIG DOGMA · AI STUDIO | MK"),
+ "en": ("BIG DOGMA · AI STUDIO | MK", "AI video for your business: ads and branded films with no filming, ready 7–10 days after key-frame approval. An online AI studio for North Macedonia, the Balkans and Europe.", "AI STUDIO | MK", "Next step: a 15-minute online call. Tell us what you sell and where you want to show it.", "Online studio", "BIG DOGMA · AI STUDIO | MK"),
+ "sq": ("BIG DOGMA · AI STUDIO | MK", "Video AI për biznesin tuaj: reklama dhe filma të markës pa xhirime, gati 7–10 ditë pas miratimit të kuadrove kryesore. Studio AI online për Maqedoninë e Veriut, Ballkanin dhe Evropën.", "AI STUDIO | MK", "Hapi i radhës: një bisedë online 15-minutëshe. Na tregoni çfarë shitni dhe ku dëshironi ta shfaqni.", "Studio online", "BIG DOGMA · AI STUDIO | MK"),
+ "sr": ("BIG DOGMA · AI STUDIO | MK", "AI video za vaš biznis: reklame i brendirani filmovi bez snimanja, gotovi za 7–10 dana po odobrenju ključnih kadrova. Onlajn AI studio za Makedoniju, Balkan i Evropu.", "AI STUDIO | MK", "Sledeći korak: 15 minuta onlajn razgovora. Recite nam šta prodajete i gde želite da to prikažete.", "Onlajn studio", "BIG DOGMA · AI STUDIO | MK"),
+ "hr": ("BIG DOGMA · AI STUDIO | MK", "AI video za vaše poslovanje: reklame i brendirani filmovi bez snimanja, gotovi 7–10 dana nakon odobrenja ključnih kadrova. Online AI studio za Makedoniju, Balkan i Europu.", "AI STUDIO | MK", "Sljedeći korak: 15 minuta online razgovora. Recite nam što prodajete i gdje to želite prikazati.", "Online studio", "BIG DOGMA · AI STUDIO | MK"),
+ "sl": ("BIG DOGMA · AI STUDIO | MK", "AI video za vaše podjetje: oglasi in blagovni filmi brez snemanja, pripravljeni 7–10 dni po potrditvi ključnih kadrov. Spletni AI studio za Makedonijo, Balkan in Evropo.", "AI STUDIO | MK", "Naslednji korak: 15-minutni spletni pogovor. Povejte nam, kaj prodajate in kje želite to pokazati.", "Spletni studio", "BIG DOGMA · AI STUDIO | MK"),
+ "bg": ("BIG DOGMA · AI STUDIO | MK", "AI видео за вашия бизнес: реклами и брандирани филми без снимане, готови 7–10 дни след одобрение на ключовите кадри. Онлайн AI студио за Македония, Балканите и Европа.", "AI STUDIO | MK", "Следваща стъпка: 15-минутен онлайн разговор. Кажете ни какво продавате и къде искате да го покажете.", "Онлайн студио", "BIG DOGMA · AI STUDIO | MK"),
+ "zh": ("BIG DOGMA · AI STUDIO | MK", "为您的业务打造AI视频：无需实拍的广告与品牌影片，关键画面确认后7–10天交付。面向北马其顿、巴尔干和欧洲的在线AI工作室。", "AI STUDIO | MK", "下一步：15分钟在线沟通。告诉我们您销售什么、希望在哪里展示。", "在线工作室", "BIG DOGMA · AI STUDIO | MK")}
+for _l in i18n:
+    if _l in NOCITY_TX:
+        i18n[_l]["meta.title"], i18n[_l]["meta.desc"], i18n[_l]["hero.pill"], i18n[_l]["c.p"], i18n[_l]["c.where.v"], i18n[_l]["logo.alt"] = NOCITY_TX[_l]
+PRIV_L = dict(mk="Приватност", en="Privacy", sq="Privatësia", sr="Privatnost", hr="Privatnost", sl="Zasebnost", bg="Поверителност", zh="隐私")
+for _l in i18n: i18n[_l]["ft.priv"] = PRIV_L.get(_l, "Privacy")
+HUNT_L = dict(mk="Лов на грешки", en="Slop Hunt", sq="Gjueti gabimesh", sr="Lov na greške", hr="Lov na greške", sl="Lov na napake", bg="Лов на грешки", zh="找瑕疵")
+for _l in i18n: i18n[_l]["nav.hunt"] = HUNT_L.get(_l, "Slop Hunt")
+CATALL_L = dict(mk="Сите {n} →", en="All {n} →", sq="Të gjitha {n} →", sr="Svih {n} →", hr="Svih {n} →", sl="Vseh {n} →", bg="Всички {n} →", zh="全部 {n} 部 →")
+MORECAT_L = dict(mk="Уште индустрии", en="More industries", sq="Më shumë industri", sr="Još industrija", hr="Još industrija", sl="Več panog", bg="Още индустрии", zh="更多行业")
+for _l in i18n: i18n[_l]["cf.catall"] = CATALL_L.get(_l, CATALL_L["en"]); i18n[_l]["cf.morecat"] = MORECAT_L.get(_l, MORECAT_L["en"])
+ACCT_L = dict(mk="Мој профил", en="My account", sr="Moj nalog", hr="Moj račun", sl="Moj račun", sq="Llogaria ime", bg="Моят профил", zh="我的账户")
+for _l in i18n: i18n[_l]["ft.acct"] = ACCT_L.get(_l, "My account")
 open(f"{OUT}/i18n.js", "w", encoding="utf-8").write("window.BD_I18N=" + json.dumps(i18n, ensure_ascii=False, separators=(",", ":")) + ";\n")
 
 # fx layer: copy, with three small adaptations (re-read the HUD prompt per run so the language toggle reaches it,
@@ -714,14 +856,14 @@ for f in ("mark_data.js", "logo_fx.js", "skins.js", "hdr.js", "hero_bg.js", "ree
 shutil.rmtree(f"{OUT}/logo_fx/hdr", ignore_errors=True); shutil.copytree(f"{WORK}/logo_fx/hdr", f"{OUT}/logo_fx/hdr")
 shutil.copy(f"{S}/brand/fonts/RussoOne-400.ttf", f"{OUT}/russo.ttf")
 for f in ("manrope-cyr.woff2", "manrope-lat.woff2", "manrope-latx.woff2"): shutil.copy(f"{WORK}/fonts/{f}", f"{OUT}/{f}")
-for f in ("site.css", "site.js", "reel.js", "vplay.js", "robots.txt", "404.html"): shutil.copy(f"{WORK}/{f}", f"{OUT}/{f}")
+for f in ("site.css", "site.js", "slop.js", "reel.js", "vplay.js", "showreel.js", "robots.txt", "404.html", "privacy.html", "account.html", "slophunt.html", "hunt.js"): shutil.copy(f"{WORK}/{f}", f"{OUT}/{f}")
 shutil.copy("/home/user/3p4e/projects/b2b-studio/chat/chat.js", f"{OUT}/chat.js")   # chat avatar widget (chat/chat.py serves /api/chat)
 os.makedirs(f"{OUT}/vendor", exist_ok=True)   # hls.js for adaptive streaming (Apache-2.0)
 for f in ("hls.light.min.js", "README.txt"): shutil.copy(f"{WORK}/vendor/{f}", f"{OUT}/vendor/{f}")
 os.makedirs(f"{OUT}/media", exist_ok=True); shutil.copy(f"{WORK}/h3_mark.png", f"{OUT}/media/h3_mark.png")   # the MiniMax H3 mark for H3 thumbnails (site + pitch pages)
 import datetime
 open(f"{OUT}/sitemap.xml", "w").write(f'''<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{SITE_URL}/</loc><lastmod>{datetime.date.today()}</lastmod></url></urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{SITE_URL}/</loc><lastmod>{datetime.date.today()}</lastmod></url><url><loc>{SITE_URL}/privacy.html</loc><lastmod>{datetime.date.today()}</lastmod></url><url><loc>{SITE_URL}/slophunt.html</loc><lastmod>{datetime.date.today()}</lastmod></url></urlset>
 ''')
 pub = page + open(f"{OUT}/i18n.js", encoding="utf-8").read()
 bad = ["example.mk", "example.com", "XXX", "googleapis", "gstatic"] + [x for x, f in (("tel:", "phone"), ("WhatsApp", "whatsapp"), ("wa.me", "whatsapp")) if not CONTACT[f]]

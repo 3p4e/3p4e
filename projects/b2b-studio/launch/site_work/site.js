@@ -25,6 +25,7 @@
     if (save) { try { localStorage.setItem('bd_lang', lang); } catch (e) {} }
     if (lb.open && cur >= 0) setTracks();
     if (window.BD_RELABEL) window.BD_RELABEL();
+    if (window.BD_applyCf) window.BD_applyCf();
   }
   $$('.langsel').forEach(x => x.addEventListener('change', () => apply(x.value, true)));
 
@@ -35,9 +36,14 @@
     const reelList = () => FILMS.filter(f => /^bd_/.test(f.id)).map(f => f.src.replace(/\?.*$/, '')).map(u => ({ src: u.replace('media/intro/', (innerWidth < 760 || /(^|-)2g|3g/.test((navigator.connection || {}).effectiveType || '')) ? 'media/lite480/intro/' : 'media/lite/intro/'), poster: u.replace(/\.mp4$/, '.jpg') }));   // light copies (the gallery keeps full quality)
     const H = document.documentElement;
     const whenReady = f => document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', f) : setTimeout(f, 0);
+    if (H.classList.contains('reel1')) {   // first visit: the background logo films (hero_bg.js) wait for the splash to end
+      window.BDBG_WAIT = 1; let go = false; const start = () => { if (go) return; go = true; if (window.BDBG_START) window.BDBG_START(); };
+      addEventListener('bd-reel-hidden', start, { once: true }); setTimeout(start, 14000);
+    }
     if (H.classList.contains('reel1')) whenReady(() => {   // after every script (mark geometry, effect boxes) and the initial language
       try { sessionStorage.setItem('dogma_pre', '1'); } catch (e) {}
       const shown = BDReel.splash(reelList(), t('pre.skip') || 'Skip', 12000);
+      if (!shown) dispatchEvent(new Event('bd-reel-hidden'));
       setTimeout(() => H.classList.remove('reel1'), shown ? 900 : 0);
     });
   } else document.documentElement.classList.remove('reel1');
@@ -57,16 +63,38 @@
   }));
   // industry films: own grid, 12 cards at a time (8 on phones) with "show more" (250+ films would make an endless page)
   const CSTEP = matchMedia('(max-width:700px)').matches ? 8 : 12, cMore = $('.cmore'); let cLim = CSTEP, cF = 'all';
+  const VG = !!$('#cgrid[data-all]');   // v2 video gallery: every video of the category, grouped under headings
+  let gLim = 6;
   const applyCf = () => {
+    if (VG) {   // "all": one row per industry + "All n →", 6 industries at a time; one industry: all its films
+      const row = innerWidth <= 700 ? 2 : innerWidth <= 1000 ? 3 : 4; let g = -1, inG = 0, groups = 0;
+      $$('#cgrid .vgall').forEach(x => x.parentNode.removeChild(x));
+      $$('#cgrid > li').forEach(li => {
+        if (li.classList.contains('vgh')) { g++; inG = 0; groups++; }
+        const ok = cF === 'all' ? (g < gLim && (li.classList.contains('vgh') || inG++ < row)) : li.dataset.c === cF;
+        li.hidden = !ok; if (ok) li.classList.add('in');
+      });
+      if (cF === 'all') $$('#cgrid > li.vgh').forEach((h, k) => {
+        if (k >= gLim) return; const n = +(($('b', h) || {}).textContent || 0); if (n <= row) return;
+        let last = h; for (let x = h.nextElementSibling; x && !x.classList.contains('vgh'); x = x.nextElementSibling) if (!x.hidden) last = x;
+        const li = document.createElement('li'); li.className = 'vgall'; const b = document.createElement('button'); b.type = 'button'; b.className = 'btn b';
+        b.textContent = t('cf.catall').replace('{n}', n);
+        b.addEventListener('click', () => { const c = $('.chip[data-c="' + h.dataset.c + '"]'); if (c) c.click(); else { cF = h.dataset.c; applyCf(); } $('#industries').scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }); });
+        li.appendChild(b); last.after(li);
+      });
+      if (cMore) { cMore.hidden = !(cF === 'all' && groups > gLim); const sp = $('span', cMore); if (sp) sp.textContent = t('cf.morecat'); const b = $('b', cMore); if (b) b.textContent = '(' + Math.max(0, groups - gLim) + ')'; }
+      return;
+    }
     let n = 0, total = 0;
     $$('#cgrid .fc').forEach(li => { const ok = cF === 'all' || li.dataset.c === cF; if (ok) total++; const show = ok && n < cLim; if (show) n++; li.hidden = !show; if (show) li.classList.add('in'); });
     if (cMore) { cMore.hidden = total <= cLim; const b = $('b', cMore); if (b) b.textContent = '(' + Math.max(0, total - cLim) + ')'; }
   };
   window.BD_applyCf = applyCf;
   $$('.chip[data-c]').forEach(c => c.addEventListener('click', () => {
-    cF = c.dataset.c; cLim = CSTEP; $$('.chip[data-c]').forEach(x => x.setAttribute('aria-pressed', String(x === c))); applyCf();
+    cF = c.dataset.c; cLim = CSTEP; gLim = 6; $$('.chip[data-c]').forEach(x => x.setAttribute('aria-pressed', String(x === c))); applyCf();
   }));
-  if (cMore) cMore.addEventListener('click', () => { cLim += CSTEP * 2; applyCf(); });
+  if (cMore) cMore.addEventListener('click', () => { if (VG) gLim += 6; else cLim += CSTEP * 2; applyCf(); });
+  if (VG) { let rw = innerWidth; addEventListener('resize', () => { if (Math.abs(innerWidth - rw) > 80) { rw = innerWidth; applyCf(); } }); }
   applyCf();
 
   // ---------- lightbox
@@ -87,15 +115,15 @@
     ttl.textContent = t(id + '.t'); ttl.dataset.i = id + '.t'; line.textContent = t(id + '.l'); line.dataset.i = id + '.l';
     v.poster = FILMS[i].poster;   // adaptive streaming (vplay.js) when the film has an HLS copy, else the 720p MP4
     if (window.BDV) BDV.attach(v, FILMS[i].src, true); else { v.src = FILMS[i].src; const p = v.play(); if (p && p.catch) p.catch(() => {}); }
-    setTracks();
+    setTracks(); window.dispatchEvent(new CustomEvent('bd-film-open', { detail: { id: id, video: v } }));   // slop.js (find the slop)
   }
   function openFilm(id, from) {
     opener = from || null; const i = ids.indexOf(id); if (i < 0) return;
     if (typeof lb.showModal === 'function') { lb.showModal(); } else { location.href = FILMS[i].src; return; }
-    document.body.classList.add('lb-open'); show(i); $('.x', lb).focus({ preventScroll: true });
+    document.body.classList.add('lb-open'); $$('video').forEach(x => { if (x !== v && !x.paused) x.pause(); }); document.dispatchEvent(new Event('visibilitychange')); show(i); $('.x', lb).focus({ preventScroll: true });
   }
   function closeFilm() { if (lb.open) lb.close(); }
-  lb.addEventListener('close', () => { v.pause(); if (window.BDV) BDV.detach(v); v.removeAttribute('src'); $$('track', v).forEach(tr => tr.remove()); v.load(); cur = -1; document.body.classList.remove('lb-open'); if (opener) opener.focus({ preventScroll: true }); });
+  lb.addEventListener('close', () => { v.pause(); if (window.BDV) BDV.detach(v); v.removeAttribute('src'); $$('track', v).forEach(tr => tr.remove()); v.load(); cur = -1; document.body.classList.remove('lb-open'); document.dispatchEvent(new Event('visibilitychange')); window.dispatchEvent(new Event('bd-film-closed')); if (opener) opener.focus({ preventScroll: true }); });
   lb.addEventListener('click', e => { if (e.target === lb || e.target.closest('[data-close]')) closeFilm(); });
   $$('.pn button', lb).forEach(b => b.addEventListener('click', () => step(+b.dataset.step)));
   function step(d) { const vis = visible(); if (!vis.length) return; let k = vis.indexOf(ids[cur]); k = (k + d + vis.length) % vis.length; show(ids.indexOf(vis[k])); }
@@ -134,9 +162,10 @@
   // ---------- muted in-view loops (gallery, sector shots, image -> motion): the src is set when a clip nears the viewport,
   // it plays only while visible and pauses off screen; reduced motion keeps the posters
   const lio = new IntersectionObserver(es => es.forEach(e => { const x = e.target;
-    if (e.isIntersecting) { if (RM) return; if (!x.getAttribute('src')) x.src = x.dataset.loop; const p = x.play(); if (p && p.catch) p.catch(() => {}); }
+    if (e.isIntersecting) { if (RM || document.body.classList.contains('lb-open')) return; if (!x.getAttribute('src')) x.src = x.dataset.loop; const p = x.play(); if (p && p.catch) p.catch(() => {}); }
     else if (!x.paused) x.pause(); }), { rootMargin: '120px 0px', threshold: 0.01 });
   $$('video[data-loop]').forEach(x => lio.observe(x));
+  window.addEventListener('bd-film-closed', () => $$('video[data-loop]').forEach(x => { lio.unobserve(x); lio.observe(x); }));   // resume the loops in view after a film closes
 
   // ---------- gallery: the first rows only until "show all"; sector filter
   const gw = $('#gw'), gmore = $('#gmore');
@@ -194,7 +223,7 @@
 
   // ---------- pricing buttons preselect the package in the form
   const form = $('#qf');
-  if (form) $$('.plan a[data-pkg]').forEach(a => a.addEventListener('click', () => { const sel = form.querySelector('select'); sel.value = a.dataset.pkg.split('.')[0]; }));
+  if (form) $$('.plan[data-pkg] a.want, .plan a[data-pkg]').forEach(a => a.addEventListener('click', () => { const sel = form.querySelector('select'), k = (a.dataset.pkg || a.closest('[data-pkg]').dataset.pkg).split('.')[0]; if ([...sel.options].some(o => o.value === k)) sel.value = k; }));
 
   // ---------- mailto form (no backend). The form ships `hidden` (and with a mailto: action as a safety net): it is shown only
   // here, after the submit handler is attached, so a blocked or broken site.js can never let a native submit reach the server.

@@ -12,12 +12,15 @@ UNET = "ltx-2.5-22b-distilled-transformer-comfy-int8-convrot.safetensors"
 TE = "gemma4-12b-with-proj-ltx-2.5-comfy-int8-convrot.safetensors"; VVAE = "ltx-2.5-video-vae-bf16.safetensors"
 def log(*a): print(time.strftime("%H:%M:%S"), *a, flush=True)
 def graph(j):
+    # optional character LoRA: cfg/job "lora": {"name": "<file in models/loras>", "strength": 0.95}
+    L = j.get("lora") or cfg.get("lora"); M = ["2l", 0] if L else ["2", 0]
     for k in (("start", "end") if j.get("end") else ("start",) if j.get("start") else ()): shutil.copy(f"{B}/kf/{j[k]}", f"/workspace/ComfyUI/input/{j[k]}")
     return {
      **({"1": {"class_type": "LoadImage", "inputs": {"image": j["start"]}}} if j.get("start") else {}),
      **({"1b": {"class_type": "LoadImage", "inputs": {"image": j["end"]}},
          "1c": {"class_type": "ImageBatch", "inputs": {"image1": ["1", 0], "image2": ["1b", 0]}}} if j.get("end") else {}),
      "2": {"class_type": "UNETLoader", "inputs": {"unet_name": UNET, "weight_dtype": "default"}},
+     **({"2l": {"class_type": "LoraLoaderModelOnly", "inputs": {"model": ["2", 0], "lora_name": L["name"], "strength_model": L.get("strength", 0.95)}}} if L else {}),
      "3": {"class_type": "VAELoader", "inputs": {"vae_name": VVAE}},
      "4": {"class_type": "CLIPLoader", "inputs": {"clip_name": TE, "type": "ltxv"}},
      "5": {"class_type": "CLIPTextEncode", "inputs": {"text": j["prompt"], "clip": ["4", 0]}},
@@ -26,8 +29,8 @@ def graph(j):
      "8": {"class_type": "LTXVScheduler", "inputs": {"steps": cfg["steps"], MAXK: 2.05, BASEK: 0.95, "stretch": True, "terminal": 0.1}},
      "9": {"class_type": "KSamplerSelect", "inputs": {"sampler_name": "euler_ancestral"}},
      "10": {"class_type": "RandomNoise", "inputs": {"noise_seed": j["seed"]}},
-     "11": {"class_type": "LTXVDualCFGGuider", "inputs": {"model": ["2", 0], "positive": ["7", 0], "negative": ["7", 1], "video_cfg": cfg["cfg"], "audio_cfg": 1.0}},
-     "12": {"class_type": "LTXVBaseSampler", "inputs": {"model": ["2", 0], "vae": ["3", 0], "width": j["w"], "height": j["h"], "num_frames": j["frames"],
+     "11": {"class_type": "LTXVDualCFGGuider", "inputs": {"model": M, "positive": ["7", 0], "negative": ["7", 1], "video_cfg": cfg["cfg"], "audio_cfg": 1.0}},
+     "12": {"class_type": "LTXVBaseSampler", "inputs": {"model": M, "vae": ["3", 0], "width": j["w"], "height": j["h"], "num_frames": j["frames"],
             "guider": ["11", 0], "sampler": ["9", 0], "sigmas": ["8", 0], "noise": ["10", 0],
             **({"optional_cond_images": ["1c" if j.get("end") else "1", 0], "optional_cond_indices": f"0,{j['frames'] - 1}" if j.get("end") else "0"} if j.get("start") else {}), "strength": j.get("strength", cfg["strength"])}},
      "13": {"class_type": "LTXVSpatioTemporalTiledVAEDecode", "inputs": {"vae": ["3", 0], "latents": ["12", 0], "spatial_tiles": 4, "spatial_overlap": 1,

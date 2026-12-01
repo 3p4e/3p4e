@@ -1,5 +1,7 @@
 # Handoff for the other agent (written 2026-11-23)
 
+> Start with `VIDEO_STANDARD_PRACTICE.md` (consolidated 2026-11-29): engines, prompts, defects, review, splice, H3 licence, boxes, shipping.
+
 From the Claude session that built the ABRACADABRA v3 clips and the B2B research. Read this top to bottom before touching Vast.
 
 ## 1. Rules from the owner (keep them)

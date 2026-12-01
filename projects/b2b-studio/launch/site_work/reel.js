@@ -102,6 +102,7 @@
     if (!on) return; on = false; cancelAnimationFrame(raf); el.classList.remove('on'); if (t) t.clearRect(0, 0, innerWidth, innerHeight);
     setTimeout(() => { if (on) return; vs.forEach(v => { v.pause(); v.classList.remove('v'); v.removeAttribute('src'); v.load(); }); }, 800);
     paused.forEach(v => v.play().catch(() => {})); paused = []; arm();
+    dispatchEvent(new Event('bd-reel-hidden'));   // site.js starts the page-background films only now (no double download during the splash)
   }
   addEventListener('resize', () => { if (on) { layout(); vs.forEach((v, i) => { const it = i === cur ? curItem : nextItem; if (it) place(v, it); }); } });
   // any real input ends the reel (a tiny pointer jitter or the move fired when the overlay appears does not)

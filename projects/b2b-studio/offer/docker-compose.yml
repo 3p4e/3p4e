@@ -1,0 +1,29 @@
+# /opt/stacks/offer/docker-compose.yml  (same pattern as bd-chat: Traefik routes pitch.bigdogma.tech/api/offer to this container)
+name: bd-offer
+services:
+  offer:
+    build: /opt/stacks/offer/app
+    image: bd-offer:1
+    container_name: bd-offer
+    restart: unless-stopped
+    environment:
+      - DATA=/data
+      - PORT=8790
+      - PUBLIC_BASE=https://pitch.bigdogma.tech
+      - PAGE_PREFIXES=https://pitch.bigdogma.tech/
+      - OFFER_TO=inf.unit@bigdogma.tech
+      - CHAT_CONFIG=/chat/config.json        # Telegram fallback reuses the chat bot (tg_token / tg_chat) when SMTP is not set
+    env_file: .env                           # SMTP_HOST / SMTP_PORT / SMTP_USER / SMTP_PASS / SMTP_FROM (optional), never in git
+    volumes:
+      - /opt/stacks/offer/app:/app:ro
+      - /opt/stacks/offer/data:/data
+      - /opt/stacks/bd-chat/data/config.json:/chat/config.json:ro
+    mem_limit: 256m
+    pids_limit: 64
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.bd-offer.rule=Host(`pitch.bigdogma.tech`) && PathPrefix(`/api/offer`)
+      - traefik.http.routers.bd-offer.entrypoints=websecure
+      - traefik.http.routers.bd-offer.tls.certresolver=letsencrypt
+      - traefik.http.routers.bd-offer.priority=1000
+      - traefik.http.services.bd-offer.loadbalancer.server.port=8790
