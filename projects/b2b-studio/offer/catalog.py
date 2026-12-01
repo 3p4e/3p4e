@@ -51,7 +51,7 @@ UNIT = dict(month=dict(label=L("Број на месеци", "Broj meseci", "Num
 # Every rank package is built from these items; the same item costs the same everywhere (à la carte = EMPEROR).
 ADDONS = [
  ("film30", 570, 30, "film", L("Филм 20–30 сек. (16:9 + вертикален 9:16)", "Film 20–30 sek. (16:9 + vertikalni 9:16)", "Film 20–30 sek. (16:9 + vertikal 9:16)", "Film 20–30 s (16:9 + navpični 9:16)", "Film 20–30 s (16:9 + vertical 9:16)", "20–30秒影片（16:9 + 竖屏9:16）")),
- ("hero45", 1070, 5, "film", L("Главен / продажен филм 45 сек. (16:9 + 9:16)", "Glavni / prodajni film 45 sek. (16:9 + 9:16)", "Film kryesor / shitjeje 45 sek. (16:9 + 9:16)", "Glavni / prodajni film 45 s (16:9 + 9:16)", "Hero / sales film 45 s (16:9 + 9:16)", "45秒主片 / 销售影片（16:9 + 9:16）")),
+ ("hero45", 1070, 5, "film", L("Главен / продажен филм 45 сек. (16:9 + вертикален 9:16)", "Glavni / prodajni film 45 sek. (16:9 + vertikalni 9:16)", "Film kryesor / shitjeje 45 sek. (16:9 + vertikal 9:16)", "Glavni / prodajni film 45 s (16:9 + navpični 9:16)", "Hero / sales film 45 s (16:9 + vertical 9:16)", "45秒主片 / 销售影片（16:9 + 竖屏9:16）")),
  ("hero60", 200, 5, "film", L("Главен филм 60 наместо 45 сек.", "Glavni film 60 umesto 45 sek.", "Film kryesor 60 në vend të 45 sek.", "Glavni film 60 namesto 45 s", "Hero film 60 s instead of 45 s", "主片延长至60秒")),
  ("spot15", 350, 20, "film", L("Нов спот 15 сек.", "Novi spot 15 sek.", "Spot i ri 15 sek.", "Nov spot 15 s", "New 15 s spot", "新15秒短片")),
  ("cut15", 90, 20, "film", L("Скратена верзија 15 сек. од истиот филм", "Skraćena verzija 15 sek. istog filma", "Version i shkurtuar 15 sek. i të njëjtit film", "Skrajšana različica 15 s istega filma", "15 s cut-down of the same film", "同片15秒精简版")),
