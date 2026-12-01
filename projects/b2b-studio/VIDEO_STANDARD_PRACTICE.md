@@ -147,6 +147,12 @@ What it took to put one real person's face on generated video, in order of what 
 - Draft 2 review (1 Dec) failed on: brown objects where blades were erased (glow residue in the guide → erase in the depth map, not
   only the RGB), blades placed from the reference drifting off the rendered hands (anchor blades to the hilt/hands detected in the
   render, reference only for angle/length), and melting bodies on fast spins.
+- Draft 5 review (1 Dec): faces pass (Seedream first frames), twigs gone (v5 guides), but it FAILED on blades and spins. Blades
+  detected in the reference and moved onto the render show up as flat white/red wedges (motion-smear hulls), float away from the hands,
+  and flicker on/off; dropping smears and requiring the hilt near the rendered wrist leaves no blades at all (the reference blades never
+  line up with the rendered hands). Next approach: draw the blades procedurally from the hilt tracked in the RENDER (dark grip
+  detection + wrist keypoints, angle smoothed over time), on for the whole ignited segment, motion trail from the previous frames' blade
+  positions. Fast spins still melt face/body for a few frames (09, 10, 06_v): cut or slow those beats in the edit, or regenerate them.
 - Light pass for energy blades: white core (min channel ≥ 232) with red glow nearby, top-hat for thin lines, best two candidates,
   persistence across neighbours, gap interpolation, convex hull for smears; screen-blend a white core + red glow.
 
