@@ -1,4 +1,4 @@
-# Video standard practice (consolidated 2026-11-29)
+# Video standard practice (consolidated 2026-11-29, updated 2026-12-01)
 
 How BIG DOGMA · AI STUDIO | MK makes, checks, fixes and ships AI films. It replaces the scattered notes as the place to start;
 the detailed files are linked where they still matter. Owner rules come first, then the lessons the work has taught.
@@ -12,7 +12,16 @@ the detailed files are linked where they still matter. Owner rules come first, t
 - **No emails without explicit approval;** no private data (tokens, addresses) in the repo; never print secrets.
 - **Rendering route: LTX-2.5 on a rented box for ALL generations** (owner 2026-11-29: "kill the expensive h3 boxes and we go with ltx 2.5
   for all generations now"). H3 only if the owner asks again for a specific job. Hosted generators (Higgsfield etc.) are not used
-  unless the owner asks ("why higgsfield, rent a box").
+  unless the owner asks ("why higgsfield, rent a box"). **Exception (owner 1 Dec): Higgsfield is allowed for the AZ project's Soul
+  character and its reference images** (§9).
+- **Send only what passes (owner 1 Dec: "send it only when it passes").** Review every shot yourself, frame-checked, before anything
+  reaches the owner; a draft with known defects is not sent "for a look".
+- **Prompts in positive wording only** (owner 1 Dec): describe what should be there, never "no X" — negatives draw the thing (a "no
+  sword" prompt drew swords).
+- **Pull every generated asset off a box before it is destroyed** (owner 1 Dec, after LoRAs v6/v7 were lost): §7.
+- **Separate projects stay separate:** AZ material lives in `projects/az/`, carries no BIG DOGMA branding; AZ videos are commercial,
+  so only commercially licensed tools (no non-commercial face-swap models).
+- **Reference films are for choreography, camera and look only:** never copy a franchise character's likeness, costume or graphics.
 
 ## 1. Which engine for what
 | Engine | Use | Box | Speed / cost (measured) | Output rules |
@@ -86,6 +95,43 @@ Motion prompt = **camera move + one clear action with physical cause + "X holds 
   - Credit falls faster than `dph_total`: count bandwidth (`inet_down_cost` per GB; H3 FL2VA weights ~125 GB) and the start-up minutes of every rental.
   - `ltx_batch.py` jobs.json needs top-level `negative`, `steps` (8), `cfg` (1.0), `fps` (24), `strength` besides `jobs`.
   - Do not start `setup_full.sh` while the onstart is still downloading the same files (two aria2 on one file): wait for the download marker.
+- Lessons of 30 Nov–1 Dec (AZ boxes, `projects/az/box/`):
+  - **Asset safety first.** A watchdog destroyed a box with two trained LoRAs on it. Now: every stage writes a marker to a log; the relay
+    pulls each asset as soon as it exists, with a sha256 match before it counts (`sync_relay.sh`); the watchdog warns at TIMEUP and destroys
+    only at the hard cap or on `DRAINED`; extend the rental rather than lose an unpulled asset. Pack all renders/keyframes/guides into
+    one tarball at the end of a run so nothing is left behind.
+  - Run box scripts with an explicit PATH (conda first): system `python3` there lacks yaml/cv2; run cv2 steps with the LTX venv python.
+  - Upload scripts to the box as files (base64 through the relay), never as long quoted one-liners: nested quoting broke repeatedly.
+  - `rent.py` prints no keys; instance api keys and tokens never go to stdout or logs.
+  - ltx-trainer: delete stale preprocessed data when the dataset changes; set `allow_stale_preprocessed` only when only the model path changed.
+  - Banned territories also filter the plain LTX boxes when H3 material may touch them.
+
+## 9. Real-person likeness (AZ, 30 Nov–1 Dec)
+What it took to put one real person's face on generated video, in order of what moved the needle:
+1. **Higgsfield Soul ID (`soul_2`)** trained on ≤20 of the person's photos (25 credits, ~0.12 credit per 2k image) gave the closest
+   likeness of everything tried — far beyond LTX LoRAs v4–v7. **Describe the defining traits in every prompt** ("bald, smooth closely
+   shaved head, light stubble"): without them the Soul invents hair. It is weaker at distance (full-body, night) and does not learn
+   tattoos — tattoos come from the real photos. Soul IDs cannot be exported; use them for stills, first frames and as a synthetic
+   dataset.
+2. **LTX LoRA from Soul stills + real photos** (v8: 66 real/crops + 33 reviewed Soul images, rank 64, attn + ff, 3000 steps on the
+   distilled transformer, trigger word). Review the Soul images before training: drop off-brief ones (props, wrong clothing, blown light).
+3. What did not work: raising first-frame strength or LoRA strength (faces go round/plastic, hair appears at 1.0+), dev + distilled
+   LoRA, heavy retouching of the dataset (v7 was worse than v6), skin-colour head masks (walls count as skin; use keypoints).
+- Exclude every photo the person rejects, entirely (images and their crops).
+- Compare likeness on a sheet: real photos on top, generations below, grouped by framing; judge front, three-quarter, profile, smile.
+
+## 10. Motion transfer from a reference clip (IC-LoRA layout, `projects/az/clay/`)
+- Guide = grey "clay" from depth (Depth-Anything-V2-Small → normals → lambert). Erase glowing props (blades) from the reference
+  before depth, inpaint, and add them back in post from the reference's own detection — the render never sees the prop.
+- Smooth the reference performer's head in the depth map (RT-DETR person box + ViTPose face keypoints, median over neighbouring
+  frames) so the guide keeps head position and turn but not the face; the LoRA supplies the face.
+- Never pad: 9:16 = full-height crop following the subject (depth centroid, smoothed); 16:9 = full-width crop following the head
+  (head in the upper 30 %). Grey bars and mirrored/blurred fills both failed. Write the crop map per shot so post effects land in place.
+- First frames: colourise the clay frame (Qwen-Image-Edit-2509) with a positive prompt; first-frame strength 0.5 so the LoRA sets the face.
+- Prop wording: name the prop by size and look ("a short dark metal grip, the size of a flashlight handle"); words like "staff",
+  "sword" or "double hilt with rings" summon swords.
+- Light pass for energy blades: white core (min channel ≥ 232) with red glow nearby, top-hat for thin lines, best two candidates,
+  persistence across neighbours, gap interpolation, convex hull for smears; screen-blend a white core + red glow.
 
 ## 8. Shipping films to the site and pages
 - Swap with `catfilms/regen_swap.sh` (rename to `/opt/bd_work/hls_pre_regen/`, refuse incomplete HLS); `films/hunt/` are hard links to the
