@@ -76,6 +76,13 @@ if os.environ.get("FACE_REFS"):
             b=os.path.basename(j["src"]); shutil.copy(j["src"],f"{O}/kf_orig/{b}"); shutil.copy(j["dst"],j["src"])
     log("KF_FACE_DONE",sum(os.path.exists(j["dst"]) for j in fj),"/",len(fj))
 subprocess.run(["pkill","-f","[m]ain.py --listen"]); time.sleep(5)
+# draft 5 (owner 1 Dec): hold the finals until the first frames are approved (/workspace/KF_GO) or 10:15 UTC at the latest
+if os.environ.get("KF_GATE") or O.endswith("/mt5"):
+    os.environ.setdefault("KF_GATE", "/workspace/KF_GO")
+    import datetime
+    while not os.path.exists(os.environ["KF_GATE"]) and datetime.datetime.utcnow().strftime("%H%M") < os.environ.get("KF_GATE_UNTIL", "1015"):
+        time.sleep(20)
+    log("KF_GATE_PASSED", os.path.exists(os.environ["KF_GATE"]))
 # 4 final
 for sid,a in JOBS:
     out=f"{O}/final/{sid}_{a}.mp4"; clay=f"{CO}/c{sid}_{a}.mp4"; kf=f"{O}/kf/{sid}_{a}.png"
