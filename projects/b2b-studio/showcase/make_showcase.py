@@ -101,11 +101,11 @@ F["eldrive"] = dict(n=5, brand="Eldrive", title="Rivers of Light", look="long-ex
    "locked", False, None, "station")],
  end="Eldrive logo from official files", v916="the mountain road framed vertically", spin="shots 1-2 (the spark that draws the road)", bumper="a network of dots lighting up")
 F["swissarabian"] = dict(n=6, brand="Swiss Arabian", title="Scent You Can See", look="silk smoke",
- refs={"bottle": ("https://uae.swissarabian.com/collections/new-launches",
-                  "official product photo of the fragrance chosen for the film (current launches per https://us.swissarabian.com/blogs/blog/swiss-arabian-unveils-two-new-perfumes-and-launches) as the image-edit reference for shots 1 and 5; bottle and cap must match exactly")},
+ refs={"bottle": ("https://uae.swissarabian.com/products/shaghaf-oud-marine",
+                  "official product photo of SHAGHAF OUD MARINE (newest launch, 1 Oct 2026; chosen 1 Dec per the owner's default 'newest launch'): teal rectangular glass bottle, faceted gold cap, white lettering, as the image-edit reference for shots 1 and 5; bottle and cap must match exactly")},
  music="arabic cinematic, oud, soft frame drum, airy strings, slow sensual, 72 bpm, D phrygian, night desert",
  shots=[
-  ("A luxury perfume bottle on a black reflective surface, a thin wisp of pale smoke rising beside it, dramatic rim light", "The thin wisp of smoke rises and curls slowly in the light",
+  ("A teal rectangular perfume bottle with a faceted gold cap on a black reflective surface, a thin wisp of pale smoke rising beside it, dramatic rim light", "The thin wisp of smoke rises and curls slowly in the light",
    "locked macro", True, None, "bottle"),
   ("Pale smoke ribbons floating in darkness above a black surface", "The smoke turns into flowing silk ribbons that sweep and settle into soft golden dune shapes",
    "slow orbit", True, "Soft golden dunes formed of flowing silk and smoke in darkness, warm moonlight", None),
@@ -113,9 +113,9 @@ F["swissarabian"] = dict(n=6, brand="Swiss Arabian", title="Scent You Can See", 
    "push", False, None, None),
   ("A moonlit desert oasis with palm silhouettes and a still pool, soft mist drifting over the water", "Mist glides across the still water as the moonlight shimmers",
    "glide", False, None, None),
-  ("The perfume bottle on a black reflective surface with a ribbon of smoke curling toward it", "The smoke ribbon flows back and gathers around the bottle, settling into stillness",
+  ("The teal perfume bottle with the faceted gold cap on a black reflective surface with a ribbon of smoke curling toward it", "The smoke ribbon flows back and gathers around the bottle, settling into stillness",
    "locked", False, None, "bottle")],
- end="Swiss Arabian logo + fragrance name from official files", v916="a tall smoke column", spin="shots 1-2 (smoke into silk)", bumper="a single wisp of smoke")
+ end="Swiss Arabian logo + SHAGHAF OUD MARINE name from official files", v916="a tall smoke column", spin="shots 1-2 (smoke into silk)", bumper="a single wisp of smoke")
 F["shipbottle"] = dict(n=7, brand=None, title="Ship in a Bottle", look="diorama to full-scale break (non-branded)",
  refs={}, music="adventure cinematic, sweeping strings, french horn, taiko, wonder and lift, 96 bpm, F major, ocean",
  shots=[

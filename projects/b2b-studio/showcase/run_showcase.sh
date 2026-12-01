@@ -4,7 +4,7 @@
 # Needs /workspace/showcase/ = this folder (films/, *.py) and, for branded films, the official product photos staged as
 #   /workspace/showcase/refs/<film>/<key>.png  (keys and source pages: films/<film>/keyframes/kf_prompts.json "references").
 # Stage markers go to /workspace/showcase.log; the relay pulls out/ and kf/ as files appear (pattern of projects/az/box/trickle.sh).
-export PATH=/root/.local/bin:/usr/local/nvidia/bin:/usr/local/cuda/bin:/opt/conda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+export PATH=/venv/main/bin:/root/.local/bin:/usr/local/nvidia/bin:/usr/local/cuda/bin:/opt/conda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 S=/workspace/showcase; L(){ echo "$(date +%T) $*" >> /workspace/showcase.log; }
 [ $# -gt 0 ] || { echo "usage: $0 <film id> [...]"; exit 1; }
 L START "$@"

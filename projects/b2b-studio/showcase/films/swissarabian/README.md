@@ -13,7 +13,7 @@ Keyframes: 10 (`keyframes/kf_prompts.json`; `edit` = Qwen-Image-Edit on the offi
 | 4 | distilled | glide | Mist glides across the still water as the moonlight shimmers |
 | 5 | distilled · product ref | locked | The smoke ribbon flows back and gathers around the bottle, settling into stillness |
 
-- End frame: Swiss Arabian logo + fragrance name from official files.
+- End frame: Swiss Arabian logo + SHAGHAF OUD MARINE name from official files.
 - 9:16: a tall smoke column.
 - Spin-off (6–10 s): shots 1-2 (smoke into silk).
 - Bumper (6 s): a single wisp of smoke.
@@ -21,6 +21,6 @@ Keyframes: 10 (`keyframes/kf_prompts.json`; `edit` = Qwen-Image-Edit on the offi
 - Sound: generated ambient/foley from the clips; no voice-over unless the client asks.
 
 Official references (download on the box at run time; never store in the repo):
-- bottle: https://uae.swissarabian.com/collections/new-launches — official product photo of the fragrance chosen for the film (current launches per https://us.swissarabian.com/blogs/blog/swiss-arabian-unveils-two-new-perfumes-and-launches) as the image-edit reference for shots 1 and 5; bottle and cap must match exactly
+- bottle: https://uae.swissarabian.com/products/shaghaf-oud-marine — official product photo of SHAGHAF OUD MARINE (newest launch, 1 Oct 2026; chosen 1 Dec per the owner's default 'newest launch'): teal rectangular glass bottle, faceted gold cap, white lettering, as the image-edit reference for shots 1 and 5; bottle and cap must match exactly
 
 End card: "Concept film · not commissioned by Swiss Arabian" + BIG DOGMA · AI STUDIO | MK. AI disclosure from frame 1.
