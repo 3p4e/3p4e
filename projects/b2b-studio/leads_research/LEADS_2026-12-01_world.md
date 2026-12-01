@@ -20,7 +20,14 @@ Excluded: the 143 companies already pitched. Fit 1–10.
 | 15 | 6 | Stromer | Switzerland | Premium speed-pedelec e-bikes | Premium e-bike maker, Europe + US | New branding; ST7 VAB Bike of the Year 2026; V2X safety tech launch | stromerbike.com |
 | 16 | 6 | Bacha Coffee | Singapore | Luxury coffee retail | 42 locations in 16 cities | First Beijing store and Riyadh flagship (Feb) | bachacoffee.com |
 | 17 | 6 | Swiss Arabian Perfumes | UAE | Fragrance maker / exporter | UAE perfume house, ~6 launches a year | Export strategy (Oct 2025); Indonesia entry 2026 | swissarabian.com |
+| 18 | 8 | WHALEY-LED (Showho, founded 2015) | China (Shenzhen + Guangzhou) | LED displays: flexible/creative, rental, XR | Shenzhen LED maker, OEM/ODM; curved, cylindrical and transparent screens, carbon-fibre rental panels, XR virtual-production screens; 100+ models | Overseas division launched 2025 under the new WHALEY-LED brand; creative line (curved/cylinder/transparent) 2024; strong social reach (Facebook "Ledscreen Bella", ~154K followers, reels up to 2.5M views) | whaley-led.com |
 
 Strongest categories: Chinese export makers; Gulf/Oman/Egypt off-plan developers; yacht builders (premieres tied to boat shows).
 Uncertain: Clonakilty (site did not load via proxy), SKIN1004 and Bacha (may be in-house/agency), Retal (lead with the Oman project), Easee (restructuring), Swiss Arabian (older signals), UWANT (advertorial coverage).
 Source URLs per lead: in the session record; available on request.
+
+Added by the owner (1 Dec, 18:58): #18 WHALEY-LED, joins the flexible/creative LED makers group (pitch with the LED-maker angle: a
+showcase film where their own curved/cylinder screens are the hero). Contact note: the site (whaley-led.com, About + Contact pages)
+publishes no email address — only WhatsApp, WeChat Work and a quote form. The Facebook page lists a support@ address; by our outreach
+rule (address published on the company's own site) use the site's quote form first, or confirm the Facebook address before any email.
+Contact details are kept with the private outreach contacts on the server, not in the repo.
