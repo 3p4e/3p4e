@@ -3,7 +3,7 @@
 export PATH=/workspace/wv/bin:$PATH PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True; L(){ echo "$(date +%T) $*" >> /workspace/wt.log; }
 W=/workspace/wt; M=/workspace/Wan2.2-Animate-14B; cd /workspace/Wan2.2
 for s in 24:az24 13:az10; do n=${s%%:*}; r=${s##*:}
-  python wan/modules/animate/preprocess/preprocess_data.py --ckpt_path $M/process_checkpoint --video_path $W/in/k$n.mp4 \
+  [ -f $W/lo$n/src_pose.mp4 ] || python wan/modules/animate/preprocess/preprocess_data.py --ckpt_path $M/process_checkpoint --video_path $W/in/k$n.mp4 \
     --refer_path $W/in/$r.png --save_path $W/lo$n --resolution_area 960 540 --iterations 3 --k 7 --w_len 1 --h_len 1 --replace_flag > $W/lo_pp$n.log 2>&1 \
     && L LO_PP_OK $n || { L LO_PP_FAIL $n; tail -4 $W/lo_pp$n.log >> /workspace/wt.log; continue; }
   python generate.py --task animate-14B --ckpt_dir $M/ --src_root_path $W/lo$n/ --refert_num 1 --replace_flag --use_relighting_lora \
