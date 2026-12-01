@@ -123,6 +123,14 @@ What it took to put one real person's face on generated video, in order of what 
    seed. Put the identity into the first frame (Soul close-ups as the Qwen identity reference), not only into the LoRA.
 4. What did not work: raising first-frame strength or LoRA strength (faces go round/plastic, hair appears at 1.0+), dev + distilled
    LoRA, heavy retouching of the dataset (v7 was worse than v6), skin-colour head masks (walls count as skin; use keypoints).
+5. **First-frame face edit with Seedream 5.5 (Higgsfield, draft 5, best so far).** Upload each first frame + two real photos (front,
+   side) as `image_references`; prompt: "Give the man in image 1 the exact face and head of the man in images 2 and 3: <defining
+   traits>. Keep everything else in image 1 exactly the same: pose, head angle, hands, grip, clothes, light, background, framing."
+   1.5 credits per frame at 2k; output is ~2× size → resize (Lanczos) back to the frame size. Pose, props and light stay intact; the
+   face holds through the motion-transfer render. Whole-frame Qwen edits barely touched small faces; Qwen crop-and-paste
+   (`kf_facecrop.py`) was only partial. Max 8 concurrent jobs per account: submit in groups of 8, wait, submit the next.
+   Never stage the person's frames on a public server: upload privately to Higgsfield; the GPU box fetches results from the private
+   result URLs. Gate the render on the frames (`run_mt2.py` KF gate, `/workspace/KF_GO`) so finals wait for the face edits.
 - Exclude every photo the person rejects, entirely (images and their crops).
 - Compare likeness on a sheet: real photos on top, generations below, grouped by framing; judge front, three-quarter, profile, smile.
 
@@ -148,6 +156,9 @@ What it took to put one real person's face on generated video, in order of what 
 - Pitch pages: `leads_more/build_sector_pages.py` (private cfg outside the repo): sector example films, per-company angle and page line,
   own concept films first (`own_films`), price level by the company's ISO country (catalogue region), English + 中文 twin (`cut/zh_twin.py`) for Chinese clients.
   Audit every page live (`tools/site_audit.js`): no errors, no 404, no overflow at 375 px.
+- Security headers (1 Dec): pitch pages enforce a Content-Security-Policy (self + bigdogma.tech + Cloudflare Insights, frame-ancestors
+  self, object-src none) and X-Frame-Options SAMEORIGIN on the HTML location. Any new external origin (font, CDN, embed, iframe) must be
+  added to the policy first: test one page in Report-Only, check a varied sample for violations, then enforce; back up nginx.conf.
 - Outreach drafts: address published on the company's own site (re-checked), MX record exists, hook verified with a source URL; sends only in approved waves (`outreach/email/send_drafts.py`).
 
 ## 11. Showcase films (owner 1 Dec)
