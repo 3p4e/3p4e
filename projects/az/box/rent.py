@@ -15,5 +15,5 @@ if sys.argv[1] == "search":
         if cc in BAD: continue
         print(o["id"], o["gpu_name"], round(o["dph_total"], 2), o.get("geolocation"), int(o.get("inet_down", 0)), round(o.get("reliability2", 0), 3), int(o.get("disk_space", 0)))
 else:
-    onstart = open(os.path.join(os.path.dirname(__file__), "onstart_v3.sh")).read()
+    onstart = open(os.path.join(os.path.dirname(__file__), os.environ.get("ONSTART", "onstart_v3.sh"))).read()
     r = api("PUT", f"asks/{sys.argv[2]}/", {"client_id": "me", "image": "pytorch/pytorch:2.8.0-cuda12.8-cudnn9-devel", "disk": 330, "runtype": "ssh_direct", "onstart": onstart}); print({k: v for k, v in r.items() if "key" not in k})
