@@ -40,6 +40,9 @@ def erase_blades(f):
         c = lab == i
         if rg[c].mean() > 0.5: q[c] = 1
     q = cv2.dilate(q, np.ones((11, 11), np.uint8))          # v3: wider, the glow halo left brown residue in draft 2
+    if os.environ.get("CLAY_V5") and q.any():              # v5: the whole red bloom around the blade, not only its core
+        bloom = ((((h <= 25) | (h >= 160)) & (s >= 45) & (v >= 140)) | (f.min(2) >= 225)).astype(np.uint8)
+        q = cv2.dilate(q | (bloom & cv2.dilate(q, np.ones((61, 61), np.uint8))), np.ones((21, 21), np.uint8))
     return (cv2.inpaint(f, q * 255, 7, cv2.INPAINT_TELEA) if q.any() else f), q
 
 _er = [erase_blades(f) for f in fr]
@@ -47,6 +50,19 @@ clean = [e[0] for e in _er]; BMASK = [e[1] for e in _er]
 
 import head_kp
 HEADS = head_kp.smooth(head_kp.heads(clean))      # reference performer's head per frame (keypoints)
+PBOX = []
+if os.environ.get("CLAY_V5"):                     # v5: the performer's box per frame (RT-DETR), for the flat background
+    import torch
+    _dp, _dm, _, _ = head_kp._load()
+    with torch.no_grad():
+        for f in clean:
+            im = Image.fromarray(f[:, :, ::-1].copy())
+            r = _dp.post_process_object_detection(_dm(**_dp(images=im, return_tensors="pt").to("cuda")), target_sizes=torch.tensor([(rh, rw)]), threshold=0.4)[0]
+            bx = [b.tolist() for b, l in zip(r["boxes"], r["labels"]) if int(l) == 0]
+            PBOX.append(max(bx, key=lambda b: (b[2] - b[0]) * (b[3] - b[1])) if bx else None)
+    _ok = [i for i, b in enumerate(PBOX) if b]
+    PBOX = [PBOX[min(_ok, key=lambda j: abs(j - i))] if _ok else None for i in range(len(PBOX))]
+PMASK = []
 
 def head_mask(i):
     """the reference performer's head: its depth is smoothed so the guide keeps the head's place and turn and the AZ LoRA
@@ -61,7 +77,27 @@ for fi, f in enumerate(clean):
     d = np.array(pipe(Image.fromarray(cv2.cvtColor(f, cv2.COLOR_BGR2RGB)))["predicted_depth"], np.float32)
     d = cv2.resize(d, (rw, rh)); d = (d - d.min()) / (np.ptp(d) + 1e-6)
     bm = BMASK[fi]
-    if bm.any():                                        # v3: the blade's place gets the surrounding depth (no object for the render)
+    if os.environ.get("CLAY_V5"):
+        b = PBOX[fi] if fi < len(PBOX) else None; pm = np.zeros((rh, rw), np.float32)
+        if b:
+            x0, y0, x1, y1 = [int(v) for v in b]; px = int(0.12 * (x1 - x0)); py = int(0.06 * (y1 - y0))
+            x0, y0, x1, y1 = max(0, x0 - px), max(0, y0 - py), min(rw, x1 + px), min(rh, y1 + py)
+            sub = d[y0:y1, x0:x1]; thr = np.percentile(sub, 45)          # nearer half of the box = the performer
+            pm[y0:y1, x0:x1] = (sub >= thr).astype(np.float32)
+            n_, lab, st, _ = cv2.connectedComponentsWithStats((pm > 0).astype(np.uint8), 8)
+            if n_ > 1: pm = (lab == 1 + int(np.argmax(st[1:, 4]))).astype(np.float32)
+            pm = cv2.GaussianBlur(cv2.dilate(pm, np.ones((15, 15), np.uint8)), (0, 0), 6)
+        else: pm[:] = 1.0
+        PMASK.append(pm)
+        # v5 (draft-3 review: the erased blade became bark-like relief from the tree behind it -> the render drew twig bundles)
+        sg = max(8.0, rh * 0.03)
+        if bm.any():                                    # blade place: smooth surrounding depth (normalised blur), no texture
+            w = 1.0 - cv2.GaussianBlur(bm.astype(np.float32), (0, 0), 3)
+            fill = cv2.GaussianBlur(d * w, (0, 0), sg) / (cv2.GaussianBlur(w, (0, 0), sg) + 1e-4)
+            d = d * w + fill * (1 - w)
+        pm = PMASK[fi]                                  # background behind the performer: a smooth gradient (the render paints its own park)
+        d = d * pm + cv2.GaussianBlur(d, (0, 0), rh * 0.05) * (1 - pm)
+    elif bm.any():                                        # v3: the blade's place gets the surrounding depth (no object for the render)
         d = np.clip(cv2.inpaint(d.astype(np.float32), cv2.dilate(bm, np.ones((9, 9), np.uint8)) * 255, 9, cv2.INPAINT_TELEA), 0, 1)
     hm = head_mask(fi)
     if hm.any():                                        # keep the head's outline and depth, smooth away the facial features
