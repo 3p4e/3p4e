@@ -109,6 +109,25 @@ Motion prompt = **camera move + one clear action with physical cause + "X holds 
   - `rent.py` prints no keys; instance api keys and tokens never go to stdout or logs.
   - ltx-trainer: delete stale preprocessed data when the dataset changes; set `allow_stale_preprocessed` only when only the model path changed.
   - Banned territories also filter the plain LTX boxes when H3 material may touch them.
+- **Pre-rent checklist (owner 1 Dec: "suitable" means the software too, not only GPU/price).** On 1 Dec four rentals were lost or
+  delayed because only hardware was checked; the rules above were already written and were not applied. Before renting, write down and
+  check each line; do not rent until all are answered:
+  1. **Model needs** from its own README/card: VRAM (or offload path and RAM), disk for all weights, torch/CUDA it was built for,
+     extra deps that compile CUDA code (SAM-2, flash-attn, xformers), python version.
+  2. **Offer**: GPU VRAM, `cpu_ram` (offload of a 14B needs ≥ 128 GB), disk, `inet_down`, reliability, territory, `cuda_max_good`
+     (driver) ≥ the torch CUDA, `direct_port_count` ≥ 1. Not China for Hugging Face downloads. No mining cards (CMP).
+  3. **Image**: has sshd (use `vastai/pytorch:cuda-12.x-auto`; plain `pytorch/pytorch` makes Vast apt-install sshd at boot, which hung on
+     a slow Ubuntu mirror → box never reachable); know its python (`python3` only, no `python`), toolkit (`nvcc`) and torch.
+  4. **Environment plan**: a separate venv per project; install torch pinned to the box toolkit first, then requirements with a
+     constraints file holding torch (`pip install -c constraints.txt`), so pip never swaps torch to another CUDA (on 1 Dec it pulled
+     torch cu132 onto a cu128 toolkit → SAM-2 build failed, diffusers/tokenizers clash). CUDA-extension packages that are optional get
+     their build switched off (`SAM2_BUILD_CUDA=0`). End the setup with an import check of every module + `torch.cuda.is_available()`
+     and gate all jobs on it (`ENV_VERIFIED`).
+  5. **Access**: attach the relay key to the new instance right after renting (`POST /instances/{id}/ssh/`), test SSH within 5 min;
+     if the box log shows the boot still apt-installing, wait for it instead of destroying the box.
+  6. **Scripts**: no apt in onstart; upload scripts as files (chunked base64 to the relay, then `cat | fvN.sh 'cat > f'`), compare md5
+     on both ends; bracket patterns for every `pkill`/`pgrep`.
+  7. **Dry run on the box first**: run the first step of the job by hand (one preprocess, one 2-step generation) before queueing the run.
 
 ## 9. Real-person likeness (AZ, 30 Nov–1 Dec)
 What it took to put one real person's face on generated video, in order of what moved the needle:
