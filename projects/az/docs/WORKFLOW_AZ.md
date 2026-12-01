@@ -45,7 +45,16 @@ output ≈ 2× → resize back. Holds through LTX motion transfer; Kling keeps i
   Phantom / Stand-In (identity), Wan-Animate-2 (Aug 2026, no ComfyUI yet).
 - Excluded: HunyuanCustom (no rights in EU/UK/KR), UniAnimate-DiT (research only), Viggle-Animate (licence limits), MimicMotion (SVD
   licence unclear).
-- Test result (Wan2.2-Animate replace on Kling shots 24 and 13): no clip — official-repo path on a mismatched environment (see 6b); redo with the documented ComfyUI template.
+- Test result (1 Dec, 2nd box): Wan2.2-Animate-14B **replace** via the documented diffusers `WanAnimatePipeline` (official Wan2.2
+  preprocessing for pose/face/mask), full bf16, RTX PRO 6000 96 GB, 1280×704, 30 fps:
+  - shot 24 (close-up), heaviest (50 steps, CFG 5, 5 overlap frames): 120 frames in **70 min** (43 s/step, 69 GB VRAM). Motion and
+    the red blade kept. **Face not closer to AZ than Kling's** (same angular type); plus an artifact: a dark hilt-like object on his
+    shoulder in every frame (the staff entered the mask). → no gain.
+  - shot 13 (wide acrobatics), docs replace settings (20 steps, CFG 1, 1 overlap): 93 frames in **15.4 min** (21 s/step). Nearly
+    identical to the Kling input (moves, both blades, no melting); face too small to judge.
+  - Verdict: replace on top of Kling adds cost and an artifact, no likeness gain. The face problem is in the close-ups only.
+  - Speed reference: LTX distilled (8 steps, CFG 1) ≈ 3.5 min per clip; Wan-Animate 50 steps + CFG 5 is ~100 model passes per
+    segment. For any further Wan use: 20 steps CFG 1 (or the 4-step lightx2v LoRA in ComfyUI).
 
 ## 6. Box procedure (see VIDEO_STANDARD_PRACTICE §7 pre-rent checklist)
 `box/rent.py search` → `IMAGE=vastai/pytorch:cuda-12.8.1-auto ONSTART=onstart_wan.sh python3 box/rent.py rent <id>` → attach the relay
@@ -76,4 +85,5 @@ Why the 1 Dec attempt failed: the official repo path was run on a different torc
 
 ## 7. Costs today (AZ)
 Vast: draft 5/6 box (RTX PRO 6000, until 12:30), 3 short failed rentals (≈ cents), Wan test box (RTX PRO 5000, $0.70/h, ~1 h, no result). Vast credit left: $2.92.
+Vast credit 12.90 → 11.78 for the working run (interruptible RTX PRO 6000 at $0.59/h, 1 h 40 min).
 Higgsfield: 858.99 → 779.49 credits (Seedream frames, Kling tests, Kling 4 edit).
