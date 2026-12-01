@@ -17,7 +17,8 @@ ACT={"01":"holds the grip upright in both fists at chest height just below his c
 "22":"bends low sweeping the grip along the ground and spins back up","23":"slashes and freezes in a low stance pointing forward","24":"looks down, then slowly lifts his eyes to the lens",
 "25":"stands small in the middle of the clearing holding the grip","26":"holds the grip upright in both fists at chest height just below his chin, staring into the lens"}
 GRIP = "He holds a short dark metal grip, the size of a flashlight handle, in both hands."      # positive wording only (owner 1 Dec)
-def prompt(s): return (f"azrl, a slim man with a closely shaved head with short dark stubble and a warm relaxed expression, in a charcoal sleeveless "
+EXPR = os.environ.get("EXPR", "a warm relaxed expression")
+def prompt(s): return (f"azrl, a slim man with a closely shaved head with short dark stubble and {EXPR}, in a charcoal sleeveless "
                       f"training shirt and black trousers, in a sunny park with tall trees and a pale gravel path, {ACT[s]}. {GRIP} "
                       f"Realistic daylight footage, natural proportions.")
 def log(*a): print(time.strftime("%H:%M:%S"),*a,flush=True)
