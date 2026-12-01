@@ -27,11 +27,8 @@ for s in 24:az24 13:az10; do n=${s%%:*}; r=${s##*:}
     --refer_path $W/in/$r.png --save_path $W/pp$n --resolution_area 1280 720 --iterations 3 --k 7 --w_len 1 --h_len 1 --replace_flag >> $W/pp$n.log 2>&1 \
     && L PP_OK $n || { L PP_FAIL $n; tail -5 $W/pp$n.log >> /workspace/wt.log; continue; }
   python generate.py --task animate-14B --ckpt_dir $M/ --src_root_path $W/pp$n/ --refert_num 1 --replace_flag --use_relighting_lora \
-    --offload_model False --save_file $W/out/replace_$n.mp4 >> $W/gen$n.log 2>&1 \
-    && L GEN_OK $n || { L GEN_RETRY_OFFLOAD $n; tail -3 $W/gen$n.log >> /workspace/wt.log
-    python generate.py --task animate-14B --ckpt_dir $M/ --src_root_path $W/pp$n/ --refert_num 1 --replace_flag --use_relighting_lora \
-      --offload_model True --convert_model_dtype --save_file $W/out/replace_$n.mp4 >> $W/gen$n.log 2>&1 \
-      && L GEN_OK $n || { L GEN_FAIL $n; tail -8 $W/gen$n.log >> /workspace/wt.log; }; }
+    --offload_model True --convert_model_dtype --t5_cpu --save_file $W/out/replace_$n.mp4 >> $W/gen$n.log 2>&1 \
+    && L GEN_OK $n || { L GEN_FAIL $n; tail -8 $W/gen$n.log >> /workspace/wt.log; }   # 48 GB card: offload mode
 done
 # shot 13 was rendered from a reference slowed x1.95: put it back to real speed
 [ -f $W/out/replace_13.mp4 ] && ffmpeg -v error -y -i $W/out/replace_13.mp4 -an -vf "setpts=PTS/1.95,fps=24" -c:v libx264 -crf 16 -pix_fmt yuv420p $W/out/replace_13_realspeed.mp4

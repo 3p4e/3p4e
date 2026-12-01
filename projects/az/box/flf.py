@@ -5,7 +5,8 @@ import torch
 from diffusers import WanImageToVideoPipeline
 from diffusers.utils import export_to_video, load_image
 W = "/workspace/wt"
-pipe = WanImageToVideoPipeline.from_pretrained("/workspace/Wan2.2-I2V-A14B-Diffusers", torch_dtype=torch.bfloat16).to("cuda")
+pipe = WanImageToVideoPipeline.from_pretrained("/workspace/Wan2.2-I2V-A14B-Diffusers", torch_dtype=torch.bfloat16)
+pipe.enable_model_cpu_offload()   # 48 GB card: two 14B experts do not fit at once
 NEG = "blurry, deformed hands, extra fingers, extra limbs, melted body, distorted face, flicker, text, watermark"
 JOBS = [
     ("flf_10_13", "f10.png", "m13.png",
