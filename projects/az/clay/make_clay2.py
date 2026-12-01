@@ -8,7 +8,7 @@ Differences from make_clay.py:
  - the exact mapping reference -> output is written to <out_v>.json so the light pass puts the blades in the same place.
 usage: make_clay2.py <ref.mp4> <out_v.mp4> <out_h.mp4>"""
 import sys, json, subprocess, os, cv2, numpy as np
-sys.path.insert(0, "/workspace"); import light_pass as LP
+sys.path.insert(0, "/workspace"); sys.path.insert(0, "/workspace/clay"); import light_pass as LP
 from transformers import pipeline
 from PIL import Image
 src, ov, oh = sys.argv[1:4]
@@ -35,10 +35,25 @@ def erase_blades(f):
     return cv2.inpaint(f, q * 255, 7, cv2.INPAINT_TELEA) if q.any() else f
 
 clean = [erase_blades(f) for f in fr]
+
+import head_kp
+HEADS = head_kp.smooth(head_kp.heads(clean))      # reference performer's head per frame (keypoints)
+
+def head_mask(i):
+    """the reference performer's head: its depth is smoothed so the guide keeps the head's place and turn and the AZ LoRA
+    gives the face (owner 1 Dec: the face must be AZ's)"""
+    m = np.zeros((rh, rw), np.float32); h = HEADS[i] if i < len(HEADS) else None
+    if not h: return m
+    cx, cy, r = h; cv2.ellipse(m, (int(cx), int(cy)), (int(r * 0.9), int(r * 1.1)), 0, 0, 360, 1.0, -1)
+    return cv2.GaussianBlur(m, (0, 0), r * 0.25 + 1)
+
 D = []; prev = None
-for f in clean:
+for fi, f in enumerate(clean):
     d = np.array(pipe(Image.fromarray(cv2.cvtColor(f, cv2.COLOR_BGR2RGB)))["predicted_depth"], np.float32)
     d = cv2.resize(d, (rw, rh)); d = (d - d.min()) / (np.ptp(d) + 1e-6)
+    hm = head_mask(fi)
+    if hm.any():                                        # keep the head's outline and depth, smooth away the facial features
+        d = d * (1 - hm) + cv2.GaussianBlur(d, (0, 0), max(3.0, rh * 0.02)) * hm
     prev = d if prev is None else 0.6 * d + 0.4 * prev; D.append(prev)
 
 def clay(d):
