@@ -17,6 +17,9 @@ RESEED = {"dyness_s2_h": 33, "clonakilty_s5_v": 41, "smokva_s5_v": 41}
 # 3rd review: clonakilty s5_v label turned red; smokva s5_v sky kept drawing lettering -> fill the frame with the shoreline
 REPROMPT = {"clonakilty_s5_v": "The bottle from image 1 with its deep blue label panel, standing alone on a dark wooden bar beside a crystal tumbler of amber whiskey, warm light, the bottle fully in frame" + V,
             "smokva_s5_v": "Looking along a curving night beach lit by small lanterns among ripe purple figs, the glowing shoreline filling the frame from bottom to top, calm bay water at the side, a thin band of deep purple sky at the top edge" + V}
+# render review (21:10): shipbottle s2 end keyframe was a one-mast sloop -> the tall ship morphed in s2 and s3. Rebuild both s2_*_e
+# by editing the approved s1 keyframe (refs/shipbottle/ship_h|ship_v.png = kf s1_h|s1_v), so the same three-masted ship carries over.
+FIX["shipbottle"] = {"s2_e": dict(mode="edit", ref=None, seed=21, p="The same three-masted sailing ship from image 1, now free of its bottle, sailing on real sea water that spreads across the wooden desk into open ocean, sea spray in warm light")}
 for f, fx in FIX.items():
     fn = f"{FD}/{f}/keyframes/kf_prompts.json"; S = json.load(open(fn))
     for k in S["keyframes"]:
@@ -24,7 +27,7 @@ for f, fx in FIX.items():
         d = fx.get(gen) or fx.get(key)
         if not d: continue
         k["prompt"] = d["p"] + (H if p[1] == "h" else V); k["seed"] = d["seed"]
-        if "mode" in d: k["mode"], k["ref"] = d["mode"], d["ref"]
+        if "mode" in d: k["mode"], k["ref"] = d["mode"], (d["ref"] or "ship_" + p[1])
         print("fixed", k["file"])
     for k in S["keyframes"]:
         if k["file"][:-4] in RESEED: k["seed"] = RESEED[k["file"][:-4]]
