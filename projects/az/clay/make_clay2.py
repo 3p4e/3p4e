@@ -14,6 +14,10 @@ from PIL import Image
 src, ov, oh = sys.argv[1:4]
 pipe = pipeline("depth-estimation", model="depth-anything/Depth-Anything-V2-Small-hf", device=0)
 fr, _ = LP.frames(src)
+# trim a black letterbox band at the top of the reference (shots 18, 23 have 46/75 px); the map keeps reference coordinates
+TOP = max(int(np.argmax(f.mean(axis=(1, 2)) > 12)) for f in fr)
+TOP = TOP if 8 < TOP < fr[0].shape[0] // 3 else 0
+fr = [f[TOP:] for f in fr]
 rh, rw = fr[0].shape[:2]
 
 def erase_blades(f):
@@ -98,6 +102,7 @@ for out, W, H, fn in ((ov, Wv, Hv, lambda c, i: to_v(c, i)), (oh, Wh, Hh, lambda
     os.remove(out + ".tmp.mp4")
 kin = src.replace("ref/", "kf_in/").replace(".mp4", "")
 cv2.imwrite(kin + "_v.png", to_v(clean[0], 0)); cv2.imwrite(kin + "_h.png", to_h(clean[0], 0))
-json.dump({"ref": [rw, rh], "v": {"s": sv, "x0": [float(v) for v in x0], "oy": 0.0}, "h": {"s": sh, "y0": [float(v) for v in y0]}},
+json.dump({"ref": [rw, rh + TOP], "top": TOP, "v": {"s": sv, "x0": [float(v) for v in x0], "oy": float(-TOP * sv)},
+           "h": {"s": sh, "y0": [float(v) + TOP for v in y0]}},
           open(ov.replace("_v.mp4", "_map.json"), "w"))
 print(src, n, "->", tgt)

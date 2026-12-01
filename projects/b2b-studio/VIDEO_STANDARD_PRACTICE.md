@@ -102,6 +102,10 @@ Motion prompt = **camera move + one clear action with physical cause + "X holds 
     one tarball at the end of a run so nothing is left behind.
   - Run box scripts with an explicit PATH (conda first): system `python3` there lacks yaml/cv2; run cv2 steps with the LTX venv python.
   - Upload scripts to the box as files (base64 through the relay), never as long quoted one-liners: nested quoting broke repeatedly.
+    Stage the file on the relay, stream it with `cat file | fvN.sh 'cat > tmp && mv tmp dst'`, and compare sha256 on both ends — an empty
+    file still passes a syntax check. Never `pkill -f <name>` in the same remote command that writes `<name>`: it kills its own shell.
+  - References can carry a black letterbox band; trim it before building guides (else the render keeps a black bar) and keep the
+    crop map in reference coordinates (`make_clay2.py` TOP).
   - `rent.py` prints no keys; instance api keys and tokens never go to stdout or logs.
   - ltx-trainer: delete stale preprocessed data when the dataset changes; set `allow_stale_preprocessed` only when only the model path changed.
   - Banned territories also filter the plain LTX boxes when H3 material may touch them.
