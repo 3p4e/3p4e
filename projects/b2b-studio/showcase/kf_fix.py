@@ -12,6 +12,11 @@ FIX = {
  "smokva": {"s5_v": dict(seed=21, p="Night over a calm bay, warm lights twinkling along the shore like fig seeds, clean deep purple sky")},
  "swissarabian": {"s5_v": dict(seed=21, p="The teal perfume bottle with the faceted gold cap standing in the centre of the frame, fully visible from cap to base, on a black reflective surface with a ribbon of smoke curling toward it")},
 }
+# 2nd review: garbled logo (dyness s2_h), label lost (clonakilty s5_v), light streak (smokva s5_v) -> new seed
+RESEED = {"dyness_s2_h": 33, "clonakilty_s5_v": 41, "smokva_s5_v": 41}
+# 3rd review: clonakilty s5_v label turned red; smokva s5_v sky kept drawing lettering -> fill the frame with the shoreline
+REPROMPT = {"clonakilty_s5_v": "The bottle from image 1 with its deep blue label panel, standing alone on a dark wooden bar beside a crystal tumbler of amber whiskey, warm light, the bottle fully in frame" + V,
+            "smokva_s5_v": "Looking along a curving night beach lit by small lanterns among ripe purple figs, the glowing shoreline filling the frame from bottom to top, calm bay water at the side, a thin band of deep purple sky at the top edge" + V}
 for f, fx in FIX.items():
     fn = f"{FD}/{f}/keyframes/kf_prompts.json"; S = json.load(open(fn))
     for k in S["keyframes"]:
@@ -21,4 +26,7 @@ for f, fx in FIX.items():
         k["prompt"] = d["p"] + (H if p[1] == "h" else V); k["seed"] = d["seed"]
         if "mode" in d: k["mode"], k["ref"] = d["mode"], d["ref"]
         print("fixed", k["file"])
+    for k in S["keyframes"]:
+        if k["file"][:-4] in RESEED: k["seed"] = RESEED[k["file"][:-4]]
+        if k["file"][:-4] in REPROMPT: k["prompt"] = REPROMPT[k["file"][:-4]]
     json.dump(S, open(fn, "w"), indent=1, ensure_ascii=False)
