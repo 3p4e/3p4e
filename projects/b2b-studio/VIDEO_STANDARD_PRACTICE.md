@@ -119,7 +119,9 @@ What it took to put one real person's face on generated video, in order of what 
    dataset.
 2. **LTX LoRA from Soul stills + real photos** (v8: 66 real/crops + 33 reviewed Soul images, rank 64, attn + ff, 3000 steps on the
    distilled transformer, trigger word). Review the Soul images before training: drop off-brief ones (props, wrong clothing, blown light).
-3. What did not work: raising first-frame strength or LoRA strength (faces go round/plastic, hair appears at 1.0+), dev + distilled
+3. In IC-LoRA motion transfer the **first frame sets the face**: LoRA v8 (with Soul data) rendered the same faces as v6 at the same
+   seed. Put the identity into the first frame (Soul close-ups as the Qwen identity reference), not only into the LoRA.
+4. What did not work: raising first-frame strength or LoRA strength (faces go round/plastic, hair appears at 1.0+), dev + distilled
    LoRA, heavy retouching of the dataset (v7 was worse than v6), skin-colour head masks (walls count as skin; use keypoints).
 - Exclude every photo the person rejects, entirely (images and their crops).
 - Compare likeness on a sheet: real photos on top, generations below, grouped by framing; judge front, three-quarter, profile, smile.
@@ -134,6 +136,9 @@ What it took to put one real person's face on generated video, in order of what 
 - First frames: colourise the clay frame (Qwen-Image-Edit-2509) with a positive prompt; first-frame strength 0.5 so the LoRA sets the face.
 - Prop wording: name the prop by size and look ("a short dark metal grip, the size of a flashlight handle"); words like "staff",
   "sword" or "double hilt with rings" summon swords.
+- Draft 2 review (1 Dec) failed on: brown objects where blades were erased (glow residue in the guide → erase in the depth map, not
+  only the RGB), blades placed from the reference drifting off the rendered hands (anchor blades to the hilt/hands detected in the
+  render, reference only for angle/length), and melting bodies on fast spins.
 - Light pass for energy blades: white core (min channel ≥ 232) with red glow nearby, top-hat for thin lines, best two candidates,
   persistence across neighbours, gap interpolation, convex hull for smears; screen-blend a white core + red glow.
 
