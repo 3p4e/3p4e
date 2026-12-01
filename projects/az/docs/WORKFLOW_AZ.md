@@ -45,7 +45,7 @@ output ≈ 2× → resize back. Holds through LTX motion transfer; Kling keeps i
   Phantom / Stand-In (identity), Wan-Animate-2 (Aug 2026, no ComfyUI yet).
 - Excluded: HunyuanCustom (no rights in EU/UK/KR), UniAnimate-DiT (research only), Viggle-Animate (licence limits), MimicMotion (SVD
   licence unclear).
-- Test result (Wan2.2-Animate replace on Kling shots 24 and 13): _pending_.
+- Test result (Wan2.2-Animate replace on Kling shots 24 and 13): no clip — official-repo path on a mismatched environment (see 6b); redo with the documented ComfyUI template.
 
 ## 6. Box procedure (see VIDEO_STANDARD_PRACTICE §7 pre-rent checklist)
 `box/rent.py search` → `IMAGE=vastai/pytorch:cuda-12.8.1-auto ONSTART=onstart_wan.sh python3 box/rent.py rent <id>` → attach the relay
@@ -57,6 +57,23 @@ matplotlib, loguru, sentencepiece, SAM-2 (`SAM2_BUILD_CUDA=0`), moviepy, hydra-c
 (`box/patch_wan_clip.sh`). On a 48 GB card 1280×720 replace runs out of memory (45 GB at the first chunk) even with
 `--offload_model True --convert_model_dtype --t5_cpu`: use 960×540 there or a 96 GB card for 720p.
 
+## 6b. Next Wan-Animate attempt: the documented ComfyUI route (owner 1 Dec: follow the documentation, no guessing)
+Source: https://docs.comfy.org/tutorials/video/wan/wan2-2-animate (native ComfyUI support; template "Wan2.2 Animate, Character
+Animation and Replacement", `video_wan2_2_14B_animate.json` in Comfy-Org/workflow_templates). Install exactly:
+- ComfyUI, latest (the page: "make sure your ComfyUI is updated"; nightly if nodes are missing) + ComfyUI-Manager.
+- Custom nodes named by the page: ComfyUI-KJNodes (Points Editor), comfyui_controlnet_aux (DWPose Estimator).
+- `diffusion_models/Wan2_2-Animate-14B_fp8_e4m3fn_scaled_KJ.safetensors` (Kijai/WanVideo_comfy_fp8_scaled, Wan22Animate/) — or
+  `wan2.2_animate_14B_bf16.safetensors` (Comfy-Org/Wan_2.2_ComfyUI_Repackaged)
+- `text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors`, `clip_vision/clip_vision_h.safetensors` (Comfy-Org/Wan_2.1_ComfyUI_repackaged)
+- `vae/wan_2.1_vae.safetensors` (Comfy-Org/Wan_2.2_ComfyUI_Repackaged)
+- `loras/lightx2v_I2V_14B_480p_cfg_step_distill_rank64_bf16.safetensors` (Kijai/WanVideo_comfy, Lightx2v/) — 4-step LoRA
+- Mix (replace) mode: reference image = AZ; input video = the Kling clip; DWPose makes pose/face; Points Editor marks the person on
+  the first frame (load the first frame first); sizes multiples of 16; Video Extend adds 77 frames per group.
+- Not stated by the page: VRAM, minimum version, relighting LoRA, SAM2. ComfyUI uses its own attention (no flash-attn requirement).
+Procedure: run the template's own example inputs once unchanged (proves the install), then our shots; small size first.
+Why the 1 Dec attempt failed: the official repo path was run on a different torch than it expects, without flash-attn, on a 48 GB card
+(720p OOM); errors were patched one at a time and a self-written attention patch broke the model. Do not repeat; use the template.
+
 ## 7. Costs today (AZ)
-Vast: draft 5/6 box (RTX PRO 6000, until 12:30), 3 short failed rentals (≈ cents), Wan test box (RTX PRO 5000, $0.70/h).
+Vast: draft 5/6 box (RTX PRO 6000, until 12:30), 3 short failed rentals (≈ cents), Wan test box (RTX PRO 5000, $0.70/h, ~1 h, no result). Vast credit left: $2.92.
 Higgsfield: 858.99 → 779.49 credits (Seedream frames, Kling tests, Kling 4 edit).
