@@ -76,24 +76,28 @@ for d in D:
     cx.append(float(np.median(xs)) if len(xs) else rw / 2)
 cx = np.convolve(np.pad(cx, 6, mode="edge"), np.ones(13) / 13, mode="valid")
 x0 = np.clip(cx - cw / 2, 0, rw - cw)
-# 16:9 padding (as before)
-Wh, Hh = 1280, 704; sh = min(Wh / rw, Hh / rh); ox, oy = (Wh - rw * sh) / 2, (Hh - rh * sh) / 2
+# 16:9: full-width crop that follows the subject vertically (head kept in the upper third), so the first frame and the
+# video fill the whole frame without padding (owner 1 Dec: full screen, no fill-in of empty sides)
+Wh, Hh = 1280, 704; sh = Wh / rw; chh = Hh / sh
+hy = [h[1] if h else rh / 2 for h in (HEADS + [HEADS[-1]] * (len(C) - len(HEADS)) if HEADS else [None] * len(C))]
+hy = np.convolve(np.pad(hy, 6, mode="edge"), np.ones(13) / 13, mode="valid")
+y0 = np.clip(hy - 0.30 * chh, 0, rh - chh)
 
 def to_v(img, i):
     M = np.float32([[sv, 0, -x0[i] * sv], [0, sv, 0]])
     return cv2.warpAffine(img, M, (Wv, Hv), flags=cv2.INTER_AREA, borderMode=cv2.BORDER_REPLICATE)
-def to_h(img, val=128):
-    M = np.float32([[sh, 0, ox], [0, sh, oy]])
-    return cv2.warpAffine(img, M, (Wh, Hh), flags=cv2.INTER_AREA, borderMode=cv2.BORDER_CONSTANT, borderValue=val)
+def to_h(img, i):
+    M = np.float32([[sh, 0, 0], [0, sh, -y0[i] * sh]])
+    return cv2.warpAffine(img, M, (Wh, Hh), flags=cv2.INTER_AREA, borderMode=cv2.BORDER_REPLICATE)
 
-for out, W, H, fn in ((ov, Wv, Hv, lambda c, i: to_v(c, i)), (oh, Wh, Hh, lambda c, i: to_h(c))):
+for out, W, H, fn in ((ov, Wv, Hv, lambda c, i: to_v(c, i)), (oh, Wh, Hh, lambda c, i: to_h(c, i))):
     vw = cv2.VideoWriter(out + ".tmp.mp4", cv2.VideoWriter_fourcc(*"mp4v"), 24, (W, H))
     for i, c in enumerate(C): vw.write(cv2.cvtColor(fn(c, i), cv2.COLOR_GRAY2BGR))
     vw.release()
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", out + ".tmp.mp4", "-c:v", "libx264", "-crf", "16", "-pix_fmt", "yuv420p", out], check=True)
     os.remove(out + ".tmp.mp4")
 kin = src.replace("ref/", "kf_in/").replace(".mp4", "")
-cv2.imwrite(kin + "_v.png", to_v(clean[0], 0)); cv2.imwrite(kin + "_h.png", to_h(clean[0], (128, 128, 128)))
-json.dump({"ref": [rw, rh], "v": {"s": sv, "x0": [float(v) for v in x0], "oy": 0.0}, "h": {"s": sh, "ox": ox, "oy": oy}},
+cv2.imwrite(kin + "_v.png", to_v(clean[0], 0)); cv2.imwrite(kin + "_h.png", to_h(clean[0], 0))
+json.dump({"ref": [rw, rh], "v": {"s": sv, "x0": [float(v) for v in x0], "oy": 0.0}, "h": {"s": sh, "y0": [float(v) for v in y0]}},
           open(ov.replace("_v.mp4", "_map.json"), "w"))
 print(src, n, "->", tgt)

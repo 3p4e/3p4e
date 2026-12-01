@@ -124,6 +124,9 @@ def main():
         if mp and asp == "v":
             sv = mp["v"]["s"]; x0 = mp["v"]["x0"][min(i, len(mp["v"]["x0"]) - 1)]
             return np.float32([[sv, 0, -x0 * sv], [0, sv, mp["v"]["oy"]]]), sv
+        if mp and asp == "h" and "y0" in mp["h"]:
+            sh = mp["h"]["s"]; y0 = mp["h"]["y0"][min(i, len(mp["h"]["y0"]) - 1)]
+            return np.float32([[sh, 0, 0], [0, sh, -y0 * sh]]), sh
         if mp and asp == "h":
             return np.float32([[mp["h"]["s"], 0, mp["h"]["ox"]], [0, mp["h"]["s"], mp["h"]["oy"]]]), mp["h"]["s"]
         s_ = min(W / rw, H / rh); return np.float32([[s_, 0, (W - rw * s_) / 2], [0, s_, (H - rh * s_) / 2]]), s_

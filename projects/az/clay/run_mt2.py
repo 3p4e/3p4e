@@ -56,15 +56,9 @@ KP=("Turn this grey render into a realistic daylight photograph with exactly the
     "A slim man with a closely shaved head with short dark stubble, in a charcoal sleeveless training shirt and black trousers. " + GRIP + " "
     "The background is a sunny park with tall dark-green trees, blue sky and a pale gravel path. Natural colours, sharp focus.")
 KP+=os.environ.get("KP_EXTRA","")  # e.g. fill instruction for frames whose grey padding bands survived
-# 3a 9:16 first frames: colourise the grey frame (pose, framing, clothes, scene; the face comes from the AZ LoRA in the video pass)
-jobs=[{"src":f"{O}/kf_in/{sid}_v.png","dst":f"{O}/kf/{sid}_v.png","prompt":KP} for sid,a in JOBS if a=="v" and os.path.exists(f"{O}/kf_in/{sid}_v.png")]
+# 3 first frames, both formats: colourise the grey frame (pose, framing, clothes, scene; the face comes from the AZ LoRA)
+jobs=[{"src":f"{O}/kf_in/{sid}_{a}.png","dst":f"{O}/kf/{sid}_{a}.png","prompt":KP} for sid,a in JOBS if os.path.exists(f"{O}/kf_in/{sid}_{a}.png")]
 json.dump(jobs,open(f"{O}/kf_jobs.json","w")); subprocess.run(["python3",f"{C}/kf_edit.py",f"{O}/kf_jobs.json"])
-# 3b 16:9 first frames from the 9:16 ones (same pose and look in both formats): place the 9:16 frame where its crop sits
-#    in the 16:9 frame, let Qwen extend the park to the sides, paste the original centre back with a soft seam
-VPY=f"{W}/LTX-2/.venv/bin/python"     # has OpenCV; the run itself uses the ComfyUI python
-subprocess.run([VPY,f"{C}/kf_h.py","prep",O,CO,",".join(sid for sid,a in JOBS if a=="h")])
-subprocess.run(["python3",f"{C}/kf_edit.py",f"{O}/kf_jobs_h.json"])
-subprocess.run([VPY,f"{C}/kf_h.py","merge",O,CO,",".join(sid for sid,a in JOBS if a=="h")])
 log("KF_H_DONE")
 subprocess.run(["pkill","-f","[m]ain.py --listen"]); time.sleep(5)
 # 4 final
