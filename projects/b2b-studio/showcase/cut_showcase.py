@@ -56,7 +56,7 @@ def _v3(brand, title, dev, pick=None, trim=None):
         h.append((cid, 0, trim[i]) if i in trim else (cid,))
     return dict(brand=brand, title=title, take=1, h=h, v=[(f"s{i}_v",) for i in range(1, 6)])
 EDL.update({
- "riviera_b": _v3("Riviera", "Golden Hour Lines", 3, trim={4: 3.0}), "riviera_c": _v3("Riviera", "Into the Cove", 2),
+ "riviera_b": _v3("Riviera", "Golden Hour Lines", 3, trim={4: 3.0}), "riviera_c": _v3("Riviera", "Into the Cove", 2, trim={3: 2.0}),
  "clonakilty_b": _v3("Clonakilty Distillery", "From Barley to Bottle", 3, pick={3: 2}, trim={4: 2.0}),
  "clonakilty_c": _v3("Clonakilty Distillery", "Atlantic Light", 1, pick={1: 2}),
  "eldrive_b": _v3("Eldrive", "Charged at Dawn", 2, pick={2: 2}), "eldrive_c": _v3("Eldrive", "Four Seasons", 2, pick={2: 2}, trim={5: 2.5}),
