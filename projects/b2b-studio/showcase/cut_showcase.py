@@ -70,7 +70,8 @@ EDL.update({
  "smokva_b": _v3("Smokva Bay", "Stone and Sea", 2, pick={2: 2}), "smokva_c": _v3("Smokva Bay", "Slow Days", 3, pick={3: 2}),
  # Light in Motion: hero c1 (c2 background turns grey); s4_v a jellyfish spills past the window frame at the end -> 3.0 s
  "flexled_d": dict(_v3(None, "Light in Motion", 1), v=[("s1_v",), ("s2_v",), ("s3_v",), ("s4_v", 0, 3.0), ("s5_v",)]),
- "flexled_e": _v3(None, "Shape of Light", 2),
+ # Shape of Light: hero c1; s5 the camera pushes into the billboard until the building is lost -> h 3.0 / v 2.5; s2_v the grid dissolves -> 3.0
+ "flexled_e": dict(_v3(None, "Shape of Light", 2, trim={5: 3.0}), v=[("s1_v",), ("s2_v", 0, 3.0), ("s3_v",), ("s4_v",), ("s5_v", 0, 2.5)]),
 })
 ENC = ["-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p", "-r", "24"]
 def run(a): subprocess.run(a, check=True)
