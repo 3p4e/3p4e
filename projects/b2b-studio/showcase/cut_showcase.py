@@ -34,6 +34,18 @@ EDL = {
     h=[("s1_h_c2",), ("s2_h_c2", 0, 3.4), ("s3_h", 0, 2.6), ("s4_h",), ("s5_h",)],
     v=[("s1_v", 0, 1.6), ("s2_v",), ("s3_v", 0, 2.6), ("s4_v",), ("s5_v",)]),
 }
+
+# v2 remakes (owner 2 Dec: photoreal, premium; the first versions were too childish). Picks are set after the clip review.
+EDL.update({
+ "quick2": dict(brand="Quick Sigorta", title="Second Shine", take=1,
+    h=[("s1_h",), ("s2_h_c1",), ("s3_h_c1",), ("s4_h",), ("s5_h",)], v=[("s1_v",), ("s2_v",), ("s3_v",), ("s4_v",), ("s5_v",)]),
+ "dyness2": dict(brand="Dyness", title="Lights Stay On", take=1,
+    h=[("s1_h",), ("s2_h",), ("s3_h_c1",), ("s4_h_c1",), ("s5_h",)], v=[("s1_v",), ("s2_v",), ("s3_v",), ("s4_v",), ("s5_v",)]),
+ "smokva2": dict(brand="Smokva Bay", title="Morning in the Bay", take=1,
+    h=[("s1_h",), ("s2_h_c1",), ("s3_h_c1",), ("s4_h",), ("s5_h",)], v=[("s1_v",), ("s2_v",), ("s3_v",), ("s4_v",), ("s5_v",)]),
+ "onedrop": dict(brand=None, title="One Drop", take=1,
+    h=[("s1_h",), ("s2_h_c1",), ("s3_h_c1",), ("s4_h",), ("s5_h",)], v=[("s1_v",), ("s2_v",), ("s3_v",), ("s4_v",), ("s5_v",)]),
+})
 ENC = ["-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p", "-r", "24"]
 def run(a): subprocess.run(a, check=True)
 def dur(f): return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f], capture_output=True, text=True).stdout)

@@ -8,4 +8,8 @@ MOODS2 = {
  "clonakilty": dict(caption="celtic cinematic, low whistle melody, cello, deep frame drums, atlantic storm swell then calm, rugged coast, broadcast quality mix, instrumental", bpm=76, key="D minor"),
  "eldrive": dict(caption="ambient electronic, glassy synth pads, soft pulse, slow build, night drive, flowing roads, broadcast quality mix, instrumental", bpm=100, key="C major"),
  "swissarabian": dict(caption="arabic cinematic, oud melody, soft frame drum, airy strings, slow and sensual, moonlit night desert, luxury perfume, broadcast quality mix, instrumental", bpm=72, key="D minor"),
+ "quick2": dict(caption="modern cinematic electronic, deep pulse, clean synth stabs, confident build, sleek automotive commercial, broadcast quality mix, instrumental", bpm=100, key="D minor"),
+ "dyness2": dict(caption="modern ambient electronic, warm analog pads, soft piano, gentle pulse, hopeful build, clean technology, broadcast quality mix, instrumental", bpm=96, key="C major"),
+ "smokva2": dict(caption="modern mediterranean chill, warm nylon guitar, soft deep house groove, airy pads, sunlit and elegant, broadcast quality mix, instrumental", bpm=96, key="A minor"),
+ "onedrop": dict(caption="modern cinematic, felt piano, deep strings, airy synth swells, slow build to a wide finale, awe and nature, broadcast quality mix, instrumental", bpm=80, key="D major"),
 }
