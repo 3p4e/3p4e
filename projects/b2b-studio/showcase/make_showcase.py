@@ -209,6 +209,131 @@ F["onedrop"] = dict(n=14, brand=None, title="One Drop", look="photoreal nature, 
  end="our end card (BIG DOGMA · AI STUDIO | MK)", v916="the drop and the light rays framed tall", spin="shots 1-2 (the drop falls)", bumper="the crown splash")
 ORDER2 = ["quick2", "dyness2", "smokva2", "onedrop"]
 
+# ------------------------------------------------------------------ v3: three films per company (owner 2 Dec: "all the companies have three
+# videos each"). Same photoreal premium style; one dev hero shot per film (2 candidates), the rest distilled; products from the official photos.
+def _f(n, brand, title, look, refs, music, shots, end, v916, spin, bumper):
+    return dict(n=n, brand=brand, title=title, look=look, refs=refs, music=music, shots=shots, end=end, v916=v916, spin=spin, bumper=bumper)
+_YACHT = {"yacht": ("https://www.rivieraaustralia.com/models/6200-sport-yacht-platinum-edition/", "official exterior photo of the Riviera motor yacht")}
+_WSK = {"bottle": ("https://clonakiltydistillery.ie/", "official photo of the Clonakilty Galley Head bottle")}
+_EV = {"station": ("https://www.eldrive.eu/", "official photo of an Eldrive charging station")}
+_SA = {"bottle": ("https://uae.swissarabian.com/products/shaghaf-oud-marine", "official photo of the Shaghaf Oud Marine bottle")}
+_BAT = {"battery": ("https://www.dyness.com/dl5-0f-low-voltage-storage-batteries-household-use", "official photo of the DL5.0F battery")}
+_CAR = {"car": ("(the approved unbranded car keyframe of quick2, shot 2)", "the same generic red hatchback in every Quick film")}
+F["riviera_b"] = _f(21, "Riviera", "Golden Hour Lines", "product cinematography at golden hour", _YACHT,
+ "luxury cinematic ambient, warm strings, soft piano, slow build, 84 bpm, D major, golden hour sea", [
+  ("Macro of the white gelcoat hull curve of the yacht from image 1, golden sunlight and water reflections dancing on the hull", "Golden water reflections ripple slowly across the white hull as the camera glides along its curve", "slow macro glide", False, None, "yacht"),
+  ("Teak deck and polished stainless steel rail of a luxury motor yacht at golden hour, calm sea beyond, nobody on deck", "Soft golden light slides along the teak and the rail as the camera glides slowly toward the bow", "slow glide", False, None, None),
+  ("Aerial view of the yacht from image 1 cruising across a calm sea at sunset, a long white wake behind it", "The camera orbits slowly around the cruising yacht as its wake glows gold in the low sun", "aerial orbit", True, None, "yacht"),
+  ("Low angle at the waterline, the bow of the yacht from image 1 cutting through calm blue water, fine spray in the sunlight", "The bow slices smoothly through the water, fine spray sparkling in the sunlight", "low tracking", False, None, "yacht"),
+  ("The yacht from image 1 at anchor at night under a starry sky, turquoise underwater lights glowing around the hull", "The underwater lights shimmer on the gentle swell as the stars turn slowly overhead", "locked", False, None, "yacht")],
+ "Riviera logo + model name from official files", "the hull and the wake framed tall", "shot 3 (sunset orbit)", "the underwater lights")
+F["riviera_c"] = _f(22, "Riviera", "Into the Cove", "aerial travel cinematography", _YACHT,
+ "modern cinematic electronic, airy pads, soft pulse, adventurous build, 98 bpm, A major, sunlit sea", [
+  ("Top-down aerial view of the yacht from image 1 gliding over clear turquoise shallows above white sand", "The yacht glides over the turquoise shallows, its shadow sliding across the white sand below", "top-down follow", False, None, "yacht"),
+  ("Aerial view of the yacht from image 1 entering a cove between tall limestone cliffs, deep blue water, morning sun", "The camera follows the yacht slowly into the cove as sunlight reaches the cliffs", "drone follow", True, None, "yacht"),
+  ("The swim platform of a luxury motor yacht at water level, clear sea glittering, teak steps, nobody around", "Small waves lap at the swim platform and the sunlight glitters on the clear water", "locked low", False, None, None),
+  ("Underwater view looking up at the white hull of a motor yacht floating on clear turquoise water, sun rays around it", "Sun rays sway through the water around the floating hull as the camera drifts slowly", "underwater drift", False, None, None),
+  ("The yacht from image 1 silhouetted against a red sunset on a calm sea, wide view", "The yacht cruises slowly across the sunset reflection on the calm sea", "slow pan", False, None, "yacht")],
+ "Riviera logo from official files", "the cliffs and the cove framed tall", "shot 2 (into the cove)", "the sunset silhouette")
+F["clonakilty_b"] = _f(23, "Clonakilty Distillery", "From Barley to Bottle", "craft cinematography, warm natural light", _WSK,
+ "celtic modern cinematic, low whistle, warm strings, soft frame drum, 80 bpm, D major, craft and land", [
+  ("A field of golden barley on the Atlantic coast at golden hour, sea and cliffs beyond, wind moving the stalks", "Wind moves through the golden barley in slow waves as the camera glides low over the field", "low glide", False, None, None),
+  ("Extreme macro of golden barley grains with dew drops in the early morning light, shallow depth of field", "Dew drops glisten on the barley grains as soft morning light grows", "slow macro push", False, None, None),
+  ("A gleaming copper pot still in a dark distillery, warm light on the copper, a soft wisp of steam rising", "Warm light glides across the curved copper as a soft wisp of steam rises", "slow orbit", True, None, None),
+  ("Macro of an oak cask with a single drop of amber whiskey running down the dark wood, warm light", "The amber drop runs slowly down the oak grain, catching the warm light", "macro locked", False, None, None),
+  ("The bottle from image 1 standing on the head of an oak barrel in a warm dim warehouse, soft window light", "Dust motes drift through the window light as the camera eases toward the bottle", "slow push-in", False, None, "bottle")],
+ "Clonakilty logo + Galley Head from official files", "the still and the bottle framed tall", "shot 3 (copper still)", "the amber drop")
+F["clonakilty_c"] = _f(24, "Clonakilty Distillery", "Atlantic Light", "moody coastal cinematography", _WSK,
+ "atmospheric celtic cinematic, cello, low whistle, deep drums, storm then warmth, 72 bpm, D minor, atlantic night", [
+  ("Powerful Atlantic waves crashing against dark rocks on a rugged coast at dusk, spray in the wind", "Slow-motion waves crash and burst into white spray against the dark rocks", "locked wide slow motion", True, None, None),
+  ("A white lighthouse on a cliff at night, its beam sweeping through sea mist over the dark ocean", "The lighthouse beam sweeps slowly through the drifting sea mist", "locked", False, None, None),
+  ("Rain running down a cottage window at night, a warm fire glowing inside, a crystal glass of amber whiskey on the sill", "Raindrops run down the window as the firelight flickers through the whiskey", "slow push-in", False, None, None),
+  ("Extreme macro of amber whiskey swirling in a crystal glass, light refracting through it, dark background", "The amber whiskey swirls slowly, light refracting through the curves of the liquid", "macro orbit", False, None, None),
+  ("The bottle from image 1 on a stone windowsill at dusk, the stormy sea beyond the glass, warm lamp light", "The lamp light glows steadily on the bottle as the waves roll outside", "slow push-in", False, None, "bottle")],
+ "Clonakilty logo + Galley Head from official files", "the lighthouse and the window framed tall", "shot 1 (the waves)", "the lighthouse beam")
+F["eldrive_b"] = _f(25, "Eldrive", "Charged at Dawn", "urban dawn cinematography", _EV,
+ "modern electronic, warm pads, soft pulse, sunrise build, 100 bpm, C major, clean energy", [
+  ("The charging station from image 1 standing in a quiet parking area at dawn, light mist, soft pink sky", "The mist drifts slowly around the charging station as the sky brightens", "slow push-in", False, None, "station"),
+  ("Aerial view of a city at dawn, soft light trails of early traffic on the boulevards, mountains on the horizon", "The camera glides over the waking city as light trails flow along the boulevards", "drone glide", True, None, None),
+  ("Close-up of a charging connector plugged into an electric car's port, a ring of blue light glowing around it, nobody in frame", "The blue light ring pulses gently as the charge flows", "macro locked", False, None, None),
+  ("A white electric car of generic design with no badges driving along a coastal road at sunrise, blank plate", "The car drives smoothly along the coastal road as the sun rises over the sea", "tracking", False, None, None),
+  ("A row of the charging stations from image 1 at night, their lights reflected in wet asphalt", "Reflections ripple softly in the wet asphalt as the station lights glow", "slow lateral dolly", False, None, "station")],
+ "Eldrive logo from official files", "the station and the city framed tall", "shot 2 (the waking city)", "the blue light ring")
+F["eldrive_c"] = _f(26, "Eldrive", "Four Seasons", "seasonal landscape cinematography", _EV,
+ "ambient electronic, glassy pads, soft piano, steady pulse, 92 bpm, E minor, journey through the year", [
+  ("The charging station from image 1 by a mountain road in spring, blossoming trees, soft morning light", "Petals drift slowly past the charging station in the light breeze", "slow orbit", False, None, "station"),
+  ("A winding mountain pass in autumn, golden forests, a single electric car of generic design driving through", "The camera follows the car along the winding pass through the golden forest", "drone follow", True, None, None),
+  ("The charging station from image 1 in falling snow at night, its lights glowing softly through the snowflakes", "Snow falls softly past the glowing station", "locked", False, None, "station"),
+  ("A highway at night seen from above, long light trails of traffic flowing through a valley", "Light trails flow smoothly along the highway through the dark valley", "top-down drift", False, None, None),
+  ("The charging station from image 1 on a summer evening by the sea, warm sunset light, calm water", "The warm light fades slowly as the station lights come on", "slow push-in", False, None, "station")],
+ "Eldrive logo from official files", "the mountain road framed tall", "shot 2 (the autumn pass)", "snow on the station")
+F["swissarabian_b"] = _f(27, "Swiss Arabian", "Oud", "dark luxury macro", _SA,
+ "arabic modern cinematic, oud, soft frame drum, deep strings, slow and sensual, 70 bpm, D minor, luxury night", [
+  ("Macro of dark agarwood chips on black stone, a thin wisp of fragrant smoke rising, warm rim light", "The thin smoke rises and curls slowly in the warm light", "macro locked", False, None, None),
+  ("Golden perfume liquid swirling in slow motion inside a faceted glass vessel, warm light refracting through it, black background", "The golden liquid swirls slowly, light refracting through every facet", "slow orbit", True, None, None),
+  ("Deep red rose petals with dew falling slowly onto black glass, soft light", "The rose petals drift down and settle softly on the black glass", "locked slow motion", False, None, None),
+  ("Desert dunes at sunrise, wind lifting fine sand from the crests, warm long shadows", "Wind lifts fine golden sand off the dune crests as the sun rises", "slow pan", False, None, None),
+  ("The perfume bottle from image 1 on black reflective glass, golden light rising behind it", "The golden light slowly rises behind the bottle, its reflection deepening", "slow push-in", False, None, "bottle")],
+ "Swiss Arabian logo from official files", "the vessel and the bottle framed tall", "shot 2 (the golden swirl)", "the rose petals")
+F["swissarabian_c"] = _f(28, "Swiss Arabian", "Marine", "fresh aquatic luxury", _SA,
+ "modern ambient, airy synths, soft oud phrases, gentle waves, 84 bpm, A minor, fresh sea", [
+  ("Underwater view of clear turquoise sea with sun rays streaming down, a few bubbles rising", "Sun rays sway through the turquoise water as bubbles rise slowly", "slow rise", False, None, None),
+  ("A turquoise wave curling in slow motion, sunlight shining through the water, white spray at the crest", "The wave curls slowly, sunlight glowing through the turquoise water", "locked slow motion", True, None, None),
+  ("Macro of water droplets on teal glass, soft light, shallow depth of field", "The droplets slide slowly down the teal glass, catching the light", "macro glide", False, None, None),
+  ("White sand and sea foam at sunset, a thin wave spreading across the sand", "The thin wave spreads and retreats across the white sand, the foam glowing in the sunset", "top-down locked", False, None, None),
+  ("The perfume bottle from image 1 on a wet dark rock with fine sea spray, cool blue light", "Fine sea spray drifts past the bottle as the light shimmers", "slow push-in", False, None, "bottle")],
+ "Swiss Arabian logo + Shaghaf Oud Marine from official files", "the wave and the bottle framed tall", "shot 2 (the wave)", "droplets on teal glass")
+F["dyness_b"] = _f(29, "Dyness", "Quiet Power", "clean technology cinematography", _BAT,
+ "modern minimal electronic, soft piano, warm pads, gentle pulse, 92 bpm, C major, calm confidence", [
+  ("Macro of the brushed white casing of the battery from image 1, a soft light line moving across it", "A soft line of light travels slowly across the smooth casing", "macro glide", False, None, "battery"),
+  ("Sunrise over a modern house roof covered in dark solar panels, light sweeping across the panels", "The rising sun sweeps golden light across the solar panels row by row", "drone drift", True, None, None),
+  ("A modern kitchen at night, warm light on, heavy rain on the large window, city lights blurred beyond, nobody inside", "Rain streams down the window as the kitchen stays warm and bright", "slow dolly", False, None, None),
+  ("A clean modern garage at night with a generic white electric car charging, warm light, no badges, blank plate", "The charging light glows softly as the camera glides along the car", "slow glide", False, None, None),
+  ("The battery from image 1 on a clean wall in soft morning light, a green plant beside it", "Soft morning light grows slowly across the wall and the battery", "slow push-in", False, None, "battery")],
+ "Dyness logo + DL5.0F from official files", "the battery and the roof framed tall", "shot 2 (sunrise on the panels)", "the light line on the casing")
+F["dyness_c"] = _f(30, "Dyness", "Through the Storm", "weather drama, architectural night", _BAT,
+ "cinematic electronic, low pulse, tense pads, release into warm chords, 88 bpm, E minor to E major, storm and calm", [
+  ("Dark storm clouds rolling over a row of modern suburban houses at dusk, distant lightning", "The storm clouds roll in fast over the houses as distant lightning flickers", "locked wide timelapse", False, None, None),
+  ("A rainy suburban street at night during a storm, every house dark except one modern house glowing warmly", "Rain sweeps across the dark street while the one house stays warmly lit", "slow push-in", True, None, None),
+  ("Inside a warm living room at night, a lamp glowing, rain on the window, nobody inside", "The lamp glows steadily as rain runs down the window", "locked", False, None, None),
+  ("Morning after the storm, sunlight breaking through clouds over a modern house roof with solar panels, wet surfaces glistening", "Sunbeams break through the clouds and the wet roof glistens", "drone rise", False, None, None),
+  ("The battery from image 1 on a garage wall, its status light glowing, morning light coming through the door", "The status light glows calmly as the morning light spreads", "slow push-in", False, None, "battery")],
+ "Dyness logo from official files", "the lit house framed tall", "shot 2 (the house that stays lit)", "the status light")
+F["quick_b"] = _f(31, "Quick Sigorta", "Rain Check", "night city automotive", _CAR,
+ "modern cinematic electronic, deep pulse, rain ambience, confident build, 96 bpm, D minor, night city", [
+  ("Extreme macro of rain drops beading on glossy red car paint at night, city lights blurred in the drops", "Rain drops bead and roll slowly over the glossy paint", "macro glide", False, None, None),
+  ("The car from image 1 driving through heavy rain on a city street at night, neon reflections, blank plate", "The car drives steadily through the rain, reflections sliding over its paint", "low tracking", True, None, "car"),
+  ("Rain on a windshield seen from outside at night, wipers sweeping, soft city bokeh behind", "The wipers sweep the rain away in a steady rhythm", "locked", False, None, None),
+  ("The car from image 1 parked under a streetlight as the rain stops, wet asphalt shining, blank plate", "The last drops fall as the streetlight glows on the wet car", "slow push-in", False, None, "car"),
+  ("The car from image 1 in a dark studio, glossy and clean, soft rim light, blank plate", "The rim light brightens along the roofline as the camera eases in", "slow push-in", False, None, "car")],
+ "Quick Sigorta and KASKONOMİQ logos from official files", "the car framed tall in the rain", "shot 2 (through the rain)", "rain drops on the paint")
+F["quick_c"] = _f(32, "Quick Sigorta", "Every Mile", "road-trip landscape automotive", _CAR,
+ "uplifting modern acoustic electronic, guitar, soft drums, warm build, 104 bpm, G major, open road", [
+  ("Low macro of a car tyre rolling over wet autumn leaves on a quiet road, soft light", "The tyre rolls slowly over the wet leaves", "low tracking", False, None, None),
+  ("The car from image 1 on a winding mountain road at sunset, golden light, blank plate", "The camera follows the car along the winding road as the sun sets", "drone follow", True, None, "car"),
+  ("The car from image 1 on a quiet tree-lined road in autumn, golden leaves falling, blank plate", "Golden leaves fall slowly as the car drives through", "slow tracking", False, None, "car"),
+  ("The car from image 1 parked by the sea at golden hour, calm water, blank plate", "Small waves roll in as the golden light warms the car", "slow orbit", False, None, "car"),
+  ("The car from image 1 under a carport at night, warm house light, blank plate", "The warm light glows steadily on the parked car", "locked", False, None, "car")],
+ "Quick Sigorta and KASKONOMİQ logos from official files", "the mountain road framed tall", "shot 2 (the mountain road)", "the tyre on the leaves")
+F["smokva_b"] = _f(33, "Smokva Bay", "Stone and Sea", "luxury travel cinematography", {},
+ "modern mediterranean chill, nylon guitar, soft house groove, airy pads, 98 bpm, D minor, sunlit stone", [
+  ("Sunlit pale limestone wall with the shadows of fig leaves moving on it, warm morning light", "The fig-leaf shadows sway softly across the warm stone", "locked", False, None, None),
+  ("Aerial view of a turquoise cove on the Montenegro coast, a small boat leaving a white wake, pine-covered cliffs", "The camera glides over the cove as the boat's wake spreads across the turquoise water", "drone glide", True, None, None),
+  ("An olive grove at golden hour, low sun shining through silver leaves, dry grass", "Light flickers through the olive leaves as the camera moves slowly between the trees", "slow dolly", False, None, None),
+  ("A terrace dinner table set with white linen and glasses at sunset by the sea, nobody seated", "The tablecloth moves softly in the sea breeze as the sun sets", "slow push-in", False, None, None),
+  ("A pool glowing turquoise at night under the stars on a stone terrace above the sea", "The pool light ripples gently under the stars", "slow pull-back", False, None, None)],
+ "Smokva Bay and Nammos logos from official files", "the cove framed tall", "shot 2 (the cove)", "fig-leaf shadows")
+F["smokva_c"] = _f(34, "Smokva Bay", "Slow Days", "lifestyle still-life cinematography", {},
+ "warm mediterranean acoustic, nylon guitar, light percussion, airy, 90 bpm, A minor, slow summer", [
+  ("An espresso cup on a stone terrace table in early morning sun, the calm sea behind, soft shadows", "Steam rises slowly from the espresso as the morning light grows", "slow push-in", False, None, None),
+  ("An empty white hammock between two pine trees above the sea, swaying gently in the breeze", "The hammock sways gently as the pine branches move in the breeze", "locked", False, None, None),
+  ("A white sailboat gliding across a calm bay at sunset, golden light, wooded hills", "The sailboat glides slowly across the golden water", "drone orbit", True, None, None),
+  ("Lanterns glowing on a stone terrace at dusk, bougainvillea, the sea fading to blue", "The lantern flames flicker softly as dusk falls", "slow dolly", False, None, None),
+  ("The calm bay at night from above, scattered warm lights along the shore, moon reflection", "The moon's reflection shimmers on the still water", "slow pull-back", False, None, None)],
+ "Smokva Bay and Nammos logos from official files", "the hammock and the sail framed tall", "shot 3 (the sailboat)", "the lanterns")
+ORDER3 = ["riviera_b", "riviera_c", "clonakilty_b", "clonakilty_c", "eldrive_b", "eldrive_c", "swissarabian_b", "swissarabian_c",
+          "dyness_b", "dyness_c", "quick_b", "quick_c", "smokva_b", "smokva_c"]
+
 ORDER = ["riviera", "smokva", "dyness", "clonakilty", "eldrive", "swissarabian", "shipbottle", "quick"]
 def build(fid):
     f = F[fid]; D = os.path.join(HERE, "films", fid); os.makedirs(os.path.join(D, "keyframes"), exist_ok=True)
