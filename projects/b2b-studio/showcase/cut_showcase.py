@@ -59,10 +59,10 @@ EDL.update({
  "riviera_b": _v3("Riviera", "Golden Hour Lines", 3, trim={4: 3.0}), "riviera_c": _v3("Riviera", "Into the Cove", 2),
  "clonakilty_b": _v3("Clonakilty Distillery", "From Barley to Bottle", 3, pick={3: 2}, trim={4: 2.0}),
  "clonakilty_c": _v3("Clonakilty Distillery", "Atlantic Light", 1, pick={1: 2}),
- "eldrive_b": _v3("Eldrive", "Charged at Dawn", 2, pick={2: 2}), "eldrive_c": _v3("Eldrive", "Four Seasons", 2),
+ "eldrive_b": _v3("Eldrive", "Charged at Dawn", 2, pick={2: 2}), "eldrive_c": _v3("Eldrive", "Four Seasons", 2, pick={2: 2}, trim={5: 2.5}),
  "swissarabian_b": _v3("Swiss Arabian", "Oud", 2), "swissarabian_c": _v3("Swiss Arabian", "Marine", 2),
  "dyness_b": _v3("Dyness", "Quiet Power", 2, trim={1: 2.5, 4: 2.0}), "dyness_c": _v3("Dyness", "Through the Storm", 2, pick={2: 2}),
- "quick_b": _v3("Quick Sigorta", "Rain Check", 2), "quick_c": _v3("Quick Sigorta", "Every Mile", 2),
+ "quick_b": _v3("Quick Sigorta", "Rain Check", 2, pick={2: 2}, trim={5: 3.0}), "quick_c": _v3("Quick Sigorta", "Every Mile", 2, pick={2: 2}, trim={4: 3.0}),
  "smokva_b": _v3("Smokva Bay", "Stone and Sea", 2, pick={2: 2}), "smokva_c": _v3("Smokva Bay", "Slow Days", 3, pick={3: 2}),
  "flexled_d": _v3(None, "Light in Motion", 1), "flexled_e": _v3(None, "Shape of Light", 2),
 })
