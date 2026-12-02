@@ -46,6 +46,26 @@ EDL.update({
  "onedrop": dict(brand=None, title="One Drop", take=1,
     h=[("s1_h",), ("s2_h_c1",), ("s3_h_c1",), ("s4_h",), ("s5_h",)], v=[("s1_v",), ("s2_v",), ("s3_v",), ("s4_v",), ("s5_v",)]),
 })
+
+# v3 (three films per company) + flexible-LED films 4-5: hero (dev) shot = "_c1" unless a pick says otherwise; picks/trims from the clip review
+def _v3(brand, title, dev, pick=None, trim=None):
+    pick, trim = pick or {}, trim or {}
+    h = []
+    for i in range(1, 6):
+        cid = f"s{i}_h" + (("_c" + str(pick.get(i, 1))) if i == dev else "")
+        h.append((cid, 0, trim[i]) if i in trim else (cid,))
+    return dict(brand=brand, title=title, take=1, h=h, v=[(f"s{i}_v",) for i in range(1, 6)])
+EDL.update({
+ "riviera_b": _v3("Riviera", "Golden Hour Lines", 3), "riviera_c": _v3("Riviera", "Into the Cove", 2),
+ "clonakilty_b": _v3("Clonakilty Distillery", "From Barley to Bottle", 3, pick={3: 2}, trim={4: 2.0}),
+ "clonakilty_c": _v3("Clonakilty Distillery", "Atlantic Light", 1, pick={1: 2}),
+ "eldrive_b": _v3("Eldrive", "Charged at Dawn", 2), "eldrive_c": _v3("Eldrive", "Four Seasons", 2),
+ "swissarabian_b": _v3("Swiss Arabian", "Oud", 2), "swissarabian_c": _v3("Swiss Arabian", "Marine", 2),
+ "dyness_b": _v3("Dyness", "Quiet Power", 2), "dyness_c": _v3("Dyness", "Through the Storm", 2),
+ "quick_b": _v3("Quick Sigorta", "Rain Check", 2), "quick_c": _v3("Quick Sigorta", "Every Mile", 2),
+ "smokva_b": _v3("Smokva Bay", "Stone and Sea", 2), "smokva_c": _v3("Smokva Bay", "Slow Days", 3),
+ "flexled_d": _v3(None, "Light in Motion", 1), "flexled_e": _v3(None, "Shape of Light", 2),
+})
 ENC = ["-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p", "-r", "24"]
 def run(a): subprocess.run(a, check=True)
 def dur(f): return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f], capture_output=True, text=True).stdout)
