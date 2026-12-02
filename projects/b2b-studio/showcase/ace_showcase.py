@@ -7,6 +7,7 @@ for i in range(240):
     try: urllib.request.urlopen(B + "/v1/models", timeout=5); break
     except Exception: time.sleep(10)
 for name, m in MOODS2.items():
+    if sys.argv[1:] and name not in sys.argv[1:]: continue   # only the films named on the command line
     for take in range(1, 3):
         dst = f"{OUT}/{name}_t{take}.wav"
         if os.path.exists(dst): continue
