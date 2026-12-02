@@ -68,7 +68,9 @@ EDL.update({
  "dyness_b": _v3("Dyness", "Quiet Power", 2, trim={1: 2.5, 4: 2.0}), "dyness_c": _v3("Dyness", "Through the Storm", 2, pick={2: 2}),
  "quick_b": _v3("Quick Sigorta", "Rain Check", 2, pick={2: 2}, trim={5: 3.0}), "quick_c": _v3("Quick Sigorta", "Every Mile", 2, pick={2: 2}, trim={4: 3.0}),
  "smokva_b": _v3("Smokva Bay", "Stone and Sea", 2, pick={2: 2}), "smokva_c": _v3("Smokva Bay", "Slow Days", 3, pick={3: 2}),
- "flexled_d": _v3(None, "Light in Motion", 1), "flexled_e": _v3(None, "Shape of Light", 2),
+ # Light in Motion: hero c1 (c2 background turns grey); s4_v a jellyfish spills past the window frame at the end -> 3.0 s
+ "flexled_d": dict(_v3(None, "Light in Motion", 1), v=[("s1_v",), ("s2_v",), ("s3_v",), ("s4_v", 0, 3.0), ("s5_v",)]),
+ "flexled_e": _v3(None, "Shape of Light", 2),
 })
 ENC = ["-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p", "-r", "24"]
 def run(a): subprocess.run(a, check=True)
