@@ -57,10 +57,13 @@ for fid, e in EDL.items():
           for k, it in enumerate(e["h" if ar == "16x9" else "v"]):
               p = f"{T}/{fid}_{ar}_{k}.mp4"
               if it[0] == "photo":
-                  d = it[2]; src = f"{RF}/{fid}/{it[1]}.png"   # official product photo (white background) on a white field
+                  d = it[2]; src = f"{T}/{fid}_{it[1]}_trim.png"   # official product photo (white background), trimmed to the product
+                  from PIL import Image, ImageOps
+                  im = Image.open(f"{RF}/{fid}/{it[1]}.png").convert("RGB"); bb = ImageOps.invert(im).point(lambda v: 255 if v > 12 else 0).getbbox()
+                  pad = int(0.04 * max(im.size)); im.crop((max(0, bb[0]-pad), max(0, bb[1]-pad), min(im.width, bb[2]+pad), min(im.height, bb[3]+pad))).save(src)
                   bg = f"color=c=white:s={W}x{H}:r=24:d={d}"   # official photos are on white: white field
                   run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", bg, "-loop", "1", "-t", str(d), "-i", src, "-filter_complex",
-                       f"[1:v]scale=-2:{int(H*0.78)}:flags=lanczos,format=rgba[p];[0:v][p]overlay=(W-w)/2:(H-h)/2:shortest=1,fade=t=in:st=0:d=0.4", "-an", "-t", str(d)] + ENC + [p])
+                       f"[1:v]scale=-2:{int(H*0.86)}:flags=lanczos,format=rgba[p];[0:v][p]overlay=(W-w)/2:(H-h)/2:shortest=1,fade=t=in:st=0:d=0.4", "-an", "-t", str(d)] + ENC + [p])
               else:
                   st = it[1] if len(it) > 1 else 0.0; d = it[2] if len(it) > 2 else SEG
                   run(["ffmpeg", "-v", "error", "-y", "-ss", str(st), "-t", str(d), "-i", f"{CL}/{fid}/{fid}_{it[0]}.mp4", "-vf", geo, "-an"] + ENC + [p])
