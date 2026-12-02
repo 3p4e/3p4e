@@ -38,11 +38,11 @@ EDL = {
 # v2 remakes (owner 2 Dec: photoreal, premium; the first versions were too childish). Picks are set after the clip review.
 EDL.update({
  "quick2": dict(brand="Quick Sigorta", title="Second Shine", take=1,
-    h=[("s1_h",), ("s2_h_c1",), ("s3_h_c1",), ("s4_h",), ("s5_h",)], v=[("s1_v",), ("s2_v",), ("s3_v",), ("s4_v",), ("s5_v",)]),
+    h=[("s1_h",), ("s2_h_c2",), ("s3_h_c2",), ("s4_h",), ("s5_h",)], v=[("s1_v",), ("s2_v",), ("s3_v",), ("s4_v",), ("s5_v",)]),
  "dyness2": dict(brand="Dyness", title="Lights Stay On", take=1,
-    h=[("s1_h",), ("s2_h",), ("s3_h_c1",), ("s4_h_c1",), ("s5_h",)], v=[("s1_v",), ("s2_v",), ("s3_v",), ("s4_v",), ("s5_v",)]),
+    h=[("s1_h", 0, 3.0), ("s2_h",), ("s3_h_c2",), ("s4_h_c1",), ("s5_h",)], v=[("s1_v",), ("s2_v",), ("s3_v",), ("s4_v",), ("s5_v",)]),
  "smokva2": dict(brand="Smokva Bay", title="Morning in the Bay", take=1,
-    h=[("s1_h",), ("s2_h_c1",), ("s3_h_c1",), ("s4_h",), ("s5_h",)], v=[("s1_v",), ("s2_v",), ("s3_v",), ("s4_v",), ("s5_v",)]),
+    h=[("s1_h",), ("s2_h_c2",), ("s3_h_c2",), ("s4_h",), ("s5_h",)], v=[("s1_v",), ("s2_v",), ("s3_v",), ("s4_v",), ("s5_v",)]),
  "onedrop": dict(brand=None, title="One Drop", take=1,
     h=[("s1_h",), ("s2_h_c1",), ("s3_h_c1",), ("s4_h",), ("s5_h",)], v=[("s1_v",), ("s2_v",), ("s3_v",), ("s4_v",), ("s5_v",)]),
 })
