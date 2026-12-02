@@ -1,0 +1,84 @@
+#!/usr/bin/env python3
+"""Showcase edit (1 Dec 2026): 16:9 (1920x1080) and 9:16 (1080x1920) cuts from the reviewed clips (picks/trims in
+RENDER_REVIEW_2026-12-01.md), 0.4 s crossfades, AI label from frame 1, end card, ACE-Step music bed (fade in/out), -14 LUFS.
+usage: cut_showcase.py <clip dir (film/<id>.mp4)> <music dir (<film>_t<n>.wav)> <refs dir (film/<key>.png)> <out dir> [films]"""
+import os, sys, subprocess
+CL, MU, RF, OUT = sys.argv[1:5]; ONLY = set(sys.argv[5:]); T = f"{OUT}/tmp"; os.makedirs(T, exist_ok=True)
+FONT = os.environ.get("FONTS", "/tmp/claude-0/-home-user-3p4e/50442171-da10-52d9-9948-b5cc07f6bc8a/scratchpad/brand/fonts")
+F = lambda w: f"{FONT}/Oswald-{w}.ttf"
+XF, SEG = 0.4, 4.6   # hard cuts between shots, 0.4 s fade into the end card only (test 2 Dec: dissolves ghosted two cars)
+# (clip id, start s, length s or None = SEG); ("photo", key, s) = official product photo, slow push
+EDL = {
+ "shipbottle": dict(brand=None, title="Ship in a Bottle", take=1,
+    h=[("s1_h_c2",), ("s2_h_c2",), ("s3_h_c1",), ("s4_h", 0, 2.6), ("s5_h",)],
+    v=[("s1_v",), ("s2_v",), ("s3_v", 0, 2.2), ("s4_v",), ("s5_v",)]),
+ "smokva": dict(brand="Smokva Bay", title="The Fig Opens", take=1,
+    h=[("s1_h_c2",), ("s2_h_c2",), ("s3_h",), ("s4_h", 0, 2.4), ("s5_h",)],
+    v=[("s1_v",), ("s2_v",), ("s3_v",), ("s4_v", 0, 2.4), ("s5_v",)]),
+ "quick": dict(brand="Quick Sigorta", title="Old Toy, New Shine", take=1,
+    h=[("s1_h_c2",), ("s2_h",), ("s3_h",), ("s4_h",), ("s5_h",)],
+    v=[("s1_v",), ("s2_v",), ("s3_v",), ("s4_v",), ("s5_v",)]),
+ "riviera": dict(brand="Riviera", title="Drawn by Water", take=2,
+    h=[("s1_h_c2",), ("s2_h_c1",), ("s3_h",), ("s4_h",), ("s5_h",)],
+    v=[("s1_v",), ("s2_v",), ("s3_v",), ("s4_v",), ("s5_v",)]),
+ "dyness": dict(brand="Dyness", title="The City Inside the Battery", take=1,
+    h=[("s1_h_c2",), ("s2_h",), ("s3_h_c2",), ("s4_h",), ("s5_h",)],
+    v=[("s1_v",), ("s2_v",), ("s3_v",), ("s4_v",), ("s5_v",)]),
+ "clonakilty": dict(brand="Clonakilty Distillery", title="A Storm in a Glass", take=1,
+    h=[("s1_h_c2",), ("s2_h_c2",), ("s3_h", 0, 2.6), ("s4_h",), ("s5_h", 0, 1.6), ("photo", "bottle", 3.2)],
+    v=[("s1_v", 0, 3.0), ("s2_v",), ("s3_v",), ("s4_v",), ("s5_v", 0, 1.6), ("photo", "bottle", 3.2)]),
+ "eldrive": dict(brand="Eldrive", title="Rivers of Light", take=1,
+    h=[("s1_h_c2",), ("s2_h",), ("s3_h",), ("s4_h",), ("s5_h",)],
+    v=[("s1_v",), ("s2_v",), ("s3_v",), ("s4_v",), ("s5_v",)]),
+ "swissarabian": dict(brand="Swiss Arabian", title="Scent You Can See", take=2,
+    h=[("s1_h_c2",), ("s2_h_c2", 0, 3.4), ("s3_h", 0, 2.6), ("s4_h",), ("s5_h",)],
+    v=[("s1_v", 0, 1.6), ("s2_v",), ("s3_v", 0, 2.6), ("s4_v",), ("s5_v",)]),
+}
+ENC = ["-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p", "-r", "24"]
+def run(a): subprocess.run(a, check=True)
+def dur(f): return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f], capture_output=True, text=True).stdout)
+def esc(t): return t.replace("\\", "\\\\").replace(":", "\\:").replace("'", "’").replace("%", "\\%").replace(",", "\\,")
+def card(fid, e, W, H, out, d=3.6):
+    v = H > W; s = 1.5 if v else 1.0; cy = H // 2 - int(110 * s)
+    L = [(F(700), "BIG DOGMA · AI STUDIO | MK", 64, "white", cy, 0.15)]   # 64 px fits 1080 wide too
+    if e["brand"]: L += [(F(400), f"Concept film · not commissioned by {e['brand']}", 30 if v else 30, "0xd0d0d0", cy + 110, 0.45)]
+    L += [(F(400), "AI-generated video", int(24 * s), "0x9a9a9a", H - int(90 * s), 0.3)]
+    vf = ",".join(f"drawtext=fontfile={fn}:text='{esc(t)}':fontsize={z}:fontcolor={c}:x=(w-tw)/2:y={y}:alpha='min(1,max(0,(t-{a})/0.35))'" for fn, t, z, c, y, a in L)
+    run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", f"color=c=0x0b0b0d:s={W}x{H}:r=24:d={d}", "-vf", vf + ",fade=t=in:st=0:d=0.3", "-an"] + ENC + [out])
+for fid, e in EDL.items():
+    if ONLY and fid not in ONLY: continue
+    for ar, (W, H) in (("16x9", (1920, 1080)), ("9x16", (1080, 1920))):
+        fin = f"{OUT}/{fid}_{ar}.mp4"
+        if os.path.exists(fin): continue
+        geo = f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},setsar=1"
+        silent = f"{T}/{fid}_{ar}_v.mp4"
+        if not os.path.exists(silent):
+          parts, lens = [], []
+          for k, it in enumerate(e["h" if ar == "16x9" else "v"]):
+              p = f"{T}/{fid}_{ar}_{k}.mp4"
+              if it[0] == "photo":
+                  d = it[2]; src = f"{T}/{fid}_{it[1]}_trim.png"   # official product photo (white background), trimmed to the product
+                  from PIL import Image, ImageOps
+                  im = Image.open(f"{RF}/{fid}/{it[1]}.png").convert("RGB"); bb = ImageOps.invert(im).point(lambda v: 255 if v > 12 else 0).getbbox()
+                  pad = int(0.04 * max(im.size)); im.crop((max(0, bb[0]-pad), max(0, bb[1]-pad), min(im.width, bb[2]+pad), min(im.height, bb[3]+pad))).save(src)
+                  bg = f"color=c=white:s={W}x{H}:r=24:d={d}"   # official photos are on white: white field
+                  run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", bg, "-loop", "1", "-t", str(d), "-i", src, "-filter_complex",
+                       f"[1:v]scale=-2:{int(H*0.86)}:flags=lanczos,format=rgba[p];[0:v][p]overlay=(W-w)/2:(H-h)/2:shortest=1,fade=t=in:st=0:d=0.4", "-an", "-t", str(d)] + ENC + [p])
+              else:
+                  st = it[1] if len(it) > 1 else 0.0; d = it[2] if len(it) > 2 else SEG
+                  run(["ffmpeg", "-v", "error", "-y", "-ss", str(st), "-t", str(d), "-i", f"{CL}/{fid}/{fid}_{it[0]}.mp4", "-vf", geo, "-an"] + ENC + [p])
+              parts.append(p); lens.append(dur(p))
+          c = f"{T}/{fid}_{ar}_card.mp4"; card(fid, e, W, H, c); parts.append(c); lens.append(dur(c))
+          ins = sum([["-i", p] for p in parts], []); n = len(parts) - 1   # shots: hard cuts (concat); card: 0.4 s fade
+          off = sum(lens[:-1]) - XF
+          fc = "".join(f"[{k}:v]" for k in range(n)) + f"concat=n={n}:v=1:a=0,fps=24,settb=1/24[body];[{n}:v]fps=24,settb=1/24[card];[body][card]xfade=transition=fade:duration={XF}:offset={off:.3f}[xc];"
+          last = "[xc]"
+          s = 1.5 if H > W else 1.0   # AI label from frame 1 (top-left, small) over the picture, not over the end card
+          lab = f"drawtext=fontfile={F(400)}:text='AI-generated':fontsize={int(22*s)}:fontcolor=white@0.75:x={int(28*s)}:y={int(24*s)}:enable='lt(t,{off:.2f})'"
+          run(["ffmpeg", "-v", "error", "-y"] + ins + ["-filter_complex", fc + f"{last}{lab}[o]", "-map", "[o]", "-an"] + ENC + [silent])
+        if os.environ.get("VIDEO_ONLY"): print("PICTURE", silent, flush=True); continue
+        tot = dur(silent); mus = f"{MU}/{fid}_t{e['take']}.wav"
+        run(["ffmpeg", "-v", "error", "-y", "-i", silent, "-i", mus, "-filter_complex",
+             f"[1:a]atrim=0:{tot:.3f},afade=t=in:st=0:d=0.6,afade=t=out:st={tot-2.2:.3f}:d=2.2,loudnorm=I=-14:TP=-1.5:LRA=9,aresample=48000[a]",
+             "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", fin])
+        print("OK", fin, f"{tot:.1f}s", flush=True)

@@ -41,3 +41,21 @@ def smooth(hs, k=2):
     if not idx: return hs
     A = np.array([hs[min(idx, key=lambda j: abs(j - i))] for i in range(len(hs))], np.float32)
     return [tuple(np.median(A[max(0, i - k):i + k + 1], axis=0)) for i in range(len(A))]
+
+@torch.no_grad()
+def wrists(frames_bgr, every=1):
+    """hand position per frame (v3 light pass: blades follow the rendered hands): mean of the visible wrists (COCO 9, 10),
+    or None. Frames between samples (every > 1) take the nearest sampled value."""
+    dp, dm, pp, pm = _load(); out = []
+    for n, f in enumerate(frames_bgr):
+        if n % every: out.append(None); continue
+        im = Image.fromarray(f[:, :, ::-1].copy()); W, H = im.size
+        r = dp.post_process_object_detection(dm(**dp(images=im, return_tensors="pt").to("cuda")), target_sizes=torch.tensor([(H, W)]), threshold=0.4)[0]
+        boxes = [b.tolist() for b, l in zip(r["boxes"], r["labels"]) if int(l) == 0]
+        if not boxes: out.append(None); continue
+        b = max(boxes, key=lambda b: (b[2] - b[0]) * (b[3] - b[1])); bb = [[b[0], b[1], b[2] - b[0], b[3] - b[1]]]
+        kp = pp.post_process_pose_estimation(pm(**pp(im, boxes=[bb], return_tensors="pt").to("cuda")), boxes=[bb])[0][0]
+        P = kp["keypoints"].cpu().numpy(); S = kp["scores"].cpu().numpy()
+        w = [i for i in (9, 10) if S[i] > 0.3]
+        out.append(tuple(P[w].mean(0).tolist()) if w else None)
+    return out

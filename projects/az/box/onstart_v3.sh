@@ -1,13 +1,13 @@
 #!/bin/bash
-# AZ box v3 (owner 1 Dec): every asset is copied to the relay as soon as it exists. Watchdog: at 210 min it writes
-# /workspace/TIMEUP (the relay pulls everything), then destroys the box 30 min later (240 min) or at once on /workspace/DRAINED.
+# AZ box v3 (owner 1 Dec): every asset is copied to the relay as soon as it exists. Watchdog: at 150 min (WD_UP) it writes
+# /workspace/TIMEUP (the relay pulls everything), then destroys the box at 180 min (WD_END; sized to the credit) or at once on /workspace/DRAINED.
 pgrep -x sshd >/dev/null || (command -v sshd >/dev/null && /usr/sbin/sshd)
 mkdir -p /workspace; cd /workspace
 eval "$(tr '\0' '\n' < /proc/1/environ | grep -E '^(CONTAINER_ID|CONTAINER_API_KEY)=' | sed 's/^/export /')"
 echo "$CONTAINER_ID $CONTAINER_API_KEY" > /workspace/.vk; chmod 600 /workspace/.vk
 cat > /workspace/watchdog.sh <<'W'
 #!/bin/bash
-T0=$(date +%s); UP=$(( T0 + 210*60 )); END=$(( T0 + 240*60 ))
+T0=$(date +%s); UP=$(( T0 + ${WD_UP:-150}*60 )); END=$(( T0 + ${WD_END:-180}*60 ))
 while true; do [ $(date +%s) -gt $UP ] && [ ! -f /workspace/TIMEUP ] && date +%T > /workspace/TIMEUP; if [ -f /workspace/DRAINED ] || [ $(date +%s) -gt $END ]; then read CID CK < /workspace/.vk; echo "$(date +%T) self-destroy" >> /workspace/stop.log; curl -s -X DELETE -H "Authorization: Bearer $CK" "https://console.vast.ai/api/v0/instances/$CID/" >> /workspace/stop.log; exit 0; fi; sleep 60; done
 W
 chmod +x /workspace/watchdog.sh; nohup /workspace/watchdog.sh > /dev/null 2>&1 &

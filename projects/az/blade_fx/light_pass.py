@@ -7,6 +7,9 @@ Blade states follow the reference itself (one blade, second one ignites in part 
 usage: light_pass.py <ref.mp4> <render.mp4> <out.mp4> [--debug sheet.jpg]"""
 import sys, json, subprocess, cv2, numpy as np
 
+SMEAR_GLOW = "--smear-glow" in sys.argv
+HAND_R = 0.14   # v4: a rod's hilt end must be within HAND_R*H of the rendered wrist (else it is dropped)
+
 def blade_mask(f):
     """white-hot blade core (all channels near 255) that has red/orange glow next to it; rods are redrawn clean,
     fast-swing smears keep their (convex) streak shape. The app watermark / sky have no red glow and drop out."""
@@ -21,7 +24,7 @@ def blade_mask(f):
     ok_core = np.isin(lc, [j for j in range(1, nc) if sc[j, 4] <= 4000 and sc[j, 2] < 0.45 * f.shape[1]]).astype(np.uint8)
     m = cv2.morphologyEx(thin | ok_core, cv2.MORPH_CLOSE, np.ones((3, 3), np.uint8))
     n, lab, st, _ = cv2.connectedComponentsWithStats(m, 8)
-    keep = np.zeros_like(m); rods = []; cand = []
+    keep = np.zeros_like(m); rods = []; cand = []; glow_only = np.zeros_like(m)
     for i in range(1, n):
         if st[i, 4] < 15: continue
         ys, xs = np.nonzero(lab == i)
@@ -47,8 +50,9 @@ def blade_mask(f):
             cand.append((float(pr.max() - pr.min()) * gf, ("smear", hull)))
     for _, (k, v_) in sorted(cand, key=lambda c: -c[0])[:2]:           # the staff has two blades at most
         if k == "rod": rods.append(v_)
+        elif SMEAR_GLOW: pass   # v4: smear hulls read as flat polygons on the render (draft 5): dropped, only clean rods are drawn
         else: cv2.fillConvexPoly(keep, v_, 1, cv2.LINE_AA)
-    return keep, rods
+    return (glow_only if SMEAR_GLOW else keep), rods
 
 def skin_near(f, p, r=16):
     x, y = int(p[0]), int(p[1]); y0, x0 = max(0, y - r), max(0, x - r); hsv = cv2.cvtColor(f[y0:y + r, x0:x + r], cv2.COLOR_BGR2HSV)
@@ -77,8 +81,8 @@ def snap(img, A, B, hilt_a, H):
     else:      A2 = B2 - d * float(np.clip(L - min(prj), L, 1.35 * L))
     return A2, B2
 
-def render(img, M, H):
-    """img uint8 BGR, M float mask 0..1 at img size"""
+def render(img, M, H, G=None):
+    """img uint8 BGR, M float mask 0..1 at img size; G = glow-only mask (smear trails: red glow at half strength, no core)"""
     t = max(2.0, H / 360)
     k = max(3, int(t * 1.5)) | 1
     core = cv2.GaussianBlur(cv2.erode((M > 0.5).astype(np.float32), np.ones((k, k))), (0, 0), 0.5 * t)
@@ -86,6 +90,8 @@ def render(img, M, H):
     red = np.array([0.16, 0.12, 1.0], np.float32)       # BGR
     L = (np.clip(g1 * 1.6, 0, 1)[..., None] * red * 0.95 + np.clip(g2 * 2.2, 0, 1)[..., None] * red * 0.55
          + np.clip(core * 1.5, 0, 1)[..., None] * np.array([0.88, 0.9, 1.0], np.float32))
+    if G is not None and G.any():
+        G = cv2.GaussianBlur(G, (0, 0), 2.5 * t); L = L + np.clip(G * 0.9, 0, 0.55)[..., None] * red
     L = np.clip(L, 0, 1); x = img.astype(np.float32) / 255
     return (255 * (1 - (1 - x) * (1 - L))).clip(0, 255).astype(np.uint8)
 
@@ -119,6 +125,7 @@ def main():
     mp = json.load(open(sys.argv[sys.argv.index("--map") + 1])) if "--map" in sys.argv else None
     asp = sys.argv[sys.argv.index("--aspect") + 1] if "--aspect" in sys.argv else None
     R, _ = frames(ref); A, fps = frames(ren)
+    if mp and mp.get("cut"): R = [R[mp["cut"]]] * mp["cut"] + R[mp["cut"]:]        # v3: same freeze as the guide
     H, W = A[0].shape[:2]; rh, rw = R[0].shape[:2]
     def T_at(i):
         if mp and asp == "v":
@@ -154,15 +161,38 @@ def main():
             if persists(j, q): kept.append(r_)
         det[j] = (keep, kept)
     det = fill_gaps(det)
+    OFF = [np.zeros(2, np.float32)] * len(A); AW = [None] * len(A)
+    if "--anchor" in sys.argv:                                  # v3: blades follow the rendered hands, the reference gives angle/length
+        sys.path.insert(0, "/workspace/clay"); import head_kp
+        rw_ = head_kp.wrists(R, 2); aw = head_kp.wrists(A, 2)
+        AW = [aw[i - i % 2] for i in range(len(A))]
+        raw = []
+        for i in range(len(A)):
+            j = min(i, len(R) - 1); r_ = rw_[j - j % 2] if j - j % 2 < len(rw_) else None; a_ = aw[i - i % 2]
+            if r_ is None or a_ is None: raw.append(None); continue
+            T0, _ = T_at(i); raw.append(np.array(a_, np.float32) - (T0[:, :2] @ np.array(r_, np.float32) + T0[:, 2]))
+        idx = [i for i, v in enumerate(raw) if v is not None]
+        if idx:
+            F = np.array([raw[min(idx, key=lambda k: abs(k - i))] for i in range(len(A))], np.float32)
+            F = np.array([np.median(F[max(0, i - 3):i + 4], axis=0) for i in range(len(F))], np.float32)
+            lim = 0.25 * max(W, H); n_ = np.linalg.norm(F, axis=1, keepdims=True)
+            OFF = list(np.where(n_ > lim, F * lim / np.maximum(n_, 1e-6), F))
     for i, a in enumerate(A):
         m, rods = det[min(i, len(det) - 1)]
-        T, s = T_at(i)
-        M = cv2.warpAffine(m.astype(np.float32), T, (W, H), flags=cv2.INTER_LINEAR)
+        T, s = T_at(i); T = T.copy(); T[:, 2] += OFF[i]
+        Mw = cv2.warpAffine(m.astype(np.float32), T, (W, H), flags=cv2.INTER_LINEAR)
+        if SMEAR_GLOW: G, M = Mw, np.zeros_like(Mw)
+        else: G, M = None, Mw
         for ra, rb, w, ha in rods:
             A2, B2 = T[:, :2] @ ra + T[:, 2], T[:, :2] @ rb + T[:, 2]
+            if SMEAR_GLOW:
+                hw = AW[i]
+                if hw is None: continue                          # no hand found: no blade (never a floating one)
+                hilt = A2 if ha else B2
+                if np.hypot(*(np.array(hw, np.float32) - hilt)) > HAND_R * H: continue
             cv2.line(M, tuple(int(round(q * 4)) for q in A2), tuple(int(round(q * 4)) for q in B2), 1.0,
                      max(3, int(round(w * s * 1.15))), cv2.LINE_AA, shift=2)
-        o = render(a, M, H); p.stdin.write(o.tobytes())
+        o = render(a, M, H, G); p.stdin.write(o.tobytes())
         if dbg and i % max(1, len(A) // 6) == 0 and len(shots) < 6:
             r = cv2.warpAffine(R[min(i, len(R) - 1)], T, (W, H), borderValue=(60, 60, 60))
             shots.append(np.vstack([cv2.resize(r, (W // 3, H // 3)), cv2.resize(o, (W // 3, H // 3))]))

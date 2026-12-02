@@ -143,7 +143,7 @@
     // rank switcher + Package reset
     var bar = el("div", { "class": "bdo-rankbar" });
     var tabs = el("div", { "class": "bdo-ranks2", role: "radiogroup", "aria-label": U.opts });
-    var ids = C.ladder_ids.slice(); if (pk && pk.variant) ids.splice(ids.indexOf(st.pkg === "led" ? "prince" : "king") + 1, 0, st.pkg); ids.push("custom");
+    var ids = C.ladder_ids.slice(); if (pk && pk.variant) ids.splice(ids.indexOf(String(C.rank[st.pkg] || "KING").toLowerCase()) + 1, 0, st.pkg); ids.push("custom");
     ids.forEach(function (p) {
       var on = st.pkg === p;
       tabs.appendChild(el("button", { type: "button", role: "radio", "aria-checked": on ? "true" : "false", "class": on ? "on" : "", "data-f": "pk-" + p, title: p === "custom" ? U.custom : T.packages[p].name,
@@ -264,7 +264,7 @@
       if (card.closest("#bdcust")) return;
       var pid = card.getAttribute("data-pkg");
       var b = card.querySelector(".btn.want") || card.querySelector(".btn");
-      if (!b) { var h = card.querySelector("h3"); if (!h) return; b = el("a", { "class": "btn a want", href: "mailto:" + MAIL + "?subject=" + encodeURIComponent(h.textContent.trim()), text: "I WANT IT!" }); card.appendChild(b); }
+      if (!b) { var h = card.querySelector("h3"); if (!h) return; b = el("a", { "class": "btn a want", href: "mailto:" + MAIL + "?subject=" + encodeURIComponent(h.textContent.trim()), text: lang === "zh" ? "我要！" : "I WANT IT!" }); card.appendChild(b); }
       b.setAttribute("aria-haspopup", "dialog");
       b.addEventListener("click", function (e) { if (open(pid)) e.preventDefault(); });
     });
@@ -282,8 +282,19 @@
       e.textContent = p === "custom" ? U.from_ + " " + money(R.min_order) : pk ? (pk.per ? U.from_ + " " : "") + money(pk.price) + (pk.per ? " / " + T.units.unit : "") : "";
     });
     Array.prototype.forEach.call(document.querySelectorAll("[data-bd-market]"), function (e) { e.textContent = U.market + (C.market ? " · " + C.market : ""); });
+    // v4: the rank cards' name and contents come from the live catalogue too (the site build bakes the strings of its own day)
+    Array.prototype.forEach.call(document.querySelectorAll("article.rk[data-pkg]"), function (card) {
+      var p = card.getAttribute("data-pkg"), P = T.packages[p]; if (!P || p === "custom") return;
+      var nm = card.querySelector(".rks"); if (nm) { nm.removeAttribute("@"); nm.removeAttribute("data-i"); nm.textContent = P.name; }
+      var ul = card.querySelector("ul"), li0 = ul && ul.querySelector("li"); if (!li0) return;
+      var tpl = li0.cloneNode(true); while (ul.firstChild) ul.removeChild(ul.firstChild);
+      P.include.slice(0, -1).forEach(function (x) {
+        var li = tpl.cloneNode(true), sp = li.querySelector("span"); if (sp) { sp.removeAttribute("@"); sp.removeAttribute("data-i"); sp.textContent = x; } else li.textContent = x; ul.appendChild(li);
+      });
+    });
   }
   // pitch pages carry static rank cards (price + contents written when the page was built): refresh them from the catalogue so a bundle change reaches every live page
+  var V3NAMES = ["两部影片", "Dva filma", "Dy filma", "Film kryesor + set", "Glavni film + paket", "Glavni film + set", "Hero film + set", "Pilot + key frames", "Pilot + klipe të shkurtra", "Pilot + ključni kadri", "Pilot + ključni kadrovi", "Pilot + kratki klipovi", "Pilot + kratki posnetki", "Pilot + kuadro kryesore", "Pilot + spin-offovi", "Pilot + spin-offs", "Two films", "Главен филм + комплект", "Главен филм + сет", "Два филма", "Пилот + клучни кадри", "Пилот + ключови кадри", "Пилот + кратки клипови", "Пилот + спин-офи", "主片 + 套装", "双影片", "试点 + 关键画面", "试点 + 衍生短片"];
   function fillCards() {
     if (SITE) return;
     Array.prototype.forEach.call(document.querySelectorAll(".card[data-pkg]"), function (c) {
@@ -291,6 +302,8 @@
       var amt = c.querySelector(".amt"), txt = c.querySelector("p"), m = money(pk.price), u = T.units.unit;
       if (amt) amt.textContent = pk.per ? (lang === "zh" ? m + " / " + u + U.from_ : U.from_ + " " + m + " / " + u) : m;
       if (txt) txt.textContent = P.include.slice(0, -1).join(" · ");
+      var sub = c.querySelector(".bdo-sub");   // v4: a card still titled with its v3 default name gets the new name (custom page titles stay)
+      if (sub && V3NAMES.indexOf(sub.textContent.trim()) >= 0) sub.textContent = P.name;
     });
   }
   var wired = false, SLOPC = 0, LOGGED = false;

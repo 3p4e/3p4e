@@ -102,9 +102,32 @@ Motion prompt = **camera move + one clear action with physical cause + "X holds 
     one tarball at the end of a run so nothing is left behind.
   - Run box scripts with an explicit PATH (conda first): system `python3` there lacks yaml/cv2; run cv2 steps with the LTX venv python.
   - Upload scripts to the box as files (base64 through the relay), never as long quoted one-liners: nested quoting broke repeatedly.
+    Stage the file on the relay, stream it with `cat file | fvN.sh 'cat > tmp && mv tmp dst'`, and compare sha256 on both ends — an empty
+    file still passes a syntax check. Never `pkill -f <name>` in the same remote command that writes `<name>`: it kills its own shell.
+  - References can carry a black letterbox band; trim it before building guides (else the render keeps a black bar) and keep the
+    crop map in reference coordinates (`make_clay2.py` TOP).
   - `rent.py` prints no keys; instance api keys and tokens never go to stdout or logs.
   - ltx-trainer: delete stale preprocessed data when the dataset changes; set `allow_stale_preprocessed` only when only the model path changed.
   - Banned territories also filter the plain LTX boxes when H3 material may touch them.
+- **Pre-rent checklist (owner 1 Dec: "suitable" means the software too, not only GPU/price).** On 1 Dec four rentals were lost or
+  delayed because only hardware was checked; the rules above were already written and were not applied. Before renting, write down and
+  check each line; do not rent until all are answered:
+  1. **Model needs** from its own README/card: VRAM (or offload path and RAM), disk for all weights, torch/CUDA it was built for,
+     extra deps that compile CUDA code (SAM-2, flash-attn, xformers), python version.
+  2. **Offer**: GPU VRAM, `cpu_ram` (offload of a 14B needs ≥ 128 GB), disk, `inet_down`, reliability, territory, `cuda_max_good`
+     (driver) ≥ the torch CUDA, `direct_port_count` ≥ 1. Not China for Hugging Face downloads. No mining cards (CMP).
+  3. **Image**: has sshd (use `vastai/pytorch:cuda-12.x-auto`; plain `pytorch/pytorch` makes Vast apt-install sshd at boot, which hung on
+     a slow Ubuntu mirror → box never reachable); know its python (`python3` only, no `python`), toolkit (`nvcc`) and torch.
+  4. **Environment plan**: a separate venv per project; install torch pinned to the box toolkit first, then requirements with a
+     constraints file holding torch (`pip install -c constraints.txt`), so pip never swaps torch to another CUDA (on 1 Dec it pulled
+     torch cu132 onto a cu128 toolkit → SAM-2 build failed, diffusers/tokenizers clash). CUDA-extension packages that are optional get
+     their build switched off (`SAM2_BUILD_CUDA=0`). End the setup with an import check of every module + `torch.cuda.is_available()`
+     and gate all jobs on it (`ENV_VERIFIED`).
+  5. **Access**: attach the relay key to the new instance right after renting (`POST /instances/{id}/ssh/`), test SSH within 5 min;
+     if the box log shows the boot still apt-installing, wait for it instead of destroying the box.
+  6. **Scripts**: no apt in onstart; upload scripts as files (chunked base64 to the relay, then `cat | fvN.sh 'cat > f'`), compare md5
+     on both ends; bracket patterns for every `pkill`/`pgrep`.
+  7. **Dry run on the box first**: run the first step of the job by hand (one preprocess, one 2-step generation) before queueing the run.
 
 ## 9. Real-person likeness (AZ, 30 Nov–1 Dec)
 What it took to put one real person's face on generated video, in order of what moved the needle:
@@ -115,8 +138,18 @@ What it took to put one real person's face on generated video, in order of what 
    dataset.
 2. **LTX LoRA from Soul stills + real photos** (v8: 66 real/crops + 33 reviewed Soul images, rank 64, attn + ff, 3000 steps on the
    distilled transformer, trigger word). Review the Soul images before training: drop off-brief ones (props, wrong clothing, blown light).
-3. What did not work: raising first-frame strength or LoRA strength (faces go round/plastic, hair appears at 1.0+), dev + distilled
+3. In IC-LoRA motion transfer the **first frame sets the face**: LoRA v8 (with Soul data) rendered the same faces as v6 at the same
+   seed. Put the identity into the first frame (Soul close-ups as the Qwen identity reference), not only into the LoRA.
+4. What did not work: raising first-frame strength or LoRA strength (faces go round/plastic, hair appears at 1.0+), dev + distilled
    LoRA, heavy retouching of the dataset (v7 was worse than v6), skin-colour head masks (walls count as skin; use keypoints).
+5. **First-frame face edit with Seedream 5.5 (Higgsfield, draft 5, best so far).** Upload each first frame + two real photos (front,
+   side) as `image_references`; prompt: "Give the man in image 1 the exact face and head of the man in images 2 and 3: <defining
+   traits>. Keep everything else in image 1 exactly the same: pose, head angle, hands, grip, clothes, light, background, framing."
+   1.5 credits per frame at 2k; output is ~2× size → resize (Lanczos) back to the frame size. Pose, props and light stay intact; the
+   face holds through the motion-transfer render. Whole-frame Qwen edits barely touched small faces; Qwen crop-and-paste
+   (`kf_facecrop.py`) was only partial. Max 8 concurrent jobs per account: submit in groups of 8, wait, submit the next.
+   Never stage the person's frames on a public server: upload privately to Higgsfield; the GPU box fetches results from the private
+   result URLs. Gate the render on the frames (`run_mt2.py` KF gate, `/workspace/KF_GO`) so finals wait for the face edits.
 - Exclude every photo the person rejects, entirely (images and their crops).
 - Compare likeness on a sheet: real photos on top, generations below, grouped by framing; judge front, three-quarter, profile, smile.
 
@@ -130,6 +163,15 @@ What it took to put one real person's face on generated video, in order of what 
 - First frames: colourise the clay frame (Qwen-Image-Edit-2509) with a positive prompt; first-frame strength 0.5 so the LoRA sets the face.
 - Prop wording: name the prop by size and look ("a short dark metal grip, the size of a flashlight handle"); words like "staff",
   "sword" or "double hilt with rings" summon swords.
+- Draft 2 review (1 Dec) failed on: brown objects where blades were erased (glow residue in the guide → erase in the depth map, not
+  only the RGB), blades placed from the reference drifting off the rendered hands (anchor blades to the hilt/hands detected in the
+  render, reference only for angle/length), and melting bodies on fast spins.
+- Draft 5 review (1 Dec): faces pass (Seedream first frames), twigs gone (v5 guides), but it FAILED on blades and spins. Blades
+  detected in the reference and moved onto the render show up as flat white/red wedges (motion-smear hulls), float away from the hands,
+  and flicker on/off; dropping smears and requiring the hilt near the rendered wrist leaves no blades at all (the reference blades never
+  line up with the rendered hands). Next approach: draw the blades procedurally from the hilt tracked in the RENDER (dark grip
+  detection + wrist keypoints, angle smoothed over time), on for the whole ignited segment, motion trail from the previous frames' blade
+  positions. Fast spins still melt face/body for a few frames (09, 10, 06_v): cut or slow those beats in the edit, or regenerate them.
 - Light pass for energy blades: white core (min channel ≥ 232) with red glow nearby, top-hat for thin lines, best two candidates,
   persistence across neighbours, gap interpolation, convex hull for smears; screen-blend a white core + red glow.
 
@@ -139,4 +181,53 @@ What it took to put one real person's face on generated video, in order of what 
 - Pitch pages: `leads_more/build_sector_pages.py` (private cfg outside the repo): sector example films, per-company angle and page line,
   own concept films first (`own_films`), price level by the company's ISO country (catalogue region), English + 中文 twin (`cut/zh_twin.py`) for Chinese clients.
   Audit every page live (`tools/site_audit.js`): no errors, no 404, no overflow at 375 px.
+- Security headers (1 Dec): pitch pages enforce a Content-Security-Policy (self + bigdogma.tech + Cloudflare Insights, frame-ancestors
+  self, object-src none) and X-Frame-Options SAMEORIGIN on the HTML location. Any new external origin (font, CDN, embed, iframe) must be
+  added to the policy first: test one page in Report-Only, check a varied sample for violations, then enforce; back up nginx.conf.
 - Outreach drafts: address published on the company's own site (re-checked), MX record exists, hook verified with a source URL; sends only in approved waves (`outreach/email/send_drafts.py`).
+
+## 11. Showcase films (owner 1 Dec)
+Owner: films for new leads must show off what the AI can do, as striking animations where the product is the star. Never ordinary "people in front of buildings" commercials. Concept book: `leads_research/SHOWCASE_CONCEPTS_2026-12-01.md`.
+- **Hook in second one:** an impossible camera move, a jump in scale, or one material turning into another.
+- **The product or core idea is the hero.** People appear only small, stylised or seen from behind; no crowds.
+- **One continuous transformation or one-take journey:** 5 s clips handing over on matched frames (the last frame of a clip is the next clip's keyframe).
+- **One visual language per brand, never reused:** felt, origami, gouache poster, blueprint, liquid glass, tilt-shift, clay and so on.
+- **Use LTX's strengths:** camera moves, fluids, particles, smoke, light, morphs, macro, stylised animation. Avoid close-up hands, generated text, faces in objects, crowds and violent physics; keep the motion moderate.
+- **Real products from the official photo** via a Qwen keyframe. Logos, claims and names are added in post. No invented features; no medical or efficacy claims.
+- **Model per shot:** dev for the 1–2 hero transformation shots per film (≤ 1/3 of clips, 2 candidates each). Distilled for the rest, spin-offs, bumpers and native 9:16.
+- **Deliverables:** a 20–30 s film plus a 6–10 s spin-off and a 6 s bumper; 16:9 and native 9:16, composed for both crops.
+- **Sound and music:** sound generated by the model plus our own ACE-Step (MIT) music bed; a voice-over line only with client-approved copy.
+- **Labelling:** an AI note from frame 1. Our studio line only on our end card. Uncommissioned films end with "Concept film · not commissioned by <brand>".
+
+### 11b. Lessons from the first showcase run (1–2 Dec; `showcase/`, review notes `showcase/RENDER_REVIEW_2026-12-01.md`)
+- **Owner verdict 2 Dec: no childish looks.** Tin toys, miniature or tilt-shift toy towns, a toy ship in a bottle and giant cartoon props
+  (figs on a beach) read as childish and were pulled (Quick, Dyness, Smokva, Ship in a Bottle). Premium and photoreal only: real
+  materials, real scale, real light. Fluid, smoke, light-trail and macro-liquid films passed (Riviera, Clonakilty, Eldrive, Swiss Arabian).
+- **Keyframe review before any render** (`kf_sheet.py` contact sheet; rejects regenerated from `showcase/kf_fix.py`). 8 of 88 failed at
+  first: stray generated text in empty sky (fill the frame instead of leaving empty sky), a different product than the official one,
+  garbled labels, cropped products. A Qwen edit with "remove any text" can also strip a real label: name the label colour in the prompt.
+- **End keyframes must show the same object as the start.** A shot whose end keyframe showed a one-mast sloop morphed the three-masted
+  ship mid-clip, and the next shot inherited it. Build end keyframes by editing the approved start keyframe (same object, new scene).
+- **Timing on an RTX PRO 6000 96 GB:** LTX-2.5 distilled (8 steps, CFG 1) ≈ 56 s per 5 s clip; LTX-2.5 dev (30 steps, CFG 3.5) ≈ 256–280 s
+  (≈ 4.4 min). 95 clips (65 distilled + 30 dev) ≈ 3.5 h.
+- **ComfyUI fails silently after ~3 h of LTX:** `hostbuf_reserve_address_space: mmap reserve failed`, then every job fails in seconds
+  ("cannot reshape array"), so the queue looks finished. Restart ComfyUI between batches and count outputs per film (`ls out/<film>`),
+  never trust "RENDER_DONE" lines alone.
+- **Clip review is still needed after keyframes pass:** dev candidates differ a lot (one melts the product, the other is clean); keep
+  both candidates for hero shots. Where a defect appears late in a clip, trim the clip to the clean part instead of re-rendering.
+- **Generated labels and packaging text garble on push-ins.** Close on the official product photo (trimmed to the product, on its own
+  white field) instead of a generated pack shot.
+- **Edit:** hard cuts between shots; dissolves between two different framings of the same object read as a ghosting defect. One 0.4 s
+  fade into the end card. 9:16 end card: studio line at 64 px so it fits 1080 px. `xfade` after `concat` needs `fps=24,settb=1/24` on both inputs.
+- **Music:** ACE-Step 1.5 on the render box after the renders (stop ComfyUI first). A box stopped mid-download leaves a model folder
+  without weights and ACE fails every job at "Loading checkpoint shards": delete the partial folder, `hf download ACE-Step/acestep-5Hz-lm-4B`.
+  Check takes for silence and loudness (`silencedetect`, `ebur128`) and let the owner listen; final mix −14 LUFS.
+- **Interruptible boxes get outbid:** the relay puller (`showcase/sc_pull.sh`) copied every clip as it finished, so the outbid cost
+  nothing. To resume a stopped bid box: raise the bid (`PUT /instances/bid_price/<id>`) and then `PUT /instances/<id> {"state":"running"}`.
+  A restart re-runs onstart, which starts a fresh 5.5 h watchdog: finish with `touch /workspace/DRAINED`.
+- **The onstart watchdog runs as `/workspace/watchdog.sh`;** to extend it, kill that PID (found with `ps -o ppid=` of its `sleep 60`) and
+  start a new loop. Never run `pkill -f <pattern>` in a command line that contains the same pattern (it kills its own shell; happened again 1 Dec).
+- **Pitch pages for one concept film:** `showcase/build_pitch.py` (pitch_v3 with its own copy, no 4-week plan, which with one film repeats
+  one caption 16 times) and `showcase/deploy_pitch.sh` (Mumbai `/opt/stacks/ai-studio-pitch/site`, checks page, PDF and film return 200).
+  Tokens: scratchpad `cut/page_tokens_new.json` plus a private copy in `/opt/bd_work/private/` (the scratchpad copy was lost once).
+- **Costs of the run:** Vast ≈ $3.60 for keyframes, 101 clips, re-rolls and music.
