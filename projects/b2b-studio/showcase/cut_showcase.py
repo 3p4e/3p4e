@@ -13,8 +13,8 @@ EDL = {
     h=[("s1_h_c2",), ("s2_h_c2",), ("s3_h_c1",), ("s4_h", 0, 2.6), ("s5_h",)],
     v=[("s1_v",), ("s2_v",), ("s3_v", 0, 2.2), ("s4_v",), ("s5_v",)]),
  "smokva": dict(brand="Smokva Bay", title="The Fig Opens", take=1,
-    h=[("s1_h_c2",), ("s2_h_c2",), ("s3_h",), ("s4_h",), ("s5_h",)],
-    v=[("s1_v",), ("s2_v",), ("s3_v",), ("s4_v",), ("s5_v",)]),
+    h=[("s1_h_c2",), ("s2_h_c2",), ("s3_h",), ("s4_h", 0, 2.4), ("s5_h",)],
+    v=[("s1_v",), ("s2_v",), ("s3_v",), ("s4_v", 0, 2.4), ("s5_v",)]),
  "quick": dict(brand="Quick Sigorta", title="Old Toy, New Shine", take=1,
     h=[("s1_h_c2",), ("s2_h",), ("s3_h",), ("s4_h",), ("s5_h",)],
     v=[("s1_v",), ("s2_v",), ("s3_v",), ("s4_v",), ("s5_v",)]),
@@ -31,7 +31,7 @@ EDL = {
     h=[("s1_h_c2",), ("s2_h",), ("s3_h",), ("s4_h",), ("s5_h",)],
     v=[("s1_v",), ("s2_v",), ("s3_v",), ("s4_v",), ("s5_v",)]),
  "swissarabian": dict(brand="Swiss Arabian", title="Scent You Can See", take=1,
-    h=[("s1_h_c2",), ("s2_h_c1",), ("s3_h", 0, 2.6), ("s4_h",), ("s5_h",)],
+    h=[("s1_h_c2",), ("s2_h_c2", 0, 3.4), ("s3_h", 0, 2.6), ("s4_h",), ("s5_h",)],
     v=[("s1_v", 0, 1.6), ("s2_v",), ("s3_v", 0, 2.6), ("s4_v",), ("s5_v",)]),
 }
 ENC = ["-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p", "-r", "24"]
