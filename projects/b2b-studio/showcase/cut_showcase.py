@@ -60,7 +60,11 @@ EDL.update({
  "clonakilty_b": _v3("Clonakilty Distillery", "From Barley to Bottle", 3, pick={3: 2}, trim={4: 2.0}),
  "clonakilty_c": _v3("Clonakilty Distillery", "Atlantic Light", 1, pick={1: 2}),
  "eldrive_b": _v3("Eldrive", "Charged at Dawn", 2, pick={2: 2}), "eldrive_c": _v3("Eldrive", "Four Seasons", 2, pick={2: 2}, trim={5: 2.5}),
- "swissarabian_b": _v3("Swiss Arabian", "Oud", 2), "swissarabian_c": _v3("Swiss Arabian", "Marine", 2),
+ # Oud: s3_h a second rose grows in -> 1.8 s; s1_v the sticks rearrange -> 2.0 s; s5 bottle has no label / turns into a box -> official photo
+ "swissarabian_b": dict(brand="Swiss Arabian", title="Oud", take=1,
+    h=[("s1_h",), ("s2_h_c1",), ("s3_h", 0, 1.8), ("s4_h",), ("photo", "bottle", 3.0)],
+    v=[("s1_v", 0, 2.0), ("s2_v",), ("s3_v",), ("s4_v",), ("photo", "bottle", 3.0)]),
+ "swissarabian_c": _v3("Swiss Arabian", "Marine", 2),
  "dyness_b": _v3("Dyness", "Quiet Power", 2, trim={1: 2.5, 4: 2.0}), "dyness_c": _v3("Dyness", "Through the Storm", 2, pick={2: 2}),
  "quick_b": _v3("Quick Sigorta", "Rain Check", 2, pick={2: 2}, trim={5: 3.0}), "quick_c": _v3("Quick Sigorta", "Every Mile", 2, pick={2: 2}, trim={4: 3.0}),
  "smokva_b": _v3("Smokva Bay", "Stone and Sea", 2, pick={2: 2}), "smokva_c": _v3("Smokva Bay", "Slow Days", 3, pick={3: 2}),
