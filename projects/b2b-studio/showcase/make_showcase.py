@@ -145,6 +145,70 @@ F["quick"] = dict(n=8, brand="Quick Sigorta", title="Old Toy, New Shine", look="
    "locked", False, None, None)],
  end="Quick Sigorta and KASKONOMİQ logos from official files", v916="a toy street with tall buildings", spin="shots 3-4 (the dent that heals)", bumper="the wind-up key")
 
+# ------------------------------------------------------------------ v2 remakes (owner 2 Dec 2026: quick, dyness, smokva and shipbottle
+# were "too childish" -> new scripts in a modern, photoreal, premium commercial style: real materials, real scale, real light; no toys,
+# miniatures, tilt-shift, cartoon props or object-to-object morphs. Hero moments use what LTX does best: light sweeps, liquids, macro,
+# slow camera moves, day-to-night light changes. Hard cuts between shots in the edit, so no end-keyframe morph chains.
+F["quick2"] = dict(n=11, brand="Quick Sigorta", title="Second Shine", look="black-studio automotive commercial, light-sweep reveal",
+ refs={}, music="modern cinematic electronic, deep pulse, clean synth stabs, confident build, 100 bpm, D minor, sleek automotive commercial",
+ shots=[
+  ("Extreme macro of the slightly faded, dusty red paint of an older family hatchback, fine swirl scratches, a single drop of water on the paint, dark studio, one soft key light",
+   "The single water drop slowly runs down the curved red paint, catching the light, as the camera glides along the body line", "slow macro glide", False, None, None),
+  ("A ten-year-old red family hatchback with faded paint standing alone in a dark minimalist studio, glossy black floor, one soft overhead light, three-quarter front view, plain number plate",
+   "The camera orbits slowly around the car as soft light moves across its body, revealing its honest, well-used paint", "slow orbit", True, None, None),
+  ("Side view of a red family hatchback in a dark studio, a thin vertical line of bright white light standing at the front of the car, black glossy floor",
+   "The thin wall of white light sweeps slowly from the front to the back of the car, and behind it the paint turns deep, glossy and flawless with crisp reflections", "locked side view", True, None, None),
+  ("A glossy red family hatchback driving through a wet city street at night, neon and street-light reflections on the asphalt, low tracking angle",
+   "The car drives steadily forward, reflections sliding over its polished paint and the wet road", "low tracking", False, None, None),
+  ("A glossy red family hatchback parked in a dark studio, rim light tracing its silhouette, polished black floor reflecting it, front three-quarter hero view",
+   "The rim light slowly brightens along the roofline as the camera eases in toward the car", "slow push-in", False, None, None)],
+ end="Quick Sigorta and KASKONOMİQ logos from official files", v916="the car framed tall from the front corner, light sweep vertical", spin="shot 3 (the light sweep)", bumper="the rim light tracing the silhouette")
+F["dyness2"] = dict(n=12, brand="Dyness", title="Lights Stay On", look="architectural day-to-night, premium product macro",
+ refs={"battery": ("https://www.dyness.com/dl5-0f-low-voltage-storage-batteries-household-use",
+                   "official product photo of the DL5.0F residential battery (front view) as the image-edit reference for shots 1 and 5")},
+ music="modern ambient electronic, warm analog pads, soft piano, gentle pulse, hopeful build, 96 bpm, C major, clean technology",
+ shots=[
+  ("The home battery from image 1 mounted on a clean white wall, soft morning sunlight raking across its smooth casing, macro close-up with shallow depth of field",
+   "Soft sunlight slides slowly across the battery casing as the camera glides along it", "slow lateral glide", False, None, "battery"),
+  ("Aerial view of a modern house roof covered in dark solar panels in bright midday sun, green garden around it",
+   "The camera drifts slowly over the solar panels as sunlight glints across them one row after another", "drone drift", False, None, None),
+  ("A modern single-storey house with large glass windows at sunset, neighbouring houses along the street, calm suburban street, wide view",
+   "The sky turns from sunset to deep blue night; the neighbouring houses go dark while this house stays warmly lit from inside", "locked wide", True, None, None),
+  ("A warm minimalist living room at night seen through a large window, soft lamps on, wooden floor, plants, nobody inside",
+   "The camera glides slowly toward the window, the warm light steady and calm inside", "slow dolly-in", True, None, None),
+  ("The home battery from image 1 on a garage wall at night, its small status light glowing softly, warm light spilling in from the house",
+   "The status light pulses gently as the camera eases in toward the battery", "slow push-in", False, None, "battery")],
+ end="Dyness logo + DL5.0F model name from official files", v916="the battery and the lit window framed tall", spin="shot 3 (the street goes dark, the house stays lit)", bumper="the status light pulse")
+F["smokva2"] = dict(n=13, brand="Smokva Bay", title="Morning in the Bay", look="luxury travel cinematography, natural light",
+ refs={}, music="modern mediterranean chill, warm nylon guitar, soft deep house groove, airy pads, 96 bpm, A minor, sunlit, elegant",
+ shots=[
+  ("Still life of a few ripe purple figs on white linen beside a glass of water, early morning sun through a window, soft shadows, shallow depth of field",
+   "Morning sunlight slowly moves across the figs and the glass, light dancing through the water onto the linen", "slow push-in", False, None, None),
+  ("Aerial view of a turquoise Adriatic bay at sunrise, pale limestone cliffs, pine and olive trees, perfectly calm clear water",
+   "The camera glides forward over the clear turquoise water toward the cliffs as the first sunlight touches them", "drone glide", True, None, None),
+  ("The edge of an infinity pool merging with the calm sea at golden hour, stone deck, nobody around",
+   "Tiny ripples move across the pool toward the edge where the water meets the sea, the light glowing gold", "slow dolly", True, None, None),
+  ("White linen curtains in an open stone doorway, a sunlit terrace and the blue sea beyond, nobody inside",
+   "A gentle sea breeze lifts the linen curtains as the camera moves slowly through the doorway toward the sea", "slow dolly-through", False, None, None),
+  ("The calm bay at blue hour seen from high above, warm lights scattered along the wooded shoreline, first stars",
+   "The camera pulls back slowly and rises as the shoreline lights reflect on the still water", "drone pull-back", False, None, None)],
+ end="Smokva Bay and Nammos logos + client-approved opening line from official files", v916="the doorway and the cliffs framed tall", spin="shots 2-3 (bay to pool edge)", bumper="the curtains lifting")
+F["onedrop"] = dict(n=14, brand=None, title="One Drop", look="photoreal nature, macro to aerial scale",
+ refs={}, music="modern cinematic, felt piano, deep strings, airy synth swells, slow build to wide, 80 bpm, D major, awe, nature",
+ shots=[
+  ("Extreme macro of a single clear water droplet hanging from the tip of a green leaf at dawn, soft golden backlight, dark blurred forest behind",
+   "The droplet slowly grows heavier and trembles on the leaf tip, light refracting through it", "locked macro", False, None, None),
+  ("Extreme macro of a clear water droplet falling onto a still dark water surface, golden backlight, high-speed photography",
+   "In slow motion the drop hits the surface, a perfect crown splash rises and rings spread outward", "locked macro slow motion", True, None, None),
+  ("Underwater view looking up at the sunlit surface of a clear sea, light rays streaming down through blue water",
+   "The camera rises slowly toward the shimmering surface as sun rays sway through the water", "slow rise", True, None, None),
+  ("Aerial view of powerful ocean waves rolling onto a black volcanic sand beach, white foam patterns on dark sand",
+   "Waves roll in and spread white lace-like foam across the black sand as the camera drifts overhead", "top-down drift", False, None, None),
+  ("Vast open ocean at sunset from high above, golden light path on the water, scattered clouds",
+   "The camera pulls back and rises slowly, the golden light path shimmering across the endless ocean", "drone pull-back", False, None, None)],
+ end="our end card (BIG DOGMA · AI STUDIO | MK)", v916="the drop and the light rays framed tall", spin="shots 1-2 (the drop falls)", bumper="the crown splash")
+ORDER2 = ["quick2", "dyness2", "smokva2", "onedrop"]
+
 ORDER = ["riviera", "smokva", "dyness", "clonakilty", "eldrive", "swissarabian", "shipbottle", "quick"]
 def build(fid):
     f = F[fid]; D = os.path.join(HERE, "films", fid); os.makedirs(os.path.join(D, "keyframes"), exist_ok=True)
@@ -185,7 +249,8 @@ def build(fid):
     open(f"{D}/README.md", "w").write("\n".join(t) + "\n")
     return len(jobs), nd, ns, len(kfs)
 if __name__ == "__main__":
+    import sys
     T = [0, 0, 0, 0]
-    for fid in ORDER:
+    for fid in (sys.argv[1:] or ORDER):
         r = build(fid); T = [a + b for a, b in zip(T, r)]; print(f"{fid:13s} clips {r[0]:3d}  dev {r[1]:2d}  distilled {r[2]:2d}  keyframes {r[3]:2d}")
     print(f"{'TOTAL':13s} clips {T[0]:3d}  dev {T[1]:2d}  distilled {T[2]:2d}  keyframes {T[3]:2d}")
