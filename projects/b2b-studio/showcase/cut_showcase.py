@@ -51,27 +51,29 @@ for fid, e in EDL.items():
         fin = f"{OUT}/{fid}_{ar}.mp4"
         if os.path.exists(fin): continue
         geo = f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},setsar=1"
-        parts, lens = [], []
-        for k, it in enumerate(e["h" if ar == "16x9" else "v"]):
-            p = f"{T}/{fid}_{ar}_{k}.mp4"
-            if it[0] == "photo":
-                d = it[2]; src = f"{RF}/{fid}/{it[1]}.png"   # official product photo (white background) on a white field
-                bg = f"color=c=white:s={W}x{H}:r=24:d={d}"   # official photos are on white: white field
-                run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", bg, "-loop", "1", "-t", str(d), "-i", src, "-filter_complex",
-                     f"[1:v]scale=-2:{int(H*0.78)}:flags=lanczos,format=rgba[p];[0:v][p]overlay=(W-w)/2:(H-h)/2:shortest=1,fade=t=in:st=0:d=0.4", "-an", "-t", str(d)] + ENC + [p])
-            else:
-                st = it[1] if len(it) > 1 else 0.0; d = it[2] if len(it) > 2 else SEG
-                run(["ffmpeg", "-v", "error", "-y", "-ss", str(st), "-t", str(d), "-i", f"{CL}/{fid}/{fid}_{it[0]}.mp4", "-vf", geo, "-an"] + ENC + [p])
-            parts.append(p); lens.append(dur(p))
-        c = f"{T}/{fid}_{ar}_card.mp4"; card(fid, e, W, H, c); parts.append(c); lens.append(dur(c))
-        ins = sum([["-i", p] for p in parts], []); n = len(parts) - 1   # shots: hard cuts (concat); card: 0.4 s fade
-        off = sum(lens[:-1]) - XF
-        fc = "".join(f"[{k}:v]" for k in range(n)) + f"concat=n={n}:v=1:a=0,fps=24,settb=1/24[body];[{n}:v]fps=24,settb=1/24[card];[body][card]xfade=transition=fade:duration={XF}:offset={off:.3f}[xc];"
-        last = "[xc]"
-        s = 1.5 if H > W else 1.0   # AI label from frame 1 (top-left, small) over the picture, not over the end card
-        lab = f"drawtext=fontfile={F(400)}:text='AI-generated':fontsize={int(22*s)}:fontcolor=white@0.75:x={int(28*s)}:y={int(24*s)}:enable='lt(t,{off:.2f})'"
         silent = f"{T}/{fid}_{ar}_v.mp4"
-        run(["ffmpeg", "-v", "error", "-y"] + ins + ["-filter_complex", fc + f"{last}{lab}[o]", "-map", "[o]", "-an"] + ENC + [silent])
+        if not os.path.exists(silent):
+          parts, lens = [], []
+          for k, it in enumerate(e["h" if ar == "16x9" else "v"]):
+              p = f"{T}/{fid}_{ar}_{k}.mp4"
+              if it[0] == "photo":
+                  d = it[2]; src = f"{RF}/{fid}/{it[1]}.png"   # official product photo (white background) on a white field
+                  bg = f"color=c=white:s={W}x{H}:r=24:d={d}"   # official photos are on white: white field
+                  run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", bg, "-loop", "1", "-t", str(d), "-i", src, "-filter_complex",
+                       f"[1:v]scale=-2:{int(H*0.78)}:flags=lanczos,format=rgba[p];[0:v][p]overlay=(W-w)/2:(H-h)/2:shortest=1,fade=t=in:st=0:d=0.4", "-an", "-t", str(d)] + ENC + [p])
+              else:
+                  st = it[1] if len(it) > 1 else 0.0; d = it[2] if len(it) > 2 else SEG
+                  run(["ffmpeg", "-v", "error", "-y", "-ss", str(st), "-t", str(d), "-i", f"{CL}/{fid}/{fid}_{it[0]}.mp4", "-vf", geo, "-an"] + ENC + [p])
+              parts.append(p); lens.append(dur(p))
+          c = f"{T}/{fid}_{ar}_card.mp4"; card(fid, e, W, H, c); parts.append(c); lens.append(dur(c))
+          ins = sum([["-i", p] for p in parts], []); n = len(parts) - 1   # shots: hard cuts (concat); card: 0.4 s fade
+          off = sum(lens[:-1]) - XF
+          fc = "".join(f"[{k}:v]" for k in range(n)) + f"concat=n={n}:v=1:a=0,fps=24,settb=1/24[body];[{n}:v]fps=24,settb=1/24[card];[body][card]xfade=transition=fade:duration={XF}:offset={off:.3f}[xc];"
+          last = "[xc]"
+          s = 1.5 if H > W else 1.0   # AI label from frame 1 (top-left, small) over the picture, not over the end card
+          lab = f"drawtext=fontfile={F(400)}:text='AI-generated':fontsize={int(22*s)}:fontcolor=white@0.75:x={int(28*s)}:y={int(24*s)}:enable='lt(t,{off:.2f})'"
+          run(["ffmpeg", "-v", "error", "-y"] + ins + ["-filter_complex", fc + f"{last}{lab}[o]", "-map", "[o]", "-an"] + ENC + [silent])
+        if os.environ.get("VIDEO_ONLY"): print("PICTURE", silent, flush=True); continue
         tot = dur(silent); mus = f"{MU}/{fid}_t{e['take']}.wav"
         run(["ffmpeg", "-v", "error", "-y", "-i", silent, "-i", mus, "-filter_complex",
              f"[1:a]atrim=0:{tot:.3f},afade=t=in:st=0:d=0.6,afade=t=out:st={tot-2.2:.3f}:d=2.2,loudnorm=I=-14:TP=-1.5:LRA=9,aresample=48000[a]",
