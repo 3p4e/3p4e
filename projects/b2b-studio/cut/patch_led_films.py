@@ -26,7 +26,7 @@ for key, tok in TOK.items():
         a = '<ul class="grid" id="fg">'; assert a in h, (key, page)
         shutil.copy(p, bak)
         h = h.replace(a, a + li(key, NAME[key], "show", t) + li(key, NAME[key], "maker", t), 1)
-        i = h.index('id="films"'); j = h.index("<h2", i); k = h.index("</h2>", j)        # the number in the Films heading: +2
+        i = h.index('id="films"'); j = h.index(">", h.index("<h2", i)) + 1; k = h.index("</h2>", j)   # the number in the Films heading text (not the <h2> tag): +2
         head, n = re.subn(r"\d+", lambda m: str(int(m.group(0)) + 2), h[j:k], count=1); assert n == 1, ("heading", key, page)
         h = h[:j] + head + h[k:]
         open(p, "w", encoding="utf-8").write(h); done += 1; print("patched", key, page)

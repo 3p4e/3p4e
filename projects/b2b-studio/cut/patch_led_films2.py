@@ -25,7 +25,7 @@ for tok in TOKS:
         i = h.index('data-play="flexled_shapes.mp4"'); e = h.index("</li>", i) + 5
         shutil.copy(p, bak)
         h = h[:e] + "".join(li(fid, ti, de, t["tag"]) for fid, ti, de in t["f"]) + h[e:]
-        i = h.index('id="films"'); j = h.index("<h2", i); k = h.index("</h2>", j)        # the number in the Films heading: +2
+        i = h.index('id="films"'); j = h.index(">", h.index("<h2", i)) + 1; k = h.index("</h2>", j)   # the number in the Films heading text (not the <h2> tag): +2
         head, n = re.subn(r"\d+", lambda m: str(int(m.group(0)) + 2), h[j:k], count=1)
         if n: h = h[:j] + head + h[k:]
         else: print("no number in heading", tok, page)
