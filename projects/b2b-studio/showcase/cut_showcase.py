@@ -18,7 +18,7 @@ EDL = {
  "quick": dict(brand="Quick Sigorta", title="Old Toy, New Shine", take=1,
     h=[("s1_h_c2",), ("s2_h",), ("s3_h",), ("s4_h",), ("s5_h",)],
     v=[("s1_v",), ("s2_v",), ("s3_v",), ("s4_v",), ("s5_v",)]),
- "riviera": dict(brand="Riviera", title="Drawn by Water", take=1,
+ "riviera": dict(brand="Riviera", title="Drawn by Water", take=2,
     h=[("s1_h_c2",), ("s2_h_c1",), ("s3_h",), ("s4_h",), ("s5_h",)],
     v=[("s1_v",), ("s2_v",), ("s3_v",), ("s4_v",), ("s5_v",)]),
  "dyness": dict(brand="Dyness", title="The City Inside the Battery", take=1,
@@ -30,7 +30,7 @@ EDL = {
  "eldrive": dict(brand="Eldrive", title="Rivers of Light", take=1,
     h=[("s1_h_c2",), ("s2_h",), ("s3_h",), ("s4_h",), ("s5_h",)],
     v=[("s1_v",), ("s2_v",), ("s3_v",), ("s4_v",), ("s5_v",)]),
- "swissarabian": dict(brand="Swiss Arabian", title="Scent You Can See", take=1,
+ "swissarabian": dict(brand="Swiss Arabian", title="Scent You Can See", take=2,
     h=[("s1_h_c2",), ("s2_h_c2", 0, 3.4), ("s3_h", 0, 2.6), ("s4_h",), ("s5_h",)],
     v=[("s1_v", 0, 1.6), ("s2_v",), ("s3_v", 0, 2.6), ("s4_v",), ("s5_v",)]),
 }
