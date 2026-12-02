@@ -334,6 +334,26 @@ F["smokva_c"] = _f(34, "Smokva Bay", "Slow Days", "lifestyle still-life cinemato
 ORDER3 = ["riviera_b", "riviera_c", "clonakilty_b", "clonakilty_c", "eldrive_b", "eldrive_c", "swissarabian_b", "swissarabian_c",
           "dyness_b", "dyness_c", "quick_b", "quick_c", "smokva_b", "smokva_c"]
 
+# ------------------------------------------------------------------ flexible-LED concept films 4 and 5 (owner 2 Dec: "2 more concept flexled
+# videos and deploy them"): generic (no maker named), photoreal premium, screens show abstract content only (no text, no logos).
+F["flexled_d"] = _f(41, None, "Light in Motion", "photoreal LED installations, abstract content", {},
+ "modern cinematic electronic, glassy synth arpeggio, deep pulse, sleek build, 104 bpm, F minor, technology showcase", [
+  ("Extreme macro of a thin flexible LED module curving gently on a black surface, tiny RGB pixels glowing in a smooth colour gradient", "The colour gradient flows slowly across the curved module, pixels shimmering", "macro glide", True, None, None),
+  ("A huge curved LED wall in a dark exhibition hall showing slow flowing liquid waves of blue and violet light, polished floor reflecting it, nobody inside", "The liquid light waves flow across the curved wall and shimmer in the floor reflection", "slow dolly", False, None, None),
+  ("A tall cylindrical LED column in a modern mall atrium showing deep blue ocean waves wrapping around it, soft daylight, empty atrium", "The ocean waves roll around the cylindrical screen as the camera circles slowly", "slow orbit", False, None, None),
+  ("A glass shopfront at night with a transparent LED film showing soft glowing abstract jellyfish shapes floating in the window, street reflections", "The glowing shapes drift slowly across the transparent screen while the street lights reflect in the glass", "slow push-in", False, None, None),
+  ("An empty virtual production stage with a curved LED volume showing a vast sunlit desert landscape, dark studio floor, film lights", "The desert scene on the LED volume shifts slowly as the camera tracks across the empty stage", "tracking", False, None, None)],
+ "our end card (BIG DOGMA · AI STUDIO | MK)", "the column and the shopfront framed tall", "shots 1-2 (pixels to wall)", "the colour gradient on the module")
+F["flexled_e"] = _f(42, None, "Shape of Light", "sculptural LED forms, abstract content", {},
+ "ambient modern electronic, airy pads, soft pulse, elegant build, 96 bpm, C major, sculptural light", [
+  ("A thin flexible LED panel draped in a soft S-curve over a black acrylic stand in a dark studio, glowing with a warm amber to teal gradient", "The gradient slowly travels along the S-curve of the panel", "slow orbit", False, None, None),
+  ("A large spherical LED display hanging in a dark museum hall showing a slowly turning textured sphere of swirling clouds and oceans, nobody around", "The sphere's image turns slowly as the camera moves gently around it", "slow orbit", True, None, None),
+  ("A wave-shaped LED ceiling in an elegant hotel lobby glowing with soft green and violet aurora light, marble floor, empty lobby", "The aurora light ripples slowly along the wavy ceiling", "slow dolly", False, None, None),
+  ("A flexible LED ribbon spiralling around a white spiral staircase in a modern atrium, glowing with a slow rising wave of light", "A wave of light rises slowly up the LED ribbon along the staircase", "crane up", False, None, None),
+  ("A curved corner LED billboard on a city rooftop at night showing glossy abstract 3D shapes appearing to float out of the corner, no text", "The abstract 3D shapes rotate and seem to float out of the curved corner screen", "slow push-in", False, None, None)],
+ "our end card (BIG DOGMA · AI STUDIO | MK)", "the staircase and the billboard framed tall", "shot 2 (the sphere)", "the light wave on the staircase")
+ORDER4 = ["flexled_d", "flexled_e"]
+
 ORDER = ["riviera", "smokva", "dyness", "clonakilty", "eldrive", "swissarabian", "shipbottle", "quick"]
 def build(fid):
     f = F[fid]; D = os.path.join(HERE, "films", fid); os.makedirs(os.path.join(D, "keyframes"), exist_ok=True)
