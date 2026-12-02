@@ -56,14 +56,14 @@ def _v3(brand, title, dev, pick=None, trim=None):
         h.append((cid, 0, trim[i]) if i in trim else (cid,))
     return dict(brand=brand, title=title, take=1, h=h, v=[(f"s{i}_v",) for i in range(1, 6)])
 EDL.update({
- "riviera_b": _v3("Riviera", "Golden Hour Lines", 3), "riviera_c": _v3("Riviera", "Into the Cove", 2),
+ "riviera_b": _v3("Riviera", "Golden Hour Lines", 3, trim={4: 3.0}), "riviera_c": _v3("Riviera", "Into the Cove", 2),
  "clonakilty_b": _v3("Clonakilty Distillery", "From Barley to Bottle", 3, pick={3: 2}, trim={4: 2.0}),
  "clonakilty_c": _v3("Clonakilty Distillery", "Atlantic Light", 1, pick={1: 2}),
  "eldrive_b": _v3("Eldrive", "Charged at Dawn", 2, pick={2: 2}), "eldrive_c": _v3("Eldrive", "Four Seasons", 2),
  "swissarabian_b": _v3("Swiss Arabian", "Oud", 2), "swissarabian_c": _v3("Swiss Arabian", "Marine", 2),
  "dyness_b": _v3("Dyness", "Quiet Power", 2, trim={1: 2.5, 4: 2.0}), "dyness_c": _v3("Dyness", "Through the Storm", 2, pick={2: 2}),
  "quick_b": _v3("Quick Sigorta", "Rain Check", 2), "quick_c": _v3("Quick Sigorta", "Every Mile", 2),
- "smokva_b": _v3("Smokva Bay", "Stone and Sea", 2), "smokva_c": _v3("Smokva Bay", "Slow Days", 3),
+ "smokva_b": _v3("Smokva Bay", "Stone and Sea", 2, pick={2: 2}), "smokva_c": _v3("Smokva Bay", "Slow Days", 3),
  "flexled_d": _v3(None, "Light in Motion", 1), "flexled_e": _v3(None, "Shape of Light", 2),
 })
 ENC = ["-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p", "-r", "24"]
