@@ -39,10 +39,10 @@ SETS = {"insurance": ["quick2", "quick_b", "quick_c"], "bank": ["quick_c", "smok
         "solar": ["dyness2", "dyness_c", "timelapse_solar"], "pharma": ["sector_pharma", "sector_recruitment", "sector_product_launch"],
         "resort": ["smokva2", "smokva_b", "smokva_c"], "yacht": ["riviera", "riviera_b", "riviera_c"], "whisky": ["clonakilty", "clonakilty_b", "clonakilty_c"],
         "perfume": ["swissarabian", "swissarabian_b", "swissarabian_c"], "ev": ["eldrive", "eldrive_b", "eldrive_c"], "battery": ["dyness2", "dyness_b", "dyness_c"],
-        "led": ["flexled_d", "flexled_e", "led_showreel"]}
+        "led": ["flexled_d", "flexled_e", "led_showreel"], "coastal": ["smokva2", "smokva_b", "sector_real_estate"]}
 SW = {  # sector words for the email sentence, per email language
  "en": dict(insurance="insurance", bank="banking", residential="real estate", wine="wine", auto="automotive", fmcg="food and consumer goods", solar="solar energy",
-            pharma="pharma", resort="hotels and resorts", yacht="yachts", whisky="spirits", perfume="fragrance", ev="EV charging", battery="home energy storage", led="creative LED"),
+            pharma="pharma", resort="hotels and resorts", coastal="coastal real estate", yacht="yachts", whisky="spirits", perfume="fragrance", ev="EV charging", battery="home energy storage", led="creative LED"),
  "mk": dict(insurance="осигурувањето", bank="банкарството", residential="недвижностите", wine="винарството", auto="автомобилската индустрија",
             fmcg="прехранбената индустрија", resort="хотелите и одморалиштата", battery="енергијата и складирањето енергија"),
  "sr": dict(resort="hotela i rizorta", fmcg="hrane i robe široke potrošnje", ev="punjenja električnih vozila"),
@@ -127,7 +127,9 @@ def src_file(fid, ar, page_lang):
     return f"{CUT}/{fid}_{ar}.mp4"
 def setup(k, row):
     name, cc, to, srcurl, pl, el, sector, part, hook = row
-    films = SETS[sector]; pr = P[el]["p1.a"].split("–")[0].strip()          # "€600–900" -> "€600": the floor of the pilot price
+    films = SETS[sector]
+    sys.path.insert(0, f"{N.P}/offer"); import catalog as CAT            # pilot (SQUIRE) price of the client's market, not of the page language
+    v = CAT.SQUIRE_V3[CAT.region_of_country(cc)]; pr = "€" + (f"{v:,}" if el == "en" else f"{v:,}".replace(",", "."))
     e = E[el]; s = SW.get(el, {}).get(sector) or SW["en"][sector]
     N.CO[k] = dict(key=k, name=name, lang=pl, accent="#f2c14e", cats=["product_launch"], tags="#AIfilm #BIGDOGMA", site=None, pk=["b5"] if pl != "en" else ["b4", "b5"], cc=[],
         dur={f"x_{f}": 0 for f in films}, films=[(f"{f}_film", f"x_{f}", F[f][0], F[f][1].get(pl) or F[f][1]["en"]) for f in films], to=[to],
@@ -140,7 +142,24 @@ def setup(k, row):
                      (": bez snimanja, u formatu 16:9 za ekrane i 9:16 za društvene mreže.", ", bez snimanja."),
                      (": pa xhirime, në 16:9 për ekrane dhe 9:16 për rrjetet sociale.", ", pa xhirime.")):
             N.CO[k]["paras"][0] = N.CO[k]["paras"][0].replace(a, b)
+    if part == 3: special(k, name)
     N.CO[k]["_ui"] = UI[pl]; return films, pl
+# Lamda Development (The Ellinikon): intl market prices SQUIRE 900 / DUKE 3,750 / BARON 1,100 per month (offer/catalog.py)
+SPECIAL = dict(until="31 January 2027", items=[
+    ("First film free", "€0", "instead of €900", "One 20–30 s concept film for your next residential release, made from your public renders, delivered within 7 days of your yes. Yours to use on the web and social media, with no obligation."),
+    ("Developer bundle", "€2,650", "instead of €3,750", "Six films and an animated logo: a 45 s hero film, five 20–30 s films, six 15 s cut-downs and four short spin-offs. The free film counts as the first of the six."),
+    ("Monthly content", "€880 / month", "instead of €1,100, first 3 months", "Two new films and three short clips every month, timed to your release calendar.")])
+def special(k, name):
+    c = N.CO[k]; c["subject"] = f"{name}: a free AI film for your next Ellinikon release"
+    c["pre"] = f"One concept film for your next release, free and with no obligation. A private page for {name}."
+    c["paras"] = [f"We read that The Ellinikon has passed 1,000 homes sold and that another 300–350 units are due for release by the end of the year. For {name} we put together a private page with three short AI films from our real-estate work, made without a shoot.",
+        f"Our offer to you: we make the first film free. One 20–30 second concept film for your next residential release, built from your public renders and delivered within 7 days of your yes. It is yours to use on the web and social media, with no obligation.",
+        f"If you like it, the full developer bundle (six films and an animated logo) is €2,650 instead of €3,750, and monthly content is €880 instead of €1,100 for the first three months. The offer is valid until {SPECIAL['until']}. Nothing is published without your written approval."]
+    c["note"] = f"A private page only for {name}: the films, this offer and a PDF to download."; c["_special"] = True
+def special_html():
+    cards = "".join(f'<div class="card rv"><h3>{t}</h3><div class="amt">{a}</div><span class="u">{u}</span><p>{d}</p></div>' for t, a, u, d in SPECIAL["items"])
+    return (f'<section id="special"><div class="wrap"><div class="eyebrow rv">Only for Lamda Development</div><h2 class="sh rv">An opening offer for The Ellinikon</h2>'
+            f'<p class="sp rv">Valid until {SPECIAL["until"]}. Prices in euros excluding VAT.</p><div class="price">{cards}</div></div></section>')
 _orig = N.PV.build
 def _build(key, out):
     c = N.CO.get(key, {})
@@ -151,6 +170,7 @@ def _build(key, out):
         import re
         p = f"{out}/index.html"; h = open(p, encoding="utf-8").read()
         h = re.sub(r'<section id="campaign".*?</section>', "", h, count=1, flags=re.S).replace('href="#campaign"', 'href="#offer"')
+        if c.get("_special"): i = h.index('<section id="offer"'); h = h[:i] + special_html() + h[i:]
         open(p, "w", encoding="utf-8").write(h)
     return r
 N.PV.build = _build
