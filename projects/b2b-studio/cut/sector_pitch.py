@@ -6,6 +6,7 @@ with their own news. Same page engine as the showcase pitches (new_pitches -> pi
 Leads (addresses) and tokens stay private (scratchpad + server), never in the repo. Nothing is sent here."""
 import os, sys, json, shutil, subprocess, runpy
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import new_pitches as N
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "outreach", "email")); import ai_line as AIL
 S = N.S; CUT = f"{S}/showcase_cut"; SEC = "/dev/shm/secf"; STAGE = "/dev/shm/sec_fin"
 # film id -> (title, {lang: line}); concept films keep their English titles (they are names)
 def _c(brand):
@@ -221,6 +222,9 @@ def _build(key, out):
         h = re.sub(r'<section id="campaign".*?</section>', "", h, count=1, flags=re.S).replace('href="#campaign"', 'href="#offer"')
         if c.get("_special"): i = h.index('<section id="offer"'); h = h[:i] + special_html() + h[i:]
         if c.get("lang") == "sr" and c.get("_cc") in ("ME", "BA"): h = ijek(h)
+        al = "sr_ij" if c.get("lang") == "sr" and c.get("_cc") in ("ME", "BA") else (c.get("lang") if c.get("lang") in AIL.AI else "en")
+        j = h.find("<br>©", h.find("<footer>"))
+        if j > 0 and AIL.AI[al] not in h: h = h[:j] + " " + AIL.AI[al] + h[j:]   # EU AI Act Art. 50 line (owner 3 Dec)
         open(p, "w", encoding="utf-8").write(h)
     return r
 N.PV.build = _build
@@ -254,6 +258,7 @@ if __name__ == "__main__":
         N.main(k)
         pub = f"/dev/shm/pub/{json.load(open(f'{S}/cut/page_tokens_new.json'))[k]}"; h1 = f"{pub}/{films[0]}_film.mp4"
         page_pdf(pub, L[k][0], pl)
+        el = L[k][5]; AIL.patch(f"{S}/email_new", {k: "sr_ij" if el == "sr" and L[k][1] in ("ME", "BA") else el})
         shutil.copy(f"{N.P}/brand/fonts/RussoOne-400.ttf", f"{pub}/russo.ttf")   # heading font (pitch_v3 @font-face url(russo.ttf))
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "1", "-t", "8", "-i", h1, "-an", "-vf", "scale=1280:-2", "-c:v", "libx264", "-crf", "27", "-preset", "medium", "-movflags", "+faststart", f"{pub}/hero.mp4"], check=True)
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "4", "-i", h1, "-frames:v", "1", "-vf", "scale=1280:-2", f"{pub}/hero.jpg"], check=True)
