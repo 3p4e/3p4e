@@ -79,7 +79,9 @@ EDL.update({
  "sec_water": _v3(None, 'Source', 1),
  # Steam: s1_v the pool changes shape as the camera rises -> 2.4 s; s5_h the pull-back reveals a new tree -> 3.5 s
  "sec_spa": dict(_v3(None, 'Steam', 1, trim={5: 3.5}), v=[("s1_v", 0, 2.4), ("s2_v",), ("s3_v",), ("s4_v",), ("s5_v",)]),
- "sec_clinic": _v3(None, 'The Clinic', 1),
+ # The Clinic: hero c2 (c1 the doors multiply); s1 the doors/walls morph as the camera reaches them -> h 2.8 / v 2.2;
+ # s4 the instruments tangle and the tray bends -> h 3.0 / v 2.0
+ "sec_clinic": dict(_v3(None, 'The Clinic', 1, pick={1: 2}, trim={1: 2.8, 4: 3.0}), v=[("s1_v", 0, 2.2), ("s2_v",), ("s3_v",), ("s4_v", 0, 2.0), ("s5_v",)]),
  "sec_heatpump": _v3(None, 'Quiet Winter', 1),
  "sec_bank": _v3(None, 'Morning in the City', 1),
  "sec_education": _v3(None, 'First Day', 1),
