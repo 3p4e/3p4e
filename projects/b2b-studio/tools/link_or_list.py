@@ -26,4 +26,4 @@ for h, s, rel in want:
     if src:
         os.makedirs(os.path.dirname(dst), exist_ok=True); t = dst + ".lnk"; os.link(src, t); os.replace(t, dst); linked += 1
     else: print("MISSING", rel); missing += 1
-print(f"present {present} linked {linked} missing {missing}", file=sys.stderr)
+sys.stdout.flush(); print(f"\nSUMMARY present {present} linked {linked} missing {missing}", flush=True)
