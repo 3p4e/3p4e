@@ -28,4 +28,12 @@ MOODS2 = {
  "smokva_c": dict(caption='warm mediterranean acoustic, nylon guitar, light percussion, airy, slow summer, broadcast quality mix, instrumental', bpm=90, key='A minor'),
  "flexled_d": dict(caption='modern cinematic electronic, glassy synth arpeggio, deep pulse, sleek build, technology showcase, broadcast quality mix, instrumental', bpm=104, key='F minor'),
  "flexled_e": dict(caption='ambient modern electronic, airy pads, soft pulse, elegant build, sculptural light, broadcast quality mix, instrumental', bpm=96, key='C major'),
+ "sec_cosmetics": dict(caption='soft sustained piano and airy pads, slow tempo, clean and calm, no percussion, morning skincare, broadcast quality mix, instrumental', bpm=70, key='E major'),
+ "sec_furniture": dict(caption='warm upright piano with soft brushed rhythm, relaxed and domestic, medium-slow, home morning, broadcast quality mix, instrumental', bpm=82, key='F major'),
+ "sec_water": dict(caption='open ambient strings with a soft high piano figure, pure and spacious, slow build, mountain spring, broadcast quality mix, instrumental', bpm=76, key='D major'),
+ "sec_spa": dict(caption='slow warm pads with a distant soft piano, deep and restful, winter thermal spa, broadcast quality mix, instrumental', bpm=64, key='A major'),
+ "sec_clinic": dict(caption='light clean piano with soft warm pads, reassuring and modern, medium-slow, modern clinic, broadcast quality mix, instrumental', bpm=78, key='G major'),
+ "sec_heatpump": dict(caption='hushed felt piano and soft air pads, almost silent, warming toward the end, winter home, broadcast quality mix, instrumental', bpm=66, key='D major'),
+ "sec_bank": dict(caption='modern warm cinematic, soft piano, light strings, gentle pulse, confident and calm, city morning, broadcast quality mix, instrumental', bpm=88, key='C major'),
+ "sec_education": dict(caption='uplifting modern cinematic, piano, warm strings, light percussion, hopeful build, campus morning, broadcast quality mix, instrumental', bpm=92, key='G major'),
 }

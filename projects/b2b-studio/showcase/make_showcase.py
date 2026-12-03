@@ -353,6 +353,75 @@ F["flexled_e"] = _f(42, None, "Shape of Light", "sculptural LED forms, abstract 
   ("A curved corner LED billboard on a city rooftop at night showing glossy abstract 3D shapes appearing to float out of the corner, no text", "The abstract 3D shapes rotate and seem to float out of the curved corner screen", "slow push-in", False, None, None)],
  "our end card (BIG DOGMA · AI STUDIO | MK)", "the staircase and the billboard framed tall", "shot 2 (the sphere)", "the light wave on the staircase")
 ORDER4 = ["flexled_d", "flexled_e"]
+# Wave 2 sector films (owner 3 Dec 2026: "do and create all that you suggest"): eight non-branded demo films for the sectors the 400-company
+# research asked for most (clinics 20, furniture 15, banking 14, education 13, spa/mountain hotels 9, water 7, cosmetics, heat pumps).
+# Shot lists from leads research SECTORS_consumer.md / SECTORS_industrial.md (banking and education written to the same rules):
+# photoreal only, no readable text or logos, no close-up faces or hands, people only as distant silhouettes.
+F["sec_cosmetics"] = _f(43, None, "First Light", "luxury still-life cinematography, morning light", {},
+ "soft sustained piano and airy pads, slow tempo, clean and calm, no percussion, 70 bpm, E major, morning skincare", [
+  ("A clear glass dropper bottle with amber serum standing on pale stone in darkness, a blade of warm sunrise light falling across it, no label", "A blade of warm sunrise light slides slowly across the glass bottle", "locked", False, None, None),
+  ("Extreme macro of amber serum inside a clear glass bottle, a single air bubble suspended in the liquid, soft warm backlight", "A single air bubble rises slowly through the amber liquid as the camera pushes in", "slow macro push", False, None, None),
+  ("A drop of amber serum falling from a glass pipette tip into a shallow pool of the same liquid on pale stone, soft light", "The drop falls in slow motion and fine ripples spread outwards across the liquid", "macro locked slow motion", True, None, None),
+  ("The unlabelled glass dropper bottle on wet pale stone with fine water mist drifting behind it, soft daylight", "Fine mist drifts behind the bottle as the camera makes a slow quarter orbit", "slow quarter orbit", False, None, None),
+  ("Wide still life of the unlabelled glass bottle beside a sprig of green leaves and a folded linen cloth on pale stone in full morning light", "Morning light fills the scene as the camera pulls back very slowly", "slow pull back", False, None, None)],
+ "our end card (BIG DOGMA · AI STUDIO | MK)", "the bottle framed tall", "shot 3 (the drop)", "the rising bubble")
+F["sec_furniture"] = _f(44, None, "The Kitchen at Seven", "architectural interior cinematography, natural light", {},
+ "warm upright piano with soft brushed rhythm, relaxed and domestic, medium-slow, 82 bpm, F major, home morning", [
+  ("A dark handleless modern kitchen with a veined stone island before sunrise, tall window, the first pale daylight entering, nobody in the room", "The first daylight enters through the tall window and travels slowly across the stone worktop", "slow push-in", False, None, None),
+  ("Close view of a veined white stone worktop edge meeting matt oak cabinetry, soft morning light", "The camera slides slowly along the joint between the stone and the oak", "slow lateral slide", False, None, None),
+  ("Steam rising from a plain steel kettle on a black hob in a shaft of morning sunlight, modern kitchen, nobody in frame", "Steam curls up slowly through the shaft of sunlight", "locked", False, None, None),
+  ("A half-open drawer of a kitchen island showing neat wooden organisers and ceramic bowls, warm light", "The camera drifts slowly past the open drawer at counter height", "slow drift", False, None, None),
+  ("Wide view of a modern oak and stone kitchen in full warm morning light, a bowl of lemons on the island, nobody in the room", "Warm morning light settles over the kitchen as the camera pulls back slowly", "slow pull back", True, None, None)],
+ "our end card (BIG DOGMA · AI STUDIO | MK)", "the island and the window framed tall", "shot 5 (the full kitchen)", "the kettle steam")
+F["sec_water"] = _f(45, None, "Source", "nature cinematography, aerial to macro", {},
+ "open ambient strings with a soft high piano figure, pure and spacious, slow build, 76 bpm, D major, mountain spring", [
+  ("A high mountain valley at dawn with snow on the peaks and mist over a pine forest, aerial view", "The camera drifts slowly forwards over the misty valley as dawn light reaches the peaks", "slow aerial drift", True, None, None),
+  ("Close view of a clear mountain stream running over smooth round stones, sunlight on the water", "Sunlight flickers on the clear water as it runs over the stones in slow motion", "locked low slow motion", False, None, None),
+  ("Clear water welling up through pale sand at a mountain spring, fine grains of sand in the flow, sunlight", "Fine grains of sand dance slowly in the welling spring water", "macro locked", False, None, None),
+  ("An unlabelled clear glass bottle standing on a wet rock in a mountain stream, water flowing around its base, no label", "The clear water flows steadily around the base of the bottle", "locked", False, None, None),
+  ("An unlabelled clear glass bottle covered in cold condensation on a stone ledge, the mountain valley out of focus behind it", "Condensation drops slide slowly down the glass as the camera pushes in", "slow push-in", False, None, None)],
+ "our end card (BIG DOGMA · AI STUDIO | MK)", "the stream and the bottle framed tall", "shot 1 (the valley)", "the welling spring")
+F["sec_spa"] = _f(46, None, "Steam", "winter wellness cinematography", {},
+ "slow warm pads with a distant soft piano, deep and restful, 64 bpm, A major, winter thermal spa", [
+  ("An outdoor thermal pool surrounded by snow-covered pine trees at dawn, thick steam rising from the water, nobody in the pool, aerial view", "The camera descends slowly towards the pool as thick steam rises into the cold air", "slow aerial descent", True, None, None),
+  ("The surface of a steaming thermal pool at eye level in winter, snow on the stone edge, first sunlight", "Steam drifts across the water and the first sunlight breaks through it", "locked low", False, None, None),
+  ("Warm water running over the smooth stone edge of a thermal pool into a channel, steam, snow around", "The warm water runs over the stone edge in slow motion, steam rising", "close slow motion", False, None, None),
+  ("Two folded white robes and rolled towels on a wooden lounger beside a steaming pool, snow and pines behind, nobody around", "Steam drifts slowly past the lounger in the cold morning air", "locked", False, None, None),
+  ("Wide view of a steaming outdoor pool and a timber spa building with warm lit windows against blue winter light, snow everywhere", "The warm windows glow as the camera pulls back slowly through the steam", "slow pull back", False, None, None)],
+ "our end card (BIG DOGMA · AI STUDIO | MK)", "the pool and the pines framed tall", "shot 1 (the descent)", "the warm water over the stone")
+F["sec_clinic"] = _f(47, None, "The Clinic", "calm architectural cinematography, clean light", {},
+ "light clean piano with soft warm pads, reassuring and modern, medium-slow, 78 bpm, G major, modern clinic", [
+  ("A bright clinic reception area with pale wood, white stone and a large green plant in morning light, glass doors, nobody present", "The camera pushes in slowly through the glass doors into the bright reception", "slow push-in", True, None, None),
+  ("A calm clinic corridor with soft indirect ceiling light and frosted glass doors, polished floor, nobody present", "The camera glides slowly forwards along the quiet corridor", "slow glide", False, None, None),
+  ("An empty modern treatment room with a white treatment chair and an overhead lamp, daylight through a blind drawing stripes across the floor", "The light stripes rest on the floor as the camera makes a slow half orbit", "slow half orbit", False, None, None),
+  ("Sterile steel instruments laid in a neat row on a white tray under clean white light, shallow depth of field", "The camera slides slowly along the row of instruments", "slow macro slide", False, None, None),
+  ("A quiet clinic waiting lounge with soft armchairs and a large window onto a tree-lined street, morning light, nobody present", "Soft light falls across the armchairs as the camera pulls back slowly", "slow pull back", False, None, None)],
+ "our end card (BIG DOGMA · AI STUDIO | MK)", "the corridor and the reception framed tall", "shot 1 (the reception)", "the light stripes")
+F["sec_heatpump"] = _f(48, None, "Quiet Winter", "architectural winter cinematography", {},
+ "hushed felt piano and soft air pads, almost silent, warming toward the end, 66 bpm, D major, winter home", [
+  ("A modern house in deep snow at blue hour, large windows glowing warm amber, snow falling", "The camera pushes in slowly through the falling snowflakes towards the glowing house", "slow push-in", True, None, None),
+  ("A sleek matte grey outdoor heat pump unit standing beside a house wall, frost on the ground around it, light snow, no logo", "Light snow settles slowly as the camera makes a slow orbit around the unit", "slow orbit", False, None, None),
+  ("Inside a modern home, a bare oak floor in warm morning light with a sleeping dog stretched across it", "Warm light rests on the floor as the camera slides gently at low height", "low slide", False, None, None),
+  ("A steamed bathroom mirror and a heated towel rail in soft warm light, condensation on the glass", "Condensation runs slowly down the mirror as the camera pushes in slightly", "slight push-in", False, None, None),
+  ("Wide exterior of a modern snowy house at sunrise, the snow turning gold, a thin trail of vapour rising from an outdoor unit beside the wall", "The snow turns gold in the sunrise as the camera lifts slowly", "slow crane up", False, None, None)],
+ "our end card (BIG DOGMA · AI STUDIO | MK)", "the house and the unit framed tall", "shot 1 (the house in snow)", "the vapour trail")
+F["sec_bank"] = _f(49, None, "Morning in the City", "urban lifestyle cinematography, morning light", {},
+ "modern warm cinematic, soft piano, light strings, gentle pulse, confident and calm, 88 bpm, C major, city morning", [
+  ("A modern city skyline at dawn seen from high above, soft golden light on glass towers and old roofs, light haze", "The camera drifts slowly over the city as the dawn light grows", "slow aerial drift", True, None, None),
+  ("A bright modern bank branch interior with pale wood, stone floor and soft daylight, empty armchairs, nobody present, no signs", "Soft daylight moves across the calm interior as the camera glides slowly forwards", "slow glide", False, None, None),
+  ("A set of new house keys on a wooden table in an empty sunlit new apartment, large windows, nobody present", "Sunlight moves slowly across the keys on the table", "slow push-in", False, None, None),
+  ("A small bakery in an old street at sunrise, shutters half open, warm light inside, wide view from across the street, no signs", "The warm light inside the bakery grows as morning comes", "locked wide", False, None, None),
+  ("A city riverside promenade at golden hour, people as small distant silhouettes walking, bridges and lights coming on", "The city lights come on one by one as the camera pulls back slowly", "slow pull back", False, None, None)],
+ "our end card (BIG DOGMA · AI STUDIO | MK)", "the skyline and the keys framed tall", "shot 1 (the city at dawn)", "the keys in the sunlight")
+F["sec_education"] = _f(50, None, "First Day", "campus cinematography, natural light", {},
+ "uplifting modern cinematic, piano, warm strings, light percussion, hopeful build, 92 bpm, G major, campus morning", [
+  ("A university campus at dawn seen from above, modern and old buildings among tall trees, soft mist, nobody visible", "The camera drifts slowly over the campus as the morning mist lifts", "slow aerial drift", True, None, None),
+  ("An empty lecture hall with rows of wooden seats and sunlight streaming through tall windows", "Shafts of sunlight move slowly across the empty seats", "slow push-in", False, None, None),
+  ("A quiet university library with long wooden tables, green reading lamps and tall shelves of books, nobody present", "The camera glides slowly along the long tables under the reading lamps", "slow glide", False, None, None),
+  ("A clean university laboratory bench with glassware and a microscope in bright daylight, nobody present", "Daylight glints on the glassware as the camera slides slowly along the bench", "slow slide", False, None, None),
+  ("A campus courtyard at sunset, students as small distant silhouettes walking between buildings, long shadows", "The long shadows stretch across the courtyard as the camera pulls back slowly", "slow pull back", False, None, None)],
+ "our end card (BIG DOGMA · AI STUDIO | MK)", "the library and the courtyard framed tall", "shot 1 (the campus)", "the light in the lecture hall")
+ORDER5 = ["sec_cosmetics", "sec_furniture", "sec_water", "sec_spa", "sec_clinic", "sec_heatpump", "sec_bank", "sec_education"]
 
 ORDER = ["riviera", "smokva", "dyness", "clonakilty", "eldrive", "swissarabian", "shipbottle", "quick"]
 def build(fid):

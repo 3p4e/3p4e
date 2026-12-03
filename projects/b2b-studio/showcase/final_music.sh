@@ -12,5 +12,5 @@ uv run hf download ACE-Step/acestep-5Hz-lm-4B --local-dir checkpoints/acestep-5H
 nohup uv run acestep-api > /workspace/ace_api.log 2>&1 &
 for i in $(seq 1 120); do curl -sf -m 5 http://127.0.0.1:8001/v1/models >/dev/null && break; sleep 10; done
 cp /workspace/showcase/moods_showcase.py /workspace/showcase/ace_showcase.py /workspace/
-python3 /workspace/ace_showcase.py quick2 dyness2 smokva2 onedrop riviera_b riviera_c clonakilty_b clonakilty_c eldrive_b eldrive_c swissarabian_b swissarabian_c dyness_b dyness_c quick_b quick_c smokva_b smokva_c flexled_d flexled_e > /workspace/ace_sc.log 2>&1
+python3 /workspace/ace_showcase.py ${FILMS:-quick2 dyness2 smokva2 onedrop riviera_b riviera_c clonakilty_b clonakilty_c eldrive_b eldrive_c swissarabian_b swissarabian_c dyness_b dyness_c quick_b quick_c smokva_b smokva_c flexled_d flexled_e} > /workspace/ace_sc.log 2>&1
 cd /workspace && tar cf ace_sc.tar ace_sc ace_sc.log; L ACE_DONE $(ls ace_sc/*.wav | wc -l)

@@ -72,6 +72,14 @@ EDL.update({
  "flexled_d": dict(_v3(None, "Light in Motion", 1), v=[("s1_v",), ("s2_v",), ("s3_v",), ("s4_v", 0, 3.0), ("s5_v",)]),
  # Shape of Light: hero c1; s5 the camera pushes into the billboard until the building is lost -> h 3.0 / v 2.5; s2_v the grid dissolves -> 3.0
  "flexled_e": dict(_v3(None, "Shape of Light", 2, trim={5: 3.0}), v=[("s1_v",), ("s2_v", 0, 3.0), ("s3_v",), ("s4_v",), ("s5_v", 0, 2.5)]),
+ "sec_cosmetics": _v3(None, 'First Light', 3),
+ "sec_furniture": _v3(None, 'The Kitchen at Seven', 5),
+ "sec_water": _v3(None, 'Source', 1),
+ "sec_spa": _v3(None, 'Steam', 1),
+ "sec_clinic": _v3(None, 'The Clinic', 1),
+ "sec_heatpump": _v3(None, 'Quiet Winter', 1),
+ "sec_bank": _v3(None, 'Morning in the City', 1),
+ "sec_education": _v3(None, 'First Day', 1),
 })
 ENC = ["-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p", "-r", "24"]
 def run(a): subprocess.run(a, check=True)
