@@ -18,6 +18,7 @@ hashes are updated in the studio HTML/JS so browsers fetch the new file.
 HLS (<dir>/hls/<name>/ next to <dir>/<name>.mp4): language renditions a_mk/a_en get the one music track (stream copy, the player's
 language buttons keep working); muxed renditions v0..v2 get their video stream-copied with the music track (AAC at the old bitrate).
 Folders that share files (hls_cache hard links) are rebuilt once and re-linked. master.m3u8 is touched so hls_build.sh keeps it.
+Excluded (owner 4 Dec): Foton Macedonia keeps Macedonian speech, see EXCLUDE_DIRS / EXCLUDE_PAT.
 Backups: B/aud_voiced_originals.tar (every original voiced audio stream), B/hls_orig/*.tar (original a_mk/a_en folders), the
 manifest B/manifest.jsonl; the voiced masters stay untouched in /opt/bd_masters. Restore = remux the backed-up audio stream.
 """
@@ -29,6 +30,25 @@ STUDIO = "/opt/stacks/bigdogma-site/site"
 PITCH = "/opt/stacks/ai-studio-pitch/site"
 CACHE = "/opt/stacks/hls_cache"
 ROOTS = [PITCH, STUDIO + "/films", STUDIO + "/media"]
+# owner 4 Dec: Foton Macedonia keeps Macedonian speech. Never touch these pages / files (MP4 or HLS), on any re-run.
+EXCLUDE_DIRS = ["t-VBa7D1O8SvJ2qM", "t-pjg2dGccmtOp4M"]   # Foton Motor / Foton Македонија pitch pages
+EXCLUDE_PAT = re.compile(r"foton", re.I)                  # any path naming Foton; plus any pitch page whose index.html mentions Foton
+_xcache = {}
+
+
+def excluded(p):
+    """owner 4 Dec: Foton Macedonia keeps Macedonian speech"""
+    if EXCLUDE_PAT.search(p): return True
+    if p.startswith(PITCH + "/"):
+        tok = p[len(PITCH) + 1:].split("/")[0]
+        if tok in EXCLUDE_DIRS: return True
+        if tok not in _xcache:
+            try: _xcache[tok] = bool(EXCLUDE_PAT.search(open(f"{PITCH}/{tok}/index.html", encoding="utf-8", errors="ignore").read()))
+            except OSError: _xcache[tok] = False
+        return _xcache[tok]
+    return False
+
+
 A_OFFSET = "0.104667"   # a_xx renditions: the packer put audio t=0 at video t=0 (PTS 1.4833); measured on cf_agro_1_story
 
 
@@ -123,6 +143,8 @@ class Job:
                         p = os.path.join(dp, n); st = os.stat(p); groups.setdefault((st.st_dev, st.st_ino), []).append(p)
         new_md5s = set(s.ST["new"].values()); done = fail = 0; byout = {}
         for (dev, ino), paths in sorted(groups.items(), key=lambda x: x[1][0]):
+            paths = [q for q in paths if not excluded(q)]          # Foton paths keep the old (voiced) inode
+            if not paths or (s.args.only and not any(s.args.only in q for q in paths)): continue
             p = paths[0]; st = os.stat(p); h, _ = s.fmd5(p)
             if h in new_md5s: byout.setdefault(h, p); continue
             clean = s.clean_for(p)
@@ -166,9 +188,12 @@ class Job:
                 d = os.path.dirname(m); st = os.stat(m); dirs.setdefault((st.st_dev, st.st_ino), []).append(d)
         done = fail = 0
         for key, ds in sorted(dirs.items(), key=lambda x: x[1][0]):
+            ds = [d for d in ds if not excluded(d)]                  # Foton folders keep their voiced files
             live = [d for d in ds if not d.startswith(CACHE)]
-            if not live: continue                                    # cache-only entries: nothing serves them
+            if not live or (s.args.only and not any(s.args.only in d for d in ds)): continue                                    # cache-only entries: nothing serves them
             if all(os.path.exists(f"{d}/.music_only") for d in ds): continue
+            if any(excluded(d) for d in dirs[key]):                  # a shared cache folder: leave the cache, rebuild only live ones
+                ds = live
             src = None
             for d in live:
                 mp = os.path.join(os.path.dirname(os.path.dirname(d)), os.path.basename(d) + ".mp4")
@@ -185,19 +210,25 @@ class Job:
             if not os.path.exists(clean): print("NO CLEAN TRACK", d0); fail += 1; continue
             stage = f"{W}/stage/{os.getpid()}"; shutil.rmtree(stage, ignore_errors=True); why = ""
             for r in arens + mux:
-                os.makedirs(f"{stage}/{r}")
-                if r in arens:
-                    a = ["ffmpeg", "-v", "error", "-y", "-i", clean, "-map", "0:a", "-c:a", "copy", "-output_ts_offset", A_OFFSET]
-                else:
-                    br = sh(["ffprobe", "-v", "error", "-select_streams", "a:0", "-show_entries", "stream=bit_rate", "-of", "csv=p=0", f"{d0}/{r}/s000.ts"]).stdout.strip()
-                    br = {"v0": "128k", "v1": "96k", "v2": "64k"}.get(r, "128k") if not br.isdigit() else str(max(64, round(int(br) / 32000) * 32)) + "k"
-                    a = ["ffmpeg", "-v", "error", "-y", "-i", f"{d0}/{r}/index.m3u8", "-i", clean, "-map", "0:v:0", "-map", "1:a:0",
-                         "-c:v", "copy", "-c:a", "aac", "-b:a", br, "-ar", "48000", "-ac", "2"]
-                rr = sh(a + ["-f", "hls", "-hls_time", "4", "-hls_playlist_type", "vod", "-hls_segment_filename", f"{stage}/{r}/s%03d.ts", f"{stage}/{r}/index.m3u8"])
-                if rr.returncode: why = f"{r}: {rr.stderr[-200:]}"; break
-                if r in mux and smd5(f"{stage}/{r}/index.m3u8", "0:v:0") != smd5(f"{d0}/{r}/index.m3u8", "0:v:0"): why = f"{r}: video changed"; break
-                ok, lr = lag_ok(f"{d0}/{r}/index.m3u8", f"{stage}/{r}/index.m3u8")
-                if not ok: why = f"{r}: audio offset {lr}"; break
+                off = 0.0 if r in mux else float(A_OFFSET)          # packers differ by an AAC frame or two: measure and correct
+                for attempt in range(3):
+                    shutil.rmtree(f"{stage}/{r}", ignore_errors=True); os.makedirs(f"{stage}/{r}")
+                    if r in arens:
+                        a = ["ffmpeg", "-v", "error", "-y", "-i", clean, "-map", "0:a", "-c:a", "copy", "-output_ts_offset", f"{off:.6f}"]
+                    else:
+                        br = sh(["ffprobe", "-v", "error", "-select_streams", "a:0", "-show_entries", "stream=bit_rate", "-of", "csv=p=0", f"{d0}/{r}/s000.ts"]).stdout.strip()
+                        br = {"v0": "128k", "v1": "96k", "v2": "64k"}.get(r, "128k") if not br.isdigit() else str(max(64, round(int(br) / 32000) * 32)) + "k"
+                        a = ["ffmpeg", "-v", "error", "-y", "-i", f"{d0}/{r}/index.m3u8", "-itsoffset", f"{off:.6f}", "-i", clean, "-map", "0:v:0", "-map", "1:a:0",
+                             "-c:v", "copy", "-c:a", "aac", "-b:a", br, "-ar", "48000", "-ac", "2"]
+                    rr = sh(a + ["-f", "hls", "-hls_time", "4", "-hls_playlist_type", "vod", "-hls_segment_filename", f"{stage}/{r}/s%03d.ts", f"{stage}/{r}/index.m3u8"])
+                    if rr.returncode: why = f"{r}: {rr.stderr[-200:]}"; break
+                    if r in mux and smd5(f"{stage}/{r}/index.m3u8", "0:v:0") != smd5(f"{d0}/{r}/index.m3u8", "0:v:0"): why = f"{r}: video changed"; break
+                    ok, lr = lag_ok(f"{d0}/{r}/index.m3u8", f"{stage}/{r}/index.m3u8")
+                    if ok: why = ""; break
+                    why = f"{r}: audio offset {lr}"
+                    if lr[1] < 0.2 or abs(lr[0]) > 0.09: break
+                    off += lr[0]
+                if why: break
             if why: print("FAIL HLS", d0, why); fail += 1; shutil.rmtree(stage, ignore_errors=True); continue
             os.system(f"chmod -R a+rX '{stage}'")
             if arens:                                                # original language folders -> backup tar (once)
@@ -232,7 +263,8 @@ class Job:
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--root", nargs="*", default=ROOTS)
-    ap.add_argument("--dry-run", action="store_true"); ap.add_argument("--no-hls", action="store_true"); args = ap.parse_args()
+    ap.add_argument("--dry-run", action="store_true"); ap.add_argument("--no-hls", action="store_true")
+    ap.add_argument("--only", default="", help="test: only paths containing this text"); args = ap.parse_args()
     os.makedirs(B, exist_ok=True); J = Job(args)
     d, f = J.mp4(); save(f"{W}/state.json", J.ST); print(f"mp4 swapped {d}, failed {f}", flush=True)
     if not args.no_hls:
