@@ -137,7 +137,7 @@ def setup(k, row):
         note=e["note"].format(n=name), optout=e["opt"].format(n=name), pre=e["pre"].format(n=name),
         **{x: e[x] for x in ("greeting", "cta", "role", "closing", "sec", "voice", "vw")})
     if part == 3: special(k, name)
-    N.CO[k]["_ui"] = UI[pl]; return films, pl
+    N.CO[k]["_ui"] = UI[pl]; N.CO[k]["_cc"] = cc; return films, pl
 # Lamda Development (The Ellinikon): intl market prices SQUIRE 900 / DUKE 3,750 / BARON 1,100 per month (offer/catalog.py)
 SPECIAL = dict(until="31 January 2027", items=[
     ("First film free", "€0", "instead of €900", "One 20–30 s concept film for your next residential release, made from your public renders, delivered within 7 days of your yes. Yours to use on the web and social media, with no obligation."),
@@ -158,7 +158,7 @@ _orig = N.PV.build
 def _build(key, out):
     c = N.CO.get(key, {})
     if "_ui" in c:
-        f = N.PV.COMPANIES[key]; N.PV.COMPANIES[key] = lambda: dict(f(), ui=c["_ui"])
+        f = N.PV.COMPANIES[key]; N.PV.COMPANIES[key] = lambda: dict(f(), ui=c["_ui"], country=c["_cc"])   # prices of the company's market
     r = _orig(key, out)
     if "_ui" in c:
         import re
@@ -168,6 +168,21 @@ def _build(key, out):
         open(p, "w", encoding="utf-8").write(h)
     return r
 N.PV.build = _build
+def page_pdf(pub, name, lang):
+    import re
+    h = open(f"{pub}/index.html", encoding="utf-8").read(); parts = []
+    for sid in ("special", "offer"):
+        m = re.search(r'<section id="%s".*?</section>' % sid, h, re.S)
+        if m: parts.append(re.sub(r"<(a|button)\b[^>]*>.*?</\1>", "", m.group(0), flags=re.S))
+    css = ("body{font:14px/1.5 system-ui,sans-serif;margin:36px;color:#111}h1{font-size:26px;margin:0}h2{font-size:20px;margin:22px 0 4px}h3{font-size:15px;margin:0 0 2px}"
+           ".price{display:flex;gap:12px;flex-wrap:wrap;margin:10px 0}.card{border:1px solid #ccc;border-radius:12px;padding:12px;flex:1;min-width:190px;break-inside:avoid}"
+           ".amt{font-size:20px;font-weight:700}.tag{font-size:11px;background:#f2c14e;padding:2px 8px;border-radius:99px}.eyebrow{display:none}.terms,.u,.sp{font-size:12px;color:#555}p{margin:4px 0}")
+    doc = f'<html lang="{lang}"><meta charset="utf-8"><style>{css}</style><body><h1>BIG DOGMA · AI STUDIO | MK</h1><p>{name}</p>{"".join(parts)}<p class="terms">inf.unit@bigdogma.tech · bigdogma.tech</p></body></html>'
+    f = f"{pub}/offer.html"; open(f, "w", encoding="utf-8").write(doc)
+    js = "const {chromium}=require('playwright');(async()=>{const b=await chromium.launch({args:['--disable-dev-shm-usage']});const p=await b.newPage();await p.goto('file://'+process.argv[1]);await p.pdf({path:process.argv[1].replace('offer.html','offer.pdf'),format:'A4',printBackground:true});await b.close()})()"
+    subprocess.run(["node", "-e", js, f], check=True, env=dict(os.environ, NODE_PATH=subprocess.run(["npm", "root", "-g"], capture_output=True, text=True).stdout.strip(), TMPDIR="/dev/shm"))
+    os.remove(f)
+    if os.path.exists(f"{pub}/classic.html"): os.remove(f"{pub}/classic.html")
 if __name__ == "__main__":
     L = runpy.run_path(sys.argv[1])["L"]; keys = sys.argv[2:] or [k for k, r in L.items() if r[7] == 1]
     os.makedirs(STAGE, exist_ok=True); os.environ["PITCH_FIN"] = STAGE
@@ -180,7 +195,8 @@ if __name__ == "__main__":
                 if os.path.exists(d): os.remove(d)
                 if s and os.path.exists(s): shutil.copy(s, d)
             N.CO[k]["dur"][f"x_{f}"] = round(float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f"{STAGE}/x_{f}_16x9.mp4"], capture_output=True, text=True).stdout))
-        N.main(k); offer_pdf.render([k])
+        N.main(k)
         pub = f"/dev/shm/pub/{json.load(open(f'{S}/cut/page_tokens_new.json'))[k]}"; h1 = f"{pub}/{films[0]}_film.mp4"
+        page_pdf(pub, L[k][0], pl)
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "1", "-t", "8", "-i", h1, "-an", "-vf", "scale=1280:-2", "-c:v", "libx264", "-crf", "27", "-preset", "medium", "-movflags", "+faststart", f"{pub}/hero.mp4"], check=True)
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "4", "-i", h1, "-frames:v", "1", "-vf", "scale=1280:-2", f"{pub}/hero.jpg"], check=True)
