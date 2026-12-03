@@ -1,0 +1,166 @@
+#!/usr/bin/env python3
+"""Sector pitch pages + email drafts (owner 3 Dec 2026: "go with the mix for all 36"). Part 1 companies get a private page with three of our
+films from their sector (our concept films for other brands, or the studio's sector films), the offer and an offer PDF; the email opens
+with their own news. Same page engine as the showcase pitches (new_pitches -> pitch_v3).
+  python3 sector_pitch.py <leads.py> [key ...]     -> /dev/shm/pub/<token>/ and <scratchpad>/email_new/email_<key>.{html,txt,json}
+Leads (addresses) and tokens stay private (scratchpad + server), never in the repo. Nothing is sent here."""
+import os, sys, json, shutil, subprocess, runpy
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import new_pitches as N
+S = N.S; CUT = f"{S}/showcase_cut"; SEC = "/dev/shm/secf"; STAGE = "/dev/shm/sec_fin"
+# film id -> (title, {lang: line}); concept films keep their English titles (they are names)
+def _c(brand):
+    return {"en": f"Concept film for {brand} (not commissioned).", "mk": f"Концепт филм за {brand} (не е нарачан).",
+            "sr": f"Koncept film za {brand} (nije naručen).", "sq": f"Film koncept për {brand} (i pa porositur)."}
+def _s(en, mk, sr, sq):
+    return {"en": f"Studio film for the {en} sector, with voice-over.", "mk": f"Студиски филм за {mk}, со глас.",
+            "sr": f"Studijski film za sektor {sr}, sa glasom.", "sq": f"Film studioje për sektorin e {sq}, me zë."}
+F = {"riviera": ("Drawn by Water", _c("Riviera")), "riviera_b": ("Golden Hour Lines", _c("Riviera")), "riviera_c": ("Into the Cove", _c("Riviera")),
+     "clonakilty": ("A Storm in a Glass", _c("Clonakilty Distillery")), "clonakilty_b": ("From Barley to Bottle", _c("Clonakilty Distillery")),
+     "clonakilty_c": ("Atlantic Light", _c("Clonakilty Distillery")),
+     "eldrive": ("Rivers of Light", _c("Eldrive")), "eldrive_b": ("Charged at Dawn", _c("Eldrive")), "eldrive_c": ("Four Seasons", _c("Eldrive")),
+     "swissarabian": ("Scent You Can See", _c("Swiss Arabian")), "swissarabian_b": ("Oud", _c("Swiss Arabian")), "swissarabian_c": ("Marine", _c("Swiss Arabian")),
+     "dyness2": ("Lights Stay On", _c("Dyness")), "dyness_b": ("Quiet Power", _c("Dyness")), "dyness_c": ("Through the Storm", _c("Dyness")),
+     "quick2": ("Second Shine", _c("Quick Sigorta")), "quick_b": ("Rain Check", _c("Quick Sigorta")), "quick_c": ("Every Mile", _c("Quick Sigorta")),
+     "smokva2": ("Morning in the Bay", _c("Smokva Bay")), "smokva_b": ("Stone and Sea", _c("Smokva Bay")), "smokva_c": ("Slow Days", _c("Smokva Bay")),
+     "onedrop": ("One Drop", {"en": "Studio concept film: one drop, one product, no shoot.", "mk": "Студиски концепт филм: една капка, еден производ, без снимање.",
+                              "sr": "Studijski koncept film: jedna kap, jedan proizvod, bez snimanja.", "sq": "Film koncept studioje: një pikë, një produkt, pa xhirime."}),
+     "flexled_d": ("Light in Motion", {"en": "Concept film for flexible LED: strip, curved wall, column, window, stage."}),
+     "flexled_e": ("Shape of Light", {"en": "Concept film for flexible LED: wave panel, sphere, ceiling, staircase, 3D billboard."}),
+     "led_showreel": ("Content for transparent and flexible LED", {"en": "Facade, window, column, curved wall and 3D corner: original loops for each shape."}),
+     "sector_wine": ("Wineries", _s("wine", "винарии", "vinarija", "verës")), "sector_food": ("Food industry", _s("food", "прехранбената индустрија", "prehrambene industrije", "ushqimit")),
+     "sector_pharma": ("Pharma", _s("pharma", "фармацијата", "farmacije", "farmacisë")), "sector_automotive": ("Automotive", _s("automotive", "автомобилската индустрија", "automobilske industrije", "automjeteve")),
+     "sector_real_estate": ("Real estate", _s("real estate", "недвижностите", "nekretnina", "pasurive të paluajtshme")),
+     "sector_product_launch": ("Product launch", _s("product launch", "лансирање производи", "lansiranja proizvoda", "lansimit të produkteve")),
+     "sector_recruitment": ("Recruitment", _s("employer branding", "вработување", "zapošljavanja", "punësimit")),
+     "timelapse_solar": ("Solar timelapse", _s("solar", "соларните системи", "solarnih sistema", "sistemeve diellore")),
+     "timelapse_developer": ("For developers", _s("real estate", "инвеститорите во градба", "investitora u gradnji", "investitorëve në ndërtim"))}
+SETS = {"insurance": ["quick2", "quick_b", "quick_c"], "bank": ["quick_c", "smokva_c", "dyness_b"], "residential": ["smokva2", "sector_real_estate", "timelapse_developer"],
+        "wine": ["sector_wine", "clonakilty", "clonakilty_c"], "auto": ["quick2", "quick_c", "sector_automotive"], "fmcg": ["sector_food", "sector_product_launch", "onedrop"],
+        "solar": ["dyness2", "dyness_c", "timelapse_solar"], "pharma": ["sector_pharma", "sector_recruitment", "sector_product_launch"],
+        "resort": ["smokva2", "smokva_b", "smokva_c"], "yacht": ["riviera", "riviera_b", "riviera_c"], "whisky": ["clonakilty", "clonakilty_b", "clonakilty_c"],
+        "perfume": ["swissarabian", "swissarabian_b", "swissarabian_c"], "ev": ["eldrive", "eldrive_b", "eldrive_c"], "battery": ["dyness2", "dyness_b", "dyness_c"],
+        "led": ["flexled_d", "flexled_e", "led_showreel"]}
+SW = {  # sector words for the email sentence, per email language
+ "en": dict(insurance="insurance", bank="banking", residential="real estate", wine="wine", auto="automotive", fmcg="food and consumer goods", solar="solar energy",
+            pharma="pharma", resort="hotels and resorts", yacht="yachts", whisky="spirits", perfume="fragrance", ev="EV charging", battery="home energy storage", led="creative LED"),
+ "mk": dict(insurance="осигурувањето", bank="банкарството", residential="недвижностите", wine="винарството", auto="автомобилската индустрија",
+            fmcg="прехранбената индустрија", resort="хотелите и одморалиштата", battery="енергијата и складирањето енергија"),
+ "sr": dict(resort="hotela i rizorta", fmcg="hrane i robe široke potrošnje", ev="punjenja električnih vozila"),
+ "hr": dict(solar="solarne energije", fmcg="robe široke potrošnje", pharma="farmacije"),
+ "sq": dict(resort="e hoteleve dhe resorteve")}
+P = json.load(open(f"{N.P}/launch/site_work/prices_by_lang.json", encoding="utf-8"))
+E = {
+ "en": dict(greeting="Hello,", cta="Watch the films", role="Founder and creative director", closing="Best regards,", sec="s", voice="AI film", vw="video",
+   p1="{hook} We put together a private page for {n} with three short AI films from our work in {s}: made without a shoot, in 16:9 for screens and 9:16 for social.",
+   p2="From your own photos, renders and products we make new films like these in days, for launches, sales and social media.",
+   p3="Nothing here is published, and nothing will be without your written approval. If one of the films fits, we would be glad to show you in 15 minutes what it looks like with your own material. A pilot film starts from {pr}.",
+   subj="{n}: three short AI films for your sector", note="A private page only for {n}: the films, our offer and a PDF to download.",
+   opt="This message was sent only to {n}. If you do not want more messages from us, reply with “no, thank you” and we will not write again.",
+   pre="Three short AI films from your sector, made without a shoot. A private page for {n}, 2 minutes."),
+ "mk": dict(greeting="Почитувани,", cta="Погледнете ги филмовите", role="Основач и креативен директор", closing="Со почит,", sec="сек.", voice="AI филм", vw="видео",
+   p1="{hook} За {n} подготвивме приватна страница со три кратки AI филмови од нашата работа во {s}: без снимање, во 16:9 за екрани и 9:16 за социјални мрежи.",
+   p2="Од вашите фотографии, рендери и производи правиме нови вакви филмови за неколку дена, за лансирања, продажба и социјални мрежи.",
+   p3="Ништо од ова не е објавено и нема да биде без ваша писмена согласност. Ако некој од филмовите ви одговара, со задоволство за 15 минути ќе ви покажеме како изгледа со ваш материјал. Пилот филм чини од {pr}.",
+   subj="{n}: три кратки AI филмови за вашиот сектор", note="Приватна страница само за {n}: филмовите, понудата и PDF за преземање.",
+   opt="Оваа порака е испратена само до {n}. Ако не сакате повеќе пораки од нас, одговорете со „не, благодарам“ и нема повторно да пишуваме.",
+   pre="Три кратки AI филмови од вашиот сектор, без снимање. Приватна страница за {n}, 2 минути."),
+ "sr": dict(greeting="Poštovani,", cta="Pogledajte filmove", role="Osnivač i kreativni direktor", closing="Srdačan pozdrav,", sec="sek.", voice="AI film", vw="video",
+   p1="{hook} Za {n} smo pripremili privatnu stranicu sa tri kratka AI filma iz našeg rada u sektoru {s}: bez snimanja, u formatu 16:9 za ekrane i 9:16 za društvene mreže.",
+   p2="Od vaših fotografija, rendera i proizvoda pravimo nove ovakve filmove za nekoliko dana, za lansiranja, prodaju i društvene mreže.",
+   p3="Ništa od ovoga nije objavljeno i neće biti bez vaše pisane saglasnosti. Ako vam neki od filmova odgovara, rado ćemo vam za 15 minuta pokazati kako izgleda s vašim materijalom. Pilot film košta od {pr}.",
+   subj="{n}: tri kratka AI filma za vaš sektor", note="Privatna stranica samo za {n}: filmovi, ponuda i PDF za preuzimanje.",
+   opt="Ova poruka je poslata samo za {n}. Ako ne želite više poruka od nas, odgovorite sa „ne, hvala“ i nećemo vam više pisati.",
+   pre="Tri kratka AI filma iz vašeg sektora, bez snimanja. Privatna stranica za {n}, 2 minuta."),
+ "hr": dict(greeting="Poštovani,", cta="Pogledajte filmove", role="Osnivač i kreativni direktor", closing="Srdačan pozdrav,", sec="s", voice="AI film", vw="video",
+   p1="{hook} Za {n} smo pripremili privatnu stranicu s tri kratka AI filma iz našeg rada u sektoru {s}: bez snimanja, u formatu 16:9 za ekrane i 9:16 za društvene mreže. Stranica je na engleskom.",
+   p2="Od vaših fotografija, rendera i proizvoda radimo nove ovakve filmove za nekoliko dana, za lansiranja, prodaju i društvene mreže.",
+   p3="Ništa od ovoga nije objavljeno i neće biti bez vaše pisane suglasnosti. Ako vam neki od filmova odgovara, rado ćemo vam u 15 minuta pokazati kako izgleda s vašim materijalom. Pilot film stoji od {pr}.",
+   subj="{n}: tri kratka AI filma za vaš sektor", note="Privatna stranica samo za {n}: filmovi, ponuda i PDF za preuzimanje.",
+   opt="Ova poruka poslana je samo za {n}. Ako ne želite više poruka od nas, odgovorite s „ne, hvala“ i nećemo vam više pisati.",
+   pre="Tri kratka AI filma iz vašeg sektora, bez snimanja. Privatna stranica za {n}, 2 minute."),
+ "sq": dict(greeting="Të nderuar,", cta="Shikoni filmat", role="Themelues dhe drejtor kreativ", closing="Me respekt,", sec="sek.", voice="film AI", vw="video",
+   p1="{hook} Për {n} përgatitëm një faqe private me tre filma të shkurtër AI nga puna jonë në sektorin {s}: pa xhirime, në 16:9 për ekrane dhe 9:16 për rrjetet sociale.",
+   p2="Nga fotot, renderat dhe produktet tuaja bëjmë filma të rinj si këta brenda pak ditësh, për lansime, shitje dhe rrjete sociale.",
+   p3="Asgjë këtu nuk është publikuar dhe nuk do të publikohet pa miratimin tuaj me shkrim. Nëse ndonjë film ju përshtatet, me kënaqësi do t'ju tregojmë në 15 minuta si duket me materialin tuaj. Një film pilot fillon nga {pr}.",
+   subj="{n}: tre filma të shkurtër AI për sektorin tuaj", note="Faqe private vetëm për {n}: filmat, oferta dhe një PDF për shkarkim.",
+   opt="Ky mesazh iu dërgua vetëm {n}. Nëse nuk dëshironi më mesazhe nga ne, përgjigjuni me „jo, faleminderit“ dhe nuk do t'ju shkruajmë më.",
+   pre="Tre filma të shkurtër AI nga sektori juaj, pa xhirime. Faqe private për {n}, 2 minuta.")}
+UI = {
+ "en": dict(lead="BIG DOGMA · AI STUDIO | MK. Examples of our AI work for your sector, made without a shoot.",
+            pts=["{n} AI films from your sector", "16:9 for screens and the web, 9:16 for social", "The offer as a PDF"],
+            nav=[["films", "Films"], ["offer", "Offer"], ["dl", "Download"], ["bd", "BD gallery"]], c_e="Offer", h1="AI films for <em>{c}</em>",
+            sub="Examples of our work in your sector. We make the same with your own products and places.", f_h="{n} films from your sector",
+            f_p="The films in 16:9 for screens, trade fairs and the web, and where available in 9:16 for Reels, TikTok and Stories.",
+            end_p="Online. Tell us which film you like and we will make it with your own material."),
+ "mk": dict(lead="BIG DOGMA · AI STUDIO | MK. Примери од нашата AI работа за вашиот сектор, без снимање.",
+            pts=["{n} AI филмови од вашиот сектор", "16:9 за екрани и веб, 9:16 за социјални мрежи", "Понудата како PDF"],
+            nav=[["films", "Филмови"], ["offer", "Понуда"], ["dl", "Преземи"], ["bd", "BD галерија"]], c_e="Понуда", h1="AI филмови за <em>{c}</em>",
+            sub="Примери од нашата работа во вашиот сектор. Истото го правиме со вашите производи и простори.", f_h="{n} филмови од вашиот сектор",
+            f_p="Филмовите во 16:9 за екрани, саеми и веб, а каде што е достапно и во 9:16 за Reels, TikTok и Stories.",
+            end_p="Онлајн. Кажете ни кој филм ви се допаѓа и ќе го направиме со вашиот материјал."),
+ "sr": dict(lead="BIG DOGMA · AI STUDIO | MK. Primeri našeg AI rada za vaš sektor, bez snimanja.",
+            pts=["{n} AI filma iz vašeg sektora", "16:9 za ekrane i web, 9:16 za društvene mreže", "Ponuda kao PDF"],
+            nav=[["films", "Filmovi"], ["offer", "Ponuda"], ["dl", "Preuzimanje"], ["bd", "BD galerija"]], c_e="Ponuda", h1="AI filmovi za <em>{c}</em>",
+            sub="Primeri našeg rada u vašem sektoru. Isto radimo s vašim proizvodima i prostorima.", f_h="{n} filma iz vašeg sektora",
+            f_p="Filmovi u formatu 16:9 za ekrane, sajmove i web, a gde je dostupno i 9:16 za Reels, TikTok i Stories.",
+            end_p="Onlajn. Recite nam koji vam se film dopada i napravićemo ga s vašim materijalom."),
+ "sq": dict(lead="BIG DOGMA · AI STUDIO | MK. Shembuj të punës sonë me AI për sektorin tuaj, pa xhirime.",
+            pts=["{n} filma AI nga sektori juaj", "16:9 për ekrane dhe web, 9:16 për rrjetet sociale", "Oferta si PDF"],
+            nav=[["films", "Filma"], ["offer", "Oferta"], ["dl", "Shkarko"], ["bd", "Galeria BD"]], c_e="Oferta", h1="Filma AI për <em>{c}</em>",
+            sub="Shembuj të punës sonë në sektorin tuaj. E njëjta gjë me produktet dhe hapësirat tuaja.", f_h="{n} filma nga sektori juaj",
+            f_p="Filmat në 16:9 për ekrane, panaire dhe web, dhe ku është e mundur edhe 9:16 për Reels, TikTok dhe Stories.",
+            end_p="Online. Na tregoni cili film ju pëlqen dhe do ta bëjmë me materialin tuaj.")}
+for u in UI.values(): u.update(sub_ns=u["sub"], f_p_nv=u["f_p"])
+# offer section text for Serbian and Albanian pages (new_pitches has mk / sl / en)
+N.OFFER_TXT["sr"] = dict(N.OFFER_TXT["en"], eb="Ponuda", pil="Pilot", pild="1 film 20–30 s, 16:9 + 9:16, muzika, logo, poziv na akciju", hot="Najčešći izbor", lan="Lansiranje",
+    land="Glavni film 45–60 s + 3 spota + 10 kratkih klipova za mreže", mon="Mesečni sadržaj", mond="6–8 novih klipova mesečno, najmanje 3 meseca", mo="mesec",
+    head="Paketi za vaš sektor", terms="Rok: 7–10 dana od odobrenja ključnih kadrova · 2 runde izmena · prava: web, društvene mreže, ekrani (TV i plaćene kampanje po dogovoru) · svaki video je označen kao napravljen pomoću AI. Cene u evrima bez PDV-a.",
+    pk=dict(b5=("Sezonska kampanja", "po kampanji", "Reklamni film brenda, film o proizvodu ili objektu i kratki spotovi za sajmove i lansiranja.")))
+N.OFFER_TXT["sq"] = dict(N.OFFER_TXT["en"], eb="Oferta", pil="Pilot", pild="1 film 20–30 s, 16:9 + 9:16, muzikë, logo, thirrje për veprim", hot="Zgjedhja më e shpeshtë", lan="Lansim",
+    land="Film kryesor 45–60 s + 3 spote + 10 klipe të shkurtra për rrjetet", mon="Përmbajtje mujore", mond="6–8 klipe të reja në muaj, minimumi 3 muaj", mo="muaj",
+    head="Paketa për sektorin tuaj", terms="Afati: 7–10 ditë pas miratimit të kuadrove kryesore · 2 raunde korrigjimesh · të drejtat: web, rrjete sociale, ekrane (TV dhe fushata me pagesë sipas marrëveshjes) · çdo video shënohet si e bërë me AI. Çmimet në euro pa TVSH.",
+    pk=dict(b5=("Fushatë sezonale", "për fushatë", "Film reklamues i markës, film për produktin ose objektin dhe spote të shkurtra për panaire dhe lansime.")))
+def src_file(fid, ar, page_lang):
+    if fid.startswith(("sector_", "timelapse_")):
+        return f"{SEC}/{fid}.mp4" if (page_lang == "mk" and ar == "16x9") else (f"{SEC}/{fid}_en.mp4" if ar == "16x9" else None)
+    if fid == "led_showreel": return f"{SEC}/led_showreel.mp4" if ar == "16x9" else None
+    return f"{CUT}/{fid}_{ar}.mp4"
+def setup(k, row):
+    name, cc, to, srcurl, pl, el, sector, part, hook = row
+    films = SETS[sector]; pr = P[el]["p1.a"].split("–")[0].strip()          # "€600–900" -> "€600": the floor of the pilot price
+    e = E[el]; s = SW.get(el, {}).get(sector) or SW["en"][sector]
+    N.CO[k] = dict(key=k, name=name, lang=pl, accent="#f2c14e", cats=["product_launch"], tags="#AIfilm #BIGDOGMA", site=None, pk=["b5"] if pl != "en" else ["b4", "b5"], cc=[],
+        dur={f"x_{f}": 0 for f in films}, films=[(f"{f}_film", f"x_{f}", F[f][0], F[f][1].get(pl) or F[f][1]["en"]) for f in films], to=[to],
+        subject=e["subj"].format(n=name), paras=[e["p1"].format(hook=hook, n=name, s=s), e["p2"], e["p3"].format(pr=pr)],
+        note=e["note"].format(n=name), optout=e["opt"].format(n=name), pre=e["pre"].format(n=name),
+        **{x: e[x] for x in ("greeting", "cta", "role", "closing", "sec", "voice", "vw")})
+    N.CO[k]["_ui"] = UI[pl]; return films, pl
+_orig = N.PV.build
+def _build(key, out):
+    c = N.CO.get(key, {})
+    if "_ui" in c:
+        f = N.PV.COMPANIES[key]; N.PV.COMPANIES[key] = lambda: dict(f(), ui=c["_ui"])
+    r = _orig(key, out)
+    if "_ui" in c:
+        import re
+        p = f"{out}/index.html"; h = open(p, encoding="utf-8").read()
+        h = re.sub(r'<section id="campaign".*?</section>', "", h, count=1, flags=re.S).replace('href="#campaign"', 'href="#offer"')
+        open(p, "w", encoding="utf-8").write(h)
+    return r
+N.PV.build = _build
+if __name__ == "__main__":
+    L = runpy.run_path(sys.argv[1])["L"]; keys = sys.argv[2:] or [k for k, r in L.items() if r[7] == 1]
+    os.makedirs(STAGE, exist_ok=True); os.environ["PITCH_FIN"] = STAGE
+    import offer_pdf
+    for k in keys:
+        films, pl = setup(k, L[k])
+        for f in films:
+            for ar in ("16x9", "9x16"):
+                s = src_file(f, ar, pl); d = f"{STAGE}/x_{f}_{ar}.mp4"
+                if os.path.exists(d): os.remove(d)
+                if s and os.path.exists(s): shutil.copy(s, d)
+            N.CO[k]["dur"][f"x_{f}"] = round(float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f"{STAGE}/x_{f}_16x9.mp4"], capture_output=True, text=True).stdout))
+        N.main(k); offer_pdf.render([k])
+        pub = f"/dev/shm/pub/{json.load(open(f'{S}/cut/page_tokens_new.json'))[k]}"; h1 = f"{pub}/{films[0]}_film.mp4"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "1", "-t", "8", "-i", h1, "-an", "-vf", "scale=1280:-2", "-c:v", "libx264", "-crf", "27", "-preset", "medium", "-movflags", "+faststart", f"{pub}/hero.mp4"], check=True)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "4", "-i", h1, "-frames:v", "1", "-vf", "scale=1280:-2", f"{pub}/hero.jpg"], check=True)
