@@ -46,6 +46,16 @@ F = {"riviera": ("Drawn by Water", _c("Riviera")), "riviera_b": ("Golden Hour Li
      "sec_heatpump": ("Quiet Winter", _m("heating and heat pumps", "греењето и топлинските пумпи", "grejanja i toplotnih pumpi", "ngrohjes dhe pompave të nxehtësisë")),
      "sec_bank": ("Morning in the City", _m("banking", "банкарството", "bankarstva", "bankar")),
      "sec_education": ("First Day", _m("education", "образованието", "obrazovanja", "arsimit"))}
+# local titles for the studio's own sector films (concept films for other brands keep their names)
+TT = {"sector_wine": dict(mk="Винарии", sr="Vinarije", sq="Kantina vere"), "sector_food": dict(mk="Прехранбена индустрија", sr="Prehrambena industrija", sq="Industria ushqimore"),
+      "sector_pharma": dict(mk="Фармација", sr="Farmacija", sq="Farmacia"), "sector_automotive": dict(mk="Автомобили", sr="Automobili", sq="Automjete"),
+      "sector_real_estate": dict(mk="Недвижности", sr="Nekretnine", sq="Pasuri të paluajtshme"), "sector_product_launch": dict(mk="Лансирање производ", sr="Lansiranje proizvoda", sq="Lansim produkti"),
+      "sector_recruitment": dict(mk="Вработување", sr="Zapošljavanje", sq="Punësimi"), "timelapse_solar": dict(mk="Соларен тајмлапс", sr="Solarni tajmlaps", sq="Timelapse diellor"),
+      "timelapse_developer": dict(mk="За инвеститори", sr="Za investitore", sq="Për investitorët"),
+      "sec_cosmetics": dict(mk="Прва светлина", sr="Prvi zraci", sq="Drita e parë"), "sec_furniture": dict(mk="Кујната во седум", sr="Kuhinja u sedam", sq="Kuzhina në orën shtatë"),
+      "sec_water": dict(mk="Извор", sr="Izvor", sq="Burimi"), "sec_spa": dict(mk="Пареа", sr="Para", sq="Avull"), "sec_clinic": dict(mk="Клиниката", sr="Klinika", sq="Klinika"),
+      "sec_heatpump": dict(mk="Тивка зима", sr="Tiha zima", sq="Dimër i qetë"), "sec_bank": dict(mk="Утро во градот", sr="Jutro u gradu", sq="Mëngjes në qytet"),
+      "sec_education": dict(mk="Прв ден", sr="Prvi dan", sq="Dita e parë")}
 SETS = {"insurance": ["quick2", "quick_b", "quick_c"], "bank": ["quick_c", "smokva_c", "dyness_b"], "residential": ["smokva2", "sector_real_estate", "timelapse_developer"],
         "wine": ["sector_wine", "clonakilty", "clonakilty_c"], "auto": ["quick2", "quick_c", "sector_automotive"], "fmcg": ["sector_food", "sector_product_launch", "onedrop"],
         "solar": ["dyness2", "dyness_c", "timelapse_solar"], "pharma": ["sector_pharma", "sector_recruitment", "sector_product_launch"],
@@ -169,7 +179,7 @@ def setup(k, row):
     v = CAT.SQUIRE_V3[CAT.region_of_country(cc)]; pr = "€" + (f"{v:,}" if el == "en" else f"{v:,}".replace(",", "."))
     e = E[el]; s = SW.get(el, {}).get(sector) or SW["en"][sector]
     N.CO[k] = dict(key=k, name=name, lang=pl, accent="#f2c14e", cats=["product_launch"], tags="#AIfilm #BIGDOGMA", site=None, pk=["b5"] if pl != "en" else ["b4", "b5"], cc=[],
-        dur={f"x_{f}": 0 for f in films}, films=[(f"{f}_film", f"x_{f}", F[f][0], F[f][1].get(pl) or F[f][1]["en"]) for f in films], to=[to],
+        dur={f"x_{f}": 0 for f in films}, films=[(f"{f}_film", f"x_{f}", TT.get(f, {}).get(pl) or F[f][0], F[f][1].get(pl) or F[f][1]["en"]) for f in films], to=[to],
         subject=e["subj"].format(n=name), paras=[e["p1"].format(hook=hook, n=name, s=s), e["p2"], e["p3"].format(pr=pr)],
         note=e["note"].format(n=name), optout=e["opt"].format(n=name), pre=e["pre"].format(n=name),
         **{x: e[x] for x in ("greeting", "cta", "role", "closing", "sec", "voice", "vw")})
