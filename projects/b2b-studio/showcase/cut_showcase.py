@@ -85,7 +85,8 @@ EDL.update({
  # Quiet Winter: s1 the facade shifts close up -> 3.5 s; s3 the dog's head and body re-form -> 2.6 s; s4_v objects appear on the wall -> 2.4 s;
  # s5 a new canopy grows on the house during the orbit -> h 3.0 / v 2.6
  "sec_heatpump": dict(_v3(None, 'Quiet Winter', 1, trim={1: 3.5, 3: 2.6, 5: 3.0}), v=[("s1_v", 0, 3.5), ("s2_v",), ("s3_v", 0, 2.6), ("s4_v", 0, 2.4), ("s5_v", 0, 2.6)]),
- "sec_bank": _v3(None, 'Morning in the City', 1),
+ # Morning in the City: hero c1 (c2 the skyline re-forms); s2_h an extra armchair appears -> 3.0 s
+ "sec_bank": _v3(None, 'Morning in the City', 1, trim={2: 3.0}),
  "sec_education": _v3(None, 'First Day', 1),
 })
 ENC = ["-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p", "-r", "24"]
