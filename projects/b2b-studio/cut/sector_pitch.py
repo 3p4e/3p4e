@@ -16,8 +16,8 @@ def _m(en, mk, sr, sq):
     return {"en": f"Studio film for the {en} sector, with original music.", "mk": f"Студиски филм за {mk}, со оригинална музика.",
             "sr": f"Studijski film za sektor {sr}, sa originalnom muzikom.", "sq": f"Film studioje për sektorin e {sq}, me muzikë origjinale."}
 def _s(en, mk, sr, sq):
-    return {"en": f"Studio film for the {en} sector, with voice-over.", "mk": f"Студиски филм за {mk}, со глас.",
-            "sr": f"Studijski film za sektor {sr}, sa glasom.", "sq": f"Film studioje për sektorin e {sq}, me zë."}
+    return {"en": f"Studio film for the {en} sector, with original music.", "mk": f"Студиски филм за {mk}, со оригинална музика.",
+            "sr": f"Studijski film za sektor {sr}, sa originalnom muzikom.", "sq": f"Film studioje për sektorin e {sq}, me muzikë origjinale."}
 F = {"riviera": ("Drawn by Water", _c("Riviera")), "riviera_b": ("Golden Hour Lines", _c("Riviera")), "riviera_c": ("Into the Cove", _c("Riviera")),
      "clonakilty": ("A Storm in a Glass", _c("Clonakilty Distillery")), "clonakilty_b": ("From Barley to Bottle", _c("Clonakilty Distillery")),
      "clonakilty_c": ("Atlantic Light", _c("Clonakilty Distillery")),
@@ -176,8 +176,11 @@ def ijek(t):
     for a, b in IJ: t = t.replace(a, b)
     return t
 def src_file(fid, ar, page_lang):
-    if fid.startswith(("sector_", "timelapse_")):
-        return f"{SEC}/{fid}.mp4" if (page_lang == "mk" and ar == "16x9") else (f"{SEC}/{fid}_en.mp4" if ar == "16x9" else None)
+    if fid.startswith(("sector_", "timelapse_")):   # owner 3 Dec: no speech in any film, music only (scratchpad/secf_music, made by tools/remove_speech.py)
+        m = f"{N.S}/secf_music/{fid}.mp4"
+        if ar != "16x9": return None
+        assert os.path.exists(m), f"music-only copy missing: {m}"
+        return m
     if fid == "led_showreel": return f"{SEC}/led_showreel.mp4" if ar == "16x9" else None
     return f"{CUT}/{fid}_{ar}.mp4"
 def setup(k, row):
