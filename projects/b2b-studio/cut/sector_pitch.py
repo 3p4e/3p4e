@@ -245,5 +245,6 @@ if __name__ == "__main__":
         N.main(k)
         pub = f"/dev/shm/pub/{json.load(open(f'{S}/cut/page_tokens_new.json'))[k]}"; h1 = f"{pub}/{films[0]}_film.mp4"
         page_pdf(pub, L[k][0], pl)
+        shutil.copy(f"{N.P}/brand/fonts/RussoOne-400.ttf", f"{pub}/russo.ttf")   # heading font (pitch_v3 @font-face url(russo.ttf))
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "1", "-t", "8", "-i", h1, "-an", "-vf", "scale=1280:-2", "-c:v", "libx264", "-crf", "27", "-preset", "medium", "-movflags", "+faststart", f"{pub}/hero.mp4"], check=True)
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "4", "-i", h1, "-frames:v", "1", "-vf", "scale=1280:-2", f"{pub}/hero.jpg"], check=True)
