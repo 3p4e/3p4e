@@ -134,6 +134,12 @@ def setup(k, row):
         subject=e["subj"].format(n=name), paras=[e["p1"].format(hook=hook, n=name, s=s), e["p2"], e["p3"].format(pr=pr)],
         note=e["note"].format(n=name), optout=e["opt"].format(n=name), pre=e["pre"].format(n=name),
         **{x: e[x] for x in ("greeting", "cta", "role", "closing", "sec", "voice", "vw")})
+    if any(f.startswith(("sector_", "timelapse_")) or f == "led_showreel" for f in films):   # 16:9-only films: no 9:16 promise in the email
+        for a, b in ((": made without a shoot, in 16:9 for screens and 9:16 for social.", ", made without a shoot."),
+                     (": без снимање, во 16:9 за екрани и 9:16 за социјални мрежи.", ", без снимање."),
+                     (": bez snimanja, u formatu 16:9 za ekrane i 9:16 za društvene mreže.", ", bez snimanja."),
+                     (": pa xhirime, në 16:9 për ekrane dhe 9:16 për rrjetet sociale.", ", pa xhirime.")):
+            N.CO[k]["paras"][0] = N.CO[k]["paras"][0].replace(a, b)
     N.CO[k]["_ui"] = UI[pl]; return films, pl
 _orig = N.PV.build
 def _build(key, out):
