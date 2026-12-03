@@ -11,6 +11,9 @@ S = N.S; CUT = f"{S}/showcase_cut"; SEC = "/dev/shm/secf"; STAGE = "/dev/shm/sec
 def _c(brand):
     return {"en": f"Concept film for {brand} (not commissioned).", "mk": f"Концепт филм за {brand} (не е нарачан).",
             "sr": f"Koncept film za {brand} (nije naručen).", "sq": f"Film koncept për {brand} (i pa porositur)."}
+def _m(en, mk, sr, sq):
+    return {"en": f"Studio film for the {en} sector, with original music.", "mk": f"Студиски филм за {mk}, со оригинална музика.",
+            "sr": f"Studijski film za sektor {sr}, sa originalnom muzikom.", "sq": f"Film studioje për sektorin e {sq}, me muzikë origjinale."}
 def _s(en, mk, sr, sq):
     return {"en": f"Studio film for the {en} sector, with voice-over.", "mk": f"Студиски филм за {mk}, со глас.",
             "sr": f"Studijski film za sektor {sr}, sa glasom.", "sq": f"Film studioje për sektorin e {sq}, me zë."}
@@ -33,13 +36,26 @@ F = {"riviera": ("Drawn by Water", _c("Riviera")), "riviera_b": ("Golden Hour Li
      "sector_product_launch": ("Product launch", _s("product launch", "лансирање производи", "lansiranja proizvoda", "lansimit të produkteve")),
      "sector_recruitment": ("Recruitment", _s("employer branding", "вработување", "zapošljavanja", "punësimit")),
      "timelapse_solar": ("Solar timelapse", _s("solar", "соларните системи", "solarnih sistema", "sistemeve diellore")),
-     "timelapse_developer": ("For developers", _s("real estate", "инвеститорите во градба", "investitora u gradnji", "investitorëve në ndërtim"))}
+     "timelapse_developer": ("For developers", _s("real estate", "инвеститорите во градба", "investitora u gradnji", "investitorëve në ndërtim")),
+     # wave 3 (3 Dec): eight studio sector films with music, no voice
+     "sec_cosmetics": ("First Light", _m("cosmetics", "козметиката", "kozmetike", "kozmetikës")),
+     "sec_furniture": ("The Kitchen at Seven", _m("furniture and interiors", "мебелот и ентериерите", "nameštaja i enterijera", "mobilieve dhe interierit")),
+     "sec_water": ("Source", _m("bottled water and drinks", "водата и пијалаците", "vode i pića", "ujit dhe pijeve")),
+     "sec_spa": ("Steam", _m("spa and wellness", "спа и велнес", "spa i velnesa", "spa dhe mirëqenies")),
+     "sec_clinic": ("The Clinic", _m("private clinics", "приватните клиники", "privatnih klinika", "klinikave private")),
+     "sec_heatpump": ("Quiet Winter", _m("heating and heat pumps", "греењето и топлинските пумпи", "grejanja i toplotnih pumpi", "ngrohjes dhe pompave të nxehtësisë")),
+     "sec_bank": ("Morning in the City", _m("banking", "банкарството", "bankarstva", "bankar")),
+     "sec_education": ("First Day", _m("education", "образованието", "obrazovanja", "arsimit"))}
 SETS = {"insurance": ["quick2", "quick_b", "quick_c"], "bank": ["quick_c", "smokva_c", "dyness_b"], "residential": ["smokva2", "sector_real_estate", "timelapse_developer"],
         "wine": ["sector_wine", "clonakilty", "clonakilty_c"], "auto": ["quick2", "quick_c", "sector_automotive"], "fmcg": ["sector_food", "sector_product_launch", "onedrop"],
         "solar": ["dyness2", "dyness_c", "timelapse_solar"], "pharma": ["sector_pharma", "sector_recruitment", "sector_product_launch"],
         "resort": ["smokva2", "smokva_b", "smokva_c"], "yacht": ["riviera", "riviera_b", "riviera_c"], "whisky": ["clonakilty", "clonakilty_b", "clonakilty_c"],
         "perfume": ["swissarabian", "swissarabian_b", "swissarabian_c"], "ev": ["eldrive", "eldrive_b", "eldrive_c"], "battery": ["dyness2", "dyness_b", "dyness_c"],
-        "led": ["flexled_d", "flexled_e", "led_showreel"], "coastal": ["smokva2", "smokva_b", "sector_real_estate"]}
+        "led": ["flexled_d", "flexled_e", "led_showreel"], "coastal": ["smokva2", "smokva_b", "sector_real_estate"],
+        "cosmetics": ["sec_cosmetics", "swissarabian", "sector_product_launch"], "furniture": ["sec_furniture", "sector_real_estate", "sector_product_launch"],
+        "water": ["sec_water", "sector_food", "onedrop"], "spa": ["sec_spa", "smokva_b", "smokva_c"], "clinic": ["sec_clinic", "sec_spa", "sector_pharma"],
+        "heatpump": ["sec_heatpump", "timelapse_solar", "dyness_b"], "education": ["sec_education", "sector_recruitment", "sector_product_launch"]}
+SETS["bank"] = ["sec_bank", "quick_c", "sector_recruitment"]   # wave 3: the bank set gets its own film (wave-1 pages are already built)
 SW = {  # sector words for the email sentence, per email language (every set in every language: no English word in a local email)
  "en": dict(insurance="insurance", bank="banking", residential="real estate", coastal="coastal real estate", wine="wine", auto="automotive",
             fmcg="food and consumer goods", solar="solar energy", pharma="pharma", resort="hotels and resorts", yacht="yachts", whisky="spirits",
@@ -62,6 +78,7 @@ SW = {  # sector words for the email sentence, per email language (every set in 
             yacht="e jahteve", whisky="e pijeve alkoolike", perfume="e parfumeve", ev="e karikimit të automjeteve elektrike", battery="e ruajtjes së energjisë",
             led="e ekraneve kreative LED")}
 
+for _l, _d in {'en': {'cosmetics': 'cosmetics and skincare', 'furniture': 'furniture and interiors', 'water': 'bottled water and drinks', 'spa': 'spa and wellness', 'clinic': 'private clinics', 'heatpump': 'heating and heat pumps', 'education': 'education'}, 'mk': {'cosmetics': 'козметиката', 'furniture': 'мебелот и ентериерите', 'water': 'водата и пијалаците', 'spa': 'спа и велнес туризмот', 'clinic': 'приватните клиники', 'heatpump': 'греењето и топлинските пумпи', 'education': 'образованието'}, 'sr': {'cosmetics': 'kozmetike', 'furniture': 'nameštaja i enterijera', 'water': 'vode i pića', 'spa': 'spa i velnes turizma', 'clinic': 'privatnih klinika', 'heatpump': 'grejanja i toplotnih pumpi', 'education': 'obrazovanja'}, 'hr': {'cosmetics': 'kozmetike', 'furniture': 'namještaja i interijera', 'water': 'vode i pića', 'spa': 'spa i wellness turizma', 'clinic': 'privatnih klinika', 'heatpump': 'grijanja i dizalica topline', 'education': 'obrazovanja'}, 'sl': {'cosmetics': 'kozmetike', 'furniture': 'pohištva in notranje opreme', 'water': 'vode in pijač', 'spa': 'spa in wellness turizma', 'clinic': 'zasebnih klinik', 'heatpump': 'ogrevanja in toplotnih črpalk', 'education': 'izobraževanja'}, 'sq': {'cosmetics': 'e kozmetikës', 'furniture': 'e mobilieve dhe interierit', 'water': 'e ujit dhe pijeve', 'spa': 'e spa dhe mirëqenies', 'clinic': 'e klinikave private', 'heatpump': 'e ngrohjes dhe pompave të nxehtësisë', 'education': 'e arsimit'}}.items(): SW[_l].update(_d)
 E = {
  "en": dict(greeting="Hello,", cta="Watch the films", role="Founder and creative director", closing="Best regards,", sec="s", voice="AI film", vw="video",
    p1="{hook} We put together a private page for {n} with three short AI films from our work in {s}, made without a shoot.",
