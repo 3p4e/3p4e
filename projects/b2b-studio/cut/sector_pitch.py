@@ -167,6 +167,13 @@ N.OFFER_TXT["sq"] = dict(N.OFFER_TXT["en"], eb="Oferta", pil="Pilot", pild="1 fi
     land="Film kryesor 45–60 s + 3 spote + 10 klipe të shkurtra për rrjetet", mon="Përmbajtje mujore", mond="6–8 klipe të reja në muaj, minimumi 3 muaj", mo="muaj",
     head="Paketa për sektorin tuaj", terms="Afati: 7–10 ditë pas miratimit të kuadrove kryesore · 2 raunde korrigjimesh · të drejtat: web, rrjete sociale, ekrane (TV dhe fushata me pagesë sipas marrëveshjes) · çdo video shënohet si e bërë me AI. Çmimet në euro pa TVSH.",
     pk=dict(b5=("Fushatë sezonale", "për fushatë", "Film reklamues i markës, film për produktin ose objektin dhe spote të shkurtra për panaire dhe lansime.")))
+# Montenegro and Bosnia: the Serbian texts in ijekavian (the hooks are already written that way)
+IJ = [("Mesečni", "Mjesečni"), ("mesečno", "mjesečno"), ("meseca", "mjeseca"), ("mesec", "mjesec"), ("izmena", "izmjena"), ("Cene", "Cijene"),
+      ("vrednosti", "vrijednosti"), ("zameniti", "zamijeniti"), ("zamenite", "zamijenite"), ("Primeri", "Primjeri"), ("nameštaja", "namještaja"),
+      ("grejanja", "grijanja"), ("spa i velnes turizma", "spa i velnes turizma")]
+def ijek(t):
+    for a, b in IJ: t = t.replace(a, b)
+    return t
 def src_file(fid, ar, page_lang):
     if fid.startswith(("sector_", "timelapse_")):
         return f"{SEC}/{fid}.mp4" if (page_lang == "mk" and ar == "16x9") else (f"{SEC}/{fid}_en.mp4" if ar == "16x9" else None)
@@ -178,6 +185,7 @@ def setup(k, row):
     sys.path.insert(0, f"{N.P}/offer"); import catalog as CAT            # pilot (SQUIRE) price of the client's market, not of the page language
     v = CAT.SQUIRE_V3[CAT.region_of_country(cc)]; pr = "€" + (f"{v:,}" if el == "en" else f"{v:,}".replace(",", "."))
     e = E[el]; s = SW.get(el, {}).get(sector) or SW["en"][sector]
+    if el == "sr" and cc in ("ME", "BA"): e = {x: ijek(y) for x, y in e.items()}; s = ijek(s)
     N.CO[k] = dict(key=k, name=name, lang=pl, accent="#f2c14e", cats=["product_launch"], tags="#AIfilm #BIGDOGMA", site=None, pk=["b5"] if pl != "en" else ["b4", "b5"], cc=[],
         dur={f"x_{f}": 0 for f in films}, films=[(f"{f}_film", f"x_{f}", TT.get(f, {}).get(pl) or F[f][0], F[f][1].get(pl) or F[f][1]["en"]) for f in films], to=[to],
         subject=e["subj"].format(n=name), paras=[e["p1"].format(hook=hook, n=name, s=s), e["p2"], e["p3"].format(pr=pr)],
@@ -212,6 +220,7 @@ def _build(key, out):
         p = f"{out}/index.html"; h = open(p, encoding="utf-8").read()
         h = re.sub(r'<section id="campaign".*?</section>', "", h, count=1, flags=re.S).replace('href="#campaign"', 'href="#offer"')
         if c.get("_special"): i = h.index('<section id="offer"'); h = h[:i] + special_html() + h[i:]
+        if c.get("lang") == "sr" and c.get("_cc") in ("ME", "BA"): h = ijek(h)
         open(p, "w", encoding="utf-8").write(h)
     return r
 N.PV.build = _build

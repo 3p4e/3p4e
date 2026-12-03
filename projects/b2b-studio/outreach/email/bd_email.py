@@ -50,11 +50,11 @@ def para(t, link=None):
 
 def films(items, vw="видео"):
     if not items: return ""
-    cells = []
+    cells = []; n = max(1, min(len(items), 3)); cw = f"{100 // n}%"; iw = (536 - 12 * n) // n   # equal columns (3 films: 33% each)
     for f in items:
         cells.append(
-            f'<td class="col" width="50%" valign="top" style="padding:0 6px">'
-            f'<a href="{E(f["href"])}" style="text-decoration:none"><img src="{E(f["img"])}" width="262" alt="{E(f["title"])} ({E(vw)})" '
+            f'<td class="col" width="{cw}" valign="top" style="padding:0 6px">'
+            f'<a href="{E(f["href"])}" style="text-decoration:none"><img src="{E(f["img"])}" width="{iw}" alt="{E(f["title"])} ({E(vw)})" '
             f'style="display:block;width:100%;height:auto;border:0;border-radius:10px"></a>'
             f'<p class="xfg" style="margin:10px 0 0;font:700 15px/1.35 {T["font"]};color:{T["fg"]}">{E(f["title"])}</p>'
             f'<p class="xmu" style="margin:2px 0 0;font:13px/1.4 {T["font"]};color:{T["mu"]}">{E(f.get("meta", ""))}</p></td>')
