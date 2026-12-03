@@ -72,8 +72,10 @@ EDL.update({
  "flexled_d": dict(_v3(None, "Light in Motion", 1), v=[("s1_v",), ("s2_v",), ("s3_v",), ("s4_v", 0, 3.0), ("s5_v",)]),
  # Shape of Light: hero c1; s5 the camera pushes into the billboard until the building is lost -> h 3.0 / v 2.5; s2_v the grid dissolves -> 3.0
  "flexled_e": dict(_v3(None, "Shape of Light", 2, trim={5: 3.0}), v=[("s1_v",), ("s2_v", 0, 3.0), ("s3_v",), ("s4_v",), ("s5_v", 0, 2.5)]),
- "sec_cosmetics": _v3(None, 'First Light', 3),
- "sec_furniture": _v3(None, 'The Kitchen at Seven', 5),
+ # First Light: s5_v the leaf jumps from the left to the right of the bottle -> 2.6 s
+ "sec_cosmetics": dict(_v3(None, 'First Light', 3), v=[("s1_v",), ("s2_v",), ("s3_v",), ("s4_v",), ("s5_v", 0, 2.6)]),
+ # The Kitchen at Seven: s1 the island's marble pattern morphs after ~2.5 s; s4 the drawer front changes as it closes
+ "sec_furniture": dict(_v3(None, 'The Kitchen at Seven', 5, trim={1: 2.4, 4: 3.0}), v=[("s1_v", 0, 2.4), ("s2_v",), ("s3_v",), ("s4_v", 0, 2.6), ("s5_v",)]),
  "sec_water": _v3(None, 'Source', 1),
  "sec_spa": _v3(None, 'Steam', 1),
  "sec_clinic": _v3(None, 'The Clinic', 1),
