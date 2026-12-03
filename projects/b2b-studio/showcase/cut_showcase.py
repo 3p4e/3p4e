@@ -77,7 +77,8 @@ EDL.update({
  # The Kitchen at Seven: s1 the island's marble pattern morphs after ~2.5 s; s4 the drawer front changes as it closes
  "sec_furniture": dict(_v3(None, 'The Kitchen at Seven', 5, trim={1: 2.4, 4: 3.0}), v=[("s1_v", 0, 2.4), ("s2_v",), ("s3_v",), ("s4_v", 0, 2.6), ("s5_v",)]),
  "sec_water": _v3(None, 'Source', 1),
- "sec_spa": _v3(None, 'Steam', 1),
+ # Steam: s1_v the pool changes shape as the camera rises -> 2.4 s; s5_h the pull-back reveals a new tree -> 3.5 s
+ "sec_spa": dict(_v3(None, 'Steam', 1, trim={5: 3.5}), v=[("s1_v", 0, 2.4), ("s2_v",), ("s3_v",), ("s4_v",), ("s5_v",)]),
  "sec_clinic": _v3(None, 'The Clinic', 1),
  "sec_heatpump": _v3(None, 'Quiet Winter', 1),
  "sec_bank": _v3(None, 'Morning in the City', 1),
