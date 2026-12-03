@@ -3,7 +3,7 @@
 # hard-linked there instead of uploaded; only the rest travels. Usage: push_pages.sh <token> [<token> ...]
 set -e
 cd /dev/shm/pub; R=/home/user/3p4e/projects/b2b-studio/tools; M=/dev/shm/push_manifest.txt
-for t in "$@"; do find "./$t" -type f; done | sed 's|^\./||' | while read p; do echo "$(md5sum "$p" | cut -c1-32) $(stat -c %s "$p") $p"; done > $M
+for t in "$@"; do find "./$t" -type f; done | sed 's|^\./||' | while read p; do echo "$(md5sum -- "$p" | cut -c1-32) $(stat -c %s -- "$p") $p"; done > $M
 python3 $R/remote.py put $M /opt/bd_work/push_manifest.txt >/dev/null
 python3 $R/remote.py put $R/link_or_list.py /opt/bd_work/link_or_list.py >/dev/null
 python3 $R/remote.py india "python3 /opt/bd_work/link_or_list.py /opt/stacks/ai-studio-pitch/site /opt/bd_work/push_manifest.txt" 600 > /dev/shm/push_out.txt
