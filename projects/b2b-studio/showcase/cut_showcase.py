@@ -138,12 +138,12 @@ EDL.update({
  "chargego_b": dict(_v3('Charge&GO', 'Sun to Car', 2, pick={2: 2}, trim={5: 2.5}), v=[("s1_v",), ("s2_v",), ("s3_v", 0, 3.0), ("s4_v",), ("s5_v",)]),   # hero c2 (c1 panels blow out); s5_h canopy grows into one roof; s3_v roof frame changes
  "chargego_c": dict(_v3('Charge&GO', 'Every Day', 1, trim={2: 2.5}), v=[("s1_v",), ("s2_v", 0, 2.0), ("s3_v",), ("s4_v",), ("s5_v",)]),   # hero c1 (c2 car drives into the lens); s2 charger face dissolves
  "atara_a": dict(_v3('Atara Development', 'Haia', 2, trim={5: 3.0}), v=[("s1_v",), ("s2_v",), ("s3_v",), ("s4_v", 0, 3.0), ("s5_v", 0, 2.5)]),   # s5 villa geometry shifts as the camera turns; s4_v wall pattern changes
- "atara_b": _v3('Atara Development', 'Isola', 3),
+ "atara_b": dict(_v3('Atara Development', 'Isola', 3, trim={1: 2.5, 5: 3.0}), v=[("s1_v", 0, 2.0), ("s2_v",), ("s3_v", 0, 2.5), ("s4_v",), ("s5_v", 0, 2.5)]),   # villa geometry reshapes as the camera pushes in (s1, s3_v, s5)
  "atara_c": _v3('Atara Development', 'On the Waterfront', 2),
  "fairline_a": _v3('Fairline Yachts', 'First Light Run', 3, pick={3: 2}),   # hero c2 (c1 yacht swings round)
  "fountainepajot_a": dict(_v3('Fountaine Pajot', 'First Morning Aboard', 3, pick={3: 2}, trim={2: 2.0}), v=[("s1_v",), ("s2_v", 0, 2.0), ("s3_v",), ("s4_v",), ("s5_v",)]),   # hero c2; s2 cushions jump around the trampoline
  "galeon_a": dict(_v3('Galeon Yachts', 'Flagship at Dawn', 3), v=[("s1_v",), ("s2_v",), ("s3_v",), ("s4_v",), ("s5_v", 0, 3.0)]),   # s5_v the flybridge reshapes as the camera nears
- "absolute_a": _v3('Absolute Yachts', 'A Deeper Experience', 3),
+ "absolute_a": dict(_v3('Absolute Yachts', 'A Deeper Experience', 3, trim={5: 3.0}), v=[("s1_v",), ("s2_v",), ("s3_v",), ("s4_v",), ("s5_v", 0, 3.0)]),   # s5 extra decks grow on the flybridge
  "gulfcraft_a": _v3('Gulf Craft', 'Arabian Gulf Morning', 2),
  "omniyat_a": _v3('OMNIYAT', 'Waterfront Silence', 2),
  "andermatt_a": _v3('Andermatt Swiss Alps', 'Four Seasons in the Valley', 3),
