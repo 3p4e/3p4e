@@ -1004,6 +1004,84 @@ F["dongfeng_c"] = _f(153, "Dongfeng", "Huge · Roads of Macedonia", "epic landsc
  "Dongfeng logo + Huge from official files", "the SUV and the canyon framed tall", "shot 2 (the lake orbit)", "the church above the lake")
 ORDER9 = ["dongfeng_a", "dongfeng_b", "dongfeng_c"]
 
+# owner 4 Dec: "Create a video for all the models in the image above" -> one film for each further model in the official photo set
+# (Vigo, Box, Mage, Shine, Shine Max, 007, 008, Voyah Courage). Where only a side view exists (global site PNGs) the car is shown
+# whole and at a distance; no close-ups of parts the photo does not show.
+def _car(k, url, what): return {k: (url, what)}
+F["dongfeng_d"] = _f(154, "Dongfeng", "Vigo · Weekend Wild", "outdoor adventure automotive cinematography, forest and lake, morning light",
+ _car("vigo", "https://dongfeng.mk/vigo/", "official photo of the green Dongfeng Vigo electric SUV on the road"),
+ "upbeat indie cinematic, acoustic guitar, claps, warm bass, bright build, 108 bpm, G major, weekend escape", [
+  ("Aerial view of a calm forest lake at sunrise, mist over the water, pine forest all around, nobody present", "Mist drifts slowly over the lake as the camera glides forward", "drone glide", False, None, None),
+  ("The green SUV from image 1 parked on a gravel shore by the forest lake at sunrise, soft golden light" + _NC, "The camera orbits slowly around the SUV as the sun lights the mist", "slow orbit", True, None, "vigo"),
+  ("The green SUV from image 1 driving along a gravel forest road, dust glowing in the low sun, tall pines" + _NC, "The camera follows the SUV along the forest road", "drone follow", False, None, "vigo"),
+  ("A small tent and a folding chair beside a lake at golden hour, a thin wisp of steam from a camping cup, nobody present", "Steam rises slowly from the cup as the lake shimmers", "locked", False, None, None),
+  ("The green SUV from image 1 parked by the lake at dusk, its LED lights on, stars appearing above the forest" + _NC, "The stars appear slowly as the lights glow", "slow push-in", False, None, "vigo")],
+ "Dongfeng logo + Vigo from official files", "the SUV and the forest road framed tall", "shot 2 (lakeside orbit)", "steam over the lake")
+F["dongfeng_e"] = _f(155, "Dongfeng", "Box · City Play", "bright playful urban cinematography, pastel city, crisp daylight", 
+ _car("box", "https://dongfeng.mk/box/", "official studio photo of the lime-green Dongfeng Box electric hatchback"),
+ "playful modern pop instrumental, bouncy synth bass, plucks, light percussion, 116 bpm, C major, sunny city fun", [
+  ("A colourful pastel city street at morning with clean facades, trees and empty cafés, soft sunlight, nobody present", "Soft sunlight moves slowly along the pastel facades", "slow lateral dolly", False, None, None),
+  ("The lime-green hatchback from image 1 parked in a small sunny city square with pastel buildings and trees" + _NC, "The camera orbits slowly around the small car in the morning sun", "slow orbit", True, None, "box"),
+  ("The lime-green hatchback from image 1 driving through a narrow colourful city street, sunlight and tree shadows" + _NC, "The camera tracks alongside the car through the street", "tracking", False, None, "box"),
+  ("Close-up of a charging cable plugged into a small car at a city charging post, a green light glowing, shallow depth of field, no text", "The green light pulses gently", "macro locked", False, None, None),
+  ("The lime-green hatchback from image 1 parked on a rooftop car park at sunset, the city skyline glowing behind" + _NC, "The sunset light fades slowly over the city", "slow pull back", False, None, "box")],
+ "Dongfeng logo + Box from official files", "the small car and the square framed tall", "shot 2 (square orbit)", "the green charging light")
+F["dongfeng_f"] = _f(156, "Dongfeng", "Mage · Alpine Light", "crisp alpine automotive cinematography, clear air, snow peaks",
+ _car("mage", "https://dongfeng.mk/mage/", "official photo of the silver-blue Dongfeng Mage SUV, front three-quarter view, mountains behind"),
+ "cinematic modern orchestral, soaring strings, pulsing synths, clean drums, 100 bpm, D major, clear mountain air", [
+  ("Snow-capped mountain peaks at sunrise above a deep blue alpine lake, clear sky, nobody present", "The first sunlight slides slowly down the peaks", "slow tilt down", False, None, None),
+  ("The silver-blue SUV from image 1 on an empty alpine road beside the blue lake, snow peaks behind, morning sun" + _NC, "The camera orbits slowly around the SUV in the clear light", "slow orbit", True, None, "mage"),
+  ("The silver-blue SUV from image 1 driving up a series of mountain hairpin bends, green slopes and peaks" + _NC, "The camera follows the SUV through the hairpins from above", "drone follow", False, None, "mage"),
+  ("A high mountain pass road disappearing into soft clouds at midday, bright light, nobody present", "Clouds drift slowly across the pass", "locked wide", False, None, None),
+  ("The silver-blue SUV from image 1 parked at the top of the pass at golden hour, peaks glowing pink behind" + _NC, "The pink light fades slowly on the peaks", "slow push-in", False, None, "mage")],
+ "Dongfeng logo + Mage from official files", "the SUV and the hairpins framed tall", "shot 2 (alpine orbit)", "light on the peaks")
+F["dongfeng_g"] = _f(157, "Dongfeng", "Shine · Coastal Lines", "sleek coastal automotive cinematography, side light, long lines",
+ _car("shine", "https://www.dongfeng-pv.com/models/SHINE", "official side-view photo of the black Dongfeng Shine with orange accent lines"),
+ "sleek modern electronic, deep pulse, warm keys, steady groove, 100 bpm, F minor, coastal drive", [
+  ("A modern coastal highway along cliffs at golden hour, the sea glittering below, nobody on the road", "The camera glides slowly along the coastline", "drone glide", False, None, None),
+  ("The black car from image 1 seen in full side view parked on a clean concrete pier at golden hour, the sea behind" + _NC, "Golden light slides slowly along the car's long side line", "slow lateral dolly", True, None, "shine"),
+  ("The black car from image 1 driving along the cliff road at golden hour, seen whole from a distance" + _NC, "The camera follows the car along the cliffs from high above", "drone follow", False, None, "shine"),
+  ("Waves breaking slowly against dark rocks at sunset, spray glowing in warm light", "The waves roll in slowly and the spray glows", "locked", False, None, None),
+  ("The black car from image 1 in full side view at blue hour on the pier, harbour lights behind" + _NC, "The harbour lights come on slowly behind the car", "slow push-in", False, None, "shine")],
+ "Dongfeng logo + Shine from official files", "the car and the cliffs framed tall", "shot 2 (the pier side line)", "spray on the rocks")
+F["dongfeng_h"] = _f(158, "Dongfeng", "Shine Max · Business Class", "polished urban business cinematography, glass towers, dawn",
+ _car("shinemax", "https://www.dongfeng-pv.com/models/SHINE-MAX", "official side-view photo of the grey Dongfeng Shine Max sedan"),
+ "elegant corporate cinematic, piano ostinato, strings, soft electronic pulse, 96 bpm, B-flat major, confident morning", [
+  ("A modern business district at dawn, glass towers reflecting the pink sky, empty plaza, nobody present", "The camera rises slowly between the glass towers", "drone rise", False, None, None),
+  ("The grey sedan from image 1 seen in full side view parked in front of a glass office tower at sunrise, reflections on the paint" + _NC, "Sunrise reflections slide slowly along the sedan", "slow lateral dolly", True, None, "shinemax"),
+  ("The grey sedan from image 1 driving across an empty modern bridge at morning, seen whole from a distance" + _NC, "The camera follows the sedan across the bridge", "drone follow", False, None, "shinemax"),
+  ("A calm modern office lobby with stone floors and morning light through tall glass, nobody present", "Morning light moves slowly across the stone floor", "slow push-in", False, None, None),
+  ("The grey sedan from image 1 in full side view at night by the lit glass tower, city lights reflected" + _NC, "The city lights twinkle in the paint as the camera pulls back", "slow pull back", False, None, "shinemax")],
+ "Dongfeng logo + Shine Max from official files", "the sedan and the tower framed tall", "shot 2 (sunrise side line)", "light across the lobby")
+F["dongfeng_i"] = _f(159, "Dongfeng", "007 · Electric Silhouette", "minimal futuristic automotive cinematography, salt flat, night light",
+ _car("e007", "https://www.dongfeng-pv.com/models/007", "official side-view photo of the silver Dongfeng 007 electric fastback sedan"),
+ "futuristic minimal electronic, glassy arpeggios, deep sub bass, clean pulse, 110 bpm, A minor, electric precision", [
+  ("A vast white salt flat at dawn, a thin layer of water mirroring the pastel sky, nobody present", "The mirror surface glows as the dawn brightens slowly", "slow glide", False, None, None),
+  ("The silver fastback from image 1 seen in full side view on the mirror-like salt flat at dawn, perfect reflection beneath" + _NC, "The camera dollies slowly along the car and its reflection", "slow lateral dolly", True, None, "e007"),
+  ("The silver fastback from image 1 driving across the salt flat, seen whole from high above, a thin line of spray behind" + _NC, "The camera follows the car across the white flat", "top-down follow", False, None, "e007"),
+  ("A long empty tunnel with lines of cool white light at night, polished floor, nobody present", "The light lines stream slowly past the camera", "slow push-in", False, None, None),
+  ("The silver fastback from image 1 in full side view in a dark studio, a single line of light sweeping across its body" + _NC, "A line of light sweeps slowly along the body", "locked", False, None, "e007")],
+ "Dongfeng logo + 007 from official files", "the car and its reflection framed tall", "shot 2 (salt-flat mirror)", "the light sweep")
+F["dongfeng_j"] = _f(160, "Dongfeng", "008 · Family Horizon", "warm family road-trip cinematography, wide landscapes, golden light",
+ _car("e008", "https://www.dongfeng-pv.com/models/008", "official side-view photo of the silver Dongfeng 008 family SUV"),
+ "warm uplifting cinematic, piano, strings, gentle drums, hopeful build, 90 bpm, E-flat major, family journey", [
+  ("Rolling green hills and a long empty road at early morning, soft mist in the valleys, nobody present", "The camera glides slowly over the hills as the mist lifts", "drone glide", False, None, None),
+  ("The silver SUV from image 1 seen in full side view parked by a field of tall grass at golden hour, a picnic blanket beside it" + _NC, "The grass sways gently as the camera dollies slowly past the SUV", "slow lateral dolly", True, None, "e008"),
+  ("The silver SUV from image 1 driving along a winding country road through the hills, seen whole from above" + _NC, "The camera follows the SUV along the winding road", "drone follow", False, None, "e008"),
+  ("A wooden picnic table under a large oak tree at sunset, warm light through the leaves, nobody present", "Warm light flickers slowly through the leaves", "locked", False, None, None),
+  ("The silver SUV from image 1 in full side view parked at dusk under a sky full of stars, warm cabin light glowing" + _NC, "The stars turn slowly above the SUV", "slow push-in", False, None, "e008")],
+ "Dongfeng logo + 008 from official files", "the SUV and the hills framed tall", "shot 2 (golden field)", "light under the oak")
+F["dongfeng_k"] = _f(161, "Dongfeng", "Voyah Courage · Bold Terrain", "dramatic highland automotive cinematography, volcanic landscapes, storm light",
+ _car("courage", "https://dongfeng.mk/voyah/", "official photo of the white Voyah Courage electric SUV in a mountain landscape"),
+ "epic modern cinematic, big drums, low brass, pulsing synths, rising, 98 bpm, C minor, bold terrain", [
+  ("Aerial view of a dramatic highland plateau with an old volcanic hill, golden grass and storm clouds breaking with sunlight", "Sun rays break slowly through the storm clouds over the plateau", "drone glide", False, None, None),
+  ("The white SUV from image 1 standing on golden grass below the volcanic hill, storm light breaking through the clouds" + _NC, "The camera orbits slowly around the SUV as the light breaks through", "slow orbit", True, None, "courage"),
+  ("The white SUV from image 1 driving along a gravel track across the plateau, dust trailing in the light" + _NC, "The camera follows the SUV across the plateau", "drone follow", False, None, "courage"),
+  ("Golden grass bending in strong wind on a highland slope, dark clouds above, nobody present", "The grass bends in waves as the wind blows", "locked", False, None, None),
+  ("The white SUV from image 1 on the plateau at sunset, the volcanic hill glowing red behind it" + _NC, "The red light fades slowly on the hill", "slow push-in", False, None, "courage")],
+ "Voyah / Dongfeng logo + Courage from official files", "the SUV and the volcanic hill framed tall", "shot 2 (storm-light orbit)", "wind in the grass")
+ORDER9 += ["dongfeng_d", "dongfeng_e", "dongfeng_f", "dongfeng_g", "dongfeng_h", "dongfeng_i", "dongfeng_j", "dongfeng_k"]
+
 ORDER = ["riviera", "smokva", "dyness", "clonakilty", "eldrive", "swissarabian", "shipbottle", "quick"]
 def build(fid):
     f = F[fid]; D = os.path.join(HERE, "films", fid); os.makedirs(os.path.join(D, "keyframes"), exist_ok=True)

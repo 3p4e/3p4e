@@ -107,6 +107,14 @@ EDL.update({
  "sec_packaging": _v3(None, 'Made to Hold', 1),
  "dongfeng_a": _v3('Dongfeng', 'Shine GS · After Dark', 2), "dongfeng_b": _v3('Dongfeng', 'Mage PHEV · Quiet Power', 2),
  "dongfeng_c": _v3('Dongfeng', 'Huge · Roads of Macedonia', 2),
+ "dongfeng_d": _v3('Dongfeng', 'Vigo · Weekend Wild', 2),
+ "dongfeng_e": _v3('Dongfeng', 'Box · City Play', 2),
+ "dongfeng_f": _v3('Dongfeng', 'Mage · Alpine Light', 2),
+ "dongfeng_g": _v3('Dongfeng', 'Shine · Coastal Lines', 2),
+ "dongfeng_h": _v3('Dongfeng', 'Shine Max · Business Class', 2),
+ "dongfeng_i": _v3('Dongfeng', '007 · Electric Silhouette', 2),
+ "dongfeng_j": _v3('Dongfeng', '008 · Family Horizon', 2),
+ "dongfeng_k": _v3('Dongfeng', 'Voyah Courage · Bold Terrain', 2),
  # branded concept films (3 Dec 2026): picks and trims after review
  "domes_a": _v3('Domes Resorts', 'Still Water', 2, pick={2: 2}),   # c2 reveals the coastline
  "domes_b": dict(_v3('Domes Resorts', 'Aegean Day', 4, pick={4: 2}, trim={2: 2.0, 5: 3.0}), v=[("s1_v",), ("s2_v",), ("s3_v",), ("s4_v",), ("s5_v",)]),   # s2 one towel becomes two; s5 the doors multiply
