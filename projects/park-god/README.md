@@ -10,7 +10,7 @@ DD defends him, God smites the redneck with lightning; AZ: "Well… now he knows
   audio VAE encodes each line, tokens frozen via noise mask, int8 distilled transformer, 8 steps, CFG 1, 1280×704.
   `autorent8.py` rents the cheapest A6000/L40S, proof clip first, self-destroys; ~$0.25–0.45 per run.
 - **Music**: MusicGen-small on CPU (`pipeline/gen.py`) — non-commercial weights licence.
-- **Edit**: `pipeline/assemble12.sh` — kiss (slowed first 1 s), 5 lip-sync shots, strike flashes/shake,
+- **Edit**: `pipeline/assemble12.sh` — see `PRODUCTION_LOG.md` for the full v10→v12 history.
   SFX, music ducked under dialogue, loudnorm −20 LUFS, animated BD mark (64 px, 70 %) top-left.
 
 ## Continuity rules learned
