@@ -969,6 +969,41 @@ F["sec_packaging"] = _f(67, None, 'Made to Hold', 'refined industrial still-life
  'BIG DOGMA · AI STUDIO | MK', 'the bottles framed tall', 'shot 1 (the bottles)', 'the molten glass')
 ORDER8 = ['sec_tiles', 'sec_coffee', 'sec_chocolate', 'sec_pet', 'sec_outdoor', 'sec_paint', 'sec_origin', 'sec_agri', 'sec_gear', 'sec_packaging']
 
+
+# ------------------------------------------------------------------ Dongfeng (CN car maker; owner 4 Dec: "research this Chinese car manufacturer ... couple of videos
+# using the manufacturer's cars"). Pitched twice: Dongfeng international (EN + 中文 page) and the official MK importer ABC Brother (MK page). Cars come from
+# the official photos (dongfeng.mk / dongfeng-global.com, research 4 Dec); the edit model keeps each car's real shape, lights and accents. One car per film,
+# so a viewer never sees one model turn into another. Plates blank, no other cars, no lettering except the car's own badges.
+_R_dongfeng_a = {"gs": ("https://dongfeng.mk/shine-gs/", "official photo of the black Dongfeng Shine GS with orange accent lines, front three-quarter view")}
+_R_dongfeng_b = {"mage": ("https://dongfeng.mk/mage-phev/", "official key visual of the white Dongfeng Mage PHEV, front three-quarter view")}
+_R_dongfeng_c = {"huge": ("https://dongfeng.mk/huge/", "official photo of the white Dongfeng Huge SUV, front three-quarter view")}
+_NC = ", blank number plate, no other cars, no people"
+F["dongfeng_a"] = _f(151, "Dongfeng", "Shine GS · After Dark", "night urban and mountain-dawn automotive cinematography, wet reflections, orange accents", _R_dongfeng_a,
+ "dark modern cinematic electronic, deep pulse, warm analog synths, rising drums, 104 bpm, E minor, night drive into sunrise", [
+  ("Aerial view of a modern city in a wide valley at night, wet streets glowing, mountains dark around it, light rain", "The camera glides slowly over the glowing wet streets toward the mountains", "drone glide", False, None, None),
+  ("The black SUV from image 1 parked on a wet empty city street at night, its orange accent lines and LED headlights glowing, neon and street lights reflected on the wet asphalt" + _NC, "Reflections ripple across the wet asphalt as the camera orbits slowly around the SUV", "slow orbit", True, None, "gs"),
+  ("Close-up of the front LED headlight and the orange accent line of the black SUV from image 1 in the dark, rain drops on the paint", "The headlight glows on and rain drops slide slowly down the glossy black paint", "macro push-in", False, None, "gs"),
+  ("The black SUV from image 1 driving along a winding mountain road at dawn, mist in the valleys below, first sunlight on the peaks" + _NC, "The camera follows the SUV along the winding road as the mist glows in the first light", "drone follow", False, None, "gs"),
+  ("The black SUV from image 1 parked at a mountain viewpoint at sunrise, the city far below in the valley, golden light on the glossy paint" + _NC, "The sun rises slowly and golden light slides along the SUV", "slow push-in", False, None, "gs")],
+ "Dongfeng logo + Shine GS from official files", "the SUV and the wet street framed tall", "shot 2 (the night orbit)", "the headlight in the rain")
+F["dongfeng_b"] = _f(152, "Dongfeng", "Mage PHEV · Quiet Power", "clean architectural automotive cinematography, sea light, reflective surfaces", _R_dongfeng_b,
+ "minimal modern cinematic, soft piano, airy pads, gentle electronic pulse, 92 bpm, A major, calm electric future", [
+  ("A calm sea at dawn meeting a minimalist white concrete pavilion with a shallow reflecting pool, soft pastel sky, nobody present", "The reflecting pool mirrors the slowly brightening sky", "slow lateral dolly", False, None, None),
+  ("The white SUV from image 1 standing on the reflective wet plaza of a minimalist white pavilion by the sea at sunrise, perfect mirror reflection beneath it" + _NC, "The camera orbits slowly around the SUV as its reflection shimmers on the wet plaza", "slow orbit", True, None, "mage"),
+  ("Close-up of a charging cable plugged into the side charging port of a white car, a soft green indicator light glowing, sea light behind, shallow depth of field, no text", "The green light pulses gently as soft light moves across the white paint", "macro locked", False, None, None),
+  ("The white SUV from image 1 driving along an empty coastal road at golden hour, the sea glittering beside it" + _NC, "The camera tracks alongside the SUV as the sea glitters in the low sun", "tracking", False, None, "mage"),
+  ("The white SUV from image 1 parked beside the white pavilion at blue hour, its LED lights on, the sea dark blue behind" + _NC, "The lights glow as the sky slowly deepens to night", "slow pull back", False, None, "mage")],
+ "Dongfeng logo + Mage PHEV from official files", "the SUV and its reflection framed tall", "shot 2 (the mirror orbit)", "the charging light")
+F["dongfeng_c"] = _f(153, "Dongfeng", "Huge · Roads of Macedonia", "epic landscape automotive cinematography, Balkan lakes, canyons and mountains", _R_dongfeng_c,
+ "balkan modern cinematic, kaval flute, warm strings, deep drums, steady build, 96 bpm, D dorian, a journey through mountains", [
+  ("Aerial view at sunrise of a large calm mountain lake with a small medieval stone church on a cliff above the water, mist over the lake, mountains beyond", "The camera glides slowly past the church as the mist glows in the sunrise", "drone glide", False, None, None),
+  ("The white SUV from image 1 on a lakeside road at sunrise, the calm lake and mountains behind, soft golden light" + _NC, "The camera orbits slowly around the SUV as the golden light grows on the lake", "slow orbit", True, None, "huge"),
+  ("The white SUV from image 1 driving along a narrow road through a deep green canyon beside a turquoise river, steep rock walls" + _NC, "The camera follows the SUV through the canyon as the river glitters below", "drone follow", False, None, "huge"),
+  ("The white SUV from image 1 on a mountain pass road through golden autumn beech forest, peaks beyond" + _NC, "The SUV climbs the pass slowly as golden leaves drift in the light", "drone follow", False, None, "huge"),
+  ("The white SUV from image 1 parked at a viewpoint at dusk above a wide valley, the lights of a small town glowing below" + _NC, "The town lights come on slowly below as the sky darkens", "slow push-in", False, None, "huge")],
+ "Dongfeng logo + Huge from official files", "the SUV and the canyon framed tall", "shot 2 (the lake orbit)", "the church above the lake")
+ORDER9 = ["dongfeng_a", "dongfeng_b", "dongfeng_c"]
+
 ORDER = ["riviera", "smokva", "dyness", "clonakilty", "eldrive", "swissarabian", "shipbottle", "quick"]
 def build(fid):
     f = F[fid]; D = os.path.join(HERE, "films", fid); os.makedirs(os.path.join(D, "keyframes"), exist_ok=True)

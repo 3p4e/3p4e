@@ -52,6 +52,9 @@ MOODS2 = {
  "sec_origin": dict(caption='warm Mediterranean acoustic, guitar, soft strings, gentle and proud, land and harvest, broadcast quality mix, instrumental', bpm=80, key='D major'),
  "sec_agri": dict(caption='epic cinematic orchestral, warm brass, steady drums, wide and proud, farming year, broadcast quality mix, instrumental', bpm=90, key='B flat major'),
  "sec_gear": dict(caption='adventurous modern cinematic, driving drums, soaring strings, mountains and lakes, broadcast quality mix, instrumental', bpm=112, key='A minor'),
+ "dongfeng_a": dict(caption='dark modern cinematic electronic, deep pulse, warm analog synths, rising drums, night drive into sunrise, broadcast quality mix, instrumental', bpm=104, key='E minor'),
+ "dongfeng_b": dict(caption='minimal modern cinematic, soft piano, airy pads, gentle electronic pulse, calm electric future, broadcast quality mix, instrumental', bpm=92, key='A major'),
+ "dongfeng_c": dict(caption='balkan modern cinematic, kaval flute, warm strings, deep drums, steady build, journey through mountains, broadcast quality mix, instrumental', bpm=96, key='D minor'),
  "sec_packaging": dict(caption='modern minimal cinematic, warm synth pulse, soft piano, precise and calm, glass and craft, broadcast quality mix, instrumental', bpm=88, key='F minor'),
  # branded concept films (3 Dec 2026)
  "domes_a": dict(caption='mediterranean cinematic ambient, warm strings, soft nylon guitar, gentle piano, calm luxury golden hour, broadcast quality mix, instrumental', bpm=76, key='A major'),
