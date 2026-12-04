@@ -89,9 +89,9 @@ EDL.update({
  "sec_bank": _v3(None, 'Morning in the City', 1, trim={2: 3.0}),
  "sec_education": _v3(None, 'First Day', 1),
  "sec_jewellery": _v3(None, 'Fine Light', 1, trim={5: 3.0}),
- "sec_industrial": _v3(None, 'Made Here', 1),
- "sec_tech": _v3(None, 'Small Wonders', 1),
- "sec_ebike": _v3(None, 'City in Motion', 1),
+ "sec_industrial": _v3(None, 'Made Here', 1, trim={3: 2.5}),   # s3_v the robot arm grows an extra segment in the second half
+ "sec_tech": _v3(None, 'Small Wonders', 1, pick={1: 2}),   # s1_h c1 the speaker swells into a glowing box; s1_v the speaker turns into a lamp -> _r2 re-render
+ "sec_ebike": _v3(None, 'City in Motion', 1, pick={1: 1}),   # s1_v double-exposure ghost of the bike mid-shot -> _r2 re-render
  "sec_it": _v3(None, 'Signal', 1),
  "sec_logistics": _v3(None, 'On Time', 1),
  "sec_fashion": _v3(None, 'Thread', 1),
@@ -156,9 +156,10 @@ EDL.update({
  "absolute_a": dict(_v3('Absolute Yachts', 'A Deeper Experience', 3, trim={5: 3.0}), v=[("s1_v",), ("s2_v",), ("s3_v",), ("s4_v",), ("s5_v", 0, 3.0)]),   # s5 extra decks grow on the flybridge
  "gulfcraft_a": _v3('Gulf Craft', 'Arabian Gulf Morning', 2),
  "omniyat_a": _v3('OMNIYAT', 'Waterfront Silence', 2, trim={5: 2.5}),
- "andermatt_a": _v3('Andermatt Swiss Alps', 'Four Seasons in the Valley', 3),
+ "andermatt_a": dict(_v3('Andermatt Swiss Alps', 'Four Seasons in the Valley', 3), v=[("s1_v", 0, 4.0), ("s2_v",), ("s3_v",), ("s4_v", 0, 3.5), ("s5_v",)]),   # s1_v the lake turns into a rock field in the last second; s4_v the pool and window frame melt at the end
  "lanserhof_a": _v3('Lanserhof', 'Marbella, from 2027', 3),
- "carpathian_a": _v3('Carpathian Single Malt', 'Whisky of the Wild', 1),
+ "carpathian_a": dict(_v3('Carpathian Single Malt', 'Whisky of the Wild', 1, trim={2: 2.5}),   # s2 the labels came out as plain colour blocks and fill the frame in the push-in -> 2.5; s5 unlabelled bottles -> official photo
+    h=[("s1_h_c1",), ("s2_h", 0, 2.5), ("s3_h",), ("s4_h",), ("photo", "bottles", 3.0)], v=[("s1_v",), ("s2_v", 0, 2.5), ("s3_v",), ("s4_v",), ("photo", "bottles", 3.0)]),
  "mammotion_a": _v3('Mammotion', 'Perfect Lines', 3),
 })
 ENC = ["-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p", "-r", "24"]
