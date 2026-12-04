@@ -1023,7 +1023,7 @@ F["dongfeng_e"] = _f(155, "Dongfeng", "Box · City Play", "bright playful urban 
   ("A colourful pastel city street at morning with clean facades, trees and empty cafés, soft sunlight, nobody present", "Soft sunlight moves slowly along the pastel facades", "slow lateral dolly", False, None, None),
   ("The lime-green hatchback from image 1 parked in a small sunny city square with pastel buildings and trees" + _NC, "The camera orbits slowly around the small car in the morning sun", "slow orbit", True, None, "box"),
   ("The lime-green hatchback from image 1 driving through a narrow colourful city street, sunlight and tree shadows" + _NC, "The camera tracks alongside the car through the street", "tracking", False, None, "box"),
-  ("Close-up of a charging cable plugged into a small car at a city charging post, a green light glowing, shallow depth of field, no text", "The green light pulses gently", "macro locked", False, None, None),
+  ("Close-up of a charging cable plugged into the side charging port of the lime-green hatchback from image 1, a soft green light glowing at the port, city street softly blurred behind, shallow depth of field, no text", "The green light pulses gently", "macro locked", False, None, "box"),   # kf_fix7: was a generic white car
   ("The lime-green hatchback from image 1 parked on a rooftop car park at sunset, the city skyline glowing behind" + _NC, "The sunset light fades slowly over the city", "slow pull back", False, None, "box")],
  "Dongfeng logo + Box from official files", "the small car and the square framed tall", "shot 2 (square orbit)", "the green charging light")
 F["dongfeng_f"] = _f(156, "Dongfeng", "Mage · Alpine Light", "crisp alpine automotive cinematography, clear air, snow peaks",
