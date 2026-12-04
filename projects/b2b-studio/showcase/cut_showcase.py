@@ -88,7 +88,7 @@ EDL.update({
  # Morning in the City: hero c1 (c2 the skyline re-forms); s2_h an extra armchair appears -> 3.0 s
  "sec_bank": _v3(None, 'Morning in the City', 1, trim={2: 3.0}),
  "sec_education": _v3(None, 'First Day', 1),
- "sec_jewellery": _v3(None, 'Fine Light', 1),
+ "sec_jewellery": _v3(None, 'Fine Light', 1, trim={5: 3.0}),
  "sec_industrial": _v3(None, 'Made Here', 1),
  "sec_tech": _v3(None, 'Small Wonders', 1),
  "sec_ebike": _v3(None, 'City in Motion', 1),
@@ -145,7 +145,7 @@ EDL.update({
  "galeon_a": dict(_v3('Galeon Yachts', 'Flagship at Dawn', 3), v=[("s1_v",), ("s2_v",), ("s3_v",), ("s4_v",), ("s5_v", 0, 3.0)]),   # s5_v the flybridge reshapes as the camera nears
  "absolute_a": dict(_v3('Absolute Yachts', 'A Deeper Experience', 3, trim={5: 3.0}), v=[("s1_v",), ("s2_v",), ("s3_v",), ("s4_v",), ("s5_v", 0, 3.0)]),   # s5 extra decks grow on the flybridge
  "gulfcraft_a": _v3('Gulf Craft', 'Arabian Gulf Morning', 2),
- "omniyat_a": _v3('OMNIYAT', 'Waterfront Silence', 2),
+ "omniyat_a": _v3('OMNIYAT', 'Waterfront Silence', 2, trim={5: 2.5}),
  "andermatt_a": _v3('Andermatt Swiss Alps', 'Four Seasons in the Valley', 3),
  "lanserhof_a": _v3('Lanserhof', 'Marbella, from 2027', 3),
  "carpathian_a": _v3('Carpathian Single Malt', 'Whisky of the Wild', 1),
