@@ -1,40 +1,168 @@
 {
  "_note": "Page and email copy for the two Dongfeng pitches (owner 4 Dec 2026). dongfeng = Dongfeng Motor international, one page in EN with a 中文 version (language switch); dongfeng_mk = the official MK importer ABC Brother DOOEL Skopje (dongfeng.mk), page in Macedonian. Facts from the research of 4 Dec (dongfeng-global.com, dongfeng-pv.com, dongfeng.mk). Recipients are NOT here: they live in the private contacts file on the server. Nothing is sent without the owner's approval.",
  "films": [
-  {"id": "dongfeng_a", "model": "Shine GS",
-   "t_en": "Shine GS · After Dark", "l_en": "A wet city at night, the orange accent lines glowing, then a mountain road into sunrise.",
-   "t_zh": "奕炫GS · 夜色之后", "l_zh": "雨夜城市中橙色饰线闪耀，随后驶上山路，迎接日出。",
-   "t_mk": "Shine GS · По темнината", "l_mk": "Влажен град ноќе, портокаловите линии светат, а потоа планински пат кон изгрејсонцето."},
-  {"id": "dongfeng_b", "model": "Mage PHEV",
-   "t_en": "Mage PHEV · Quiet Power", "l_en": "A white pavilion by the sea, a mirror-still plaza and a coastal drive at golden hour.",
-   "t_zh": "Mage PHEV · 静谧之力", "l_zh": "海边的白色建筑、如镜的广场，以及金色时刻的海岸驾驶。",
-   "t_mk": "Mage PHEV · Тивка сила", "l_mk": "Бел павилјон крај морето, плоштад како огледало и возење по брегот во златниот час."},
-  {"id": "dongfeng_c", "model": "Huge",
-   "t_en": "Huge · Roads of Macedonia", "l_en": "A lake with a church on the cliff, a turquoise canyon, an autumn pass and a valley at dusk.",
-   "t_zh": "Huge · 马其顿之路", "l_zh": "悬崖教堂下的湖泊、碧绿峡谷、秋日山口与黄昏山谷。",
-   "t_mk": "Huge · Патиштата на Македонија", "l_mk": "Езеро со црква на карпата, тиркизен кањон, есенски превој и долина во самрак."}
+  {
+   "id": "dongfeng_a",
+   "model": "Shine GS",
+   "t_en": "Shine GS · After Dark",
+   "l_en": "A wet city at night, the orange accent lines glowing, then a mountain road into sunrise.",
+   "t_zh": "奕炫GS · 夜色之后",
+   "l_zh": "雨夜城市中橙色饰线闪耀，随后驶上山路，迎接日出。",
+   "t_mk": "Shine GS · По темнината",
+   "l_mk": "Влажен град ноќе, портокаловите линии светат, а потоа планински пат кон изгрејсонцето."
+  },
+  {
+   "id": "dongfeng_b",
+   "model": "Mage PHEV",
+   "t_en": "Mage PHEV · Quiet Power",
+   "l_en": "A white pavilion by the sea, a mirror-still plaza and a coastal drive at golden hour.",
+   "t_zh": "Mage PHEV · 静谧之力",
+   "l_zh": "海边的白色建筑、如镜的广场，以及金色时刻的海岸驾驶。",
+   "t_mk": "Mage PHEV · Тивка сила",
+   "l_mk": "Бел павилјон крај морето, плоштад како огледало и возење по брегот во златниот час."
+  },
+  {
+   "id": "dongfeng_c",
+   "model": "Huge",
+   "t_en": "Huge · Roads of Macedonia",
+   "l_en": "A lake with a church on the cliff, a turquoise canyon, an autumn pass and a valley at dusk.",
+   "t_zh": "Huge · 马其顿之路",
+   "l_zh": "悬崖教堂下的湖泊、碧绿峡谷、秋日山口与黄昏山谷。",
+   "t_mk": "Huge · Патиштата на Македонија",
+   "l_mk": "Езеро со црква на карпата, тиркизен кањон, есенски превој и долина во самрак."
+  },
+  {
+   "id": "dongfeng_d",
+   "model": "Vigo",
+   "t_en": "Vigo · Weekend Wild",
+   "l_en": "A forest lake at sunrise, a gravel road, a tent by the water and a night full of stars.",
+   "t_zh": "Vigo · 周末野趣",
+   "l_zh": "日出森林湖畔、碎石小路、水边帐篷与满天繁星。",
+   "t_mk": "Vigo · Викенд во природа",
+   "l_mk": "Шумско езеро во изгрејсонце, макадамски пат, шатор покрај водата и ноќ полна ѕвезди."
+  },
+  {
+   "id": "dongfeng_e",
+   "model": "Box",
+   "t_en": "Box · City Play",
+   "l_en": "A pastel city morning, a sunny square, charging on the street and a rooftop at sunset.",
+   "t_zh": "Box · 城市玩趣",
+   "l_zh": "粉彩城市的清晨、阳光广场、街头充电与日落屋顶。",
+   "t_mk": "Box · Градска игра",
+   "l_mk": "Пастелно градско утро, сончев плоштад, полнење на улица и покрив во зајдисонце."
+  },
+  {
+   "id": "dongfeng_f",
+   "model": "Mage",
+   "t_en": "Mage · Alpine Light",
+   "l_en": "A blue alpine lake, hairpin bends, a pass in the clouds and peaks glowing pink.",
+   "t_zh": "Mage · 阿尔卑斯之光",
+   "l_zh": "湛蓝高山湖泊、盘山弯道、云中山口与粉色晚霞映照的山峰。",
+   "t_mk": "Mage · Алпска светлина",
+   "l_mk": "Сино алпско езеро, серпентини, превој во облаците и врвови што светат розово."
+  },
+  {
+   "id": "dongfeng_g",
+   "model": "Shine",
+   "t_en": "Shine · Coastal Lines",
+   "l_en": "A cliff road at golden hour, a long side line on the pier and harbour lights at blue hour.",
+   "t_zh": "奕炫 · 海岸线条",
+   "l_zh": "金色时刻的悬崖公路、码头上的修长侧影与蓝调时刻的港口灯光。",
+   "t_mk": "Shine · Крајбрежни линии",
+   "l_mk": "Пат по карпите во златниот час, долга странична линија на пристаништето и светла во самрак."
+  },
+  {
+   "id": "dongfeng_h",
+   "model": "Shine Max",
+   "t_en": "Shine Max · Business Class",
+   "l_en": "Glass towers at dawn, a modern bridge, a quiet lobby and the city lit at night.",
+   "t_zh": "奕炫MAX · 商务之选",
+   "l_zh": "黎明的玻璃大厦、现代大桥、静谧大堂与夜晚的城市灯火。",
+   "t_mk": "Shine Max · Бизнис класа",
+   "l_mk": "Стаклени кули во зората, модерен мост, тивко лоби и осветлен град ноќе."
+  },
+  {
+   "id": "dongfeng_i",
+   "model": "007",
+   "t_en": "007 · Electric Silhouette",
+   "l_en": "A mirror-still salt flat at dawn, a tunnel of light and one line of light along the body.",
+   "t_zh": "007 · 电动剪影",
+   "l_zh": "黎明如镜的盐湖、光之隧道与掠过车身的一道光线。",
+   "t_mk": "007 · Електричен силует",
+   "l_mk": "Солено езеро мирно како огледало во зората, тунел од светлина и една линија светлина по каросеријата."
+  },
+  {
+   "id": "dongfeng_j",
+   "model": "008",
+   "t_en": "008 · Family Horizon",
+   "l_en": "Green hills, a picnic in tall grass, a winding country road and a night under the stars.",
+   "t_zh": "008 · 家庭远方",
+   "l_zh": "青翠山丘、草地野餐、蜿蜒乡间小路与星空下的夜晚。",
+   "t_mk": "008 · Семеен хоризонт",
+   "l_mk": "Зелени ридови, пикник во висока трева, кривулест селски пат и ноќ под ѕвездите."
+  },
+  {
+   "id": "dongfeng_k",
+   "model": "Voyah Courage",
+   "t_en": "Voyah Courage · Bold Terrain",
+   "l_en": "A volcanic plateau in storm light, a gravel track, wind in the grass and a red sunset.",
+   "t_zh": "岚图 Courage · 勇往之地",
+   "l_zh": "风暴光线下的火山高原、碎石小道、风中草浪与火红落日。",
+   "t_mk": "Voyah Courage · Смел терен",
+   "l_mk": "Вулканска висорамнина во бурна светлина, макадам, ветер во тревата и црвено зајдисонце."
+  }
  ],
  "dongfeng": {
-  "name_en": "Dongfeng", "name_zh": "东风汽车", "accent": "#e60020", "cta_site": "dongfeng-global.com",
-  "tags_en": "#Dongfeng #ShineGS #MagePHEV #Huge #AIfilm", "tags_zh": "#东风汽车 #奕炫GS #Mage #Huge #AI影片",
-  "subject_en": "Dongfeng: three short AI films of your cars, made only for you (concept)",
-  "subject_zh": "东风汽车：为您专门制作的三部AI汽车短片（概念作品）",
-  "p1_en": "We made three short concept films with your cars: the Shine GS on a wet night street and a mountain road at sunrise, the Mage PHEV by the sea, and the Huge on the roads of Macedonia. They are built with AI from your official photos in a few days, with no shoot.",
+  "name_en": "Dongfeng",
+  "name_zh": "东风汽车",
+  "accent": "#e60020",
+  "cta_site": "dongfeng-global.com",
+  "tags_en": "#Dongfeng #ShineGS #MagePHEV #Huge #AIfilm",
+  "tags_zh": "#东风汽车 #奕炫GS #Mage #Huge #AI影片",
+  "subject_en": "Dongfeng: eleven short AI films of your cars, made only for you (concept)",
+  "subject_zh": "东风汽车：为您专门制作的十一部AI车型短片（概念作品）",
+  "p1_en": "We made eleven short concept films with your cars, one for each model: Shine GS, Mage PHEV, Huge, Voyah Courage, 007, 008, Mage, Vigo, Box, Shine and Shine Max. They are built with AI from your official photos in a few days, with no shoot.",
   "p2_en": "With launches in Milan, Spain, Portugal, Belgium and the UAE this year, every market needs fresh films in its own landscape and language. From your real material we make new films in days: landscape for showrooms, motor shows and YouTube, vertical for Reels, TikTok and Stories.",
   "p3_en": "Nothing here is published as your advertising and nothing will be without your written approval. If you like the direction, we would be glad to show you in 15 minutes what the same looks like for one of your markets. A pilot film starts from €900.",
-  "p1_zh": "我们用贵司的车型制作了三部概念短片：雨夜街头与日出山路上的奕炫GS、海边的Mage PHEV，以及驰骋在马其顿道路上的Huge。全部基于贵司官方图片，借助AI在几天内完成，无需实拍。",
+  "p1_zh": "我们为贵司每一款车型各制作了一部概念短片，共十一部：奕炫GS、Mage PHEV、Huge、岚图Courage、007、008、Mage、Vigo、Box、奕炫与奕炫MAX。全部基于贵司官方图片，借助AI在几天内完成，无需实拍。",
   "p2_zh": "今年东风在米兰、西班牙、葡萄牙、比利时和阿联酋相继上市，每个市场都需要符合当地风景与语言的新影片。基于贵司真实素材，我们可在几天内完成新片：横屏用于展厅、车展和YouTube，竖屏用于Reels、TikTok和Stories。",
   "p3_zh": "本页内容不会作为贵司广告发布，未经贵司书面同意也不会发布。如果您认可这个方向，我们很乐意用15分钟为您展示同样的方法如何用于贵司的某一个市场。试点影片起价900欧元。",
   "optout_en": "This message was sent only to Dongfeng. If you do not want more messages from us, reply with “no, thank you” and we will not write again.",
-  "optout_zh": "本邮件仅发送给东风汽车。如您不希望再收到我们的邮件，请回复“不用了，谢谢”，我们将不再联系。"
+  "optout_zh": "本邮件仅发送给东风汽车。如您不希望再收到我们的邮件，请回复“不用了，谢谢”，我们将不再联系。",
+  "films": [
+   "dongfeng_a",
+   "dongfeng_b",
+   "dongfeng_c",
+   "dongfeng_k",
+   "dongfeng_i",
+   "dongfeng_j",
+   "dongfeng_f",
+   "dongfeng_d",
+   "dongfeng_e",
+   "dongfeng_g",
+   "dongfeng_h"
+  ]
  },
  "dongfeng_mk": {
-  "name": "Dongfeng Македонија", "accent": "#c7001f", "cta_site": "dongfeng.mk",
+  "name": "Dongfeng Македонија",
+  "accent": "#c7001f",
+  "cta_site": "dongfeng.mk",
   "tags": "#Dongfeng #ShineGS #MagePHEV #Huge #Македонија #Скопје",
-  "subject": "Dongfeng Македонија: три кратки AI филмови со вашите возила (концепт)",
-  "p1": "Направивме три кратки концепт-филмови со возилата што ги продавате: Shine GS ноќе во градот и на планински пат во зори, Mage PHEV покрај морето и Huge на патиштата на Македонија, од Охридско Езеро до кањонот и есенските превои. Направени се со AI од официјалните фотографии, за неколку дена, без снимање.",
+  "subject": "Dongfeng Македонија: осум кратки AI филмови со вашите возила (концепт)",
+  "p1": "Направивме осум кратки концепт-филмови со возилата што ги продавате во Македонија: Shine GS ноќе во градот, Huge на патиштата на Македонија, Mage PHEV покрај морето, Mage, Vigo, Box, Shine и Voyah Courage. Направени се со AI од официјалните фотографии, за неколку дена, без снимање.",
   "p2": "Од вашите вистински возила и фотографии правиме нови филмови за неколку дена: хоризонтално за салонот, саемите и YouTube, вертикално за Reels, TikTok и Stories, со македонски пејзажи и на македонски јазик.",
   "p3": "Ништо од ова не е објавено како ваша реклама и нема да биде без ваша писмена согласност. Ако ви се допаѓа насоката, со задоволство за 15 минути ќе ви покажеме како изгледа истото со вашиот вистински материјал. Пилот филм чини од 600 €.",
-  "optout": "Оваа порака е испратена само до Dongfeng Македонија. Ако не сакате повеќе пораки од нас, одговорете со „не, благодарам“ и нема повеќе да ви пишуваме."
+  "optout": "Оваа порака е испратена само до Dongfeng Македонија. Ако не сакате повеќе пораки од нас, одговорете со „не, благодарам“ и нема повеќе да ви пишуваме.",
+  "films": [
+   "dongfeng_a",
+   "dongfeng_c",
+   "dongfeng_b",
+   "dongfeng_f",
+   "dongfeng_d",
+   "dongfeng_e",
+   "dongfeng_g",
+   "dongfeng_k"
+  ],
+  "_films_note": "MK page shows only the models ABC Brother sells in North Macedonia (dongfeng.mk, 4 Dec): Shine GS, Huge, Mage PHEV, Mage, Vigo, Box, Shine, Voyah Courage."
  }
 }
