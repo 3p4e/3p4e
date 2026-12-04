@@ -95,6 +95,16 @@ EDL.update({
  "sec_it": _v3(None, 'Signal', 1),
  "sec_logistics": _v3(None, 'On Time', 1),
  "sec_fashion": _v3(None, 'Thread', 1),
+ "sec_tiles": _v3(None, 'Stone, Water, Light', 1),
+ "sec_coffee": _v3(None, 'From Cherry to Cup', 1),
+ "sec_chocolate": _v3(None, 'Slow Gold', 1),
+ "sec_pet": _v3(None, 'Real Ingredients, Real Joy', 1),
+ "sec_outdoor": _v3(None, 'The Outdoor Room', 1),
+ "sec_paint": _v3(None, 'Colour Moves In', 1),
+ "sec_origin": _v3(None, 'Origin', 1),
+ "sec_agri": _v3(None, 'The Season', 1),
+ "sec_gear": _v3(None, 'Into the Wild', 1),
+ "sec_packaging": _v3(None, 'Made to Hold', 1),
  # branded concept films (3 Dec 2026): picks and trims after review
  "domes_a": _v3('Domes Resorts', 'Still Water', 2, pick={2: 2}),   # c2 reveals the coastline
  "domes_b": dict(_v3('Domes Resorts', 'Aegean Day', 4, pick={4: 2}, trim={2: 2.0, 5: 3.0}), v=[("s1_v",), ("s2_v",), ("s3_v",), ("s4_v",), ("s5_v",)]),   # s2 one towel becomes two; s5 the doors multiply
