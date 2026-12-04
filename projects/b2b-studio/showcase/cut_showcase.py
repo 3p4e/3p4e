@@ -142,7 +142,7 @@ EDL.update({
  "atara_c": _v3('Atara Development', 'On the Waterfront', 2),
  "fairline_a": _v3('Fairline Yachts', 'First Light Run', 3, pick={3: 2}),   # hero c2 (c1 yacht swings round)
  "fountainepajot_a": dict(_v3('Fountaine Pajot', 'First Morning Aboard', 3, pick={3: 2}, trim={2: 2.0}), v=[("s1_v",), ("s2_v", 0, 2.0), ("s3_v",), ("s4_v",), ("s5_v",)]),   # hero c2; s2 cushions jump around the trampoline
- "galeon_a": _v3('Galeon Yachts', 'Flagship at Dawn', 3),
+ "galeon_a": dict(_v3('Galeon Yachts', 'Flagship at Dawn', 3), v=[("s1_v",), ("s2_v",), ("s3_v",), ("s4_v",), ("s5_v", 0, 3.0)]),   # s5_v the flybridge reshapes as the camera nears
  "absolute_a": _v3('Absolute Yachts', 'A Deeper Experience', 3),
  "gulfcraft_a": _v3('Gulf Craft', 'Arabian Gulf Morning', 2),
  "omniyat_a": _v3('OMNIYAT', 'Waterfront Silence', 2),
