@@ -158,6 +158,7 @@ td.r,th.r{text-align:right;white-space:nowrap}
       .then(function (m) { return m && m.email ? fetch(API + '/acct/overview', { credentials: 'same-origin' }).then(function (r) { return r.status === 401 ? null : r.json(); }) : null; })
       .then(function (j) {
         if (j && j.admin && /[?&]next=admin\.html(&|$)/.test(location.search)) { location.replace('admin.html'); return; }   // studio admins (owner 2026-12-04)
+        if (j && /[?&]next=slophunt\.html(&|$)/.test(location.search)) { location.replace('slophunt.html?lang=' + lang); return; }   // Slop Hunt: back to the game, the mark is sent there
         data = j; $('#out').hidden = !!j; $('#in').hidden = !j; $('#adm').hidden = !(j && j.admin); paint(); })
       .catch(function () { $('#out').hidden = false; paint(); });
   }

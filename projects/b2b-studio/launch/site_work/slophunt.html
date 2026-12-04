@@ -37,7 +37,9 @@ h1{font-size:clamp(30px,5vw,52px);line-height:1.05;margin:8px 0 12px}.lead{color
 .more{display:block;margin:0 auto 50px;background:transparent;border:1px solid var(--ac);color:var(--ac);border-radius:999px;padding:10px 22px;cursor:pointer}
 dialog{border:1px solid var(--ln);border-radius:16px;background:var(--sf);color:var(--fg);padding:0;width:min(1000px,calc(100vw - 24px));max-height:calc(100vh - 24px)}
 dialog::backdrop{background:rgba(0,0,0,.75)}
-.pl video{display:block;width:100%;max-height:62vh;background:#000}
+.pl{position:relative}.pl video{display:block;width:100%;max-height:62vh;background:#000}
+#ov{position:absolute;z-index:2;cursor:crosshair}#dot{position:absolute;z-index:3;width:34px;height:34px;margin:-17px 0 0 -17px;border:3px solid #ff3b3b;border-radius:50%;box-shadow:0 0 0 2px rgba(0,0,0,.7);pointer-events:none}
+.bd.t0{color:var(--mu)}
 .pm{padding:12px 16px 16px}.pm h2{margin:0 0 6px;font-size:19px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px}
 .go{background:var(--ac);color:#111;border:0;border-radius:999px;padding:10px 18px;font-weight:800;cursor:pointer;min-height:42px}
@@ -64,8 +66,8 @@ footer{border-top:1px solid var(--ln);color:var(--mu);font-size:13px;padding:20p
  <ul class="grid" id="grid"></ul><button class="more" id="more" hidden></button>
 </main>
 <footer><div class="wrap"><a href="./">bigdogma.tech</a> · <a href="account.html" data-t="myacc"></a> · <a href="privacy.html" data-t="priv"></a></div></footer>
-<dialog id="pd" aria-labelledby="pT"><div class="pl"><video controls playsinline controlslist="nodownload noplaybackrate" disablepictureinpicture preload="metadata"></video></div>
+<dialog id="pd" aria-labelledby="pT"><div class="pl"><div id="ov" hidden></div><span id="dot" hidden></span><video controls playsinline controlslist="nodownload noplaybackrate" disablepictureinpicture preload="metadata"></video></div>
  <div class="pm"><h2 id="pT"></h2><div class="badges" id="pB"></div>
   <div class="row"><button class="go" id="mark" type="button"></button><button class="x" id="close" type="button"></button></div><p class="msg" id="pM" role="status" aria-live="polite"></p></div></dialog>
-<script src="i18n.js?v=h1129"></script><script src="vplay.js?v=h1129"></script><script src="hunt.js?v=h1129"></script>
+<script src="i18n.js?v=h1129"></script><script src="vplay.js?v=h1129"></script><script src="hunt.js?v=h1204"></script>
 </body></html>

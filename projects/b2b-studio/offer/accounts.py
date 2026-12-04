@@ -23,7 +23,11 @@ def schema(c):
       create table if not exists find(email text, film text, k int, ts real, used_offer text, unique(email, film, k));
       create table if not exists miss(email text, film text, ts real); create index if not exists miss_e on miss(email, ts);
       create table if not exists acct_offer(email text, number text primary key);
-      create table if not exists ahit(ip text, kind text, ts real); create index if not exists ahit_i on ahit(ip, kind, ts);""")
+      create table if not exists ahit(ip text, kind text, ts real); create index if not exists ahit_i on ahit(ip, kind, ts);
+      create table if not exists ai_target(id integer primary key, film text, t real, x real, y real, pct int, what text, model text, ts real);
+      create index if not exists ai_target_f on ai_target(film);
+      create table if not exists ai_cache(film text, tb int, cx int, cy int, ok int, pct int, what text, ts real, primary key(film, tb, cx, cy));
+      create table if not exists ai_call(ts real);""")
     if "pct" not in [r[1] for r in c.execute("pragma table_info(find)")]: c.execute("alter table find add column pct int default 1")
 
 _KEY = {"m": 0, "k": {}}
@@ -90,21 +94,48 @@ def me(c, email):
     if is_admin(email): r["admin"] = True
     return r
 
+# ---------------------------------------------------------------- Slop Hunt v2 (owner 2026-12-04): every film, every frame
+# The catalogue ($DATA/hunt_films.json, tools/build_hunt_catalog.py) lists all site films. A mark is {film, t, x, y} (x, y = 0..1 of the
+# picture). It hits a known target (the audit key, time only) or an AI target that an earlier player already got confirmed (same moment
+# and spot); otherwise the AI referee (slop_ai, NVIDIA NIM vision model) judges the frames around the mark. Its verdicts are cached per
+# 0.5 s x 10 % cell so the same spot always gets the same answer, and a confirmed spot becomes an AI target for everybody.
+# Finds of AI targets use k = AI_K + target id. Tier by the referee's severity: obvious 1 %, noticeable 2 %, subtle 3 %.
+AI_K = 100000; AI_T = 1.5; AI_R = 0.12; AI_DAY = int(os.environ.get("SLOP_AI_DAY", "1500"))
+PCT_OF_SEV = {3: 1, 2: 2, 1: 3}
+_CAT = {"m": 0, "c": {}}
+def catalog(data):
+    p = f"{data}/hunt_films.json"
+    try:
+        m = os.path.getmtime(p)
+        if m != _CAT["m"]: _CAT["c"] = json.load(open(p, encoding="utf-8")); _CAT["m"] = m
+    except FileNotFoundError: _CAT["c"] = {}
+    return _CAT["c"]
+def films_all(data):
+    return sorted(set(key(data)) | set(catalog(data)))
+
+def _tiers(c, data, email, film):
+    """[found, total] per tier: audit-key targets plus AI-confirmed targets of this film."""
+    K = key(data); ts = targets(K, film)
+    got = {r[0] for r in c.execute("select k from find where email=? and film=?", (email, film))} if email else set()
+    tiers = {str(p): [sum(1 for i, (t, q) in enumerate(ts) if q == p and i in got), sum(1 for t, q in ts if q == p)] for p in (1, 2, 3)}
+    for tid, p in c.execute("select id, pct from ai_target where film=?", (film,)):
+        tiers[str(p)][1] += 1; tiers[str(p)][0] += (AI_K + tid) in got
+    return tiers, len(got)
+
 def status(c, data, email, film):
+    tiers, found = _tiers(c, data, email, film)
+    return {"targets": sum(v[1] for v in tiers.values()), "found": found, "tiers": tiers, "left": _left(c, email, film) if email else MISS_FILM}
+
+def _status_old(c, data, email, film):
     K = key(data); ts = targets(K, film)
     got = {r[0] for r in c.execute("select k from find where email=? and film=?", (email, film))} if email else set()
     tiers = {str(p): [sum(1 for i, (t, q) in enumerate(ts) if q == p and i in got), sum(1 for t, q in ts if q == p)] for p in (1, 2, 3)}
     return {"targets": len(ts), "found": len(got), "tiers": tiers, "left": _left(c, email, film) if email else MISS_FILM}
 
 def hunt(c, data, email):
-    """Every hunt film with its tier counts (never the times) and, for a logged-in visitor, what was found."""
-    K = key(data); got = {}
-    if email:
-        for f, k in c.execute("select film, k from find where email=?", (email,)): got.setdefault(f, set()).add(k)
-    out = []
-    for film in sorted(K):
-        ts = targets(K, film); g = got.get(film, set())
-        out.append({"film": film, "tiers": {str(p): [sum(1 for i, (t, q) in enumerate(ts) if q == p and i in g), sum(1 for t, q in ts if q == p)] for p in (1, 2, 3)}})
+    """Every film (all of the site's films) with its tier counts (never the times) and, for a logged-in visitor, what was found."""
+    C = catalog(data)
+    out = [{"film": f, "tiers": _tiers(c, data, email, f)[0], "src": (C.get(f) or {}).get("src", "hunt"), "dur": (C.get(f) or {}).get("dur", 0)} for f in films_all(data)]
     return {"films": out, "me": me(c, email)}
 
 def _left(c, email, film):
@@ -113,13 +144,22 @@ def _left(c, email, film):
     nd = c.execute("select count(*) from miss where email=? and ts>?", (email, day)).fetchone()[0]
     return max(0, min(MISS_FILM - nf, MISS_DAY - nd))
 
-def claim(c, data, email, body):
+def _num(v, lo, hi, err):
+    try: v = float(v)
+    except Exception: raise Err(err)
+    if not (lo <= v <= hi): raise Err(err)
+    return v
+
+def claim(c, data, email, body, referee=None):
+    """referee(film, t, x, y) -> {"ok": bool, "pct": 1..3, "what": str} | None (busy); called WITHOUT a database transaction open."""
     if not email: raise Err("login", 401)
     film = str(body.get("film") or "")
-    try: t = float(body.get("t"))
-    except Exception: raise Err("t")
-    K = key(data)
-    if not FILM_RE.match(film) or film not in K or not (0 <= t <= 600): raise Err("film")
+    t = _num(body.get("t"), 0, 600, "t")
+    K = key(data); C = catalog(data)
+    if not FILM_RE.match(film) or (film not in K and film not in C): raise Err("film")
+    if body.get("x") is not None and referee is not None:
+        return _claim_spot(c, data, email, film, t, _num(body.get("x"), 0, 1, "xy"), _num(body.get("y"), 0, 1, "xy"), referee)
+    if film not in K: raise Err("xy")
     c.execute("begin immediate")
     try:
         if _left(c, email, film) <= 0: c.execute("rollback"); return dict(status(c, data, email, film), hit=False, limit=True)
@@ -131,6 +171,43 @@ def claim(c, data, email, body):
         c.execute("commit")
     except Exception: c.execute("rollback"); raise
     return dict(status(c, data, email, film), hit=bool(best), pct=best[2] if best else 0, limit=False, credit_pct=me(c, email)["credit_pct"])
+
+def _add_find(c, data, email, film, k, pct):
+    c.execute("insert or ignore into find(email, film, k, ts, used_offer, pct) values(?,?,?,?,null,?)", (email, film, k, time.time(), pct))
+
+def _claim_spot(c, data, email, film, t, x, y, referee):
+    K = key(data); ts = targets(K, film)
+    if _left(c, email, film) <= 0: return dict(status(c, data, email, film), hit=False, limit=True)
+    got = {r[0] for r in c.execute("select k from find where email=? and film=?", (email, film))}
+    # 1) a known (audit) mistake at this moment: the spot is not stored in the key, so the referee confirms the spot first
+    known = min(((abs(a - t), i, p) for i, (a, p) in enumerate(ts) if i not in got and abs(a - t) <= TOL), default=None)
+    # 2) a spot another player already got confirmed
+    near = [(tid, p, w) for tid, a, ax, ay, p, w in c.execute("select id, t, x, y, pct, what from ai_target where film=?", (film,))
+            if abs(a - t) <= AI_T and ((ax - x) ** 2 + (ay - y) ** 2) ** .5 <= AI_R]
+    for tid, p, w in near:
+        if AI_K + tid not in got:
+            _add_find(c, data, email, film, AI_K + tid, p)
+            return dict(status(c, data, email, film), hit=True, pct=p, ai=True, what=w, limit=False, credit_pct=me(c, email)["credit_pct"])
+    if near: return dict(status(c, data, email, film), hit=False, already=True, limit=False)
+    # 3) the referee (cached per 0.5 s x 10 % cell, so the same spot always gets the same answer)
+    cell = (film, int(round(t * 2)), min(9, int(x * 10)), min(9, int(y * 10)))
+    v = c.execute("select ok, pct, what from ai_cache where film=? and tb=? and cx=? and cy=?", cell).fetchone()
+    if v: v = {"ok": bool(v[0]), "pct": v[1], "what": v[2]}
+    else:
+        if c.execute("select count(*) from ai_call where ts > ?", (time.time() - 86400,)).fetchone()[0] >= AI_DAY:
+            return dict(status(c, data, email, film), hit=False, busy=True, limit=False)
+        c.execute("insert into ai_call values(?)", (time.time(),))
+        v = referee(film, t, x, y)
+        if v is None: return dict(status(c, data, email, film), hit=False, busy=True, limit=False)
+        c.execute("insert or replace into ai_cache values(?,?,?,?,?,?,?,?)", cell + (int(v["ok"]), v.get("pct") or 0, v.get("what", "")[:240], time.time()))
+    if v["ok"]:
+        if known: _add_find(c, data, email, film, known[1], known[2]); pct = known[2]
+        else:
+            cur = c.execute("insert into ai_target(film, t, x, y, pct, what, model, ts) values(?,?,?,?,?,?,?,?)", (film, t, x, y, v["pct"], v["what"][:240], v.get("model", ""), time.time()))
+            _add_find(c, data, email, film, AI_K + cur.lastrowid, v["pct"]); pct = v["pct"]
+        return dict(status(c, data, email, film), hit=True, pct=pct, ai=True, what=v["what"], limit=False, credit_pct=me(c, email)["credit_pct"])
+    c.execute("insert into miss values(?,?,?)", (email, film, time.time()))
+    return dict(status(c, data, email, film), hit=False, ai=True, what=v["what"], limit=False)
 
 def reserve(c, email, tag):
     """Hold the best unused find for an offer being made; returns its % (0 if none). release() or use() it afterwards."""

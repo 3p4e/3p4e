@@ -24,6 +24,8 @@ from email.message import EmailMessage
 from urllib.parse import urlparse, parse_qs
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import catalog as CAT, offer_pdf, geo, accounts as AC
+try: import slop_ai
+except Exception: slop_ai = None
 ENV = os.environ.get
 DATA = ENV("DATA", "/data"); PORT = int(ENV("PORT", "8790")); OFFER_TO = ENV("OFFER_TO", "inf.unit@bigdogma.tech")
 PUBLIC_BASE = ENV("PUBLIC_BASE", "https://pitch.bigdogma.tech").rstrip("/")
@@ -262,7 +264,7 @@ class H(BaseHTTPRequestHandler):
                 if not email: raise AC.Err("login", 401)
                 AC.login(c, self.ip(), dict(email=email, password=body.get("password")))   # password confirms the deletion
                 AC.delete_account(c, email); return self.out(200, AC.me(c, None), extra=[self.cookie("x" * 20, 0)])
-            if p == "slop/claim": return self.out(200, AC.claim(c, DATA, email, body), extra=[("Cache-Control", "no-store")])
+            if p == "slop/claim": return self.out(200, AC.claim(c, DATA, email, body, referee=referee), extra=[("Cache-Control", "no-store")])
             return self.out(404, {"error": "not found"})
         except AC.Err as e: return self.out(e.http, {"error": e.code})
         finally: c.close()
@@ -346,6 +348,27 @@ class H(BaseHTTPRequestHandler):
         except (CAT.Invalid, ValueError, KeyError, TypeError) as e: self.out(400, {"error": "invalid", "detail": str(e)[:80]})
         except Exception: traceback.print_exc(); self.out(500, {"error": "server"})
 
+FILMS = ENV("FILMS_DIR", "/films")
+def referee(film, t, x, y):
+    """Slop Hunt v2: the NVIDIA vision model judges the marked spot. None = not available right now (the player is told to try later)."""
+    if not slop_ai or not (ENV("NVIDIA_API_KEY") or ENV("NVIDIA_API")): return None
+    e = AC.catalog(DATA).get(film) or {}
+    path = f"{FILMS}/hunt/{film}.mp4" if e.get("src", "hunt") == "hunt" else f"{FILMS}/{film}.mp4"
+    if not os.path.exists(path): return None
+    sh = e.get("shots") or []; i = next((k for k, s in enumerate(sh) if s[0] <= t < s[1]), len(sh) - 1 if sh else -1)
+    if i >= 0:
+        desc = (f"{e.get('desc', '')}\nIntended content of the shot at {t:.1f} s (shots are about {sh[i][1] - sh[i][0]:.0f} s long, so it may be the previous or next one): "
+                + sh[i][2] + ("\nPrevious shot: " + sh[i - 1][2][:300] if i > 0 else "") + ("\nNext shot: " + sh[i + 1][2][:300] if i + 1 < len(sh) else ""))
+    else: desc = e.get("desc", "")
+    try:
+        jpg = slop_ai.evidence(path, t, x, y)
+        if not jpg: return None
+        v = slop_ai.judge(jpg, e.get("title", film), desc, t, think=False, timeout=60)
+    except Exception: traceback.print_exc(); return None
+    ok = slop_ai.accepted(v)
+    print("referee", film, round(t, 1), round(x, 2), round(y, 2), "OK" if ok else "no", v.get("severity"), v.get("confidence"), flush=True)
+    return {"ok": ok, "pct": AC.PCT_OF_SEV.get(v.get("severity"), 1) if ok else 0, "what": v.get("what", ""), "model": v.get("model", "")}
+
 def admin_live(c):
     """Numbers for the studio dashboard straight from the database (no IPs, no passwords)."""
     now = time.time(); one = lambda q, *a: c.execute(q, a).fetchone()[0]
@@ -357,7 +380,7 @@ def admin_live(c):
                 offers_value=one("select coalesce(sum(total), 0) from offer"), quotes=one("select count(*) from offer where total = 0"),
                 finds=one("select count(*) from find"), finds_used=one("select count(*) from find where used_offer like 'BD-%'"),
                 finders=one("select count(distinct email) from find"), misses_24h=one("select count(*) from miss where ts > ?", now - 86400),
-                hunt_films=len(AC.key(DATA)), recent_offers=offers)
+                hunt_films=len(AC.films_all(DATA)), recent_offers=offers)
 
 def admin_pw(email):
     email = email.strip().lower()
