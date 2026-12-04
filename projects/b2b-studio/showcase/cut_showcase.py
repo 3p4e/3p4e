@@ -115,9 +115,9 @@ EDL.update({
  "dongfeng_c": dict(_v3('Dongfeng', 'Huge · Roads of Macedonia', 2), v=[("s1_v",), ("s2_v",), ("s3_v",), ("s4_v",), ("s5_v", 0, 3.5)]),   # s5_v the roof distorts as the camera sweeps past in the last second
  "dongfeng_d": _v3('Dongfeng', 'Vigo · Weekend Wild', 2),
  "dongfeng_e": dict(_v3('Dongfeng', 'Box · City Play', 2), v=[("s1_v",), ("s2_v",), ("s3_v", 0, 2.5), ("s4_v",), ("s5_v",)]),   # hero c1 (c2 motion-blurs into a smear); s3_v the car turns into a different hatchback
- "dongfeng_f": _v3('Dongfeng', 'Mage · Alpine Light', 2),
+ "dongfeng_f": dict(_v3('Dongfeng', 'Mage · Alpine Light', 2, pick={2: 2}), v=[("s1_v",), ("s2_v", 0, 3.0), ("s3_v",), ("s4_v",), ("s5_v", 0, 3.5)]),   # hero c2 (c1 turns side-on and the body reshapes); s2_v/s5_v the body drifts as the camera closes in
  "dongfeng_g": _v3('Dongfeng', 'Shine · Coastal Lines', 2),
- "dongfeng_h": _v3('Dongfeng', 'Shine Max · Business Class', 2),
+ "dongfeng_h": _v3('Dongfeng', 'Shine Max · Business Class', 2, trim={5: 2.5}),   # hero c1 (c2 smears); s5_h the sedan drives out of frame and vanishes in the second half
  "dongfeng_i": _v3('Dongfeng', '007 · Electric Silhouette', 2),
  "dongfeng_j": _v3('Dongfeng', '008 · Family Horizon', 2),
  "dongfeng_k": _v3('Dongfeng', 'Voyah Courage · Bold Terrain', 2),
