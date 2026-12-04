@@ -111,11 +111,12 @@ EDL.update({
  "domes_c": dict(_v3('Domes Resorts', 'Blue Hour', 4, pick={4: 2}, trim={3: 2.5}), v=[("s1_v",), ("s2_v",), ("s3_v", 0, 2.5), ("s4_v",), ("s5_v",)]),   # s3 the lanterns vanish
  "pearl_a": _v3('Pearl Yachts', 'Pearl Hour', 3, trim={1: 2.5}),   # s1 a second yacht appears
  "pearl_b": _v3('Pearl Yachts', 'Open Water', 1, trim={4: 3.0}),   # s4 another yacht appears ahead
- "pearl_c": _v3('Pearl Yachts', 'After Dark', 3),
+ "pearl_c": dict(_v3('Pearl Yachts', 'After Dark', 3), v=[("s1_v",), ("s2_v",), ("s3_v", 0, 2.8), ("s4_v",), ("s5_v",)]),   # hero c1 (c2 yacht swings round); s3_v top-down yacht turns side-on
  "numarine_a": _v3('Numarine', 'Effortless Exploration', 1),
- "numarine_b": _v3('Numarine', 'Warm Waters', 3),
- "numarine_c": _v3('Numarine', 'Built to Go Far', 4),
- "amrut_a": _v3('Amrut Distilleries', 'Tropical Maturation', 3),
+ "numarine_b": dict(_v3('Numarine', 'Warm Waters', 3, trim={4: 3.0}), v=[("s1_v",), ("s2_v",), ("s3_v",), ("s4_v", 0, 2.5), ("s5_v",)]),   # s4 deck pool spills / turns into the bow
+ "numarine_c": dict(_v3('Numarine', 'Built to Go Far', 4), v=[("s1_v",), ("s2_v",), ("s3_v",), ("s4_v", 0, 3.0), ("s5_v",)]),   # hero c1 (c2 yacht spins); s4_v yacht turns
+ "amrut_a": dict(brand='Amrut Distilleries', title='Tropical Maturation', take=1,   # s2_h the drop on the barrel head morphs -> 2.0; s5 label lettering garbled -> official photo
+    h=[("s1_h",), ("s2_h", 0, 2.0), ("s3_h_c1",), ("s4_h",), ("photo", "bottle", 3.0)], v=[("s1_v",), ("s2_v",), ("s3_v",), ("s4_v",), ("photo", "bottle", 3.0)]),
  "amrut_b": _v3('Amrut Distilleries', 'Two Barleys', 4),
  "amrut_c": _v3('Amrut Distilleries', 'Amber Night', 2),
  "nishane_a": _v3('Nishane', 'Shadow Play', 2),
@@ -126,10 +127,10 @@ EDL.update({
  "zunder_c": dict(_v3('Zunder', 'Night Stop', 2, trim={2: 2.2}), v=[("s1_v",), ("s2_v", 0, 2.2), ("s3_v",), ("s4_v",), ("s5_v",)]),   # s2 the canopies warp
  "evn_a": dict(_v3('EVN Македонија', 'Across the Country', 3, pick={3: 2}, trim={2: 2.5}), v=[("s1_v",), ("s2_v", 0, 2.5), ("s3_v",), ("s4_v",), ("s5_v", 0, 2.5)]),   # s2/s5 the charger reshapes
  "evn_b": dict(_v3('EVN Македонија', 'Energy. Life. Future.', 3, pick={3: 2}, trim={4: 2.5}), v=[("s1_v",), ("s2_v",), ("s3_v", 0, 2.0), ("s4_v", 0, 2.5), ("s5_v",)]),   # s3/s4 the column changes material, car merges
- "evn_c": _v3('EVN Македонија', 'EVN Green', 1),
+ "evn_c": dict(_v3('EVN Македонија', 'EVN Green', 1, trim={3: 2.5}), v=[("s1_v",), ("s2_v",), ("s3_v", 0, 2.5), ("s4_v",), ("s5_v",)]),   # s3 the cabinet splits open
  "maktur_a": _v3('Македонијатурист', 'Nature & Resort', 2),
- "maktur_b": _v3('Македонијатурист', 'City Evening', 2),
- "maktur_c": _v3('Македонијатурист', 'The Stay', 1),
+ "maktur_b": dict(_v3('Македонијатурист', 'City Evening', 2), v=[("s1_v",), ("s2_v",), ("s3_v",), ("s4_v", 0, 2.5), ("s5_v",)]),   # hero c1 (c2 windows change); s4_v bar dissolves
+ "maktur_c": _v3('Македонијатурист', 'The Stay', 1, trim={3: 2.5}),   # s3_h nightstand and pillows morph as the camera turns
  "chargego_a": _v3('Charge&GO', 'Plains', 3),
  "chargego_b": _v3('Charge&GO', 'Sun to Car', 2),
  "chargego_c": _v3('Charge&GO', 'Every Day', 1),
