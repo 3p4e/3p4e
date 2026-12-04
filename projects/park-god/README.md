@@ -11,7 +11,6 @@ DD defends him, God smites the redneck with lightning; AZ: "Well… now he knows
   `autorent8.py` rents the cheapest A6000/L40S, proof clip first, self-destroys; ~$0.25–0.45 per run.
 - **Music**: MusicGen-small on CPU (`pipeline/gen.py`) — non-commercial weights licence.
 - **Edit**: `pipeline/assemble12.sh` — see `PRODUCTION_LOG.md` for the full v10→v12 history.
-  SFX, music ducked under dialogue, loudnorm −20 LUFS, animated BD mark (64 px, 70 %) top-left.
 
 ## Continuity rules learned
 - Scolder stays LEFT beside the bench in every shot (no teleporting).
