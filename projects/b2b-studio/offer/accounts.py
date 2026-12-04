@@ -9,6 +9,10 @@ TOL = 2.5; MISS_FILM = 3; MISS_DAY = 30; SESSION_DAYS = 30; SLOP_PCT = 1
 PW_MIN = 10
 EMAIL_RE = re.compile(r"^[^@\s<>]{1,64}@[^@\s<>]{1,190}\.[A-Za-z]{2,24}$")
 FILM_RE = re.compile(r"^[a-z0-9_]{2,60}$")
+# Studio admins (owner 2026-12-04): e-mails in $ADMIN_EMAILS (comma list, server .env only). Their accounts are created on the server
+# (offer_service.py admin-pw <email>), never by the public register form, so nobody can claim an admin address first.
+ADMINS = {e.strip().lower() for e in os.environ.get("ADMIN_EMAILS", "").split(",") if e.strip()}
+def is_admin(email): return bool(email) and email in ADMINS
 
 class Err(Exception):
     def __init__(self, code, http=400): super().__init__(code); self.code = code; self.http = http
@@ -63,6 +67,7 @@ def register(c, ip, body):
     if not EMAIL_RE.match(email): raise Err("email")
     if not isinstance(pw, str) or len(pw) < PW_MIN or len(pw) > 200: raise Err("password")
     if body.get("consent") is not True: raise Err("consent")
+    if email in ADMINS: raise Err("exists", 409)
     _limit(c, ip, "reg", 5, 3600); _hit(c, ip, "reg")
     try: c.execute("insert into acct values(?,?,?,?)", (email, _hash(pw), time.time(), "2026-11-29"))
     except sqlite3.IntegrityError: raise Err("exists", 409)
@@ -81,7 +86,9 @@ def logout(c, tok):
 def me(c, email):
     if not email: return {"email": None, "finds": 0, "unused": 0, "credit_pct": 0}
     n = c.execute("select count(*), sum(used_offer is null), max(case when used_offer is null then coalesce(pct, 1) end) from find where email=?", (email,)).fetchone()
-    return {"email": email, "finds": n[0], "unused": n[1] or 0, "credit_pct": n[2] or 0}
+    r = {"email": email, "finds": n[0], "unused": n[1] or 0, "credit_pct": n[2] or 0}
+    if is_admin(email): r["admin"] = True
+    return r
 
 def status(c, data, email, film):
     K = key(data); ts = targets(K, film)
@@ -149,3 +156,11 @@ def overview(c, email):
 def delete_account(c, email):
     for t in ("sess", "find", "miss", "acct_offer"): c.execute(f"delete from {t} where email=?", (email,))
     c.execute("delete from acct where email=?", (email,))
+
+def set_password(c, email):
+    """Admin setup: create the account or replace its password with a new random one; all sessions end. Returns the password."""
+    pw = secrets.token_urlsafe(18)
+    if c.execute("select 1 from acct where email=?", (email,)).fetchone(): c.execute("update acct set pw=? where email=?", (_hash(pw), email))
+    else: c.execute("insert into acct values(?,?,?,?)", (email, _hash(pw), time.time(), "admin"))
+    c.execute("delete from sess where email=?", (email,))
+    return pw

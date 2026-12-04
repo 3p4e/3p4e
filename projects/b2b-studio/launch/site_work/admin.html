@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Studio Dashboard · BIG DOGMA</title>
+<link rel="icon" type="image/png" sizes="32x32" href="i32.png">
+<style>
+/* Studio dashboard (owner 2026-12-04). Nothing private is in this file: every number comes from GET /api/offer/admin/dashboard,
+   which answers only to admin accounts. Login is the normal account screen (account.html?next=admin.html). */
+:root{--bg:#0d0d0f;--sf:#15151a;--sf2:#1c1c23;--tx:#ececf1;--mu:#a9a9b4;--ac:#f2c14e;--ln:rgba(255,255,255,.12);--er:#ff8a7a;--ok:#6fd39a;--in:#7fb4ff;--bar:#f2c14e;--bar2:#7fb4ff}
+@media (prefers-color-scheme:light){:root{--bg:#fff;--sf:#f5f5f7;--sf2:#ececf0;--tx:#17171a;--mu:#55555e;--ac:#8a5d00;--ln:rgba(0,0,0,.14);--er:#b3261e;--ok:#1d7a46;--in:#2357b5;--bar:#c48a00;--bar2:#2f6fd6}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1240px;margin:0 auto;padding:28px 16px 80px}
+a{color:var(--ac)}h1{font-size:1.7rem;line-height:1.2;margin:.15em 0 .1em}h2{font-size:1.05rem;margin:0 0 .7em;color:var(--ac);letter-spacing:.02em}
+.brand{letter-spacing:.08em;font-weight:700;font-size:.82rem;color:var(--mu)}.mu{color:var(--mu)}.sm{font-size:.85rem}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.top .r{text-align:right;font-size:.88rem;color:var(--mu)}.top button,.lnk{background:none;border:1px solid var(--ln);color:var(--tx);border-radius:8px;padding:5px 11px;cursor:pointer;font:inherit;font-size:.85rem;margin-left:6px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:16px;min-width:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:12px 14px}
+.kpi b{display:block;font-size:1.6rem;line-height:1.15;font-variant-numeric:tabular-nums}.kpi span{font-size:.8rem;color:var(--mu)}.kpi i{font-style:normal;font-size:.78rem;color:var(--mu);display:block}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:14px}
+@media (max-width:900px){.g2,.g3{grid-template-columns:1fr}}
+.sec{margin-bottom:14px}
+table{width:100%;border-collapse:collapse;font-size:.86rem}th,td{text-align:left;padding:6px 6px;border-bottom:1px solid var(--ln);vertical-align:top}
+th{color:var(--mu);font-weight:600;white-space:nowrap}th[data-s]{cursor:pointer;user-select:none}th[data-s]:hover{color:var(--tx)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.tw{overflow-x:auto}
+.pill{display:inline-block;border-radius:999px;padding:1px 8px;font-size:.75rem;border:1px solid var(--ln);white-space:nowrap}
+.p-sent{color:var(--ok);border-color:var(--ok)}.p-failed,.p-bounce,.p-opted{color:var(--er);border-color:var(--er)}.p-scheduled{color:var(--in);border-color:var(--in)}
+.p-reply{color:var(--ac);border-color:var(--ac)}.p-hot{background:var(--ac);color:#111;border-color:var(--ac)}
+.bars{display:flex;align-items:flex-end;gap:3px;height:120px;margin-top:6px}.bars>div{flex:1;height:100%;display:flex;align-items:flex-end;gap:1px;min-width:0}
+.bars span{flex:1;display:block;background:var(--bar);border-radius:2px 2px 0 0;min-height:1px}.bars span.b2{background:var(--bar2)}
+.bx{display:flex;justify-content:space-between;font-size:.72rem;color:var(--mu);margin-top:4px}.lg{font-size:.78rem;color:var(--mu)}.lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 4px 0 10px;vertical-align:-1px}
+.flt{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.flt input,.flt select{background:var(--bg);color:var(--tx);border:1px solid var(--ln);border-radius:8px;padding:7px 9px;font:inherit;font-size:.88rem}
+.flt input{flex:1;min-width:180px}
+.meter{height:8px;background:var(--sf2);border-radius:99px;overflow:hidden;margin:4px 0 10px}.meter span{display:block;height:100%;background:var(--ac)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;font-size:.88rem}.kv dt{color:var(--mu)}.kv dd{margin:0;font-variant-numeric:tabular-nums}
+.gate{max-width:520px;margin:12vh auto;text-align:center}
+.more{margin-top:10px}[hidden]{display:none!important}
+</style>
+</head>
+<body><main>
+<div id="gate" class="gate card" hidden><div class="brand">BIG DOGMA · AI STUDIO | MK</div><h1>Studio dashboard</h1><p id="gmsg" class="mu"></p><p><a id="glink" href="account.html?next=admin.html">Log in</a></p></div>
+
+<div id="app" hidden>
+ <div class="top">
+  <div><div class="brand">BIG DOGMA · AI STUDIO | MK</div><h1>Studio dashboard</h1><div class="mu sm" id="upd"></div></div>
+  <div class="r"><span id="who"></span><button type="button" id="rf">Refresh</button><button type="button" id="lo">Log out</button></div>
+ </div>
+
+ <div class="kpis" id="kpis"></div>
+
+ <div class="g2">
+  <section class="card"><h2>bigdogma.tech: visitors per day</h2><div class="lg"><i style="background:var(--bar)"></i>visitors<i style="background:var(--bar2)"></i>film plays</div><div class="bars" id="ch1"></div><div class="bx" id="ch1x"></div></section>
+  <section class="card"><h2>Pitch pages: activity per day</h2><div class="lg"><i style="background:var(--bar)"></i>page views (incl. previews)<i style="background:var(--bar2)"></i>e-mail opens</div><div class="bars" id="ch2"></div><div class="bx" id="ch2x"></div></section>
+ </div>
+
+ <section class="card sec"><h2>Outreach by wave</h2><div class="tw" id="waves"></div></section>
+
+ <section class="card sec"><h2>Warm leads: companies that opened or visited</h2><div class="tw" id="hot"></div></section>
+
+ <section class="card sec"><h2>All pitch pages <span class="mu sm" id="pcount"></span></h2>
+  <div class="flt"><input type="search" id="q" placeholder="Search company, country, sector, subject…"><select id="fw"></select><select id="fs"></select><select id="fc"></select></div>
+  <div class="tw" id="pages"></div><button type="button" class="lnk more" id="more" hidden>Show more</button>
+ </section>
+
+ <div class="g3">
+  <section class="card"><h2>Top pages</h2><div class="tw" id="tp"></div></section>
+  <section class="card"><h2>Visitor countries</h2><div class="tw" id="tc"></div></section>
+  <section class="card"><h2>Referrers</h2><div class="tw" id="tr"></div></section>
+ </div>
+ <div class="g2">
+  <section class="card"><h2>Most played films</h2><div class="tw" id="tf"></div></section>
+  <section class="card"><h2>Offers and accounts</h2><dl class="kv" id="acc"></dl></section>
+ </div>
+ <section class="card sec"><h2>Recent offers</h2><div class="tw" id="offers"></div></section>
+ <section class="card sec"><h2>Studio inbox <span class="mu sm" id="ibx"></span></h2><div class="tw" id="inbox"></div></section>
+ <section class="card sec"><h2>Server</h2><div class="g2" style="margin:0"><div id="srv"></div><div class="tw" id="ctr"></div></div></section>
+ <p class="mu sm">Traffic numbers exclude bots, scanners and the studio's own checks. Visitors are counted per day without storing IP addresses. E-mail opens come from the e-mail images being loaded, so they are approximate: some mail apps load images automatically and some block them.</p>
+</div>
+</main>
+<script>
+(function () {
+  var API = '/api/offer', $ = function (s) { return document.querySelector(s); }, D = null, lim = 150, sortK = 'act', sortD = -1;
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function n(x) { return (x || 0).toLocaleString('en'); }
+  function day(ts) { return ts ? new Date(ts * 1000).toISOString().slice(0, 10) : ''; }
+  function dt(ts) { if (!ts) return ''; var d = new Date(ts * 1000); return d.toISOString().slice(0, 10) + ' ' + d.toISOString().slice(11, 16); }
+  function ago(ts) { if (!ts) return ''; var s = Date.now() / 1000 - ts; return s < 3600 ? Math.max(1, Math.round(s / 60)) + ' min ago' : s < 172800 ? Math.round(s / 3600) + ' h ago' : Math.round(s / 86400) + ' days ago'; }
+  function gb(b) { return (b / 1073741824).toFixed(1) + ' GB'; }
+  function pct(a, b) { return b ? Math.round(100 * a / b) + ' %' : '–'; }
+  function money(x) { return '€' + n(x); }
+  function table(cols, rows, empty) {
+    if (!rows.length) return '<p class="mu sm">' + esc(empty || 'Nothing yet.') + '</p>';
+    return '<table><thead><tr>' + cols.map(function (c) { return '<th' + (c.n ? ' class="n"' : '') + (c.s ? ' data-s="' + c.s + '"' : '') + '>' + esc(c.h) + (c.s && c.s === sortK ? (sortD < 0 ? ' ↓' : ' ↑') : '') + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      rows.map(function (r) { return '<tr>' + cols.map(function (c) { return '<td' + (c.n ? ' class="n"' : '') + '>' + c.f(r) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>';
+  }
+  function bars(el, xl, data, k1, k2) {
+    var mx = Math.max.apply(null, data.map(function (d) { return Math.max(d[k1] || 0, d[k2] || 0); }).concat([1]));
+    $(el).innerHTML = data.map(function (d) { return '<div title="' + esc(d.day + ': ' + (d[k1] || 0) + ' / ' + (d[k2] || 0)) + '"><span style="height:' + (100 * (d[k1] || 0) / mx) + '%"></span><span class="b2" style="height:' + (100 * (d[k2] || 0) / mx) + '%"></span></div>'; }).join('') || '<p class="mu sm">Collecting data…</p>';
+    $(xl).innerHTML = data.length ? '<span>' + esc(data[0].day.slice(5)) + '</span><span>max ' + mx + '</span><span>' + esc(data[data.length - 1].day.slice(5)) + '</span>' : '';
+  }
+  function status(p) {
+    var s = p.status || 'not emailed', c = s === 'sent' ? 'p-sent' : s === 'failed' ? 'p-failed' : s === 'scheduled' ? 'p-scheduled' : s === 'opted out' ? 'p-opted' : '';
+    return '<span class="pill ' + c + '">' + esc(s) + '</span>';
+  }
+  function act(p) { return Math.max(p.last_view || 0, p.last_open || 0); }
+  function link(p) { return '<a href="https://pitch.bigdogma.tech/' + encodeURIComponent(p.tok) + '/" target="_blank" rel="noopener noreferrer">open ↗</a>'; }
+  function paintPages() {
+    var S = D.snap, q = $('#q').value.trim().toLowerCase(), w = $('#fw').value, st = $('#fs').value, cc = $('#fc').value;
+    var L = S.pages.filter(function (p) {
+      return (!w || p.wave === w) && (!st || (p.status || 'not emailed') === st) && (!cc || p.cc === cc) &&
+        (!q || [p.name, p.cc, p.sector, p.subject, p.lang, p.wave].join(' ').toLowerCase().indexOf(q) >= 0);
+    });
+    var key = { name: function (p) { return (p.name || '').toLowerCase(); }, cc: function (p) { return p.cc || ''; }, sector: function (p) { return p.sector || ''; }, wave: function (p) { return p.wave || ''; },
+      status: function (p) { return p.status || ''; }, sent: function (p) { return p.sent_at || p.scheduled_at || 0; }, opens: function (p) { return p.opens || 0; }, vis: function (p) { return p.visitors || 0; },
+      plays: function (p) { return p.plays || 0; }, act: act, built: function (p) { return p.built || 0; } }[sortK] || act;
+    L.sort(function (a, b) { var x = key(a), y = key(b); return (x > y ? 1 : x < y ? -1 : 0) * sortD || (b.sent_at || b.built || 0) - (a.sent_at || a.built || 0); });
+    $('#pcount').textContent = L.length + ' of ' + S.pages.length;
+    $('#pages').innerHTML = table([
+      { h: 'Company', s: 'name', f: function (p) { return '<b>' + esc(p.name) + '</b>' + (p.subject ? '<br><span class="mu sm">' + esc(p.subject) + '</span>' : ''); } },
+      { h: 'Country', s: 'cc', f: function (p) { return esc(p.cc || '') + (p.lang ? ' <span class="mu sm">' + esc(p.lang) + '</span>' : ''); } },
+      { h: 'Sector', s: 'sector', f: function (p) { return esc(p.sector || ''); } },
+      { h: 'Wave', s: 'wave', f: function (p) { return esc(p.wave || ''); } },
+      { h: 'Status', s: 'status', f: status },
+      { h: 'E-mailed', s: 'sent', f: function (p) { return esc(p.sent_at ? dt(p.sent_at) : p.scheduled_at ? 'at ' + dt(p.scheduled_at) : ''); } },
+      { h: 'Opens', s: 'opens', n: 1, f: function (p) { return p.opens ? '<span class="pill p-reply">' + p.opens + '</span>' : ''; } },
+      { h: 'Visitors', s: 'vis', n: 1, f: function (p) { return p.visitors ? '<span class="pill p-hot">' + p.visitors + '</span>' : ''; } },
+      { h: 'Plays', s: 'plays', n: 1, f: function (p) { return p.plays || ''; } },
+      { h: 'PDF', n: 1, f: function (p) { return p.pdf || ''; } },
+      { h: 'Last activity', s: 'act', f: function (p) { return esc(ago(act(p))); } },
+      { h: 'Built', s: 'built', f: function (p) { return esc(day(p.built)); } },
+      { h: 'Page', f: link }
+    ], L.slice(0, lim), 'No pages match.');
+    $('#more').hidden = L.length <= lim;
+    [].forEach.call(document.querySelectorAll('#pages th[data-s]'), function (th) { th.onclick = function () { var k = th.dataset.s; sortD = k === sortK ? -sortD : -1; sortK = k; paintPages(); }; });
+  }
+  function opts(sel, label, vals) { var cur = $(sel).value; $(sel).innerHTML = '<option value="">' + esc(label) + '</option>' + vals.map(function (v) { return '<option value="' + esc(v[0]) + '"' + (v[0] === cur ? ' selected' : '') + '>' + esc(v[1]) + '</option>'; }).join(''); }
+  function paint() {
+    var S = D.snap || { pages: [], waves: [], site: { daily: [], pages: [], refs: [], countries: [], films: [] }, inbox: {}, server: null, pitch_daily: [] };
+    D.snap = S;
+    $('#upd').textContent = S.generated ? 'Data from ' + dt(S.generated) + ' UTC (' + ago(S.generated) + '), updated every 15 minutes' : 'The first data collection has not run yet.';
+    var sent = 0, rec = 0, sch = 0; S.waves.forEach(function (w) { sent += w.sent; rec += w.recipients; sch += w.scheduled; });
+    var emailed = S.pages.filter(function (p) { return p.status === 'sent' || p.status === 'opted out'; });
+    var opened = emailed.filter(function (p) { return p.opens; }).length, visited = S.pages.filter(function (p) { return p.visitors; }).length;
+    var d7 = S.site.daily.slice(-7), uv7 = d7.reduce(function (a, d) { return a + d.uv; }, 0), pl7 = d7.reduce(function (a, d) { return a + d.plays; }, 0);
+    var k = S.inbox.kinds || {};
+    var K = [['Pitch pages live', n(S.pages.length), S.pages.filter(function (p) { return p.status === 'not emailed'; }).length + ' not e-mailed yet'],
+      ['E-mails sent', n(sent), 'of ' + n(rec) + ' · ' + n(sch) + ' scheduled'],
+      ['Opened (approx.)', n(opened), pct(opened, emailed.length) + ' of e-mailed'],
+      ['Companies that visited', n(visited), pct(visited, emailed.length) + ' of e-mailed'],
+      ['Replies', n(k.reply || 0), n(k.automatic || 0) + ' automatic · ' + n(k['opt-out'] || 0) + ' opt-out · ' + n(k.bounce || 0) + ' bounced'],
+      ['Offers made', n(D.offers), money(D.offers_value) + ' total · ' + n(D.offers_30d) + ' in 30 days'],
+      ['Site visitors, 7 days', n(uv7), n(pl7) + ' film plays'],
+      ['Accounts', n(D.accounts), n(D.accounts_7d) + ' new this week'],
+      ['Slop Hunt finds', n(D.finds), n(D.finders) + ' players · ' + n(D.hunt_films) + ' films']];
+    $('#kpis').innerHTML = K.map(function (x) { return '<div class="kpi"><span>' + esc(x[0]) + '</span><b>' + esc(x[1]) + '</b><i>' + esc(x[2]) + '</i></div>'; }).join('');
+    bars('#ch1', '#ch1x', S.site.daily, 'uv', 'plays'); bars('#ch2', '#ch2x', S.pitch_daily || [], 'views', 'opens');
+    $('#waves').innerHTML = table([{ h: 'Wave', f: function (w) { return esc(w.name); } }, { h: 'Recipients', n: 1, f: function (w) { return n(w.recipients); } },
+      { h: 'Sent', n: 1, f: function (w) { return n(w.sent); } }, { h: 'Failed', n: 1, f: function (w) { return w.failed ? '<span class="pill p-failed">' + w.failed + '</span>' : '0'; } },
+      { h: 'Scheduled', n: 1, f: function (w) { return w.scheduled ? n(w.scheduled) + (w.next ? ' <span class="mu sm">next ' + esc(dt(w.next)) + '</span>' : '') : '0'; } },
+      { h: 'Opened', n: 1, f: function (w) { return n(w.opened) + ' <span class="mu sm">' + pct(w.opened, w.sent) + '</span>'; } },
+      { h: 'Visited', n: 1, f: function (w) { return n(w.viewed) + ' <span class="mu sm">' + pct(w.viewed, w.sent) + '</span>'; } },
+      { h: 'First / last send', f: function (w) { return esc(w.first ? dt(w.first) + ' → ' + dt(w.last) : ''); } }], S.waves, 'No outreach yet.');
+    var hot = S.pages.filter(function (p) { return p.opens || p.visitors; }).sort(function (a, b) { return act(b) - act(a); }).slice(0, 25);
+    $('#hot').innerHTML = table([{ h: 'Company', f: function (p) { return '<b>' + esc(p.name) + '</b> <span class="mu sm">' + esc([p.cc, p.sector].filter(Boolean).join(' · ')) + '</span>'; } },
+      { h: 'Opens', n: 1, f: function (p) { return p.opens || ''; } }, { h: 'Visitors', n: 1, f: function (p) { return p.visitors || ''; } }, { h: 'Views', n: 1, f: function (p) { return p.views || ''; } },
+      { h: 'Plays', n: 1, f: function (p) { return p.plays || ''; } }, { h: 'PDF', n: 1, f: function (p) { return p.pdf || ''; } },
+      { h: 'Viewed from', f: function (p) { return esc(Object.keys(p.viewer_cc || {}).filter(function (c) { return c !== '??'; }).join(', ')); } },
+      { h: 'Last activity', f: function (p) { return esc(ago(act(p))); } }, { h: 'Page', f: link }], hot, 'No opens or visits recorded yet.');
+    var waves = {}, sts = {}, ccs = {}; S.pages.forEach(function (p) { if (p.wave) waves[p.wave] = 1; sts[p.status || 'not emailed'] = 1; if (p.cc) ccs[p.cc] = 1; });
+    opts('#fw', 'All waves', Object.keys(waves).sort().map(function (w) { var x = S.waves.filter(function (y) { return y.id === w; })[0]; return [w, x ? x.name : w]; }));
+    opts('#fs', 'Any status', Object.keys(sts).sort().map(function (s) { return [s, s]; }));
+    opts('#fc', 'All countries', Object.keys(ccs).sort().map(function (c) { return [c, c]; }));
+    paintPages();
+    var two = function (a, h1) { return table([{ h: h1, f: function (r) { return esc(r[0]); } }, { h: '', n: 1, f: function (r) { return n(r[1]); } }], a); };
+    $('#tp').innerHTML = two(S.site.pages, 'Page'); $('#tc').innerHTML = two(S.site.countries.map(function (c) { return [c[0] === '??' ? 'unknown' : c[0], c[1]]; }), 'Country');
+    $('#tr').innerHTML = two(S.site.refs, 'Site'); $('#tf').innerHTML = two(S.site.films, 'Film (plays)') + '<p class="mu sm">' + n(S.site.films_total) + ' films on the site · ' + n(S.site.hunt_total) + ' in Slop Hunt</p>';
+    $('#acc').innerHTML = [['Accounts', n(D.accounts)], ['Logged in now (30-day sessions)', n(D.sessions)], ['Offers', n(D.offers) + ' (' + n(D.quotes) + ' custom quotes)'], ['Offer value', money(D.offers_value)],
+      ['Slop finds', n(D.finds) + ' (' + n(D.finds_used) + ' used on offers)'], ['Misses, 24 h', n(D.misses_24h)]].map(function (x) { return '<dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '</dd>'; }).join('');
+    $('#offers').innerHTML = table([{ h: 'Number', f: function (o) { return esc(o.number); } }, { h: 'Date', f: function (o) { return esc(dt(o.ts)); } }, { h: 'Company', f: function (o) { return esc(o.company); } },
+      { h: 'Country', f: function (o) { return esc(o.country); } }, { h: 'Package', f: function (o) { return esc(o.pkg); } }, { h: 'Total', n: 1, f: function (o) { return o.total ? money(o.total) : 'quote'; } },
+      { h: 'From', f: function (o) { return esc(/pitch\.bigdogma\.tech/.test(o.page) ? 'pitch page' : o.page ? 'bigdogma.tech' : ''); } }], D.recent_offers || [], 'No offers yet.');
+    var I = S.inbox || {}; $('#ibx').textContent = I.ok ? n(I.total) + ' messages · ' + n(I.unseen) + ' unread' : (I.err ? 'not reachable (' + I.err + ')' : '');
+    $('#inbox').innerHTML = table([{ h: 'Date', f: function (m) { return esc(dt(m.ts)); } }, { h: 'From', f: function (m) { return esc(m.frm) + ' <span class="mu sm">' + esc(m.dom) + '</span>'; } },
+      { h: 'Subject', f: function (m) { return esc(m.sub); } }, { h: 'Type', f: function (m) { return '<span class="pill ' + ({ reply: 'p-reply', bounce: 'p-bounce', 'opt-out': 'p-opted' }[m.kind] || '') + '">' + esc(m.kind) + '</span>'; } }], I.recent || [], 'No messages.');
+    var V = S.server;
+    if (V) {
+      $('#srv').innerHTML = '<div class="sm mu">Disk ' + gb(V.disk_used) + ' of ' + gb(V.disk_total) + '</div><div class="meter"><span style="width:' + (100 * V.disk_used / V.disk_total) + '%"></span></div>' +
+        '<div class="sm mu">Memory ' + gb(V.mem_total - V.mem_avail) + ' of ' + gb(V.mem_total) + '</div><div class="meter"><span style="width:' + (100 * (V.mem_total - V.mem_avail) / V.mem_total) + '%"></span></div>' +
+        '<dl class="kv"><dt>Load</dt><dd>' + V.load.map(function (x) { return x.toFixed(2); }).join(' · ') + '</dd><dt>Up</dt><dd>' + Math.round(V.uptime / 86400) + ' days</dd><dt>Collector</dt><dd>' + esc(S.took) + ' s per run</dd></dl>';
+      $('#ctr').innerHTML = table([{ h: 'Service', f: function (c) { return esc(c.name); } }, { h: 'State', f: function (c) { return '<span class="pill ' + (/^Up/.test(c.status) ? 'p-sent' : 'p-failed') + '">' + esc(c.status) + '</span>'; } }], V.containers);
+    }
+  }
+  function gate(msg, login) { $('#app').hidden = true; $('#gate').hidden = false; $('#gmsg').textContent = msg; $('#glink').hidden = !login; }
+  function load() {   // ask /acct/me first, so a logged-out visitor is sent to the login screen without a 401 in the console
+    fetch(API + '/acct/me', { credentials: 'same-origin', cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (m) {
+      if (!m || !m.email) { location.replace('account.html?next=admin.html'); return; }
+      if (!m.admin) { gate('This account has no access to the studio dashboard.', false); return; }
+      dash();
+    }).catch(function () { gate('The dashboard could not be loaded. Try again in a minute.', true); });
+  }
+  function dash() {
+    fetch(API + '/admin/dashboard', { credentials: 'same-origin', cache: 'no-store' }).then(function (r) {
+      if (r.status === 401) { location.replace('account.html?next=admin.html'); return null; }
+      if (r.status === 403) { gate('This account has no access to the studio dashboard.', false); return null; }
+      if (!r.ok) throw new Error(r.status); return r.json();
+    }).then(function (j) {
+      if (!j) return; D = j; $('#gate').hidden = true; $('#app').hidden = false; paint();
+      fetch(API + '/acct/me', { credentials: 'same-origin' }).then(function (r) { return r.json(); }).then(function (m) { $('#who').textContent = m.email || ''; });
+    }).catch(function () { gate('The dashboard could not be loaded. Try again in a minute.', true); });
+  }
+  ['#q', '#fw', '#fs', '#fc'].forEach(function (s) { $(s).addEventListener('input', function () { lim = 150; if (D) paintPages(); }); });
+  $('#more').onclick = function () { lim += 300; paintPages(); };
+  $('#rf').onclick = load;
+  $('#lo').onclick = function () { fetch(API + '/acct/logout', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: '{}' }).then(function () { location.replace('account.html'); }); };
+  load();
+})();
+</script>
+</body></html>

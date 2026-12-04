@@ -8,6 +8,9 @@
 #   POST /api/offer/acct/register|login {email, password[, consent]}  POST acct/logout  POST acct/delete {password}  GET acct/me
 #   GET  /api/offer/acct/overview  (offers made while logged in + finds)
 #   GET  /api/offer/slop/status?film=<id>   POST /api/offer/slop/claim {film, t}   ("find the slop", accounts.py; key in $DATA/slop_key.json)
+#   GET  /api/offer/admin/dashboard     studio admins only (accounts.ADMINS): live offer/account numbers + $DATA/admin/snapshot.json
+#                                        (written every 15 min on the host by tools/admin_collect.py: pitch pages, outreach, traffic, server)
+#   python3 offer_service.py admin-pw <email>   creates/resets an admin account with a random password and e-mails it to that address
 #   python3 offer_service.py reissue BD-OF-2026-000001     re-renders the stored offer's PDF (same number, same key)
 #   python3 offer_service.py purge                          GDPR retention: deletes offers older than RETENTION_DAYS (730), IPs after IP_DAYS (30)
 # Region (price level): $DATA/page_regions.json {"<page token>": "rs", ...} wins; else the page's data-region; else the page language.
@@ -281,6 +284,17 @@ class H(BaseHTTPRequestHandler):
                     r = dict(AC.status(c, DATA, email, film) if AC.FILM_RE.match(film) else {"targets": 0, "found": 0, "left": 0}, login=bool(email))
             finally: c.close()
             return self.out(200, r, extra=[("Cache-Control", "private, no-store")])
+        if p == "/api/offer/admin/dashboard":
+            c = db()
+            try:
+                email = self.who(c)
+                if not email: return self.out(401, {"error": "login"}, extra=[("Cache-Control", "no-store")])
+                if not AC.is_admin(email): return self.out(403, {"error": "admin"}, extra=[("Cache-Control", "no-store")])
+                r = admin_live(c)
+            finally: c.close()
+            try: r["snap"] = json.load(open(f"{DATA}/admin/snapshot.json", encoding="utf-8"))
+            except Exception: r["snap"] = None
+            return self.out(200, r, extra=[("Cache-Control", "private, no-store"), ("X-Robots-Tag", "noindex")])
         m = re.fullmatch(r"/api/offer/static/([\w.]+)", p)
         if m and m.group(1) in STATIC:
             return self.out(200, open(os.path.join(HERE, m.group(1)), "rb").read(), STATIC[m.group(1)], [("Cache-Control", "public, max-age=600")])
@@ -332,6 +346,34 @@ class H(BaseHTTPRequestHandler):
         except (CAT.Invalid, ValueError, KeyError, TypeError) as e: self.out(400, {"error": "invalid", "detail": str(e)[:80]})
         except Exception: traceback.print_exc(); self.out(500, {"error": "server"})
 
+def admin_live(c):
+    """Numbers for the studio dashboard straight from the database (no IPs, no passwords)."""
+    now = time.time(); one = lambda q, *a: c.execute(q, a).fetchone()[0]
+    offers = [dict(number=n, ts=ts, lang=l, page=pg, pkg=pk, total=t, company=co, country=(json.loads(js or "{}").get("client") or {}).get("country", ""))
+              for n, ts, l, pg, pk, t, co, js in c.execute("select number, ts, lang, page, pkg, total, company, json from offer order by ts desc limit 25")]
+    return dict(now=now, accounts=one("select count(*) from acct"), accounts_7d=one("select count(*) from acct where ts > ?", now - 7 * 86400),
+                sessions=one("select count(distinct email) from sess where exp > ?", now),
+                offers=one("select count(*) from offer"), offers_30d=one("select count(*) from offer where ts > ?", now - 30 * 86400),
+                offers_value=one("select coalesce(sum(total), 0) from offer"), quotes=one("select count(*) from offer where total = 0"),
+                finds=one("select count(*) from find"), finds_used=one("select count(*) from find where used_offer like 'BD-%'"),
+                finders=one("select count(distinct email) from find"), misses_24h=one("select count(*) from miss where ts > ?", now - 86400),
+                hunt_films=len(AC.key(DATA)), recent_offers=offers)
+
+def admin_pw(email):
+    email = email.strip().lower()
+    if not AC.is_admin(email): sys.exit("not in ADMIN_EMAILS")
+    if not smtp_ok(): sys.exit("no SMTP: cannot deliver the password")
+    c = db()
+    try: pw = AC.set_password(c, email)
+    finally: c.close()
+    msg = EmailMessage(); msg["From"] = ENV("SMTP_FROM", "inf.unit@bigdogma.tech"); msg["To"] = email
+    msg["Subject"] = "BIG DOGMA studio dashboard: your login"
+    msg.set_content(f"Your studio dashboard login\n\nPage: https://bigdogma.tech/admin.html (log in on the normal account screen)\nE-mail: {email}\nPassword: {pw}\n\n"
+                    "Keep this e-mail private or delete it after you have saved the password. Running admin-pw again replaces the password and logs out every session.\n")
+    with smtplib.SMTP_SSL(ENV("SMTP_HOST"), int(ENV("SMTP_PORT", "465")), context=ssl.create_default_context(), timeout=30) as sm:
+        sm.login(ENV("SMTP_USER"), ENV("SMTP_PASS")); sm.send_message(msg)
+    print("admin password set and sent to", email)
+
 def reissue(number):
     if not NUM_RE.match(number): sys.exit("bad number")
     rec = json.load(open(f"{DATA}/offers/{number}.json", encoding="utf-8")); c = db()
@@ -363,6 +405,7 @@ def purge_loop():
 if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "purge": print("purged", purge()); sys.exit()
     if len(sys.argv) > 2 and sys.argv[1] == "reissue": reissue(sys.argv[2]); sys.exit()
+    if len(sys.argv) > 2 and sys.argv[1] == "admin-pw": admin_pw(sys.argv[2]); sys.exit()
     db().close(); print("offer service on", PORT, "smtp" if smtp_ok() else "no smtp", "tg" if all(tg_cfg()) else "no tg", flush=True)
     threading.Thread(target=purge_loop, daemon=True).start()
     ThreadingHTTPServer(("0.0.0.0", PORT), H).serve_forever()

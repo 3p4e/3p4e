@@ -48,6 +48,7 @@ td.r,th.r{text-align:right;white-space:nowrap}
 
 <div id="in" hidden>
  <p><span data-t="as"></span> <b id="who"></b></p>
+ <p id="adm" hidden><a href="admin.html">Studio dashboard →</a></p>
  <p id="credit"></p>
  <h2 data-t="h_off"></h2><div class="tw" id="offers"></div>
  <h2 data-t="h_find"></h2><div class="tw" id="finds"></div>
@@ -155,7 +156,9 @@ td.r,th.r{text-align:right;white-space:nowrap}
     // ask /acct/me first: a logged-out visitor then never triggers a 401 (console error) on /acct/overview
     fetch(API + '/acct/me', { credentials: 'same-origin' }).then(function (r) { return r.json(); })
       .then(function (m) { return m && m.email ? fetch(API + '/acct/overview', { credentials: 'same-origin' }).then(function (r) { return r.status === 401 ? null : r.json(); }) : null; })
-      .then(function (j) { data = j; $('#out').hidden = !!j; $('#in').hidden = !j; paint(); })
+      .then(function (j) {
+        if (j && j.admin && /[?&]next=admin\.html(&|$)/.test(location.search)) { location.replace('admin.html'); return; }   // studio admins (owner 2026-12-04)
+        data = j; $('#out').hidden = !!j; $('#in').hidden = !j; $('#adm').hidden = !(j && j.admin); paint(); })
       .catch(function () { $('#out').hidden = false; paint(); });
   }
   fetch(API + '/catalog/en.json').then(function (r) { return r.json(); }).then(function (c) { RANK = c.rank || {}; if (data) paint(); }).catch(function () {});
