@@ -34,6 +34,102 @@ EDL = {
     h=[("s1_h_c2",), ("s2_h_c2", 0, 3.4), ("s3_h", 0, 2.6), ("s4_h",), ("s5_h",)],
     v=[("s1_v", 0, 1.6), ("s2_v",), ("s3_v", 0, 2.6), ("s4_v",), ("s5_v",)]),
 }
+
+# v2 remakes (owner 2 Dec: photoreal, premium; the first versions were too childish). Picks are set after the clip review.
+EDL.update({
+ "quick2": dict(brand="Quick Sigorta", title="Second Shine", take=1,
+    h=[("s1_h",), ("s2_h_c2",), ("s3_h_c2",), ("s4_h",), ("s5_h",)], v=[("s1_v",), ("s2_v",), ("s3_v",), ("s4_v",), ("s5_v",)]),
+ "dyness2": dict(brand="Dyness", title="Lights Stay On", take=1,
+    h=[("s1_h", 0, 3.0), ("s2_h",), ("s3_h_c2",), ("s4_h_c1",), ("s5_h",)], v=[("s1_v",), ("s2_v",), ("s3_v",), ("s4_v",), ("s5_v",)]),
+ "smokva2": dict(brand="Smokva Bay", title="Morning in the Bay", take=1,
+    h=[("s1_h",), ("s2_h_c2",), ("s3_h_c2",), ("s4_h",), ("s5_h",)], v=[("s1_v",), ("s2_v",), ("s3_v",), ("s4_v",), ("s5_v",)]),
+ "onedrop": dict(brand=None, title="One Drop", take=1,
+    h=[("s1_h",), ("s2_h_c1",), ("s3_h_c1",), ("s4_h",), ("s5_h",)], v=[("s1_v",), ("s2_v",), ("s3_v",), ("s4_v",), ("s5_v",)]),
+})
+
+# v3 (three films per company) + flexible-LED films 4-5: hero (dev) shot = "_c1" unless a pick says otherwise; picks/trims from the clip review
+def _v3(brand, title, dev, pick=None, trim=None):
+    pick, trim = pick or {}, trim or {}
+    h = []
+    for i in range(1, 6):
+        cid = f"s{i}_h" + (("_c" + str(pick.get(i, 1))) if i == dev else "")
+        h.append((cid, 0, trim[i]) if i in trim else (cid,))
+    return dict(brand=brand, title=title, take=1, h=h, v=[(f"s{i}_v",) for i in range(1, 6)])
+EDL.update({
+ "riviera_b": _v3("Riviera", "Golden Hour Lines", 3, trim={4: 3.0}), "riviera_c": _v3("Riviera", "Into the Cove", 2, trim={3: 2.0}),
+ "clonakilty_b": _v3("Clonakilty Distillery", "From Barley to Bottle", 3, pick={3: 2}, trim={4: 2.0}),
+ "clonakilty_c": _v3("Clonakilty Distillery", "Atlantic Light", 1, pick={1: 2}),
+ "eldrive_b": _v3("Eldrive", "Charged at Dawn", 2, pick={2: 2}), "eldrive_c": _v3("Eldrive", "Four Seasons", 2, pick={2: 2}, trim={5: 2.5}),
+ # Oud: s3_h a second rose grows in -> 1.8 s; s1_v the sticks rearrange -> 2.0 s; s5 bottle has no label / turns into a box -> official photo
+ "swissarabian_b": dict(brand="Swiss Arabian", title="Oud", take=1,
+    h=[("s1_h",), ("s2_h_c1",), ("s3_h", 0, 1.8), ("s4_h",), ("photo", "bottle", 3.0)],
+    v=[("s1_v", 0, 2.0), ("s2_v",), ("s3_v",), ("s4_v",), ("photo", "bottle", 3.0)]),
+ "swissarabian_c": _v3("Swiss Arabian", "Marine", 2),
+ "dyness_b": _v3("Dyness", "Quiet Power", 2, trim={1: 2.5, 4: 2.0}), "dyness_c": _v3("Dyness", "Through the Storm", 2, pick={2: 2}),
+ "quick_b": _v3("Quick Sigorta", "Rain Check", 2, pick={2: 2}, trim={5: 3.0}), "quick_c": _v3("Quick Sigorta", "Every Mile", 2, pick={2: 2}, trim={4: 3.0}),
+ "smokva_b": _v3("Smokva Bay", "Stone and Sea", 2, pick={2: 2}), "smokva_c": _v3("Smokva Bay", "Slow Days", 3, pick={3: 2}),
+ # Light in Motion: hero c1 (c2 background turns grey); s4_v a jellyfish spills past the window frame at the end -> 3.0 s
+ "flexled_d": dict(_v3(None, "Light in Motion", 1), v=[("s1_v",), ("s2_v",), ("s3_v",), ("s4_v", 0, 3.0), ("s5_v",)]),
+ # Shape of Light: hero c1; s5 the camera pushes into the billboard until the building is lost -> h 3.0 / v 2.5; s2_v the grid dissolves -> 3.0
+ "flexled_e": dict(_v3(None, "Shape of Light", 2, trim={5: 3.0}), v=[("s1_v",), ("s2_v", 0, 3.0), ("s3_v",), ("s4_v",), ("s5_v", 0, 2.5)]),
+ # First Light: s5_v the leaf jumps from the left to the right of the bottle -> 2.6 s
+ "sec_cosmetics": dict(_v3(None, 'First Light', 3), v=[("s1_v",), ("s2_v",), ("s3_v",), ("s4_v",), ("s5_v", 0, 2.6)]),
+ # The Kitchen at Seven: s1 the island's marble pattern morphs after ~2.5 s; s4 the drawer front changes as it closes
+ "sec_furniture": dict(_v3(None, 'The Kitchen at Seven', 5, trim={1: 2.4, 4: 3.0}), v=[("s1_v", 0, 2.4), ("s2_v",), ("s3_v",), ("s4_v", 0, 2.6), ("s5_v",)]),
+ "sec_water": _v3(None, 'Source', 1),
+ # Steam: s1_v the pool changes shape as the camera rises -> 2.4 s; s5_h the pull-back reveals a new tree -> 3.5 s
+ "sec_spa": dict(_v3(None, 'Steam', 1, trim={5: 3.5}), v=[("s1_v", 0, 2.4), ("s2_v",), ("s3_v",), ("s4_v",), ("s5_v",)]),
+ # The Clinic: hero c2 (c1 the doors multiply); s1 the doors/walls morph as the camera reaches them -> h 2.8 / v 2.2;
+ # s4 the instruments tangle and the tray bends -> h 3.0 / v 2.0
+ "sec_clinic": dict(_v3(None, 'The Clinic', 1, pick={1: 2}, trim={1: 2.8, 4: 3.0}), v=[("s1_v", 0, 2.2), ("s2_v",), ("s3_v",), ("s4_v", 0, 2.0), ("s5_v",)]),
+ # Quiet Winter: s1 the facade shifts close up -> 3.5 s; s3 the dog's head and body re-form -> 2.6 s; s4_v objects appear on the wall -> 2.4 s;
+ # s5 a new canopy grows on the house during the orbit -> h 3.0 / v 2.6
+ "sec_heatpump": dict(_v3(None, 'Quiet Winter', 1, trim={1: 3.5, 3: 2.6, 5: 3.0}), v=[("s1_v", 0, 3.5), ("s2_v",), ("s3_v", 0, 2.6), ("s4_v", 0, 2.4), ("s5_v", 0, 2.6)]),
+ # Morning in the City: hero c1 (c2 the skyline re-forms); s2_h an extra armchair appears -> 3.0 s
+ "sec_bank": _v3(None, 'Morning in the City', 1, trim={2: 3.0}),
+ "sec_education": _v3(None, 'First Day', 1),
+ # branded concept films (3 Dec 2026): picks and trims after review
+ "domes_a": _v3('Domes Resorts', 'Still Water', 2),
+ "domes_b": _v3('Domes Resorts', 'Aegean Day', 4),
+ "domes_c": _v3('Domes Resorts', 'Blue Hour', 4),
+ "pearl_a": _v3('Pearl Yachts', 'Pearl Hour', 3),
+ "pearl_b": _v3('Pearl Yachts', 'Open Water', 1),
+ "pearl_c": _v3('Pearl Yachts', 'After Dark', 3),
+ "numarine_a": _v3('Numarine', 'Effortless Exploration', 1),
+ "numarine_b": _v3('Numarine', 'Warm Waters', 3),
+ "numarine_c": _v3('Numarine', 'Built to Go Far', 4),
+ "amrut_a": _v3('Amrut Distilleries', 'Tropical Maturation', 3),
+ "amrut_b": _v3('Amrut Distilleries', 'Two Barleys', 4),
+ "amrut_c": _v3('Amrut Distilleries', 'Amber Night', 2),
+ "nishane_a": _v3('Nishane', 'Shadow Play', 2),
+ "nishane_b": _v3('Nishane', 'City of Two Shores', 1),
+ "nishane_c": _v3('Nishane', 'Hacivat Notes', 4),
+ "zunder_a": _v3('Zunder', 'Ultra-Fast', 4),
+ "zunder_b": _v3('Zunder', 'Sun Roads', 2),
+ "zunder_c": _v3('Zunder', 'Night Stop', 2),
+ "evn_a": _v3('EVN Македонија', 'Across the Country', 3),
+ "evn_b": _v3('EVN Македонија', 'Energy. Life. Future.', 3),
+ "evn_c": _v3('EVN Македонија', 'EVN Green', 1),
+ "maktur_a": _v3('Македонијатурист', 'Nature & Resort', 2),
+ "maktur_b": _v3('Македонијатурист', 'City Evening', 2),
+ "maktur_c": _v3('Македонијатурист', 'The Stay', 1),
+ "chargego_a": _v3('Charge&GO', 'Plains', 3),
+ "chargego_b": _v3('Charge&GO', 'Sun to Car', 2),
+ "chargego_c": _v3('Charge&GO', 'Every Day', 1),
+ "atara_a": _v3('Atara Development', 'Haia', 2),
+ "atara_b": _v3('Atara Development', 'Isola', 3),
+ "atara_c": _v3('Atara Development', 'On the Waterfront', 2),
+ "fairline_a": _v3('Fairline Yachts', 'First Light Run', 3),
+ "fountainepajot_a": _v3('Fountaine Pajot', 'First Morning Aboard', 3),
+ "galeon_a": _v3('Galeon Yachts', 'Flagship at Dawn', 3),
+ "absolute_a": _v3('Absolute Yachts', 'A Deeper Experience', 3),
+ "gulfcraft_a": _v3('Gulf Craft', 'Arabian Gulf Morning', 2),
+ "omniyat_a": _v3('OMNIYAT', 'Waterfront Silence', 2),
+ "andermatt_a": _v3('Andermatt Swiss Alps', 'Four Seasons in the Valley', 3),
+ "lanserhof_a": _v3('Lanserhof', 'Marbella, from 2027', 3),
+ "carpathian_a": _v3('Carpathian Single Malt', 'Whisky of the Wild', 1),
+ "mammotion_a": _v3('Mammotion', 'Perfect Lines', 3),
+})
 ENC = ["-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p", "-r", "24"]
 def run(a): subprocess.run(a, check=True)
 def dur(f): return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f], capture_output=True, text=True).stdout)
