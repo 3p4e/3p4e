@@ -119,7 +119,7 @@ EDL.update({
  "dongfeng_g": _v3('Dongfeng', 'Shine · Coastal Lines', 2),
  "dongfeng_h": _v3('Dongfeng', 'Shine Max · Business Class', 2, trim={5: 2.5}),   # hero c1 (c2 smears); s5_h the sedan drives out of frame and vanishes in the second half
  "dongfeng_i": _v3('Dongfeng', '007 · Electric Silhouette', 2),
- "dongfeng_j": _v3('Dongfeng', '008 · Family Horizon', 2),
+ "dongfeng_j": _v3('Dongfeng', '008 · Family Horizon', 2, trim={5: 3.0}),   # s5_h the push-in ends with the car filling the frame
  "dongfeng_k": _v3('Dongfeng', 'Voyah Courage · Bold Terrain', 2),
  # branded concept films (3 Dec 2026): picks and trims after review
  "domes_a": _v3('Domes Resorts', 'Still Water', 2, pick={2: 2}),   # c2 reveals the coastline
