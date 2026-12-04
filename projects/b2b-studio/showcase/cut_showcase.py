@@ -109,7 +109,7 @@ EDL.update({
  "sec_gear": _v3(None, 'Into the Wild', 1, trim={2: 1.2, 4: 2.0}),   # s2 the ski turns into a board and the boot loses it (only the first second holds); s4 the backpack sprouts a second pack
  "sec_packaging": _v3(None, 'Made to Hold', 1),
  "dongfeng_a": _v3('Dongfeng', 'Shine GS · After Dark', 2), "dongfeng_b": _v3('Dongfeng', 'Mage PHEV · Quiet Power', 2),
- "dongfeng_c": _v3('Dongfeng', 'Huge · Roads of Macedonia', 2),
+ "dongfeng_c": dict(_v3('Dongfeng', 'Huge · Roads of Macedonia', 2), v=[("s1_v",), ("s2_v",), ("s3_v",), ("s4_v",), ("s5_v", 0, 3.5)]),   # s5_v the roof distorts as the camera sweeps past in the last second
  "dongfeng_d": _v3('Dongfeng', 'Vigo · Weekend Wild', 2),
  "dongfeng_e": _v3('Dongfeng', 'Box · City Play', 2),
  "dongfeng_f": _v3('Dongfeng', 'Mage · Alpine Light', 2),
