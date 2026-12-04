@@ -90,10 +90,10 @@ EDL.update({
  "sec_education": _v3(None, 'First Day', 1),
  # branded concept films (3 Dec 2026): picks and trims after review
  "domes_a": _v3('Domes Resorts', 'Still Water', 2, pick={2: 2}),   # c2 reveals the coastline
- "domes_b": _v3('Domes Resorts', 'Aegean Day', 4),
- "domes_c": _v3('Domes Resorts', 'Blue Hour', 4),
- "pearl_a": _v3('Pearl Yachts', 'Pearl Hour', 3),
- "pearl_b": _v3('Pearl Yachts', 'Open Water', 1),
+ "domes_b": dict(_v3('Domes Resorts', 'Aegean Day', 4, pick={4: 2}, trim={2: 2.0, 5: 3.0}), v=[("s1_v",), ("s2_v",), ("s3_v",), ("s4_v",), ("s5_v",)]),   # s2 one towel becomes two; s5 the doors multiply
+ "domes_c": dict(_v3('Domes Resorts', 'Blue Hour', 4, pick={4: 2}, trim={3: 2.5}), v=[("s1_v",), ("s2_v",), ("s3_v", 0, 2.5), ("s4_v",), ("s5_v",)]),   # s3 the lanterns vanish
+ "pearl_a": _v3('Pearl Yachts', 'Pearl Hour', 3, trim={1: 2.5}),   # s1 a second yacht appears
+ "pearl_b": _v3('Pearl Yachts', 'Open Water', 1, trim={4: 3.0}),   # s4 another yacht appears ahead
  "pearl_c": _v3('Pearl Yachts', 'After Dark', 3),
  "numarine_a": _v3('Numarine', 'Effortless Exploration', 1),
  "numarine_b": _v3('Numarine', 'Warm Waters', 3),
@@ -105,10 +105,10 @@ EDL.update({
  "nishane_b": _v3('Nishane', 'City of Two Shores', 1),
  "nishane_c": _v3('Nishane', 'Hacivat Notes', 4),
  "zunder_a": _v3('Zunder', 'Ultra-Fast', 4, pick={4: 2}),   # c1 the charger smears
- "zunder_b": _v3('Zunder', 'Sun Roads', 2),
- "zunder_c": _v3('Zunder', 'Night Stop', 2),
- "evn_a": _v3('EVN Македонија', 'Across the Country', 3),
- "evn_b": _v3('EVN Македонија', 'Energy. Life. Future.', 3),
+ "zunder_b": _v3('Zunder', 'Sun Roads', 2, trim={3: 2.2}),   # s3 a road sign appears
+ "zunder_c": dict(_v3('Zunder', 'Night Stop', 2, trim={2: 2.2}), v=[("s1_v",), ("s2_v", 0, 2.2), ("s3_v",), ("s4_v",), ("s5_v",)]),   # s2 the canopies warp
+ "evn_a": dict(_v3('EVN Македонија', 'Across the Country', 3, pick={3: 2}, trim={2: 2.5}), v=[("s1_v",), ("s2_v", 0, 2.5), ("s3_v",), ("s4_v",), ("s5_v", 0, 2.5)]),   # s2/s5 the charger reshapes
+ "evn_b": dict(_v3('EVN Македонија', 'Energy. Life. Future.', 3, pick={3: 2}, trim={4: 2.5}), v=[("s1_v",), ("s2_v",), ("s3_v", 0, 2.0), ("s4_v", 0, 2.5), ("s5_v",)]),   # s3/s4 the column changes material, car merges
  "evn_c": _v3('EVN Македонија', 'EVN Green', 1),
  "maktur_a": _v3('Македонијатурист', 'Nature & Resort', 2),
  "maktur_b": _v3('Македонијатурист', 'City Evening', 2),
