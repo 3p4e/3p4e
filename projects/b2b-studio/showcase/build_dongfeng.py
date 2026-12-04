@@ -12,6 +12,7 @@ import new_pitches as N
 HERE = os.path.dirname(os.path.abspath(__file__)); S = N.S
 D = json.load(open(f"{HERE}/dongfeng_pitch.json", encoding="utf-8")); FILM = {f["id"]: f for f in D["films"]}
 FIN = os.environ.get("PITCH_FIN", f"{S}/showcase_cut")
+os.environ.setdefault("POSTER_SS", "7")   # posters and email thumbnails on the car shot (shot 1 is landscape), checked on all 22 cuts
 
 # Chinese offer block (prices come from launch/site_work/prices_by_lang.json "zh", the international price list)
 N.OFFER_TXT["zh"] = dict(eb="合作方案", pil="试点影片", pild="1部 20–30 秒影片，16:9 + 9:16，配乐、标志、行动号召", hot="最常选择", lan="新车上市",
@@ -106,6 +107,12 @@ def build_intl():
     en, zh = f"/dev/shm/pub/{T['dongfeng']}", f"/dev/shm/pub/{T['dongfeng_zh']}"
     shutil.copy(f"{zh}/index.html", f"{en}/zh.html")          # one folder, two languages: the films are the same files
     if os.path.exists(f"{zh}/offer.pdf"): shutil.copy(f"{zh}/offer.pdf", f"{en}/offer_zh.pdf")
+    # only the EN folder is deployed: the Chinese email must point at <EN>/zh.html and the EN folder's email thumbnails
+    zt, et = T["dongfeng_zh"], T["dongfeng"]; base = "https://pitch.bigdogma.tech/"
+    for ext in ("html", "txt"):
+        p = f"{S}/email_new/email_dongfeng_zh.{ext}"; m = open(p, encoding="utf-8").read()
+        m = m.replace(f"{base}{zt}/email/", f"{base}{et}/email/").replace(f"{base}{zt}/", f"{base}{et}/zh.html")
+        open(p, "w", encoding="utf-8").write(m)
     print("intl page:", en.split("/")[-1][:4] + "…", "(index.html EN + zh.html 中文)")
 
 def build_mk():
