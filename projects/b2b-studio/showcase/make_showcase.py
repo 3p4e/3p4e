@@ -827,6 +827,148 @@ F["mammotion_a"] = _f(150, "Mammotion", "Perfect Lines", "premium garden cinemat
  "Mammotion logo + LUBA 4 AWD from official files", "the stripes and the slope framed tall", "shot 3 (aerial stripes)", "dew on the grass")
 ORDER6 = ['domes_a', 'domes_b', 'domes_c', 'pearl_a', 'pearl_b', 'pearl_c', 'numarine_a', 'numarine_b', 'numarine_c', 'amrut_a', 'amrut_b', 'amrut_c', 'nishane_a', 'nishane_b', 'nishane_c', 'zunder_a', 'zunder_b', 'zunder_c', 'evn_a', 'evn_b', 'evn_c', 'maktur_a', 'maktur_b', 'maktur_c', 'chargego_a', 'chargego_b', 'chargego_c', 'atara_a', 'atara_b', 'atara_c', 'fairline_a', 'fountainepajot_a', 'galeon_a', 'absolute_a', 'gulfcraft_a', 'omniyat_a', 'andermatt_a', 'lanserhof_a', 'carpathian_a', 'mammotion_a']
 
+# ---- Wave-5 studio sector films (owner 4 Dec 2026: jewellery, industrial, consumer tech, e-bikes, IT, logistics, fashion); text-to-image, no references ----
+F["sec_jewellery"] = _f(51, None, "Fine Light", "luxury still-life cinematography, warm spot light", {},
+ "elegant cinematic ambient, soft piano, warm strings, slow build, 72 bpm, E major, fine jewellery", [
+  ("Macro of a plain gold ring with a single round diamond resting on dark velvet, a narrow beam of warm light, no engraving, no text", "A narrow beam of light sweeps slowly across the ring and the diamond sparkles", "slow macro push", True, None, None),
+  ("A delicate plain gold necklace draped over a smooth grey stone, soft morning light, shallow depth of field", "Soft light glides slowly along the gold chain", "slow glide", False, None, None),
+  ("Close-up of an elegant steel wristwatch lying on dark leather, a plain dial with simple hands and no numbers, no text, no logo", "A soft reflection moves slowly across the polished case and glass", "slow orbit", False, None, None),
+  ("A pair of pearl earrings on white marble, soft shadows of leaves on the stone", "Leaf shadows sway gently across the marble and the pearls", "locked", False, None, None),
+  ("An open dark wooden jewellery box with a few rings and a gold bracelet inside, warm low light, no text", "The camera pushes in slowly as warm light glints on the gold", "slow push", False, None, None)],
+ "BIG DOGMA · AI STUDIO | MK", "the ring and the beam framed tall", "shot 1 (the diamond)", "the leaf shadows on the pearls")
+F["sec_industrial"] = _f(52, None, "Made Here", "clean industrial cinematography, morning light", {},
+ "modern cinematic electronic, steady pulse, warm synth pads, confident build, 96 bpm, D minor, precision manufacturing", [
+  ("Wide view of a clean modern factory hall with rows of large grey machines, high windows letting in morning light, nobody present, no signs, no text", "The camera dollies slowly along the rows of machines as light beams fall through the windows", "slow dolly", True, None, None),
+  ("Close-up of a machine tool milling a steel part, a fine spray of coolant, metal chips, plain grey machine housing without text", "The spinning cutter moves steadily across the steel as coolant sprays", "locked", False, None, None),
+  ("An orange industrial robotic arm in a clean production cell holding a metal part, plain walls, nobody present", "The robotic arm moves smoothly and slowly from left to right", "slow orbit", False, None, None),
+  ("Neat stacks of finished metal components on wooden pallets in a bright warehouse, beams of light, no labels", "The camera glides slowly past the stacks through the beams of light", "slow glide", False, None, None),
+  ("Exterior of a modern factory building at dusk with warm lit windows and an empty loading bay, plain facade without signs", "The window lights glow as the camera pulls back slowly", "slow pull back", False, None, None)],
+ "BIG DOGMA · AI STUDIO | MK", "the factory hall framed tall", "shot 1 (the hall)", "the robotic arm")
+F["sec_tech"] = _f(53, None, "Small Wonders", "minimal product cinematography, soft daylight", {},
+ "modern minimal electronic, soft synth plucks, light beat, curious and clean, 100 bpm, A major, design gadgets", [
+  ("A sleek minimal wireless speaker in light grey fabric and aluminium on a walnut sideboard in a calm living room at dusk, no logo, no text", "The camera pushes in slowly as warm lamp light glows on the speaker", "slow push", True, None, None),
+  ("Macro of a fabric speaker grille and a brushed aluminium edge, no logo", "A soft band of light sweeps slowly across the fabric and the metal", "macro glide", False, None, None),
+  ("A small white quadcopter drone hovering above a misty lake at sunrise, wide view, no markings", "The drone hovers steadily as mist drifts slowly over the water", "slow orbit", False, None, None),
+  ("A compact white 3D printer building a small white object layer by layer in a bright studio, plain casing without text or screen content", "The print nozzle moves back and forth as the object slowly grows", "locked", False, None, None),
+  ("A modern living room at night, soft lamps glowing, a small white sensor on the wall, large window with city lights", "The room lights warm up gently as the camera pans slowly", "slow pan", False, None, None)],
+ "BIG DOGMA · AI STUDIO | MK", "the speaker framed tall", "shot 1 (the speaker)", "the hovering drone")
+F["sec_ebike"] = _f(54, None, "City in Motion", "urban lifestyle cinematography, golden light", {},
+ "upbeat modern indie electronic, light guitar, bright pulse, free and urban, 108 bpm, G major, city riding", [
+  ("A sleek matte black electric bicycle parked on a quiet cobblestone street at sunrise, old facades in soft focus, no logo, no text", "The camera orbits slowly around the parked e-bike in the low sun", "slow orbit", True, None, None),
+  ("Close-up of the rear wheel of an electric bicycle rolling along a smooth city cycle lane, motion blur on the ground", "The wheel spins steadily as the lane slides past", "tracking low", False, None, None),
+  ("A cyclist seen from far behind riding an electric bicycle along a riverside path at golden hour, small in the frame", "The cyclist rides slowly away along the path as the camera follows", "slow follow", False, None, None),
+  ("An electric bicycle leaning against a wooden fence on a mountain trail, a green valley below, no logo", "Clouds drift slowly over the valley", "locked", False, None, None),
+  ("An electric bicycle parked under a street lamp on a wet city street at night, reflections in the puddles, no signs", "Rain ripples move across the puddles under the lamp light", "slow push", False, None, None)],
+ "BIG DOGMA · AI STUDIO | MK", "the bike framed tall", "shot 1 (the parked e-bike)", "the rolling wheel")
+F["sec_it"] = _f(55, None, "Signal", "cool technology cinematography, blue hour", {},
+ "ambient modern electronic, soft arpeggio, deep pads, focused and calm, 90 bpm, C minor, digital work", [
+  ("A modern open office at blue hour, rows of empty desks with monitors glowing with soft abstract blue light, nobody present, no text on screens", "The camera dollies slowly between the desks", "slow dolly", True, None, None),
+  ("Close-up of a server rack in a dark data room with rows of small blinking green and blue lights, no labels", "The small lights blink as the camera glides slowly along the rack", "slow glide", False, None, None),
+  ("Abstract macro of glass fibre cables in the dark with streaks of blue and white light flowing through them", "Pulses of light flow steadily along the fibres", "locked", False, None, None),
+  ("A laptop on a wooden desk by a window at dawn, the screen showing a soft abstract gradient, a cup of coffee steaming, no text", "Steam rises slowly from the cup as dawn light grows", "locked", False, None, None),
+  ("A city skyline at night seen from a high office window, glass reflections, nobody present", "City lights twinkle as the camera pulls back slowly from the window", "slow pull back", False, None, None)],
+ "BIG DOGMA · AI STUDIO | MK", "the office framed tall", "shot 1 (the office)", "the flowing fibres")
+F["sec_logistics"] = _f(56, None, "On Time", "wide logistics cinematography, dawn light", {},
+ "driving modern cinematic, steady drums, warm strings, forward motion, 104 bpm, E minor, roads and ports", [
+  ("Aerial view of a modern logistics hub at dawn, a long warehouse and rows of white trucks without markings, no signs", "The drone glides slowly over the hub as dawn light spreads", "drone glide", True, None, None),
+  ("A single white truck without markings driving along an empty highway through green hills in the morning", "The truck drives steadily along the highway as the camera follows from the side", "tracking", False, None, None),
+  ("Inside a large clean warehouse, tall racks filled with pallets, beams of light from skylights, nobody present, no labels", "The camera dollies slowly along the aisle through the light beams", "slow dolly", False, None, None),
+  ("Stacked shipping containers in plain colours at a port at sunset, tall cranes standing still, calm water, no text", "The camera pans slowly across the containers in the warm light", "slow pan", False, None, None),
+  ("A white truck without markings at a lit loading dock at night, nobody around", "The dock lights glow as the camera pushes in slowly", "slow push", False, None, None)],
+ "BIG DOGMA · AI STUDIO | MK", "the hub framed tall", "shot 1 (the hub)", "the truck on the highway")
+F["sec_fashion"] = _f(57, None, "Thread", "soft editorial cinematography, natural light", {},
+ "elegant modern ambient, soft piano, light strings, airy pulse, 84 bpm, F major, fabrics and craft", [
+  ("Folds of flowing ivory silk moving in a soft breeze against a warm neutral backdrop", "The silk ripples and flows slowly in the breeze", "locked", True, None, None),
+  ("A tailored camel wool coat on a dress form in a bright minimal studio, no head, no people", "Soft window light moves slowly across the wool", "slow orbit", False, None, None),
+  ("Spools of coloured thread on a wooden table in a sunlit atelier, dust floating in the light", "Dust drifts slowly through the sunbeam as the camera glides", "slow glide", False, None, None),
+  ("A rail of elegant garments in neutral tones in a minimal boutique with stone floor, nobody present, no labels", "The camera dollies slowly along the rail", "slow dolly", False, None, None),
+  ("Neatly folded knitwear stacked on a stone table in morning light, soft shadows", "Soft shadows move slowly across the knitwear", "locked", False, None, None)],
+ "BIG DOGMA · AI STUDIO | MK", "the silk framed tall", "shot 1 (the silk)", "the thread spools")
+ORDER7 = ["sec_jewellery", "sec_industrial", "sec_tech", "sec_ebike", "sec_it", "sec_logistics", "sec_fashion"]
+
+# ---- Wave-5 research sectors (owner 4 Dec 2026: all 10); text-to-image, no references ----
+F["sec_tiles"] = _f(58, None, 'Stone, Water, Light', 'quiet architectural cinematography, soft daylight', {},
+ 'calm modern ambient, soft piano, airy pads, slow build, 70 bpm, D major, stone and water', [
+  ('A modern spa bathroom with large marble-effect porcelain wall slabs, a freestanding white bathtub, morning haze through a tall window, no people, no text, no logos', 'Morning light slowly brightens the room as the camera pushes in toward the bathtub', 'slow push', True, None, None),
+  ('Extreme close-up of a marble-effect porcelain slab with grey veining, a narrow streak of light across it, no text', 'The streak of light travels slowly across the veining', 'macro glide', False, None, None),
+  ('A single water drop falling into a matte white ceramic basin, dark background', 'The drop falls and a ripple spreads slowly across the water in the basin', 'locked', False, None, None),
+  ('Top-down view of a pale stone kitchen island worktop with a bowl of lemons, soft daylight, no people, no text, no logos', 'The camera slides slowly over the worktop toward the lemons', 'top-down slide', False, None, None),
+  ('A walk-in shower with large grey stone tiles and a glass panel opening onto a calm spa bathroom at dusk, warm lights, no people, no text, no logos', 'The camera pulls back slowly to reveal the whole bathroom', 'slow pull back', False, None, None)],
+ 'BIG DOGMA · AI STUDIO | MK', 'the bathtub framed tall', 'shot 1 (the bathroom)', 'the water drop')
+F["sec_coffee"] = _f(59, None, 'From Cherry to Cup', 'warm sensory cinematography, dawn light', {},
+ 'warm acoustic modern, soft guitar, light percussion, cosy and slow, 84 bpm, A major, coffee ritual', [
+  ('A warm empty café interior at dawn, wooden bar with a steaming white cup of coffee, sunlight through large windows, no people, no text, no logos', 'Steam rises from the cup as the camera dollies slowly toward the bar', 'slow dolly', True, None, None),
+  ('Aerial view of green terraced coffee rows on a hillside in morning mist', 'The camera drifts slowly over the terraces as mist moves', 'drone drift', False, None, None),
+  ('Close-up of ripe red coffee cherries on a branch with dew drops, soft green background', 'Leaves sway gently as the focus shifts slowly', 'locked', False, None, None),
+  ('Freshly roasted dark coffee beans tumbling into a round metal cooling tray, warm light, no text', 'The beans tumble and turn slowly in the tray', 'locked', False, None, None),
+  ('Macro of espresso pouring in two thin streams into a white cup with golden crema, dark background, no logo', 'The espresso streams flow and the crema slowly rises', 'macro locked', False, None, None)],
+ 'BIG DOGMA · AI STUDIO | MK', 'the café framed tall', 'shot 1 (the café)', 'the espresso pour')
+F["sec_chocolate"] = _f(60, None, 'Slow Gold', 'dark luxurious food cinematography, warm spot light', {},
+ 'sensual modern cinematic, soft piano, cello, slow pulse, 68 bpm, C minor, chocolate and gold', [
+  ('A ribbon of molten dark chocolate folding over itself, glossy, warm light, dark background', 'The chocolate ribbon flows and folds slowly', 'macro locked', True, None, None),
+  ('A cocoa pod split open on dark wood, showing the pale beans inside, warm low light', 'The camera pushes in slowly on the open pod', 'slow push', False, None, None),
+  ('A dark chocolate bar broken in two on black slate, small crumbs, no text, no wrapper', 'Small crumbs settle slowly as warm light glints on the edges', 'locked', False, None, None),
+  ('Overhead view of an open gift box of round pralines on black marble, no text, no logo', 'The box rotates slowly beneath the camera', 'overhead rotate', False, None, None),
+  ('Hazelnuts and flakes of sea salt resting on a glossy smooth chocolate surface, warm light', 'Light moves slowly across the glossy surface', 'locked', False, None, None)],
+ 'BIG DOGMA · AI STUDIO | MK', 'the chocolate ribbon framed tall', 'shot 1 (the chocolate)', 'the praline box')
+F["sec_pet"] = _f(61, None, 'Real Ingredients, Real Joy', 'warm natural cinematography, golden light', {},
+ 'happy light acoustic, ukulele and soft guitar, gentle claps, warm and playful, 104 bpm, G major, pets at home', [
+  ('A golden retriever running through tall grass in a meadow at golden hour, wide view, no people', 'The dog runs across the meadow as the camera tracks alongside', 'tracking', True, None, None),
+  ('Top-down view of a fresh salmon fillet, herbs, carrots and peas arranged on dark slate', 'The camera slides slowly over the ingredients', 'top-down slide', False, None, None),
+  ('Dry pet food kibble falling into a white ceramic bowl on a wooden floor, no text', 'The kibble pours into the bowl and settles', 'locked', False, None, None),
+  ('A grey cat sitting on a windowsill in soft morning light, shallow depth of field', 'The cat slowly turns its head toward the window', 'locked', False, None, None),
+  ('A bowl on a wooden floor in a sunny modern living room, a dog bed nearby, no people', 'The camera pushes in slowly toward the bowl in the sunlight', 'slow push', False, None, None)],
+ 'BIG DOGMA · AI STUDIO | MK', 'the running dog framed tall', 'shot 1 (the meadow)', 'the cat at the window')
+F["sec_outdoor"] = _f(62, None, 'The Outdoor Room', 'calm architectural lifestyle cinematography, sun to dusk', {},
+ 'relaxed modern chill, soft guitar, warm pads, light beat, 92 bpm, F major, summer terrace', [
+  ('A modern terrace with an aluminium bioclimatic pergola, lounge furniture and a turquoise infinity pool facing the sea at dusk, warm lights, no people, no text, no logos', 'The pergola lights glow as the camera dollies slowly under the roof', 'slow dolly', True, None, None),
+  ('Aerial view of a turquoise infinity pool on a hillside villa terrace overlooking the sea, no people, no text, no logos', 'The camera pulls back slowly into the air', 'drone pull back', False, None, None),
+  ('Rain falling on the closed aluminium louvres of a pergola, drops running off the edge, close view', 'Raindrops run slowly off the louvre edge', 'macro locked', False, None, None),
+  ('A morning terrace with an aluminium pergola, its louvres half open, sunlight falling in stripes on the floor, no people, no text, no logos', 'The light stripes shift slowly across the floor', 'locked', False, None, None),
+  ('A small wooden outdoor sauna cabin in a snowy garden at dusk, warm light in the window, steam drifting, no people, no text, no logos', 'Steam drifts slowly as the camera pushes in', 'slow push', False, None, None)],
+ 'BIG DOGMA · AI STUDIO | MK', 'the terrace framed tall', 'shot 1 (the terrace)', 'the rain on the louvres')
+F["sec_paint"] = _f(63, None, 'Colour Moves In', 'clean colourful interior cinematography, soft daylight', {},
+ 'bright modern pop ambient, soft synths, light percussion, optimistic, 100 bpm, E major, colour and home', [
+  ('A bright modern living room with one wall painted deep sage green, a sofa and plants, soft daylight, no people, no text, no logos', 'Sunlight moves slowly across the green wall', 'slow pan', True, None, None),
+  ('Clouds of blue and terracotta pigment blooming in clear water, white background', 'The pigment clouds bloom and swirl slowly', 'macro locked', False, None, None),
+  ('Close-up of a warm beige Venetian plaster wall texture under raking side light', 'The camera slides slowly along the textured wall', 'lateral dolly', False, None, None),
+  ('Top view of an open tin of thick glossy coral paint swirling, no brush, no label', 'The paint swirls slowly in the tin', 'overhead rotate', False, None, None),
+  ('A whitewashed Mediterranean house with blue shutters at golden hour, wide view, no people, no text, no logos', 'The camera rises slowly in front of the house', 'drone rise', False, None, None)],
+ 'BIG DOGMA · AI STUDIO | MK', 'the green wall framed tall', 'shot 1 (the room)', 'the pigment in water')
+F["sec_origin"] = _f(64, None, 'Origin', 'sunlit terroir cinematography, Mediterranean light', {},
+ 'warm Mediterranean acoustic, guitar, soft strings, gentle and proud, 80 bpm, D major, land and harvest', [
+  ('Aerial view of silver-green olive groves on hills leading to the sea at sunrise', 'The camera glides slowly over the groves toward the sea', 'drone glide', True, None, None),
+  ('Close-up of a bee landing on a small purple thyme flower, shallow depth of field', 'The bee moves on the flower as the stems sway gently', 'macro locked', False, None, None),
+  ('Fresh green and black olives tumbling into a wooden crate in an olive grove', 'The olives tumble and settle in the crate', 'locked', False, None, None),
+  ('Green-gold olive oil pouring into a small glass dish, backlit by the sun', 'The oil flows slowly and glows in the backlight', 'macro locked', False, None, None),
+  ('A honeycomb frame with golden honey dripping slowly, blurred green hillside behind', 'Honey drips slowly from the comb', 'locked', False, None, None)],
+ 'BIG DOGMA · AI STUDIO | MK', 'the groves framed tall', 'shot 1 (the groves)', 'the oil pour')
+F["sec_agri"] = _f(65, None, 'The Season', 'epic wide agricultural cinematography, low sun', {},
+ 'epic cinematic orchestral, warm brass, steady drums, wide and proud, 90 bpm, B flat major, farming year', [
+  ('A modern red tractor pulling a plough across dark soil at sunrise, wide view, no markings, no text', 'The tractor drives steadily as the camera tracks alongside low', 'tracking low', True, None, None),
+  ('Top-down drone view of a seed drill pulled across a brown field, leaving neat parallel lines', 'The machine moves slowly, drawing lines in the soil', 'top-down drone', False, None, None),
+  ('A combine harvester in a golden wheat field with dust backlit by the low sun, wide view, no markings', 'Dust drifts slowly through the sunlight as the harvester moves', 'locked wide', False, None, None),
+  ('A tractor with a wide sprayer boom at the edge of a green field in morning light, no markings', 'The camera pushes in slowly as morning mist drifts', 'slow push', False, None, None),
+  ('A tractor parked in front of a wooden barn at night under a starry sky, warm work lights on, no markings', 'The stars glitter as the camera orbits slowly', 'slow orbit', False, None, None)],
+ 'BIG DOGMA · AI STUDIO | MK', 'the tractor framed tall', 'shot 1 (the tractor)', 'the seed drill lines')
+F["sec_gear"] = _f(66, None, 'Into the Wild', 'vast landscape adventure cinematography', {},
+ 'adventurous modern cinematic, driving drums, soaring strings, 112 bpm, A minor, mountains and lakes', [
+  ('A small orange tent glowing on a mountain ridge at night under the Milky Way, wide view', 'Stars glitter as the camera pushes in slowly', 'slow push', True, None, None),
+  ('Close-up of a ski tip cutting through fresh powder snow in sunlight, no logo', 'Snow sprays in slow motion as the ski moves forward', 'tracking', False, None, None),
+  ('Overhead drone view of a red kayak gliding across a mirror-calm mountain lake', 'The kayak glides slowly, leaving a thin wake', 'top-down drone', False, None, None),
+  ('A hiking backpack resting on a granite summit with clouds rolling below, no logo', 'Clouds roll slowly below as the camera orbits', 'slow orbit', False, None, None),
+  ('A tiny distant skier making a turn on a wide sunlit snow slope, far away', 'The skier carves slowly across the slope, snow spraying', 'locked wide', False, None, None)],
+ 'BIG DOGMA · AI STUDIO | MK', 'the tent framed tall', 'shot 1 (the tent)', 'the kayak on the lake')
+F["sec_packaging"] = _f(67, None, 'Made to Hold', 'refined industrial still-life cinematography, warm studio light', {},
+ 'modern minimal cinematic, warm synth pulse, soft piano, precise and calm, 88 bpm, F minor, glass and craft', [
+  ('A row of elegant empty glass bottles with embossed shoulders, backlit on a white plinth, no labels, no text', 'The camera dollies slowly along the row of bottles', 'slow dolly', True, None, None),
+  ('A glowing orange gob of molten glass falling into a metal mould, dark factory background', 'The molten glass drops slowly into the mould', 'locked', False, None, None),
+  ('A freshly formed glass bottle cooling on a conveyor, glowing orange at the base, dark background, no text', 'The glow fades slowly as the bottle cools', 'macro locked', False, None, None),
+  ('Neat stacks of plain kraft paper boxes and moulded fibre trays on a light table, soft light, no text', 'Soft light moves slowly across the boxes', 'slow glide', False, None, None),
+  ('Close-up of recycled paper fibre flakes drifting and settling on a beige surface, warm light', 'The fibre flakes drift down slowly and settle', 'macro locked', False, None, None)],
+ 'BIG DOGMA · AI STUDIO | MK', 'the bottles framed tall', 'shot 1 (the bottles)', 'the molten glass')
+ORDER8 = ['sec_tiles', 'sec_coffee', 'sec_chocolate', 'sec_pet', 'sec_outdoor', 'sec_paint', 'sec_origin', 'sec_agri', 'sec_gear', 'sec_packaging']
+
 ORDER = ["riviera", "smokva", "dyness", "clonakilty", "eldrive", "swissarabian", "shipbottle", "quick"]
 def build(fid):
     f = F[fid]; D = os.path.join(HERE, "films", fid); os.makedirs(os.path.join(D, "keyframes"), exist_ok=True)

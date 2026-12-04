@@ -8,7 +8,7 @@ the Mumbai VPS (bigdogma.tech) is reached from the relay with its deploy key.
   remote.py get    <india path> <local file>  download a Mumbai file (base64 chunks through the relay)
   remote.py rget   <relay path> <local file>  download a relay file
 """
-import os, sys, json, base64, hashlib, time, urllib.request
+import socket, ssl, urllib.error, os, sys, json, base64, hashlib, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 URL = (os.environ.get("RUNNER_URL") or os.environ["KVM4_RUNNER_URL"]).rstrip("/")
 TOK = os.environ.get("RUNNER_TOKEN") or os.environ["KVM4_RUNNER_TOKEN"]
@@ -17,11 +17,16 @@ INDIA = "root@189.72.149.20"; KEY = "/opt/abra-v3/bd_deploy_key"
 SSH = f"ssh -i {KEY} -o BatchMode=yes -o StrictHostKeyChecking=accept-new -o ConnectTimeout=15 -o ServerAliveInterval=15 {INDIA}"
 
 def _post(path, body, timeout):
+    # 4 Dec 2026: a /shell call whose connection dropped AFTER the command had started was retried, so a send script ran twice
+    # and mailed 5 companies twice. Shell commands are retried only when the relay was never reached (connection refused,
+    # DNS, TLS handshake); a timeout or a dropped connection raises instead, and the caller checks the server state.
     for a in range(4):
         try:
             return json.loads(urllib.request.urlopen(urllib.request.Request(URL + path, data=json.dumps(body).encode(), headers=H), timeout=timeout + 60).read() or b"{}")
-        except Exception:
-            if a == 3: raise
+        except Exception as e:
+            r = getattr(e, "reason", e)
+            never_reached = isinstance(r, (ConnectionRefusedError, socket.gaierror, ssl.SSLError)) or (isinstance(e, urllib.error.HTTPError) and e.code in (502, 503))
+            if a == 3 or (path == "/shell" and not never_reached): raise
             time.sleep(2 * (a + 1))
 
 def relay(cmd, timeout=300):

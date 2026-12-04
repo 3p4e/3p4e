@@ -251,11 +251,13 @@ class Job:
 
     # ---------------- studio ?v=<md5[:10]> cache keys
     def hashes(s):
-        if s.args.dry_run or not s.ST["hash10"]: return 0
+        if s.args.dry_run: return 0
         n = 0; pat = re.compile(r"\?v=([0-9a-f]{10})\b")
         for f in glob.glob(f"{STUDIO}/*.html") + glob.glob(f"{STUDIO}/*.js"):
             t = open(f, encoding="utf-8").read()
             u = pat.sub(lambda m: "?v=" + s.ST["hash10"].get(m.group(1), m.group(1)), t)
+            # voice-over subtitles go with the voice (owner 2026-12-03); only films with subs ever had a voice-over
+            u = re.sub(r'("sub": )\{[^{}]*\.vtt[^{}]*\}', r"\1{}", u)
             if u != t:
                 tmp = f + ".speech.tmp"; open(tmp, "w", encoding="utf-8").write(u); shutil.copymode(f, tmp); os.replace(tmp, f); n += 1
         return n

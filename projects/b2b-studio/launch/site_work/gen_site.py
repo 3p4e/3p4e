@@ -93,8 +93,8 @@ TX = {
  "reel.note": ("Видео изработено со вештачка интелигенција · AI-generated video.", "AI-generated video · Видео изработено со вештачка интелигенција."),
  "work.e": ("Демо филмови", "Demo films"),
  "work.h": ("Филм за секој сектор", "A film for every sector"),
- "work.p": ("Демо концепти на студиото, генерирани со вештачка интелигенција, без ниту еден ден снимање. Кликнете на филм за да го пуштите со глас, музика и титлови.",
-            "Studio demo concepts, generated with AI, without a single day of filming. Click a film to play it with voice, music and subtitles (on-screen text in Macedonian; English subtitles on every film)."),
+ "work.p": ("Демо концепти на студиото, генерирани со вештачка интелигенција, без ниту еден ден снимање. Кликнете на филм за да го пуштите со оригинална музика.",
+            "Studio demo concepts, generated with AI, without a single day of filming. Click a film to play it with original music."),
  "work.filter": ("Филтер по тип", "Filter by type"),
  "f.all": ("Сите", "All"), "f.sec": ("Сектори", "Sectors"), "f.tl": ("Тајмлапс", "Timelapse"),
  "cat.sec": ("Сектор", "Sector"), "cat.tl": ("Тајмлапс", "Timelapse"),
@@ -205,7 +205,7 @@ TX.update({
  "sec.p": ("Покрај секој демо филм има уште кадри од истиот свет. Од ваков материјал ја монтираме вашата реклама, само со вашите производи, простори и лого.",
            "Beside every demo film are more shots from the same world. This is the kind of material we cut your ad from, only with your products, sites and logo."),
  "sec.tabs": ("Изберете сектор", "Choose a sector"),
- "sec.film": ("Демо филм · глас, музика и титлови", "Demo film · voice, music and subtitles"),
+ "sec.film": ("Демо филм · оригинална музика", "Demo film · original music"),
  "sec.shots": ("Уште кадри од истиот сектор", "More shots from the same sector"),
  "gal.e": ("AI галерија", "AI gallery"),
  "gal.h": (f"{len(G.CLIPS)} кадри. Ниту една камера.", f"{len(G.CLIPS)} shots. Not one camera."),
@@ -281,7 +281,7 @@ FILM_CARDS = "\n".join(f"""<li class="fc rv" data-cat="{cat}"><a href="{u(f'film
 <span class="tx"><span class="h3" @="{fid}.t"></span><span class="ln" @="{fid}.l"></span></span><span class="sr" @="work.play"></span></a></li>""" for fid, cat, *_ in FILMS)
 n_sec = sum(1 for f in FILMS if f[1] == "sec"); n_tl = len(FILMS) - n_sec
 FILM_JSON = json.dumps([{"id": f[0], "src": u(f"films/{f[0]}.mp4"), "poster": u(f"films/{f[0]}.jpg"),
-                         "sub": {L: u(f"subs/{f[0]}.{L}.vtt") for L in ("mk", "en") if os.path.exists(f"{OUT}/subs/{f[0]}.{L}.vtt")}} for f in FILMS])
+                         "sub": {}} for f in FILMS])   # owner 2026-12-03: music only, the voice-over subtitles are gone
 def _cfdur(fid): return _probe(f"{OUT}/films/{fid}.mp4")
 CF_CARDS = "\n".join(f"""<li class="fc rv{' vt' if f['type'] == 'social' else ''}" data-c="{f['cat']}"><a href="{u(f'films/{f["id"]}.mp4')}" data-film="{f['id']}">
 <span class="im"><img src="{u(f'films/{f["id"]}.jpg')}" @a="alt:{f['id']}.alt" loading="lazy" decoding="async"><span class="ct" @="ty.{f['type']}"></span><span class="pl" aria-hidden="true"></span><span class="du">{mmss(_cfdur(f['id']))}</span></span>
@@ -304,7 +304,7 @@ if SITE_V2:   # VGAL: every category under its own heading, all videos visible
         _parts += _cards
     CF_CARDS = "\n".join(_parts)
 FILM_JSON = FILM_JSON[:-1] + "".join(", " + json.dumps({"id": i, "src": u(p + ".mp4"), "poster": u(p + ".jpg"), "sub": {}}) for i, p, _n, _t in BD) + "]"
-FILM_JSON = FILM_JSON[:-1] + "".join(", " + json.dumps({"id": f["id"], "src": u(f"films/{f['id']}.mp4"), "poster": u(f"films/{f['id']}.jpg"), "sub": {L: u(f"subs/{f['id']}.{L}.vtt") for L in ("mk", "en") if os.path.exists(f"{OUT}/subs/{f['id']}.{L}.vtt")}}) for f in CF) + "]"
+FILM_JSON = FILM_JSON[:-1] + "".join(", " + json.dumps({"id": f["id"], "src": u(f"films/{f['id']}.mp4"), "poster": u(f"films/{f['id']}.jpg"), "sub": {}}) for f in CF) + "]"   # owner 2026-12-03: music only, no voice-over subtitles
 MARQ = "".join(f'<span @="m{i}"></span>' for i in range(1, 10))
 CHECK = '<svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 # ------------------------------------------------------------------ showreel v2 (owner 2026-11-28): rotating player over every non-branded film

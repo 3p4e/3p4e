@@ -1,7 +1,10 @@
 /* Slop Hunt (owner 2026-11-29): the ORIGINAL versions of our films, before their AI mistakes were fixed, as a small game.
    Easy mistake (obvious) = 1 %, medium = 2 %, hard (subtle) = 3 % off one order; any single find wins; one slop discount per order,
    the best unused find is used first and the rest roll over. The server checks every mark against a private key (times never reach
-   this page): GET /api/offer/slop/hunt (films + tier counts), POST /api/offer/slop/claim {film, t}. Account: e-mail + password. */
+   this page): GET /api/offer/slop/hunt (films + tier counts), POST /api/offer/slop/claim {film, t, x, y}. Account: e-mail + password.
+   v2 (owner 2026-12-04): EVERY film and every frame. The player pauses, taps the exact spot and presses "Mistake here"; the server's AI
+   referee (NVIDIA vision model) checks the frames around the mark. Not logged in: the mark is kept in sessionStorage and the player goes
+   to the account page (log in / create account) and comes back here, where the mark is sent automatically. */
 (function () {
   var API = '/api/offer', S = {
     en: { n: 'English', eyebrow: 'Slop Hunt', h1: 'Find the AI mistake. Win up to 3 % off.', lead: 'These are the original versions of our films, before we fixed their AI mistakes: a hand with fused fingers, a pot with a face, a bottle that melts. Pause on a mistake and mark it. Every find gives a discount on one order.',
@@ -53,6 +56,8 @@
       login: '登录', logout: '退出登录', title: '登录以保存您的发现', reg: '注册账户', email: '电子邮箱', pw: '密码（至少 10 个字符）', go: '继续', consent: '我同意为此账户保存我的邮箱和发现记录。',
       e_exists: '该邮箱已有账户，请登录。', e_login: '邮箱或密码错误。', e_password: '密码至少 10 个字符。', e_email: '请检查邮箱地址。', e_consent: '请勾选此项。', e_rate: '尝试次数过多，请稍后再试。', e_x: '出错了，请重试。' }
   };
+  var S2 = {"en": {"lead": "Every one of our AI films, every frame. Spot an AI mistake (a hand with fused fingers, a pot with a face, a bottle that melts), pause, tap the exact spot and press \"Mistake here\". Our AI referee checks the frames around your mark. Every confirmed find gives a discount on one order.", "hint": "Pause on a mistake, tap the exact spot on the picture, then press \"Mistake here\".", "tap": "Tap the exact spot of the mistake on the picture.", "checking": "The AI referee is checking your spot…", "ai_miss": "The AI referee sees no mistake there. {k} tries left today for this film.", "already": "You already found this one.", "busy": "The AI referee is busy. Try again in a minute.", "open": "Unexplored", "rules": "Free account needed. One slop discount per order: your best find is used first, the others stay for later orders. 3 wrong marks per film per day. Mistakes are checked by an AI referee (NVIDIA vision model)."}, "mk": {"lead": "Секој наш АИ филм, секој кадар. Забележете АИ грешка (рака со споени прсти, тенџере со лице, шише што се топи), паузирајте, допрете го точното место и притиснете „Грешка тука“. Нашиот АИ судија ги проверува кадрите околу ознаката. Секоја потврдена грешка носи попуст на една нарачка.", "hint": "Паузирајте на грешка, допрете го точното место на сликата, па притиснете „Грешка тука“.", "tap": "Допрете го точното место на грешката на сликата.", "checking": "АИ судијата го проверува означеното место…", "ai_miss": "АИ судијата не гледа грешка таму. Уште {k} обиди денес за овој филм.", "already": "Оваа веќе сте ја пронашле.", "busy": "АИ судијата е зафатен. Обидете се за една минута.", "open": "Неистражен", "rules": "Потребен е бесплатен профил. Еден попуст за грешка по нарачка: прво се користи најдобриот, другите остануваат за следните нарачки. 3 погрешни обиди по филм дневно. Грешките ги проверува АИ судија (NVIDIA модел за слика)."}, "sr": {"lead": "Svaki naš AI film, svaki kadar. Uočite AI grešku (ruka sa spojenim prstima, šerpa sa licem, flaša koja se topi), pauzirajte, dodirnite tačno mesto i pritisnite „Greška ovde“. Naš AI sudija proverava kadrove oko oznake. Svaka potvrđena greška donosi popust na jednu porudžbinu.", "hint": "Pauzirajte na grešci, dodirnite tačno mesto na slici, pa pritisnite „Greška ovde“.", "tap": "Dodirnite tačno mesto greške na slici.", "checking": "AI sudija proverava označeno mesto…", "ai_miss": "AI sudija tu ne vidi grešku. Još {k} pokušaja danas za ovaj film.", "already": "Ovu ste već pronašli.", "busy": "AI sudija je zauzet. Pokušajte za minut.", "open": "Neistražen", "rules": "Potreban je besplatan nalog. Jedan popust za grešku po porudžbini: prvo se koristi najbolji, ostali ostaju za sledeće. 3 pogrešna pokušaja po filmu dnevno. Greške proverava AI sudija (NVIDIA model za sliku)."}, "hr": {"lead": "Svaki naš AI film, svaki kadar. Uočite AI grešku (ruka sa spojenim prstima, lonac s licem, boca koja se topi), pauzirajte, dodirnite točno mjesto i pritisnite „Greška ovdje”. Naš AI sudac provjerava kadrove oko oznake. Svaka potvrđena greška donosi popust na jednu narudžbu.", "hint": "Pauzirajte na grešci, dodirnite točno mjesto na slici, zatim pritisnite „Greška ovdje”.", "tap": "Dodirnite točno mjesto greške na slici.", "checking": "AI sudac provjerava označeno mjesto…", "ai_miss": "AI sudac ondje ne vidi grešku. Još {k} pokušaja danas za ovaj film.", "already": "Ovu ste već pronašli.", "busy": "AI sudac je zauzet. Pokušajte za minutu.", "open": "Neistražen", "rules": "Potreban je besplatan račun. Jedan popust za grešku po narudžbi: prvo se koristi najbolji, ostali ostaju za sljedeće. 3 pogrešna pokušaja po filmu dnevno. Greške provjerava AI sudac (NVIDIA model za sliku)."}, "sl": {"lead": "Vsak naš AI film, vsak kader. Opazite napako AI (roka z zraščenimi prsti, lonec z obrazom, steklenica, ki se topi), ustavite posnetek, tapnite natančno mesto in pritisnite »Napaka tukaj«. Naš AI sodnik preveri kadre okoli oznake. Vsaka potrjena najdba prinese popust na eno naročilo.", "hint": "Ustavite na napaki, tapnite natančno mesto na sliki in pritisnite »Napaka tukaj«.", "tap": "Tapnite natančno mesto napake na sliki.", "checking": "AI sodnik preverja označeno mesto …", "ai_miss": "AI sodnik tam ne vidi napake. Danes še {k} poskusov za ta film.", "already": "To ste že našli.", "busy": "AI sodnik je zaseden. Poskusite čez minuto.", "open": "Neraziskan", "rules": "Potreben je brezplačen račun. En popust za napako na naročilo: najprej se porabi najboljši, drugi ostanejo za pozneje. 3 napačni poskusi na film na dan. Napake preverja AI sodnik (NVIDIA model za slike)."}, "sq": {"lead": "Çdo film ynë AI, çdo kuadër. Dalloni një gabim të AI (dorë me gishta të bashkuar, tenxhere me fytyrë, shishe që shkrihet), ndaleni videon, prekni vendin e saktë dhe shtypni “Gabim këtu”. Gjyqtari ynë AI kontrollon kuadrot rreth shënimit. Çdo gjetje e konfirmuar sjell zbritje në një porosi.", "hint": "Ndaleni te gabimi, prekni vendin e saktë në figurë, pastaj shtypni “Gabim këtu”.", "tap": "Prekni vendin e saktë të gabimit në figurë.", "checking": "Gjyqtari AI po kontrollon vendin e shënuar…", "ai_miss": "Gjyqtari AI nuk sheh gabim aty. Edhe {k} përpjekje sot për këtë film.", "already": "Këtë e keni gjetur tashmë.", "busy": "Gjyqtari AI është i zënë. Provoni pas një minute.", "open": "I paeksploruar", "rules": "Duhet një llogari falas. Një zbritje gabimi për porosi: përdoret e para më e mira, të tjerat mbeten për më vonë. 3 shënime të gabuara për film në ditë. Gabimet i kontrollon një gjyqtar AI (model vizioni i NVIDIA)."}, "bg": {"lead": "Всеки наш ИИ филм, всеки кадър. Забележете грешка на ИИ (ръка със слети пръсти, тенджера с лице, бутилка, която се топи), спрете, докоснете точното място и натиснете „Грешка тук“. Нашият ИИ съдия проверява кадрите около маркировката. Всяка потвърдена находка дава отстъпка за една поръчка.", "hint": "Спрете на грешката, докоснете точното място на картината и натиснете „Грешка тук“.", "tap": "Докоснете точното място на грешката на картината.", "checking": "ИИ съдията проверява маркираното място…", "ai_miss": "ИИ съдията не вижда грешка там. Още {k} опита днес за този филм.", "already": "Тази вече сте я открили.", "busy": "ИИ съдията е зает. Опитайте след минута.", "open": "Неизследван", "rules": "Нужен е безплатен профил. Една отстъпка за грешка на поръчка: първо се използва най-добрата, другите остават за по-късни поръчки. 3 грешни опита на филм на ден. Грешките се проверяват от ИИ съдия (модел за изображения на NVIDIA)."}, "zh": {"lead": "我们的每一部 AI 影片、每一帧画面。发现 AI 瑕疵（手指粘连的手、长着人脸的锅、正在融化的瓶子）时，暂停，点击瑕疵的准确位置，再点“这里有瑕疵”。我们的 AI 裁判会检查标记前后的画面。每个被确认的发现，一笔订单即可享受优惠。", "hint": "在瑕疵处暂停，点击画面上的准确位置，然后点“这里有瑕疵”。", "tap": "请点击画面上瑕疵的准确位置。", "checking": "AI 裁判正在检查您标记的位置……", "ai_miss": "AI 裁判在那里没有发现瑕疵。本片今天还可尝试 {k} 次。", "already": "这一处您已经找到过了。", "busy": "AI 裁判正忙，请一分钟后再试。", "open": "待发掘", "rules": "需要免费账户。每笔订单限用一个瑕疵优惠：优先使用最高的一个，其余留待以后的订单。每部影片每天可错标 3 次。瑕疵由 AI 裁判（NVIDIA 视觉模型）检查。"}};
+  Object.keys(S2).forEach(function (l) { Object.keys(S2[l]).forEach(function (k) { S[l][k] = S2[l][k]; }); });
   var ORDER = ['mk', 'en', 'sq', 'sr', 'hr', 'sl', 'bg', 'zh'];
   var lang = (location.search.match(/[?&]lang=(\w\w)/) || [])[1];
   if (!S[lang]) { try { lang = localStorage.getItem('bd_lang'); } catch (e) {} }
@@ -67,7 +72,9 @@
   function title(id) { return D(id + '.t') || id.replace(/^cf_|_/g, ' ').trim(); }
   function post(p, b) { return fetch(API + p, { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b) })
     .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j._code = r.status; return j; }); }); }
+  function src(f, ext) { return (f.src === 'live' ? 'films/' : 'films/hunt/') + f.film + ext; }
   function badges(tiers) {
+    if (!['1', '2', '3'].some(function (p) { return tiers[p] && tiers[p][1]; })) return [el('span', { 'class': 'bd t0' }, [t('open')])];
     return ['1', '2', '3'].filter(function (p) { return tiers[p] && tiers[p][1]; }).map(function (p) {
       var f = tiers[p][0], n = tiers[p][1]; return el('span', { 'class': 'bd t' + p + (f >= n ? ' done' : '') }, [p + ' % · ' + f + '/' + n]); }); }
   function paint() {
@@ -81,12 +88,12 @@
     $('#stats').innerHTML = ''; $('#stats').appendChild(document.createTextNode(t('stats', { n: nf, p: me.credit_pct ? me.credit_pct + ' %' : t('none') })));
     var a = $('#acct'); a.textContent = '';
     if (me.email) { a.appendChild(document.createTextNode(me.email + ' · ')); a.appendChild(el('a', { href: '#', onclick: function (e) { e.preventDefault(); post('/acct/logout', {}).then(load); } }, [t('logout')])); }
-    else a.appendChild(el('a', { href: '#', onclick: function (e) { e.preventDefault(); ask(null); } }, [t('login')]));
+    else a.appendChild(el('a', { href: 'account.html?next=slophunt.html&lang=' + lang }, [t('login')]));
     var list = films.filter(function (f) { return (!cat || catOf(f.film) === cat) && (filt === 'all' || (f.tiers[filt] && f.tiers[filt][1])); });
     var g = $('#grid'); g.textContent = '';
     list.slice(0, lim).forEach(function (f) {
       var b = el('button', { 'class': 'card', type: 'button', onclick: function () { open(f); } }, [
-        el('img', { src: 'films/hunt/' + f.film + '.jpg', alt: '', loading: 'lazy' }),
+        el('img', { src: src(f, '.jpg'), alt: '', loading: 'lazy' }),
         el('div', { 'class': 'tx' }, [el('h3', { text: title(f.film) }), el('div', { 'class': 'badges' }, badges(f.tiers)), el('div', { 'class': 'cat', text: catName(catOf(f.film)) })])]);
       g.appendChild(el('li', {}, [b]));
     });
@@ -96,60 +103,66 @@
   function load() {
     return fetch(API + '/slop/hunt', { credentials: 'same-origin' }).then(function (r) { return r.json(); }).then(function (j) {
       films = j.films.sort(function (a, b) { return (b.tiers['1'][1] - a.tiers['1'][1]) || (b.tiers['2'][1] - a.tiers['2'][1]); }); me = j.me || me;
-      if (cur) cur = films.filter(function (f) { return f.film === cur.film; })[0] || cur; paint();
+      if (cur) cur = films.filter(function (f) { return f.film === cur.film; })[0] || cur; paint(); resume();
       var q = (location.search.match(/[?&]film=([a-z0-9_]+)/) || [])[1]; if (q && !open.done) { open.done = 1; var f = films.filter(function (x) { return x.film === q; })[0]; if (f) open(f); }
     });
   }
-  var pd = $('#pd'), v = pd.querySelector('video'), msg = $('#pM');
-  function done(f) { return ['1', '2', '3'].every(function (p) { return f.tiers[p][0] >= f.tiers[p][1]; }); }
-  function open(f) {
-    cur = f; msg.className = 'msg'; msg.textContent = done(f) ? t('done') : t('hint'); paint(); $('#mark').disabled = done(f);
-    if (pd.showModal) pd.showModal(); if (window.BDV) BDV.attach(v, 'films/hunt/' + f.film + '.mp4', true); else { v.src = 'films/hunt/' + f.film + '.mp4'; v.play(); }
+  var pd = $('#pd'), v = pd.querySelector('video'), msg = $('#pM'), ov = $('#ov'), dot = $('#dot'), mk = null, busy = false;
+  // the picture inside the <video> box (letterboxed, object-fit: contain): marks are stored as 0..1 of the picture itself
+  function pic() { var r = v.getBoundingClientRect(), vw = v.videoWidth || 16, vh = v.videoHeight || 9, s = Math.min(r.width / vw, r.height / vh), w = vw * s, h = vh * s;
+    return { l: (r.width - w) / 2, t: (r.height - h) / 2, w: w, h: h }; }
+  function place() {   // the tap layer covers the paused picture, except the bottom strip with the player controls
+    var p = pic(); ov.style.left = p.l + 'px'; ov.style.top = p.t + 'px'; ov.style.width = p.w + 'px'; ov.style.height = Math.max(0, p.h - 48) + 'px'; ov.hidden = !cur || !v.paused;
+    dot.hidden = !mk || !v.paused; if (mk) { dot.style.left = (p.l + mk.x * p.w) + 'px'; dot.style.top = (p.t + mk.y * p.h) + 'px'; } }
+  v.addEventListener('play', function () { mk = null; place(); });
+  ['pause', 'seeked', 'loadedmetadata'].forEach(function (e) { v.addEventListener(e, function () { if (mk && Math.abs((v.currentTime || 0) - mk.t) > .05 && !busy) mk = null; place(); }); });
+  window.addEventListener('resize', place);
+  ov.addEventListener('click', function (e) { var r = ov.getBoundingClientRect(), p = pic();
+    mk = { x: Math.min(1, Math.max(0, (e.clientX - r.left) / p.w)), y: Math.min(1, Math.max(0, (e.clientY - r.top) / p.h)), t: v.currentTime || 0 }; place(); msg.className = 'msg'; msg.textContent = t('hint'); });
+  function open(f, at) {
+    cur = f; mk = null; msg.className = 'msg'; msg.textContent = t('hint'); paint(); $('#mark').disabled = false;
+    if (pd.showModal) pd.showModal();
+    if (at != null) v.addEventListener('loadedmetadata', function h() { v.removeEventListener('loadedmetadata', h); v.pause(); v.currentTime = at; });
+    if (window.BDV) BDV.attach(v, src(f, '.mp4'), at == null); else { v.src = src(f, '.mp4'); if (at == null) v.play(); }
+    place();
   }
-  pd.addEventListener('close', function () { v.pause(); if (window.BDV) BDV.detach(v); v.removeAttribute('src'); v.load(); cur = null; });
+  pd.addEventListener('close', function () { v.pause(); if (window.BDV) BDV.detach(v); v.removeAttribute('src'); v.load(); cur = null; mk = null; place(); });
   $('#close').addEventListener('click', function () { pd.close(); });
-  function claim(at) {
-    post('/slop/claim', { film: cur.film, t: Math.round(at * 10) / 10 }).then(function (j) {
-      if (j._code === 401) return ask(at);
+  function toLogin(m) {   // keep the mark, go to the account page (log in / create account), come back and send it
+    try { sessionStorage.setItem('bd_hunt_mark', JSON.stringify({ film: cur.film, t: m.t, x: m.x, y: m.y, at: Date.now() })); } catch (e) {}
+    location.href = 'account.html?next=slophunt.html&lang=' + lang;
+  }
+  function resume() {
+    var p = null; try { p = JSON.parse(sessionStorage.getItem('bd_hunt_mark') || 'null'); } catch (e) {}
+    if (!p || !me.email || resume.done) return; resume.done = 1; try { sessionStorage.removeItem('bd_hunt_mark'); } catch (e) {}
+    if (Date.now() - p.at > 3600e3) return; var f = films.filter(function (x) { return x.film === p.film; })[0]; if (!f) return;
+    open(f, p.t); var tries = 0;
+    (function wait() {   // the player may seek more than once while it loads: send the mark once the picture stands at the marked time
+      if (v.readyState >= 2 && Math.abs((v.currentTime || 0) - p.t) < .2) { v.pause(); mk = { x: p.x, y: p.y, t: p.t }; place(); return claim(); }
+      if (v.readyState >= 1 && Math.abs((v.currentTime || 0) - p.t) >= .2 && !v.seeking) { v.pause(); v.currentTime = p.t; }
+      if (++tries < 100) setTimeout(wait, 150);
+    })();
+  }
+  function claim() {
+    var m = mk; busy = true; $('#mark').disabled = true; msg.className = 'msg'; msg.textContent = t('checking');
+    post('/slop/claim', { film: cur.film, t: Math.round(m.t * 100) / 100, x: Math.round(m.x * 1000) / 1000, y: Math.round(m.y * 1000) / 1000 }).then(function (j) {
+      busy = false; $('#mark').disabled = false;
+      if (j._code === 401) { me.email = null; return toLogin(m); }
       if (j._code !== 200) { msg.textContent = t('e_x'); return; }
       cur.tiers = j.tiers; films.forEach(function (f) { if (f.film === cur.film) f.tiers = j.tiers; });
-      if (j.hit) { msg.className = 'msg win'; msg.textContent = t('hit' + j.pct); me.credit_pct = j.credit_pct; }
-      else { msg.className = 'msg'; msg.textContent = (j.limit || !j.left) ? t('limit') : t('miss', { k: j.left }); }
-      if (done(cur)) { $('#mark').disabled = true; if (!j.hit) msg.textContent = t('done'); }
+      if (j.hit) { msg.className = 'msg win'; msg.textContent = t('hit' + j.pct) + (lang === 'en' && j.what ? ' ' + j.what : ''); me.credit_pct = j.credit_pct; }
+      else if (j.busy) msg.textContent = t('busy');
+      else if (j.already) msg.textContent = t('already');
+      else { msg.className = 'msg'; msg.textContent = (j.limit || !j.left) ? t('limit') : t(j.ai ? 'ai_miss' : 'miss', { k: j.left }); }
       paint();
-    }).catch(function () { msg.textContent = t('e_x'); });
+    }).catch(function () { busy = false; $('#mark').disabled = false; msg.textContent = t('e_x'); });
   }
-  $('#mark').addEventListener('click', function () { if (!cur) return; v.pause(); var at = v.currentTime || 0; if (!me.email) ask(at); else claim(at); });
-  // ---------- account dialog
-  function ask(at) {
-    var mode = 'reg', dlg = el('dialog', { 'class': 'ad', 'aria-labelledby': 'adT' });
-    function draw() {
-      dlg.textContent = '';
-      var f = el('form', { novalidate: '' }), err = el('p', { 'class': 'err', role: 'alert' });
-      var em = el('input', { type: 'email', id: 'h-em', autocomplete: 'email', maxlength: '200' }), pw = el('input', { type: 'password', id: 'h-pw', autocomplete: mode === 'reg' ? 'new-password' : 'current-password', maxlength: '200' }), ok = el('input', { type: 'checkbox', id: 'h-ok' });
-      f.appendChild(el('h3', { id: 'adT', text: t('title') }));
-      f.appendChild(el('div', { 'class': 'tabs' }, [el('button', { type: 'button', 'aria-pressed': String(mode === 'reg'), text: t('reg'), onclick: function () { mode = 'reg'; draw(); } }),
-        el('button', { type: 'button', 'aria-pressed': String(mode === 'log'), text: t('login'), onclick: function () { mode = 'log'; draw(); } })]));
-      f.appendChild(el('label', { 'for': 'h-em', text: t('email') })); f.appendChild(em); f.appendChild(el('label', { 'for': 'h-pw', text: t('pw') })); f.appendChild(pw);
-      if (mode === 'reg') f.appendChild(el('label', { 'class': 'ck', 'for': 'h-ok' }, [ok, ' ' + t('consent') + ' ', el('a', { href: 'privacy.html', target: '_blank', rel: 'noopener', text: t('priv') })]));
-      f.appendChild(err); var go = el('button', { type: 'submit', 'class': 'go', text: t('go') });
-      f.appendChild(el('div', { 'class': 'row' }, [go, el('button', { type: 'button', 'class': 'x', text: t('close'), onclick: function () { dlg.close(); } })]));
-      f.addEventListener('submit', function (e) {
-        e.preventDefault(); err.textContent = '';
-        if (!/^[^@\s<>]+@[^@\s<>]+\.[A-Za-z]{2,}$/.test(em.value.trim())) { err.textContent = t('e_email'); return; }
-        if (pw.value.length < 10) { err.textContent = t('e_password'); return; }
-        if (mode === 'reg' && !ok.checked) { err.textContent = t('e_consent'); return; }
-        go.disabled = true;
-        post(mode === 'reg' ? '/acct/register' : '/acct/login', { email: em.value.trim(), password: pw.value, consent: mode === 'reg' ? true : undefined }).then(function (j) {
-          go.disabled = false;
-          if (j._code !== 200) { if (j.error === 'exists') { mode = 'log'; var val = em.value; draw(); dlg.querySelector('#h-em').value = val; } dlg.querySelector('.err').textContent = t('e_' + (j.error || 'x')) || t('e_x'); return; }
-          me = j; dlg.close(); load().then(function () { if (at != null && cur) claim(at); });
-        }).catch(function () { go.disabled = false; err.textContent = t('e_x'); });
-      });
-      dlg.appendChild(f); setTimeout(function () { em.focus(); }, 0);
-    }
-    draw(); document.body.appendChild(dlg); dlg.addEventListener('close', function () { dlg.parentNode.removeChild(dlg); }); dlg.showModal();
-  }
+  $('#mark').addEventListener('click', function () {
+    if (!cur || busy) return; if (!v.paused) v.pause();
+    if (!mk || Math.abs((v.currentTime || 0) - mk.t) > .05) { mk = null; place(); msg.className = 'msg'; msg.textContent = t('tap'); return; }
+    if (!me.email) return toLogin(mk);
+    claim();
+  });
   [].forEach.call(document.querySelectorAll('.chip'), function (b) { b.addEventListener('click', function () { filt = b.dataset.f; lim = 24; paint(); }); });
   $('#cat').addEventListener('change', function () { cat = this.value; lim = 24; paint(); });
   $('#more').addEventListener('click', function () { lim += 24; paint(); });

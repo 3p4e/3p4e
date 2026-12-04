@@ -8,6 +8,9 @@
 #   POST /api/offer/acct/register|login {email, password[, consent]}  POST acct/logout  POST acct/delete {password}  GET acct/me
 #   GET  /api/offer/acct/overview  (offers made while logged in + finds)
 #   GET  /api/offer/slop/status?film=<id>   POST /api/offer/slop/claim {film, t}   ("find the slop", accounts.py; key in $DATA/slop_key.json)
+#   GET  /api/offer/admin/dashboard     studio admins only (accounts.ADMINS): live offer/account numbers + $DATA/admin/snapshot.json
+#                                        (written every 15 min on the host by tools/admin_collect.py: pitch pages, outreach, traffic, server)
+#   python3 offer_service.py admin-pw <email>   creates/resets an admin account with a random password and e-mails it to that address
 #   python3 offer_service.py reissue BD-OF-2026-000001     re-renders the stored offer's PDF (same number, same key)
 #   python3 offer_service.py purge                          GDPR retention: deletes offers older than RETENTION_DAYS (730), IPs after IP_DAYS (30)
 # Region (price level): $DATA/page_regions.json {"<page token>": "rs", ...} wins; else the page's data-region; else the page language.
@@ -21,6 +24,8 @@ from email.message import EmailMessage
 from urllib.parse import urlparse, parse_qs
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import catalog as CAT, offer_pdf, geo, accounts as AC
+try: import slop_ai
+except Exception: slop_ai = None
 ENV = os.environ.get
 DATA = ENV("DATA", "/data"); PORT = int(ENV("PORT", "8790")); OFFER_TO = ENV("OFFER_TO", "inf.unit@bigdogma.tech")
 PUBLIC_BASE = ENV("PUBLIC_BASE", "https://pitch.bigdogma.tech").rstrip("/")
@@ -259,7 +264,7 @@ class H(BaseHTTPRequestHandler):
                 if not email: raise AC.Err("login", 401)
                 AC.login(c, self.ip(), dict(email=email, password=body.get("password")))   # password confirms the deletion
                 AC.delete_account(c, email); return self.out(200, AC.me(c, None), extra=[self.cookie("x" * 20, 0)])
-            if p == "slop/claim": return self.out(200, AC.claim(c, DATA, email, body), extra=[("Cache-Control", "no-store")])
+            if p == "slop/claim": return self.out(200, AC.claim(c, DATA, email, body, referee=referee), extra=[("Cache-Control", "no-store")])
             return self.out(404, {"error": "not found"})
         except AC.Err as e: return self.out(e.http, {"error": e.code})
         finally: c.close()
@@ -281,6 +286,17 @@ class H(BaseHTTPRequestHandler):
                     r = dict(AC.status(c, DATA, email, film) if AC.FILM_RE.match(film) else {"targets": 0, "found": 0, "left": 0}, login=bool(email))
             finally: c.close()
             return self.out(200, r, extra=[("Cache-Control", "private, no-store")])
+        if p == "/api/offer/admin/dashboard":
+            c = db()
+            try:
+                email = self.who(c)
+                if not email: return self.out(401, {"error": "login"}, extra=[("Cache-Control", "no-store")])
+                if not AC.is_admin(email): return self.out(403, {"error": "admin"}, extra=[("Cache-Control", "no-store")])
+                r = admin_live(c)
+            finally: c.close()
+            try: r["snap"] = json.load(open(f"{DATA}/admin/snapshot.json", encoding="utf-8"))
+            except Exception: r["snap"] = None
+            return self.out(200, r, extra=[("Cache-Control", "private, no-store"), ("X-Robots-Tag", "noindex")])
         m = re.fullmatch(r"/api/offer/static/([\w.]+)", p)
         if m and m.group(1) in STATIC:
             return self.out(200, open(os.path.join(HERE, m.group(1)), "rb").read(), STATIC[m.group(1)], [("Cache-Control", "public, max-age=600")])
@@ -332,6 +348,55 @@ class H(BaseHTTPRequestHandler):
         except (CAT.Invalid, ValueError, KeyError, TypeError) as e: self.out(400, {"error": "invalid", "detail": str(e)[:80]})
         except Exception: traceback.print_exc(); self.out(500, {"error": "server"})
 
+FILMS = ENV("FILMS_DIR", "/films")
+def referee(film, t, x, y):
+    """Slop Hunt v2: the NVIDIA vision model judges the marked spot. None = not available right now (the player is told to try later)."""
+    if not slop_ai or not (ENV("NVIDIA_API_KEY") or ENV("NVIDIA_API")): return None
+    e = AC.catalog(DATA).get(film) or {}
+    path = f"{FILMS}/hunt/{film}.mp4" if e.get("src", "hunt") == "hunt" else f"{FILMS}/{film}.mp4"
+    if not os.path.exists(path): return None
+    sh = e.get("shots") or []; i = next((k for k, s in enumerate(sh) if s[0] <= t < s[1]), len(sh) - 1 if sh else -1)
+    if i >= 0:
+        desc = (f"{e.get('desc', '')}\nIntended content of the shot at {t:.1f} s (shots are about {sh[i][1] - sh[i][0]:.0f} s long, so it may be the previous or next one): "
+                + sh[i][2] + ("\nPrevious shot: " + sh[i - 1][2][:300] if i > 0 else "") + ("\nNext shot: " + sh[i + 1][2][:300] if i + 1 < len(sh) else ""))
+    else: desc = e.get("desc", "")
+    try:
+        jpg = slop_ai.evidence(path, t, x, y)
+        if not jpg: return None
+        v = slop_ai.judge(jpg, e.get("title", film), desc, t, think=False, timeout=60)
+    except Exception: traceback.print_exc(); return None
+    ok = slop_ai.accepted(v)
+    print("referee", film, round(t, 1), round(x, 2), round(y, 2), "OK" if ok else "no", v.get("severity"), v.get("confidence"), flush=True)
+    return {"ok": ok, "pct": AC.PCT_OF_SEV.get(v.get("severity"), 1) if ok else 0, "what": v.get("what", ""), "model": v.get("model", "")}
+
+def admin_live(c):
+    """Numbers for the studio dashboard straight from the database (no IPs, no passwords)."""
+    now = time.time(); one = lambda q, *a: c.execute(q, a).fetchone()[0]
+    offers = [dict(number=n, ts=ts, lang=l, page=pg, pkg=pk, total=t, company=co, country=(json.loads(js or "{}").get("client") or {}).get("country", ""))
+              for n, ts, l, pg, pk, t, co, js in c.execute("select number, ts, lang, page, pkg, total, company, json from offer order by ts desc limit 25")]
+    return dict(now=now, accounts=one("select count(*) from acct"), accounts_7d=one("select count(*) from acct where ts > ?", now - 7 * 86400),
+                sessions=one("select count(distinct email) from sess where exp > ?", now),
+                offers=one("select count(*) from offer"), offers_30d=one("select count(*) from offer where ts > ?", now - 30 * 86400),
+                offers_value=one("select coalesce(sum(total), 0) from offer"), quotes=one("select count(*) from offer where total = 0"),
+                finds=one("select count(*) from find"), finds_used=one("select count(*) from find where used_offer like 'BD-%'"),
+                finders=one("select count(distinct email) from find"), misses_24h=one("select count(*) from miss where ts > ?", now - 86400),
+                hunt_films=len(AC.films_all(DATA)), recent_offers=offers)
+
+def admin_pw(email):
+    email = email.strip().lower()
+    if not AC.is_admin(email): sys.exit("not in ADMIN_EMAILS")
+    if not smtp_ok(): sys.exit("no SMTP: cannot deliver the password")
+    c = db()
+    try: pw = AC.set_password(c, email)
+    finally: c.close()
+    msg = EmailMessage(); msg["From"] = ENV("SMTP_FROM", "inf.unit@bigdogma.tech"); msg["To"] = email
+    msg["Subject"] = "BIG DOGMA studio dashboard: your login"
+    msg.set_content(f"Your studio dashboard login\n\nPage: https://bigdogma.tech/admin.html (log in on the normal account screen)\nE-mail: {email}\nPassword: {pw}\n\n"
+                    "Keep this e-mail private or delete it after you have saved the password. Running admin-pw again replaces the password and logs out every session.\n")
+    with smtplib.SMTP_SSL(ENV("SMTP_HOST"), int(ENV("SMTP_PORT", "465")), context=ssl.create_default_context(), timeout=30) as sm:
+        sm.login(ENV("SMTP_USER"), ENV("SMTP_PASS")); sm.send_message(msg)
+    print("admin password set and sent to", email)
+
 def reissue(number):
     if not NUM_RE.match(number): sys.exit("bad number")
     rec = json.load(open(f"{DATA}/offers/{number}.json", encoding="utf-8")); c = db()
@@ -363,6 +428,7 @@ def purge_loop():
 if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "purge": print("purged", purge()); sys.exit()
     if len(sys.argv) > 2 and sys.argv[1] == "reissue": reissue(sys.argv[2]); sys.exit()
+    if len(sys.argv) > 2 and sys.argv[1] == "admin-pw": admin_pw(sys.argv[2]); sys.exit()
     db().close(); print("offer service on", PORT, "smtp" if smtp_ok() else "no smtp", "tg" if all(tg_cfg()) else "no tg", flush=True)
     threading.Thread(target=purge_loop, daemon=True).start()
     ThreadingHTTPServer(("0.0.0.0", PORT), H).serve_forever()
