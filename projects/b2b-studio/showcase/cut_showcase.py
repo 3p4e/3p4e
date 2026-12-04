@@ -105,6 +105,8 @@ EDL.update({
  "sec_agri": _v3(None, 'The Season', 1),
  "sec_gear": _v3(None, 'Into the Wild', 1),
  "sec_packaging": _v3(None, 'Made to Hold', 1),
+ "dongfeng_a": _v3('Dongfeng', 'Shine GS · After Dark', 2), "dongfeng_b": _v3('Dongfeng', 'Mage PHEV · Quiet Power', 2),
+ "dongfeng_c": _v3('Dongfeng', 'Huge · Roads of Macedonia', 2),
  # branded concept films (3 Dec 2026): picks and trims after review
  "domes_a": _v3('Domes Resorts', 'Still Water', 2, pick={2: 2}),   # c2 reveals the coastline
  "domes_b": dict(_v3('Domes Resorts', 'Aegean Day', 4, pick={4: 2}, trim={2: 2.0, 5: 3.0}), v=[("s1_v",), ("s2_v",), ("s3_v",), ("s4_v",), ("s5_v",)]),   # s2 one towel becomes two; s5 the doors multiply
