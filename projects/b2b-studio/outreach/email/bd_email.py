@@ -58,8 +58,12 @@ def films(items, vw="видео"):
             f'style="display:block;width:100%;height:auto;border:0;border-radius:10px"></a>'
             f'<p class="xfg" style="margin:10px 0 0;font:700 15px/1.35 {T["font"]};color:{T["fg"]}">{E(f["title"])}</p>'
             f'<p class="xmu" style="margin:2px 0 0;font:13px/1.4 {T["font"]};color:{T["mu"]}">{E(f.get("meta", ""))}</p></td>')
-    return (f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:4px 0 22px"><tr>'
-            + "".join(cells) + '</tr></table>')
+    # more than 3 films (e.g. Dongfeng, 11): rows of 3, last row padded with empty cells so the columns stay equal
+    cells += [f'<td class="col" width="{cw}" style="padding:0 6px"></td>'] * (-len(cells) % n)
+    rows = "".join(f'<tr>{"".join(cells[i:i + n])}</tr>' + (f'<tr><td colspan="{n}" style="height:16px;font-size:0;line-height:0">&nbsp;</td></tr>' if i + n < len(cells) else "")
+                   for i in range(0, len(cells), n))
+    return (f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:4px 0 22px">'
+            + rows + '</table>')
 
 
 def button(label, href):   # bulletproof button (VML-free; padding on the <a> works in all current clients)
