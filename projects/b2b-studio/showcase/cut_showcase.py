@@ -104,9 +104,9 @@ EDL.update({
  "sec_tiles": _v3(None, 'Stone, Water, Light', 1),
  "sec_coffee": _v3(None, 'From Cherry to Cup', 1),
  "sec_chocolate": dict(_v3(None, 'Slow Gold', 1, trim={3: 2.5}), v=[("s1_v",), ("s2_v",), ("s3_v",), ("s4_v", 0, 1.4), ("s5_v",)]),   # s3_h a broken piece jumps and glows orange in the second half; s4_v the box doubles into a ghost -> _r2 re-render
- "sec_pet": _v3(None, 'Real Ingredients, Real Joy', 1),
+ "sec_pet": _v3(None, 'Real Ingredients, Real Joy', 1, trim={2: 2.0}),   # s2_h the salmon fillet doubles into a ghost mid-shot (9:16 steak is clean); hero c1 (c2 the dog's ears morph)
  "sec_outdoor": dict(_v3(None, 'The Outdoor Room', 1, pick={1: 2}), v=[("s1_v",), ("s2_v", 0, 2.5), ("s3_v",), ("s4_v",), ("s5_v",)]),   # s1_h c1 the terrace turns into a lounge interior; s2_v the pool reshapes and new buildings grow
- "sec_paint": _v3(None, 'Colour Moves In', 1),
+ "sec_paint": dict(_v3(None, 'Colour Moves In', 1), v=[("s1_v",), ("s2_v",), ("s3_v",), ("s4_v",), ("s5_v", 0, 2.5)]),   # s5_v a red tiled roof grows on the flat-roofed house
  "sec_origin": _v3(None, 'Origin', 1),
  "sec_agri": _v3(None, 'The Season', 1),
  "sec_gear": dict(_v3(None, 'Into the Wild', 1, trim={2: 1.2, 4: 2.0}), v=[("s1_v",), ("s2_v", 0, 1.2), ("s3_v",), ("s4_v", 0, 2.0), ("s5_v",)]),   # s2 the ski turns into a board and the boot loses it (only the first second holds); s4 the backpack sprouts a second pack
@@ -114,7 +114,7 @@ EDL.update({
  "dongfeng_a": _v3('Dongfeng', 'Shine GS · After Dark', 2), "dongfeng_b": _v3('Dongfeng', 'Mage PHEV · Quiet Power', 2),
  "dongfeng_c": dict(_v3('Dongfeng', 'Huge · Roads of Macedonia', 2), v=[("s1_v",), ("s2_v",), ("s3_v",), ("s4_v",), ("s5_v", 0, 3.5)]),   # s5_v the roof distorts as the camera sweeps past in the last second
  "dongfeng_d": _v3('Dongfeng', 'Vigo · Weekend Wild', 2),
- "dongfeng_e": _v3('Dongfeng', 'Box · City Play', 2),
+ "dongfeng_e": dict(_v3('Dongfeng', 'Box · City Play', 2), v=[("s1_v",), ("s2_v",), ("s3_v", 0, 2.5), ("s4_v",), ("s5_v",)]),   # hero c1 (c2 motion-blurs into a smear); s3_v the car turns into a different hatchback
  "dongfeng_f": _v3('Dongfeng', 'Mage · Alpine Light', 2),
  "dongfeng_g": _v3('Dongfeng', 'Shine · Coastal Lines', 2),
  "dongfeng_h": _v3('Dongfeng', 'Shine Max · Business Class', 2),
@@ -140,7 +140,7 @@ EDL.update({
     h=[("s1_h",), ("s2_h_c1",), ("s3_h",), ("s4_h",), ("photo", "bottle", 3.0)], v=[("s1_v",), ("s2_v",), ("s3_v",), ("s4_v",), ("photo", "bottle", 3.0)]),
  "nishane_b": dict(brand='Nishane', title='City of Two Shores', take=1,   # s3 the cap splits open -> 2.0 s; s5 the cap splits in two -> official photo
     h=[("s1_h_c1",), ("s2_h",), ("s3_h", 0, 2.0), ("s4_h",), ("photo", "bottle", 3.0)], v=[("s1_v",), ("s2_v",), ("s3_v_r2",), ("s4_v",), ("photo", "bottle", 3.0)]),
- "nishane_c": _v3('Nishane', 'Hacivat Notes', 4),
+ "nishane_c": dict(_v3('Nishane', 'Hacivat Notes', 4), v=[("s1_v", 0, 2.5), ("s2_v",), ("s3_v",), ("s4_v",), ("s5_v", 0, 2.5)]),   # s1_v the pineapple slice turns into a half; s5_v the cap splits into a crown
  "zunder_a": _v3('Zunder', 'Ultra-Fast', 4, pick={4: 2}),   # c1 the charger smears
  "zunder_b": _v3('Zunder', 'Sun Roads', 2, trim={3: 2.2}),   # s3 a road sign appears
  "zunder_c": dict(_v3('Zunder', 'Night Stop', 2, trim={2: 2.2}), v=[("s1_v",), ("s2_v", 0, 2.2), ("s3_v",), ("s4_v",), ("s5_v",)]),   # s2 the canopies warp
