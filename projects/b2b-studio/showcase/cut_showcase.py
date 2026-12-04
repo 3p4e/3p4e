@@ -93,11 +93,11 @@ EDL.update({
  "sec_tech": _v3(None, 'Small Wonders', 1, pick={1: 2}),   # s1_h c1 the speaker swells into a glowing box; s1_v the speaker turns into a lamp -> _r2 re-render
  "sec_ebike": _v3(None, 'City in Motion', 1, pick={1: 1}),   # s1_v double-exposure ghost of the bike mid-shot -> _r2 re-render
  "sec_it": _v3(None, 'Signal', 1),
- "sec_logistics": _v3(None, 'On Time', 1),
- "sec_fashion": _v3(None, 'Thread', 1),
+ "sec_logistics": _v3(None, 'On Time', 1, trim={5: 3.0}),   # s5 the truck cab changes shape as it turns to camera
+ "sec_fashion": dict(_v3(None, 'Thread', 1, trim={3: 2.5}), v=[("s1_v",), ("s2_v", 0, 2.5), ("s3_v", 0, 2.5), ("s4_v",), ("s5_v",)]),   # s3 the thread spools multiply into round rolls; s2_v a head grows on the headless form
  "sec_tiles": _v3(None, 'Stone, Water, Light', 1),
  "sec_coffee": _v3(None, 'From Cherry to Cup', 1),
- "sec_chocolate": _v3(None, 'Slow Gold', 1),
+ "sec_chocolate": _v3(None, 'Slow Gold', 1, trim={3: 2.5}),   # s3_h a broken piece jumps and glows orange in the second half; s4_v the box doubles into a ghost -> _r2 re-render
  "sec_pet": _v3(None, 'Real Ingredients, Real Joy', 1),
  "sec_outdoor": _v3(None, 'The Outdoor Room', 1),
  "sec_paint": _v3(None, 'Colour Moves In', 1),
