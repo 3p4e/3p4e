@@ -117,10 +117,13 @@ EDL.update({
  "numarine_c": dict(_v3('Numarine', 'Built to Go Far', 4), v=[("s1_v",), ("s2_v",), ("s3_v",), ("s4_v", 0, 3.0), ("s5_v",)]),   # hero c1 (c2 yacht spins); s4_v yacht turns
  "amrut_a": dict(brand='Amrut Distilleries', title='Tropical Maturation', take=1,   # s2_h the drop on the barrel head morphs -> 2.0; s5 label lettering garbled -> official photo
     h=[("s1_h",), ("s2_h", 0, 2.0), ("s3_h_c1",), ("s4_h",), ("photo", "bottle", 3.0)], v=[("s1_v",), ("s2_v",), ("s3_v",), ("s4_v",), ("photo", "bottle", 3.0)]),
- "amrut_b": _v3('Amrut Distilleries', 'Two Barleys', 4),
- "amrut_c": _v3('Amrut Distilleries', 'Amber Night', 2),
- "nishane_a": _v3('Nishane', 'Shadow Play', 2),
- "nishane_b": _v3('Nishane', 'City of Two Shores', 1),
+ "amrut_b": dict(brand='Amrut Distilleries', title='Two Barleys', take=1,   # hero c2 (c1 smoke curls into a hoop); s5 label lettering garbled -> official photo
+    h=[("s1_h",), ("s2_h",), ("s3_h",), ("s4_h_c2",), ("photo", "bottle", 3.0)], v=[("s1_v",), ("s2_v",), ("s3_v",), ("s4_v",), ("photo", "bottle", 3.0)]),
+ "amrut_c": dict(_v3('Amrut Distilleries', 'Amber Night', 2, trim={3: 2.5}), v=[("s1_v",), ("s2_v",), ("s3_v",), ("s4_v", 0, 2.5), ("s5_v",)]),   # s3_h a third cinnamon stick appears; s4_v label lettering forms
+ "nishane_a": dict(brand='Nishane', title='Shadow Play', take=1,   # s5 the bottle base turns faceted / cap changes -> official photo
+    h=[("s1_h",), ("s2_h_c1",), ("s3_h",), ("s4_h",), ("photo", "bottle", 3.0)], v=[("s1_v",), ("s2_v",), ("s3_v",), ("s4_v",), ("photo", "bottle", 3.0)]),
+ "nishane_b": dict(brand='Nishane', title='City of Two Shores', take=1,   # s3 the cap splits open -> 2.0 s; s5 the cap splits in two -> official photo
+    h=[("s1_h_c1",), ("s2_h",), ("s3_h", 0, 2.0), ("s4_h",), ("photo", "bottle", 3.0)], v=[("s1_v",), ("s2_v",), ("s3_v", 0, 2.0), ("s4_v",), ("photo", "bottle", 3.0)]),
  "nishane_c": _v3('Nishane', 'Hacivat Notes', 4),
  "zunder_a": _v3('Zunder', 'Ultra-Fast', 4, pick={4: 2}),   # c1 the charger smears
  "zunder_b": _v3('Zunder', 'Sun Roads', 2, trim={3: 2.2}),   # s3 a road sign appears
@@ -131,7 +134,7 @@ EDL.update({
  "maktur_a": _v3('Македонијатурист', 'Nature & Resort', 2),
  "maktur_b": dict(_v3('Македонијатурист', 'City Evening', 2), v=[("s1_v",), ("s2_v",), ("s3_v",), ("s4_v", 0, 2.5), ("s5_v",)]),   # hero c1 (c2 windows change); s4_v bar dissolves
  "maktur_c": _v3('Македонијатурист', 'The Stay', 1, trim={3: 2.5}),   # s3_h nightstand and pillows morph as the camera turns
- "chargego_a": _v3('Charge&GO', 'Plains', 3),
+ "chargego_a": dict(_v3('Charge&GO', 'Plains', 3, pick={3: 2}), v=[("s1_v",), ("s2_v",), ("s3_v", 0, 2.5), ("s4_v",), ("photo", "charger", 3.0)]),   # hero c2; s3_v/s5_v garbled screen lettering
  "chargego_b": _v3('Charge&GO', 'Sun to Car', 2),
  "chargego_c": _v3('Charge&GO', 'Every Day', 1),
  "atara_a": _v3('Atara Development', 'Haia', 2),
