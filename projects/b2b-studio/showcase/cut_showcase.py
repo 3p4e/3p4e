@@ -114,7 +114,7 @@ EDL.update({
  "dongfeng_a": _v3('Dongfeng', 'Shine GS · After Dark', 2), "dongfeng_b": _v3('Dongfeng', 'Mage PHEV · Quiet Power', 2),
  "dongfeng_c": dict(_v3('Dongfeng', 'Huge · Roads of Macedonia', 2), v=[("s1_v",), ("s2_v",), ("s3_v",), ("s4_v",), ("s5_v", 0, 3.5)]),   # s5_v the roof distorts as the camera sweeps past in the last second
  "dongfeng_d": _v3('Dongfeng', 'Vigo · Weekend Wild', 2),
- "dongfeng_e": _v3('Dongfeng', 'Box · City Play', 2),
+ "dongfeng_e": dict(_v3('Dongfeng', 'Box · City Play', 2), v=[("s1_v",), ("s2_v",), ("s3_v", 0, 2.5), ("s4_v",), ("s5_v",)]),   # hero c1 (c2 motion-blurs into a smear); s3_v the car turns into a different hatchback
  "dongfeng_f": _v3('Dongfeng', 'Mage · Alpine Light', 2),
  "dongfeng_g": _v3('Dongfeng', 'Shine · Coastal Lines', 2),
  "dongfeng_h": _v3('Dongfeng', 'Shine Max · Business Class', 2),
