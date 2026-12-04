@@ -89,7 +89,7 @@ EDL.update({
  "sec_bank": _v3(None, 'Morning in the City', 1, trim={2: 3.0}),
  "sec_education": _v3(None, 'First Day', 1),
  # branded concept films (3 Dec 2026): picks and trims after review
- "domes_a": _v3('Domes Resorts', 'Still Water', 2),
+ "domes_a": _v3('Domes Resorts', 'Still Water', 2, pick={2: 2}),   # c2 reveals the coastline
  "domes_b": _v3('Domes Resorts', 'Aegean Day', 4),
  "domes_c": _v3('Domes Resorts', 'Blue Hour', 4),
  "pearl_a": _v3('Pearl Yachts', 'Pearl Hour', 3),
@@ -104,7 +104,7 @@ EDL.update({
  "nishane_a": _v3('Nishane', 'Shadow Play', 2),
  "nishane_b": _v3('Nishane', 'City of Two Shores', 1),
  "nishane_c": _v3('Nishane', 'Hacivat Notes', 4),
- "zunder_a": _v3('Zunder', 'Ultra-Fast', 4),
+ "zunder_a": _v3('Zunder', 'Ultra-Fast', 4, pick={4: 2}),   # c1 the charger smears
  "zunder_b": _v3('Zunder', 'Sun Roads', 2),
  "zunder_c": _v3('Zunder', 'Night Stop', 2),
  "evn_a": _v3('EVN Македонија', 'Across the Country', 3),
