@@ -88,6 +88,13 @@ EDL.update({
  # Morning in the City: hero c1 (c2 the skyline re-forms); s2_h an extra armchair appears -> 3.0 s
  "sec_bank": _v3(None, 'Morning in the City', 1, trim={2: 3.0}),
  "sec_education": _v3(None, 'First Day', 1),
+ "sec_jewellery": _v3(None, 'Fine Light', 1),
+ "sec_industrial": _v3(None, 'Made Here', 1),
+ "sec_tech": _v3(None, 'Small Wonders', 1),
+ "sec_ebike": _v3(None, 'City in Motion', 1),
+ "sec_it": _v3(None, 'Signal', 1),
+ "sec_logistics": _v3(None, 'On Time', 1),
+ "sec_fashion": _v3(None, 'Thread', 1),
  # branded concept films (3 Dec 2026): picks and trims after review
  "domes_a": _v3('Domes Resorts', 'Still Water', 2, pick={2: 2}),   # c2 reveals the coastline
  "domes_b": dict(_v3('Domes Resorts', 'Aegean Day', 4, pick={4: 2}, trim={2: 2.0, 5: 3.0}), v=[("s1_v",), ("s2_v",), ("s3_v",), ("s4_v",), ("s5_v",)]),   # s2 one towel becomes two; s5 the doors multiply

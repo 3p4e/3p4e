@@ -36,6 +36,13 @@ MOODS2 = {
  "sec_heatpump": dict(caption='hushed felt piano and soft air pads, almost silent, warming toward the end, winter home, broadcast quality mix, instrumental', bpm=66, key='D major'),
  "sec_bank": dict(caption='modern warm cinematic, soft piano, light strings, gentle pulse, confident and calm, city morning, broadcast quality mix, instrumental', bpm=88, key='C major'),
  "sec_education": dict(caption='uplifting modern cinematic, piano, warm strings, light percussion, hopeful build, campus morning, broadcast quality mix, instrumental', bpm=92, key='G major'),
+ "sec_jewellery": dict(caption='elegant cinematic ambient, soft piano, warm strings, slow build, fine jewellery, broadcast quality mix, instrumental', bpm=72, key='E major'),
+ "sec_industrial": dict(caption='modern cinematic electronic, steady pulse, warm synth pads, confident build, precision manufacturing, broadcast quality mix, instrumental', bpm=96, key='D minor'),
+ "sec_tech": dict(caption='modern minimal electronic, soft synth plucks, light beat, curious and clean, design gadgets, broadcast quality mix, instrumental', bpm=100, key='A major'),
+ "sec_ebike": dict(caption='upbeat modern indie electronic, light guitar, bright pulse, free and urban, city riding, broadcast quality mix, instrumental', bpm=108, key='G major'),
+ "sec_it": dict(caption='ambient modern electronic, soft arpeggio, deep pads, focused and calm, digital work, broadcast quality mix, instrumental', bpm=90, key='C minor'),
+ "sec_logistics": dict(caption='driving modern cinematic, steady drums, warm strings, forward motion, roads and ports, broadcast quality mix, instrumental', bpm=104, key='E minor'),
+ "sec_fashion": dict(caption='elegant modern ambient, soft piano, light strings, airy pulse, fabrics and craft, broadcast quality mix, instrumental', bpm=84, key='F major'),
  # branded concept films (3 Dec 2026)
  "domes_a": dict(caption='mediterranean cinematic ambient, warm strings, soft nylon guitar, gentle piano, calm luxury golden hour, broadcast quality mix, instrumental', bpm=76, key='A major'),
  "domes_b": dict(caption='modern mediterranean chill, soft house groove, bouzouki-like plucked strings, warm pads, sunny summer day, broadcast quality mix, instrumental', bpm=104, key='D major'),
