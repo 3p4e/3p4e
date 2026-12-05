@@ -16,7 +16,7 @@ from email.header import decode_header, make_header
 PITCH = "/opt/stacks/ai-studio-pitch/site"; SITE = "/opt/stacks/bigdogma-site/site"; PRIV = "/opt/bd_work/private"
 OUT = "/opt/stacks/offer/data/admin"; WORK = "/opt/bd_work/admin"; AGG = f"{WORK}/agg.json"
 ENVF = "/opt/stacks/offer/.env"; GEO_CSV = "/opt/stacks/offer/data/dbip-country-lite.csv.gz"
-WAVES = {"sc": "Showcase (2 Dec)", "p27": "First 27 (3 Dec)", "w2": "Wave 2 (3 Dec)", "w3": "Wave 3 (4 Dec)", "tb": "Tier B (7 Dec)", "w4": "Wave 4"}
+WAVES = {"sc": "Showcase (2 Dec)", "p27": "First 27 (3 Dec)", "w2": "Wave 2 (3 Dec)", "w3": "Wave 3 (4 Dec)", "tb": "Tier B (7 Dec)", "w4": "Wave 4", "p41": "Dongfeng, branded, held (5 Dec)"}
 BOT = re.compile(r"bot|crawl|spider|slurp|preview|headless|python|curl|wget|go-http|java/|okhttp|scrapy|httpclient|libwww|facebookexternalhit|whatsapp|telegram|"
                  r"slack|discord|linkedin|monitor|uptime|feed|zgrab|masscan|nmap|censys|expanse|l9explore|ahrefs|semrush|dataprovider|getdomaindata|bd-check|"
                  r"playwright|lighthouse|pingdom|statuscake|cloudflare|nuclei|sqlmap|nikto|wpscan", re.I)

@@ -4,7 +4,7 @@ morning a week later), via followup.py. Late by up to 2 days is still sent (e.g.
 person to decide. Never before 9 Dec 2026 (owner approval 4 Dec). One run at a time.
     */10 * * * * python3 /opt/bd_work/private/followup/followup_due.py >> /opt/bd_work/private/followup/due.log 2>&1"""
 import os, sys, glob, time, fcntl, datetime, subprocess
-P = "/opt/bd_work/private"; WAVES = ["sc", "p27", "w2", "w3", "tb", "w4"]; START = datetime.datetime(2026, 12, 9, tzinfo=datetime.timezone.utc).timestamp()
+P = "/opt/bd_work/private"; WAVES = ["sc", "p27", "w2", "w3", "tb", "w4", "p41"]; START = datetime.datetime(2026, 12, 9, tzinfo=datetime.timezone.utc).timestamp()
 _l = open(f"{P}/followup/.due.lock", "w")
 try: fcntl.flock(_l, fcntl.LOCK_EX | fcntl.LOCK_NB)
 except OSError: sys.exit(0)
