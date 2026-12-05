@@ -116,6 +116,7 @@ EDL.update({
  "sec_evcharge": dict(_v3(None, 'Charged', 1, trim={2: 3.0, 5: 2.8}), v=[("s1_v", 0, 2.6), ("s2_v", 0, 2.8), ("s3_v",), ("s4_v",), ("s5_v",)]),   # s1 c1 (c2 drives the parked car); s2_h the round headlights read as eyes late; s5_h a white object crawls over the panels; s1_v/s2_v the car turns into a bigger SUV after ~2.7 s
  "sec_hotel": dict(_v3(None, 'Stay', 1), v=[("s1_v",), ("s2_v",), ("s3_v", 0, 2.6), ("s4_v",), ("s5_v",)]),   # s3_v the wide infinity pool turns into a long narrow pool as the drone rises
  "sec_perfume": _v3(None, 'Essence', 1, trim={1: 2.2, 4: 2.4}),   # s1_h c1 the faceted bottle rounds into a flask after ~2.3 s (c2 morphs worse); s4_h a pouring glass appears from nowhere top right
+ "sec_insurance": _v3(None, 'Covered', 1),   # all 11 clips clean (5 Dec review)
  "dongfeng_a": _v3('Dongfeng', 'Shine GS · After Dark', 2), "dongfeng_b": _v3('Dongfeng', 'Mage PHEV · Quiet Power', 2),
  "dongfeng_c": dict(_v3('Dongfeng', 'Huge · Roads of Macedonia', 2), v=[("s1_v",), ("s2_v",), ("s3_v",), ("s4_v",), ("s5_v", 0, 3.5)]),   # s5_v the roof distorts as the camera sweeps past in the last second
  "dongfeng_d": _v3('Dongfeng', 'Vigo · Weekend Wild', 2),
