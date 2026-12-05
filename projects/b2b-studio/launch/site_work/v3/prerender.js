@@ -54,7 +54,9 @@ const seo = (s, v) => { const a = '<!--seo-->', b = '<!--/seo-->', i = s.indexOf
   if (errs.length) throw new Error('page errors: ' + errs.join(' | '));
   const head = html.slice(0, html.indexOf('</head>'));
   const keep = [];
-  const re = /<meta\s+(?:name="(?:robots|twitter:[^"]+|author|keywords|google-site-verification)"|property="og:[^"]+")[^>]*>|<link\s+rel="(?:canonical|alternate)"[^>]*>|<script type="application\/ld\+json">[\s\S]*?<\/script>/g;
+  const re = /<meta\s+(?:name="(?:twitter:[^"]+|author|keywords|google-site-verification)"|property="og:[^"]+")[^>]*>|<link\s+rel="(?:canonical|alternate)"[^>]*>|<script type="application\/ld\+json">[\s\S]*?<\/script>/g;
+  // robots is set here, never copied: the classic page is noindex since the go-live
+  keep.push('<meta name="robots" content="index,follow,max-image-preview:large">');
   let m; while ((m = re.exec(head))) keep.push(m[0]);
   if (!keep.some(k => /rel="canonical"/.test(k))) keep.push('<link rel="canonical" href="https://bigdogma.tech/">');
 
