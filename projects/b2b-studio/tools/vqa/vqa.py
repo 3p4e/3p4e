@@ -116,7 +116,9 @@ prompt describes: critical for a brand film), texture (boiling, crawling or swim
 does not show what the prompt asks for), other.
 NOT defects: motion blur, depth of field, film grain, compression, lens flare, stylised lighting or colour grading, deliberate crossfades between two
 shots (both images faint and overlapping), camera moves, reflections, out-of-focus background detail, ordinary splashes, deliberate slow motion,
-timelapse effects that the prompt asks for, the studio's own closing title card (clean text and logo on a dark background, animated in or out).
+timelapse effects that the prompt asks for, the studio's own closing title card (clean text and logo on a dark background, animated in or out). Also NOT defects: the small "AI-generated" label in a corner of the frame (a legal disclosure we add on purpose), a hard cut or
+dissolve to the next shot (the scene changing completely in one frame is the edit), and surreal or impossible imagery that the shot's prompt
+deliberately asks for (for example an ocean inside a whisky glass, a product forming out of light): judge it against the prompt.
 Severity: 3 = obvious at normal viewing on a phone, ruins the film's credibility; 2 = noticeable to an attentive viewer or on a big screen;
 1 = subtle, only when pausing on the frame."""
 
@@ -149,7 +151,10 @@ def frames_prompt(m, ts, intents):
 
 
 def verify_prompt(m, d):
-    return (f"Quality check of an AI-generated film. {ctx(m)}.\nA first reviewer reported this defect at {d['t']:.2f} s: \"{d.get('what', '')}\" "
+    k = d.get("shot") or 0; intent = m["shots"][k - 1][:600] if 0 < k <= len(m["shots"]) else "(not on file)"
+    return (f"Quality check of an AI-generated film. {ctx(m)}.\nWhat this shot is SUPPOSED to show (our generation prompt): {intent}\n"
+            f"Not defects: the small 'AI-generated' label in a corner (legal disclosure, on purpose); a cut or dissolve to another shot; surreal imagery "
+            f"the prompt asks for.\nA first reviewer reported this defect at {d['t']:.2f} s: \"{d.get('what', '')}\" "
             f"(type {d.get('type')}, location: {d.get('where', '?')}). The three images are full-size frames at {d['t'] - 0.25:.2f}, {d['t']:.2f} and "
             f"{d['t'] + 0.25:.2f} s.\nIs this a REAL AI-generation defect clearly visible in these frames? Normal motion blur, depth of field, grain, "
             "crossfades between shots, lighting style and camera moves are NOT defects. Be strict: when unsure, answer false.\n"
@@ -278,12 +283,21 @@ def segments(m):
 def shot_bounds(m): return [[g["s"], g["e"]] for g in segments(m)]
 
 
+_CUTS = {}
+
+
+def cuts(m):
+    """Shot changes detected in the picture, for every film (the plan grid can be off, e.g. 9:16 cuts with other shot lengths)."""
+    if m["vid"] not in _CUTS: _CUTS[m["vid"]] = detect_cuts(m["path"], m["probe"]["fps"] or 24)
+    return _CUTS[m["vid"]]
+
+
 def in_xfade(m, t, pad=0.12):
-    """True when t falls in a crossfade between two shots (overlapping images there are the edit, not a defect)."""
+    """True when t falls in a crossfade or cut between two shots (overlapping or changing images there are the edit, not a defect)."""
     S = segments(m)
     for a, b in zip(S, S[1:]):
         if a["core"][1] - pad <= t <= b["core"][0] + pad: return True
-    return False
+    return any(abs(t - c) <= 0.4 for c in cuts(m))
 
 
 def in_end(m, t): return any(g["end"] and g["s"] - 0.1 <= t for g in segments(m))
@@ -426,13 +440,17 @@ def run_one(m):
     out = f"{W}/res/{m['vid']}.json"
     res = json.load(open(out)) if os.path.exists(out) else {"vid": m["vid"], "id": m["id"]}
     def save(): json.dump(res, open(out + ".tmp", "w"), ensure_ascii=False); os.replace(out + ".tmp", out)
+    if res.get("v", 1) < 2:   # 5 Dec: v2 filters (disclosure label, detected cuts, prompt-aware verification): redo verify + critique
+        for k in ("defects", "critique", "done"): res.pop(k, None)
+        res["v"] = 2
     if "tech" not in res: res["tech"] = pass_tech(m); save()
     if "shots" not in res: res["shots"] = pass_shots(m); save()
     if "frames" not in res: res["frames"] = pass_frames(m); save()
     if "defects" not in res:
         raw = [d for s in res["shots"] for d in s.get("defects") or []] + [d for f in res["frames"] for d in f.get("defects") or []]
         for d in raw: d.setdefault("shot", shot_of(m, d["t"]))
-        raw = [d for d in raw if not in_xfade(m, d["t"]) and not in_end(m, d["t"])]
+        raw = [d for d in raw if not in_xfade(m, d["t"]) and not in_end(m, d["t"])
+               and not re.search(r"ai.?generated|watermark|label in the (top|corner)|disclosure", (d.get("what") or "") + " " + (d.get("where") or ""), re.I)]
         c = merge(raw); hi = [d for d in c if int(d.get("sev") or 0) >= 2 and float(d.get("conf") or 0.5) >= 0.4 and d.get("type") != "intent"]
         hi = sorted(hi, key=lambda d: (-int(d.get("sev") or 0), -float(d.get("conf") or 0.5)))[:12]
         res["defects"] = pass_verify(m, hi) + [d for d in c if d not in hi]; res["defects"].sort(key=lambda d: d["t"]); save()
@@ -448,8 +466,12 @@ def cmd_run(args):
     if "--limit" in args: limit = int(args[args.index("--limit") + 1])
     if "--workers" in args: workers = int(args[args.index("--workers") + 1])
     todo = [m for m in meta.values() if (not only or m["vid"] in only or m["id"] in only)]
-    todo = [m for m in todo if not (os.path.exists(f"{W}/res/{m['vid']}.json") and json.load(open(f"{W}/res/{m['vid']}.json")).get("done"))]
-    todo.sort(key=lambda m: (m["kind"] != "pitch", -m["n_pages"]))   # films on company pages first, most-used first
+    def fin(m):
+        p = f"{W}/res/{m['vid']}.json"
+        if not os.path.exists(p): return False
+        r = json.load(open(p)); return bool(r.get("done")) and r.get("v", 1) >= 2
+    todo = [m for m in todo if not fin(m)]
+    todo.sort(key=lambda m: (-(m.get("n_html") or 0) if m["kind"] != "studio" else 1, -m["n_pages"]))   # films on company pages first, most-used first
     if limit: todo = todo[:limit]
     print(time.strftime("%H:%M:%S"), "todo", len(todo), flush=True); n = 0
     with ThreadPoolExecutor(workers) as ex:
@@ -479,6 +501,22 @@ def status(m, r):
     return st, trim, bad_shots
 
 
+def grade(st, trim, r):
+    """A premium · B good · C usable (minor issues) · D fix (cut or re-render one shot) · F retire. Objective rule, same for every film:
+    confirmed defects (two-model check) and the critique's overall score decide, never the film's age or where it is used."""
+    c = r.get("critique", {}) or {}
+    try: ov = float(c.get("overall") or 0)
+    except (TypeError, ValueError): ov = 0.0
+    conf = [d for d in r.get("defects", []) if d.get("confirmed") and d.get("type") != "intent"]
+    s3 = sum(1 for d in conf if d.get("sev_final", 0) >= 3); s2 = sum(1 for d in conf if d.get("sev_final", 0) == 2)
+    if st == "slop": return "D" if trim and ov >= 5 else "F"
+    if ov and ov <= 4: return "F"
+    if ov >= 8 and not (s3 or s2): return "A"
+    if ov >= 6.5 and not s3 and s2 <= 1: return "B"
+    if ov >= 5: return "C"
+    return "D"
+
+
 def cmd_report():
     meta = json.load(open(f"{W}/meta.json")); rows = []
     os.makedirs(f"{W}/ev", exist_ok=True)
@@ -487,14 +525,14 @@ def cmd_report():
         if not os.path.exists(p): continue
         r = json.load(open(p))
         if not r.get("done"): continue
-        st, trim, bad = status(m, r); c = r.get("critique", {})
+        st, trim, bad = status(m, r); c = r.get("critique", {}); g = grade(st, trim, r)
         conf = [d for d in r.get("defects", []) if d.get("confirmed")]
         for i, d in enumerate(conf[:6]):
             ev = f"{W}/ev/{vid}_{i}.jpg"
             if not os.path.exists(ev): open(ev, "wb").write(frame(m["path"], d["t"], 480, 5))
             d["ev"] = f"ev/{vid}_{i}.jpg"
         rows.append({"vid": vid, "id": m["id"], "kind": m["kind"], "title": m["title"], "aspect": m["aspect"], "dur": m["probe"]["dur"], "n_pages": m["n_pages"],
-                     "site": m["site"], "pitch_names": m["pitch_names"], "status": st, "trim": trim, "bad_shots": bad,
+                     "site": m["site"], "pitch_names": m["pitch_names"], "pages": m.get("pages", []), "grade": g, "status": st, "trim": trim, "bad_shots": bad,
                      "defects": [{k: d.get(k) for k in ("t", "shot", "sev_final", "type", "what", "where", "ev")} for d in conf],
                      "tech": r.get("tech", {}).get("issues", []), "critique": c,
                      "realism": [s.get("realism") for s in r.get("shots", [])], "intent": [s.get("intent_match") for s in r.get("shots", [])]})
@@ -502,7 +540,8 @@ def cmd_report():
     json.dump(rows, open(f"{W}/report.json", "w"), ensure_ascii=False, indent=0)
     json.dump({"ids": sorted({s for x in rows if x["status"] == "slop" and not x["trim"] for s in x["site"]})}, open(f"{W}/slop_site_ids.json", "w"))
     cnt = {s: sum(1 for x in rows if x["status"] == s) for s in ("slop", "minor", "clean")}
-    print("reviewed", len(rows), cnt, "trimmable", sum(1 for x in rows if x["trim"]))
+    gr = {k: sum(1 for x in rows if x["grade"] == k) for k in "ABCDF"}
+    print("reviewed", len(rows), cnt, "trimmable", sum(1 for x in rows if x["trim"]), "grades", gr, "retire (F)", gr["F"])
 
 
 if __name__ == "__main__":
