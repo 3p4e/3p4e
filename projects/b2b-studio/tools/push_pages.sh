@@ -11,6 +11,12 @@ grep -c MISSING /dev/shm/push_out.txt || true; tail -1 /dev/shm/push_out.txt
 grep '^MISSING ' /dev/shm/push_out.txt | cut -c9- | sed 's|^|./|' > /dev/shm/push_list.txt
 if [ -s /dev/shm/push_list.txt ]; then
   tar cf /dev/shm/push.tar -T /dev/shm/push_list.txt; echo "upload $(du -m /dev/shm/push.tar | cut -f1) MB"
+  # Space guard (5 Dec 2026: a 1.1 GB batch filled the server disk). The tar and its extracted copy both sit on /opt until the
+  # tar is removed, so require 2 x tar + 800 MB free. Media is only de-duplicated against files ALREADY on the server, not
+  # within a batch: push pages that share new films one at a time so later pages hard-link the earlier uploads.
+  NEED=$(( 2 * $(du -m /dev/shm/push.tar | cut -f1) + 800 ))
+  FREE=$(python3 $R/remote.py india "df --output=avail -m /opt | tail -1" 30 | tr -d ' ')
+  if [ -z "$FREE" ] || [ "$FREE" -lt "$NEED" ]; then echo "REFUSED: server has ${FREE:-?} MB free, this batch needs $NEED MB. Push fewer pages per call." >&2; rm -f /dev/shm/push.tar; exit 3; fi
   python3 $R/remote.py put /dev/shm/push.tar /opt/bd_work/push.tar >/dev/null
   python3 $R/remote.py india "cd /opt/stacks/ai-studio-pitch/site && tar xf /opt/bd_work/push.tar && rm /opt/bd_work/push.tar && echo extracted"
 fi
