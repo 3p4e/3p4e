@@ -173,12 +173,20 @@ def run(a): subprocess.run(a, check=True)
 def dur(f): return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f], capture_output=True, text=True).stdout)
 def esc(t): return t.replace("\\", "\\\\").replace(":", "\\:").replace("'", "’").replace("%", "\\%").replace(",", "\\,")
 def card(fid, e, W, H, out, d=3.6):
-    v = H > W; s = 1.5 if v else 1.0; cy = H // 2 - int(110 * s)
-    L = [(F(700), "BIG DOGMA · AI STUDIO | MK", 64, "white", cy, 0.15)]   # 64 px fits 1080 wide too
-    if e["brand"]: L += [(F(400), f"Concept film · not commissioned by {e['brand']}", 30 if v else 30, "0xd0d0d0", cy + 110, 0.45)]
-    L += [(F(400), "AI-generated video", int(24 * s), "0x9a9a9a", H - int(90 * s), 0.3)]
+    """End card (owner 5 Dec 2026): the stacked lockup (BD mark + BIG / DOGMA / AI STUDIO | MK, brand/make_lockup.py) fades in on the
+    studio black; concept line for brand films below it; AI disclosure at the bottom. Lockup PNGs: brand/lockup_card_h.png (16:9) and
+    lockup_card_v.png (9:16, mark above the text), looked up next to this script or in ../brand."""
+    v = H > W; s = 1.5 if v else 1.0
+    lk = next(p for p in (os.path.join(os.path.dirname(os.path.abspath(__file__)), n) for n in
+              (f"lockup_card_{'v' if v else 'h'}.png", f"../brand/lockup_card_{'v' if v else 'h'}.png")) if os.path.exists(p))
+    lw = 600 if v else 1000; ly = int(H * (0.30 if v else 0.30))
+    L = []
+    if e["brand"]: L += [(F(400), f"Concept film · not commissioned by {e['brand']}", 30, "0xd0d0d0", int(H * (0.78 if v else 0.74)), 0.6)]
+    L += [(F(400), "AI-generated video", int(24 * s), "0x9a9a9a", H - int(90 * s), 0.4)]
     vf = ",".join(f"drawtext=fontfile={fn}:text='{esc(t)}':fontsize={z}:fontcolor={c}:x=(w-tw)/2:y={y}:alpha='min(1,max(0,(t-{a})/0.35))'" for fn, t, z, c, y, a in L)
-    run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", f"color=c=0x0b0b0d:s={W}x{H}:r=24:d={d}", "-vf", vf + ",fade=t=in:st=0:d=0.3", "-an"] + ENC + [out])
+    run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", f"color=c=0x0b0b0d:s={W}x{H}:r=24:d={d}", "-loop", "1", "-t", str(d), "-i", lk,
+         "-filter_complex", f"[1:v]scale={lw}:-1:flags=lanczos,format=rgba,fade=t=in:st=0.15:d=0.6:alpha=1[lk];[0:v][lk]overlay=(W-w)/2:{ly}:shortest=1,{vf},fade=t=in:st=0:d=0.3",
+         "-an", "-t", str(d)] + ENC + [out])
 for fid, e in EDL.items():
     if ONLY and fid not in ONLY: continue
     for ar, (W, H) in (("16x9", (1920, 1080)), ("9x16", (1080, 1920))):
