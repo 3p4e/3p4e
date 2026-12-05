@@ -1,101 +1,78 @@
-// Header logo player v4 (owner, 2026-11-26): one mark size for every effect, transparent everywhere, no visible box, and transitions
-// that belong to the two effects they join.
-//  * AI effect loops (LTX clips of the BD mark alone on black): list.js gives each clip's mark box and main colour; every frame is drawn
-//    so the clip's mark lands exactly on the canvas engine's mark box (same size, same place), then keyed to transparent (alpha = brightness).
-//  * The slot fades out softly at its edges (CSS mask in site.css), so glows dissolve instead of being cut.
-//  * Each effect runs 3-5 s. In its last ~1.2 s the transition runs ALONG THE MARK'S OWN STROKES (the 70 segments of DOGMA_FXMARK):
-//    the outgoing effect sheds particles in its own colour off the lines, an energy front sweeps the strokes in the incoming effect's
-//    colour, the effects cross under the front, and incoming particles gather back onto the lines.
-// Reduced motion / Save-Data: canvas engine only (still mark on reduced motion).
+// Header logo "Gilded Sheen" (v5, 5 Dec 2026). Replaces the v4 player of 52 random AI/canvas effects, which the NIM audit retired (docs/AUDIT_BD_MOTION_2026-12-05.md).
+// Why this shape: the slot is ~52 x 32 px for the mark and ~48 x 38 px for the stacked wordmark. At that size only silhouette, one colour and one
+// movement can read. So: the REAL vector mark in brand gold (never an AI redraw) + ONE slow specular sheen that travels through the mark and on
+// through the BIG DOGMA wordmark, then rests. No random effect, no colour changes, no particles, no transitions (owner rule 5 Dec).
+// Rhythm: load wipe (0.9 s) -> sheen -> rest ~7 s -> sheen ... Hover or keyboard focus on the logo triggers one extra sheen. Drawing happens only
+// while the sheen moves; at rest the canvas is static (no rAF, no battery cost). Reduced motion / Save-Data: static gold mark, nothing moves.
+// Needs only window.DOGMA_MARKBOLD ({viewBox, d}) from logo_fx/mark_bold_data.js (the brand's small-size mark; falls back to DOGMA_FXMARK). Mounts in '.brand .lfx-in'; the wordmark layer is added to '.brand .bdlk' if present.
 (function () {
   var el = document.querySelector('.brand .lfx-in'); if (!el) return;
-  var RAW = (window.DOGMA_HDR || []).slice(), BASE = window.DOGMA_HDR_BASE || 'logo_fx/hdr/', fx = null;
-  var CL = RAW.map(function (x) { return typeof x === 'string' ? { id: x, bb: [.2, .2, .6, .6], col: [242, 193, 78] } : x; });
-  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, save = navigator.connection && navigator.connection.saveData;
-  if (window.DogmaLogoFX) fx = DogmaLogoFX.mount(el, { text: '', pad: .2, padY: .13, res: 70, dur: .6, fixed: 4.6, minMark: .55, skip: ['text'], mode: 'random' });
-  if (reduce || !fx || !fx.pause) return;
-  if (save) CL = [];
-  var M = window.DOGMA_FXMARK, VB = M.viewBox, SEG = M.segs;
-  function mk(z) { var c = document.createElement('canvas'); c.setAttribute('aria-hidden', 'true'); c.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;' + z; el.appendChild(c); return c; }
-  var cv = mk('opacity:0'), c = cv.getContext('2d', { willReadFrequently: true });       // keyed AI clip, same box as the engine canvas
-  var tv = mk('z-index:2'), t = tv.getContext('2d');                                     // transition layer
-  var vids = [0, 1].map(function () { var v = document.createElement('video'); v.muted = v.defaultMuted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('muted', ''); v.preload = 'auto'; v.crossOrigin = 'anonymous'; return v; });
-  var cur = null, curItem = null, nextItem = null, mode = 'canvas', segEnd = 0, swapped = false, last = '', P = [], colOut = [242, 193, 78], colIn = [242, 193, 78];
-  var GOLD = [242, 193, 78], TR = 1200;
-  function pick() { var o = CL.filter(function (x) { return x.id !== last; }); var it = o[Math.floor(Math.random() * o.length)] || CL[0]; last = it.id; return it; }
-  function size() { [cv, tv].forEach(function (x) { if (x.width !== fx.W || x.height !== fx.H) { x.width = fx.W; x.height = fx.H; } }); }
-  // ---- colours: the clip's own colour, or a sample of what the canvas engine is drawing right now
-  function sampleEngine() {
-    try { var w = fx.W, h = fx.H, d = fx.c.getImageData(0, 0, w, h).data, r = 0, g = 0, b = 0, n = 0;
-      for (var i = 0; i < d.length; i += 4 * 7) if (d[i + 3] > 120) { r += d[i]; g += d[i + 1]; b += d[i + 2]; n++; }
-      if (!n) return GOLD; var m = Math.max(r, g, b) / n || 1; return [r / n * 255 / m | 0, g / n * 255 / m | 0, b / n * 255 / m | 0];
-    } catch (e) { return GOLD; }
+  // pitch pages only load the hairline mark: fetch the bold one from the same folder as this script, then start
+  var CS = document.currentScript && document.currentScript.src;
+  if (window.DOGMA_MARKBOLD || !CS) return init(window.DOGMA_MARKBOLD || window.DOGMA_FXMARK);
+  var sc = document.createElement('script'); sc.src = CS.replace(/hdr\.js.*$/, 'mark_bold_data.js?v=bd5');
+  sc.onload = function () { init(window.DOGMA_MARKBOLD || window.DOGMA_FXMARK); }; sc.onerror = function () { init(window.DOGMA_FXMARK); }; document.head.appendChild(sc);
+function init(M) { if (!M) return;
+  var NS = 'http://www.w3.org/2000/svg', reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, save = navigator.connection && navigator.connection.saveData;
+  var cv = document.createElement('canvas'); cv.setAttribute('aria-hidden', 'true'); cv.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none';
+  el.appendChild(cv); var c = cv.getContext('2d'), off = document.createElement('canvas'), oc = off.getContext('2d'), P = new Path2D(M.d), VB = M.viewBox;
+  var box = { x: 0, y: 0, w: 0, h: 0, k: 1 }, dpr = 1, band = -1, wipe = 1, busy = false, timer = 0;
+  function layout() {   // mark rect inside the canvas: the same 52 x 32 slot the static logo uses, contained, centred
+    dpr = Math.min(window.devicePixelRatio || 1, 2); var W = el.clientWidth, H = el.clientHeight; if (!W || !H) return false;
+    cv.width = off.width = Math.round(W * dpr); cv.height = off.height = Math.round(H * dpr);
+    var par = el.parentElement, sw = par.clientWidth - 16, sh = par.clientHeight - 12, k = Math.min(sw / VB[2], sh / VB[3]) * dpr;
+    box = { k: k, x: (W * dpr - VB[2] * k) / 2, y: (H * dpr - VB[3] * k) / 2, w: VB[2] * k, h: VB[3] * k }; return true;
   }
-  // ---- mark geometry in device px (engine transform: x = ox + (mx - VB0) * k)
-  function pt(s, u) { return [fx.ox + (s[0] + (s[2] - s[0]) * u - VB[0]) * fx.k, fx.oy + (s[1] + (s[3] - s[1]) * u - VB[1]) * fx.k]; }
-  function spawn() {   // particles sit on the strokes; each knows the stroke point it belongs to
-    P = []; for (var i = 0; i < 150; i++) { var s = SEG[i % SEG.length], u = Math.random(), p = pt(s, u), a = Math.random() * 6.283;
-      P.push({ x: p[0], y: p[1], a: a, sp: .4 + Math.random(), r: .6 + Math.random() * 1.4, ph: Math.random() }); }
-  }
-  // stroke order for the energy front: left to right along the mark, so it reads as one sweep
-  var ORD = SEG.map(function (s, i) { return [Math.min(s[0], s[2]), i]; }).sort(function (a, b) { return a[0] - b[0]; }).map(function (x) { return x[1]; });
-  function rgba(c3, a) { return 'rgba(' + c3[0] + ',' + c3[1] + ',' + c3[2] + ',' + a + ')'; }
-  function trans(q) {   // q 0 -> 1 over the transition, swap at .5
-    size(); var W = tv.width, H = tv.height, d = fx.dpr || 1, k = fx.k; t.clearRect(0, 0, W, H); t.globalCompositeOperation = 'lighter';
-    var out = Math.max(0, 1 - q / .55), inn = Math.max(0, (q - .45) / .55);
-    // 1) outgoing effect sheds particles off its own strokes, in its own colour, drifting outward and up
-    P.forEach(function (p) {
-      if (out > 0) { var dd = (1 - out) * 14 * d * p.sp; t.fillStyle = rgba(colOut, out * .9);
-        t.beginPath(); t.arc(p.x + Math.cos(p.a) * dd, p.y + Math.sin(p.a) * dd - (1 - out) * 6 * d, p.r * d, 0, 6.283); t.fill(); }
-      // 3) incoming particles gather back onto the strokes, in the incoming colour
-      if (inn > 0) { var di = (1 - inn) * 16 * d * p.sp; t.fillStyle = rgba(colIn, inn * (1 - inn) * 3);
-        t.beginPath(); t.arc(p.x - Math.cos(p.a + p.ph) * di, p.y - Math.sin(p.a + p.ph) * di, p.r * d * .9, 0, 6.283); t.fill(); }
-    });
-    // 2) energy front sweeps the strokes in the incoming colour, brightest at the swap, then settles into the new effect
-    var front = Math.min(1, q / .62) * (ORD.length + 8), lw = Math.max(1.2, 30 * k);
-    t.lineCap = 'round'; t.shadowBlur = 10 * d;
-    for (var j = 0; j < ORD.length; j++) {
-      var age = front - j; if (age <= 0) break; var s = SEG[ORD[j]], g = Math.max(0, 1 - age / 8) + .35 * Math.sin(Math.PI * Math.min(1, q * 1.3)) * (q < .8 ? 1 : (1 - q) / .2);
-      if (g <= 0.01) continue; var a = pt(s, 0), b = pt(s, 1), mix = Math.min(1, age / 4);
-      var col = [colIn[0] * mix + 255 * (1 - mix) | 0, colIn[1] * mix + 255 * (1 - mix) | 0, colIn[2] * mix + 255 * (1 - mix) | 0];
-      t.shadowColor = rgba(colIn, 1); t.strokeStyle = rgba(col, Math.min(1, g)); t.lineWidth = lw * (.6 + .5 * Math.max(0, 1 - age / 6));
-      t.beginPath(); t.moveTo(a[0], a[1]); t.lineTo(b[0], b[1]); t.stroke();
+  function draw() {   // band: sheen centre in canvas px (-1 = none); wipe: 0..1 reveal from the left
+    var W = cv.width, H = cv.height; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, W, H); if (wipe <= 0) return;
+    c.save(); if (wipe < 1) { c.beginPath(); c.rect(0, 0, box.x + box.w * wipe, H); c.clip(); }
+    c.setTransform(box.k, 0, 0, box.k, box.x - VB[0] * box.k, box.y - VB[1] * box.k);
+    var g = c.createLinearGradient(0, VB[1], 0, VB[1] + VB[3]); g.addColorStop(0, '#e2b449'); g.addColorStop(.55, '#d3a23a'); g.addColorStop(1, '#a98128');
+    c.shadowColor = 'rgba(242,193,78,.18)'; c.shadowBlur = 2.5 * dpr; c.fillStyle = g; c.fill(P); c.shadowBlur = 0;
+    c.restore();
+    if (band >= 0) {   // the sheen, clipped to the strokes by the mark itself
+      oc.setTransform(1, 0, 0, 1, 0, 0); oc.globalCompositeOperation = 'source-over'; oc.clearRect(0, 0, W, H);
+      oc.setTransform(box.k, 0, 0, box.k, box.x - VB[0] * box.k, box.y - VB[1] * box.k); oc.fillStyle = '#fff'; oc.fill(P);
+      oc.setTransform(1, 0, 0, 1, 0, 0); oc.globalCompositeOperation = 'source-in'; var bw = 11 * dpr, gs = oc.createLinearGradient(band - bw, 0, band + bw, 0);
+      gs.addColorStop(0, 'rgba(255,236,190,0)'); gs.addColorStop(.5, 'rgba(255,222,140,.5)'); gs.addColorStop(1, 'rgba(255,236,190,0)');
+      oc.translate(W / 2, H / 2); oc.rotate(-.35); oc.translate(-W / 2, -H / 2); oc.fillStyle = gs; oc.fillRect(-W, -H, W * 3, H * 3);
+      c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'lighter'; c.drawImage(off, 0, 0); c.globalCompositeOperation = 'source-over';
     }
-    t.shadowBlur = 0; t.globalCompositeOperation = 'source-over';
-    // cross the effects underneath the front
-    var oo = q < .38 ? 1 : q < .5 ? 1 - (q - .38) / .12 : 0, io = q < .5 ? 0 : q < .66 ? (q - .5) / .16 : 1;
-    if (mode === 'video') cv.style.opacity = q < .5 ? oo : io; fx.cv.style.opacity = mode === 'video' ? (q < .5 ? 0 : 0) : (q < .5 ? oo : io);
   }
-  function key() {   // clip frame -> canvas: the clip's mark box onto the engine's mark box, black keyed out
-    var v = cur, it = curItem; if (!v || v.readyState < 2 || !it) return; size(); var vw = v.videoWidth, vh = v.videoHeight; if (!vw) return;
-    var bb = it.bb, sx = fx.bw / (bb[2] * vw), sy = fx.bh / (bb[3] * vh), s = Math.min(sx, sy), dw = vw * s, dh = vh * s;
-    var dx = fx.ox + fx.bw / 2 - (bb[0] + bb[2] / 2) * vw * s, dy = fx.oy + fx.bh / 2 - (bb[1] + bb[3] / 2) * vh * s;
-    c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv.width, cv.height); c.drawImage(v, dx, dy, dw, dh);
-    var im = c.getImageData(0, 0, cv.width, cv.height), dd = im.data;
-    for (var i = 0; i < dd.length; i += 4) {
-      var m = Math.max(dd[i], dd[i + 1], dd[i + 2]), a = (m - 16) * 1.15;
-      if (a <= 0) { dd[i + 3] = 0; continue; } if (a > 255) a = 255; var kk = 255 / Math.max(m, 1);
-      dd[i] *= kk; dd[i + 1] *= kk; dd[i + 2] *= kk; dd[i + 3] = a;
-    }
-    c.putImageData(im, 0, 0);
+  // ---- wordmark layer: a gradient band clipped to the wordmark's own outlines (SVG clipPath of clones keeps each path's transform)
+  var lk = document.querySelector('.brand .bdlk'), gr = null, lkW = 0, lkX = 0;
+  if (lk && !lk.querySelector('#bdsh')) {
+    var defs = document.createElementNS(NS, 'defs'), lg = document.createElementNS(NS, 'linearGradient'), cp = document.createElementNS(NS, 'clipPath'), rc = document.createElementNS(NS, 'rect');
+    lg.setAttribute('id', 'bdsh'); lg.setAttribute('gradientUnits', 'userSpaceOnUse'); lg.setAttribute('gradientTransform', 'rotate(-20 500 396)'); lg.setAttribute('x1', '-9000'); lg.setAttribute('x2', '-8700'); lg.setAttribute('y1', '0'); lg.setAttribute('y2', '0');
+    [[0, 'rgba(242,193,78,0)'], [.5, 'rgba(242,193,78,.95)'], [1, 'rgba(242,193,78,0)']].forEach(function (s) { var st = document.createElementNS(NS, 'stop'); st.setAttribute('offset', s[0]); st.setAttribute('stop-color', s[1]); lg.appendChild(st); });
+    cp.setAttribute('id', 'bdcl'); [].slice.call(lk.querySelectorAll('path')).forEach(function (p) { cp.appendChild(p.cloneNode(false)); });
+    rc.setAttribute('x', '-200'); rc.setAttribute('y', '-200'); rc.setAttribute('width', '1400'); rc.setAttribute('height', '1200'); rc.setAttribute('fill', 'url(#bdsh)'); rc.setAttribute('clip-path', 'url(#bdcl)');
+    defs.appendChild(lg); defs.appendChild(cp); lk.insertBefore(defs, lk.firstChild); lk.appendChild(rc); gr = lg;
   }
-  function plan() {   // what comes next; preload a clip
-    nextItem = CL.length && Math.random() < .65 ? pick() : null;
-    if (nextItem) { var v = vids[cur === vids[0] ? 1 : 0]; v.src = BASE + nextItem.id + '.mp4'; v.load(); }
+  function setText(g) {   // g = sheen centre in px from the left edge of the mark slot; the wordmark follows the mark
+    if (!gr) return; var r = lk.getBoundingClientRect(), r0 = el.parentElement.getBoundingClientRect(), u = (g / dpr - (r.left - r0.left)) * (1000 / r.width);
+    gr.setAttribute('x1', u - 150); gr.setAttribute('x2', u + 150);
   }
-  function startSeg(now) { segEnd = now + 3000 + Math.random() * 2000; swapped = false; plan(); }
-  function swap() {
-    if (nextItem) { var v = cur === vids[0] ? vids[1] : vids[0]; if (cur) cur.pause(); cur = v; curItem = nextItem; v.currentTime = 0; v.play().catch(function () { CL = []; });
-      if (mode !== 'video') fx.pause(); mode = 'video';
-    } else { if (cur) cur.pause(); cur = null; curItem = null; if (mode === 'canvas') fx.next(); else fx.resume(); mode = 'canvas'; }
+  function span() { var r = lk ? lk.getBoundingClientRect() : null, r0 = el.parentElement.getBoundingClientRect(); return ((r ? r.right : r0.right) - r0.left + 24) * dpr; }
+  function ease(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+  function run(dur, first) {
+    if (busy) return; busy = true; var t0 = performance.now(), W0 = span();
+    (function f(now) {
+      var q = Math.min(1, (now - t0) / (first ? dur + 900 : dur));
+      if (first) { wipe = Math.min(1, q * (dur + 900) / 900); var s = Math.max(0, (q * (dur + 900) - 700) / dur); band = s > 0 ? -20 * dpr + ease(s) * W0 : -1; q = s; }
+      else { band = -20 * dpr + ease(q) * W0; }
+      draw(); setText(band >= 0 ? band : -9999);
+      if (q < 1 || (first && wipe < 1)) requestAnimationFrame(f); else { band = -1; wipe = 1; draw(); setText(-9999); busy = false; }
+    })(t0);
   }
-  var inT = false;
-  function frame(now) {
-    requestAnimationFrame(frame); if ((document.hidden||document.body.classList.contains("lb-open"))) return;
-    if (mode === 'video') key();
-    // owner 5 Dec 2026: no transition at all between effects, a clean hard cut
-    if (segEnd - now <= 0) { swap(); cv.style.opacity = mode === 'video' ? 1 : 0; fx.cv.style.opacity = mode === 'video' ? 0 : 1; startSeg(now); }
+  function loop() { timer = setTimeout(function () { if (!document.hidden && !document.body.classList.contains('lb-open')) run(1700); loop(); }, 8500 + Math.random() * 2500); }
+  function start() {
+    if (!layout()) return requestAnimationFrame(start);
+    if (reduce || save) { wipe = 1; band = -1; draw(); return; }
+    wipe = 0; draw(); run(1700, true); loop();
+    var b = el.closest('.brand'); if (b) ['pointerenter', 'focus'].forEach(function (e) { b.addEventListener(e, function () { run(1300); }); });
+    if (window.ResizeObserver) new ResizeObserver(function () { if (!busy && layout()) draw(); }).observe(el);
   }
-  document.addEventListener('visibilitychange', function () { if ((document.hidden||document.body.classList.contains("lb-open"))) { if (cur) cur.pause(); } else { if (mode === 'video' && cur) cur.play().catch(function () {}); segEnd = performance.now() + 3000; inT = false; } });
-  startSeg(performance.now()); requestAnimationFrame(frame);
+  start();
+}
 })();
