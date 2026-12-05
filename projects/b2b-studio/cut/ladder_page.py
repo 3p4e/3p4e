@@ -23,53 +23,52 @@ UI["zh"] = dict(eb="方案", sub="每个套餐均由价目表中的项目组成�
 def region_price(region, rk):
     return _CAT["regions"][region]["packages"][rk]
 
-def section_html(lang, region, co_name):
+def section_html(lang, region, co_name=""):
+    """Studio markup, exactly as gen_site.rank_card writes it (article.plan.sm.rk[data-pkg][data-rank]): the configurator that every
+    pitch page already loads (offer/configurator.js, selector "#offer [data-pkg]") fills the names, the included items and the
+    prices for the page's market and opens the configurator dialog on the Configure button, so the buttons work without a mail
+    program. The static text below is what shows before (or without) the script."""
     L = lang if lang in LANGS else "en"; u = UI[L]; cl = _CAT["langs"][L]
     cards = []
     for k in RANK_ORDER:
         if k == "custom":
             name, desc = cl["ui"]["custom"], cl["ui"]["custom_d"]; rank = "EMPEROR"
-            price = f'{u["frm"]} {C.fmt(region_price(region, "squire")["price"], L)}'
-            items = [desc]
-            href = f"mailto:inf.unit@bigdogma.tech?subject={H.escape(u['mail'] + ' · EMPEROR')}"
+            price = f'{u["frm"]} {C.fmt(region_price(region, "squire")["price"], L)}'; items = [desc]
         else:
-            p = region_price(region, k); pk = cl["packages"][k]; rank = C.RANK[k]; name = pk["name"]
-            inc = pk["include"][:-1]
-            if k == "baron": price = f'{u["frm"]} {C.fmt(p["price"], L)} / {u["mo"]}'
-            else: price = C.fmt(p["price"], L)
-            items = inc
-            href = f"mailto:inf.unit@bigdogma.tech?subject={H.escape(u['mail'] + ' · ' + rank)}"
+            p = region_price(region, k); pk = cl["packages"][k]; rank = C.RANK[k]; name = pk["name"]; items = pk["include"][:-1]
+            price = f'{u["frm"]} {C.fmt(p["price"], L)} / {u["mo"]}' if k == "baron" else C.fmt(p["price"], L)
         hot = k == HOT
-        lis = "".join(f"<li>{H.escape(x)}</li>" for x in items)
-        tag = f'<span class="sl-tag">{u["rec"]}</span>' if hot else ""
-        cards.append(f'<article class="sl-card{" hot" if hot else ""}">{tag}<h3 class="sl-rk">{H.escape(rank)}</h3>'
-                     f'<div class="sl-pk">{H.escape(name)}</div><div class="sl-amt">{H.escape(price)}</div><ul>{lis}</ul>'
-                     f'<a class="sl-btn{" a" if hot else ""}" href="{href}">{u["cta"]}</a></article>')
+        lis = "".join(f"<li><span>{H.escape(x)}</span></li>" for x in items)
+        tag = f'<span class="tag">{u["rec"]}</span>' if hot else ""
+        cards.append(f'<article class="plan sm rk rv{" hot" if hot else ""}" data-pkg="{k}" data-rank="{rank}">{tag}<h3 class="rkn">{H.escape(rank)}</h3>'
+                     f'<div class="rks">{H.escape(name)}</div><div class="amt" data-price-for="{k}">{H.escape(price)}</div><ul>{lis}</ul>'
+                     f'<a class="btn {"a" if hot else "b"} want" href="#offer">{u["cta"]}</a></article>')
     return (f'<section id="offer" class="sl"><div class="sl-wrap"><div class="sl-eb">{u["eb"]}</div>'
             f'<h2 class="sl-h">{u["eb"]}</h2><p class="sl-sub">{H.escape(u["sub"])}</p>'
-            f'<div class="sl-grid">{"".join(cards)}</div>'
-            f'<p class="sl-terms">{H.escape(INJ.TERMS.get(L, INJ.TERMS["en"]))}</p></div></section>')
+            f'<div class="plans bundles ranks">{"".join(cards)}</div>'
+            f'<p class="terms sl-terms">{H.escape(INJ.TERMS.get(L, INJ.TERMS["en"]))}</p></div></section>')
 
 CSS = """@font-face{font-family:"Russo";src:url(russo.ttf) format("truetype")}
 section.sl{padding:70px 0;color:#f4f1ea}
-.sl-wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-.sl-eb{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#f2c14e}
-.sl-h{font-family:"Russo",Arial,sans-serif;font-size:clamp(28px,4vw,40px);margin:10px 0 6px;letter-spacing:.02em}
-.sl-sub{color:#a7a39a;font-size:16px;max-width:760px;margin:0 0 28px;line-height:1.55}
-.sl-grid{display:grid;gap:18px;grid-template-columns:1fr}
-@media(min-width:640px){.sl-grid{grid-template-columns:repeat(2,1fr)}}
-@media(min-width:1000px){.sl-grid{grid-template-columns:repeat(3,1fr)}}
-.sl-card{position:relative;display:flex;flex-direction:column;background:rgba(21,21,26,.8);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:26px 22px 22px}
-.sl-card.hot{border:1.5px solid #f2c14e;background:linear-gradient(180deg,rgba(242,193,78,.08),rgba(21,21,26,.85) 40%);box-shadow:0 30px 80px -40px rgba(242,193,78,.7)}
-.sl-tag{position:absolute;top:-13px;left:22px;background:#f2c14e;color:#0d0d0f;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:5px 11px;border-radius:999px}
-.sl-rk{font-family:"Russo",Arial,sans-serif;font-size:19px;letter-spacing:.12em;color:#f2c14e;margin:0;font-weight:400}
-.sl-pk{color:#a7a39a;font-size:14.5px;margin-top:4px}
-.sl-amt{font-family:"Russo",Arial,sans-serif;font-size:30px;line-height:1.15;margin:14px 0 4px;color:#f4f1ea}
-.sl-card.hot .sl-amt{color:#f2c14e}
-.sl-card ul{list-style:none;padding:0;margin:16px 0 22px;display:grid;gap:10px}
-.sl-card li{display:flex;gap:10px;font-size:14.5px;line-height:1.45;color:#e9e6df}
-.sl-card li:before{content:"✓";color:#f2c14e;font-weight:700;flex:none}
-.sl-btn{margin-top:auto;display:block;text-align:center;padding:13px 20px;border-radius:999px;font-weight:700;text-decoration:none;border:1.5px solid rgba(255,255,255,.55);color:#fff}
-.sl-btn.a{background:#f2c14e;color:#0d0d0f;border-color:#f2c14e}
-.sl-terms{color:#a7a39a;font-size:12.5px;margin:22px 0 0;line-height:1.55}
+.sl .sl-wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.sl .sl-eb{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#f2c14e}
+.sl .sl-h{font-family:"Russo",Arial,sans-serif;font-size:clamp(28px,4vw,40px);margin:10px 0 6px;letter-spacing:.02em}
+.sl .sl-sub{color:#a7a39a;font-size:16px;max-width:760px;margin:0 0 28px;line-height:1.55}
+.sl .plans{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:640px){.sl .plans{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.sl .plans{grid-template-columns:repeat(3,1fr)}}
+.sl .plan{position:relative;display:flex;flex-direction:column;background:rgba(21,21,26,.8);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:26px 22px 22px}
+.sl .plan.hot{border:1.5px solid #f2c14e;background:linear-gradient(180deg,rgba(242,193,78,.08),rgba(21,21,26,.85) 40%);box-shadow:0 30px 80px -40px rgba(242,193,78,.7)}
+.sl .plan .tag{position:absolute;top:-13px;left:22px;background:#f2c14e;color:#0d0d0f;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:5px 11px;border-radius:999px}
+.sl .rkn{font-family:"Russo",Arial,sans-serif;font-size:19px;letter-spacing:.12em;color:#f2c14e;margin:0;font-weight:400}
+.sl .rks{color:#a7a39a;font-size:14.5px;margin-top:4px}
+.sl .plan .amt{font-family:"Russo",Arial,sans-serif;font-size:30px;line-height:1.15;margin:14px 0 4px;color:#f4f1ea;white-space:normal}
+.sl .plan.hot .amt{color:#f2c14e}
+.sl .plan ul{list-style:none;padding:0;margin:16px 0 22px;display:grid;gap:10px}
+.sl .plan li{display:flex;gap:10px;font-size:14.5px;line-height:1.45;color:#e9e6df}
+.sl .plan li:before{content:"✓";color:#f2c14e;font-weight:700;flex:none}
+.sl .plan .btn{margin-top:auto;display:block;width:100%;text-align:center;padding:13px 20px;border-radius:999px;font-weight:700;text-decoration:none;border:1.5px solid rgba(255,255,255,.55);color:#fff;background:transparent;animation:none;letter-spacing:0;box-sizing:border-box}
+.sl .plan .btn::after{display:none}
+.sl .plan .btn.a{background:#f2c14e;color:#0d0d0f;border-color:#f2c14e}
+.sl .sl-terms{color:#a7a39a;font-size:12.5px;margin:22px 0 0;line-height:1.55}
 """
