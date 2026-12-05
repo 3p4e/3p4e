@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>BIG DOGMA · Projection Booth (prototype v2)</title>
+<!-- Design brief (owner 5 Dec 2026: "the motion page is basic ... not generic Claude design"), following Anthropic's frontend-design skill:
+     Subject: an AI film studio. Its world: the projection booth: academy leader, celluloid strip, sprocket holes, gate weave, letterbox,
+     grain, a beam of warm light in a dark room. One bold element: the reel (a pinned film strip you scroll through, bending with speed).
+     Everything else is quiet: one load sequence (leader count-down -> hard cut), no fade-up on every block, no hover on every card.
+     Palette: projection black #050505 (true black surround) · screen silver #E8E3D6 (text) · celluloid amber #F2C14E (light only: beam,
+     the one call to action) · halation red #B8321F (rec dot and halation on the playing frame) · film base #3A3631 (strip, secondary text).
+     Type: Cormorant (high-contrast display serif, Latin + Cyrillic) for headlines, whole lines; Manrope for body; Russo One only for
+     slate and edge-code micro type (frame numbers, take numbers), never for labels. -->
+<style>
+@font-face{font-family:Russo;src:url(russo.ttf) format("truetype");font-display:swap}
+@font-face{font-family:Manrope;src:url(manrope-lat.woff2) format("woff2");font-weight:200 800;font-display:swap}
+</style>
+<link rel="stylesheet" href="fonts/cormorant.css">
+<style>
+:root{--blk:#050505;--slv:#E8E3D6;--amb:#F2C14E;--hal:#B8321F;--base:#3A3631;--lb:12vh;--ease:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;margin:0}
+html{background:var(--blk)}
+body{background:var(--blk);color:var(--slv);font:400 17px/1.6 Manrope,system-ui,sans-serif;overflow-x:hidden;cursor:default}
+a{color:inherit}
+.disp{font-family:Cormorant,Georgia,serif;font-weight:500;letter-spacing:-.02em;line-height:.88}
+.slate{font:400 11px/1 Russo,monospace;letter-spacing:.08em;color:rgba(232,227,214,.55)}
+/* grain + beam: the room */
+#grain{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50;opacity:.06;mix-blend-mode:screen}
+#beam{position:fixed;left:0;top:0;width:900px;height:900px;margin:-450px 0 0 -450px;pointer-events:none;z-index:49;border-radius:50%;
+ background:radial-gradient(circle,rgba(242,193,78,.13) 0%,rgba(242,193,78,.05) 28%,transparent 62%);mix-blend-mode:screen;opacity:0;transition:opacity .6s}
+/* letterbox bars: the frame changes ratio per section */
+.lb{position:fixed;left:0;right:0;height:var(--lb);background:#000;z-index:40;pointer-events:none}
+.lb.t{top:0}.lb.b{bottom:0}
+/* leader count-down */
+#leader{position:fixed;inset:0;z-index:100;background:#111;display:grid;place-items:center}
+#leader canvas{width:min(86vmin,760px);height:min(86vmin,760px)}
+#leader .skip{position:absolute;right:20px;bottom:18px;background:none;border:1px solid rgba(232,227,214,.3);color:var(--slv);border-radius:2px;padding:6px 12px;font:400 11px Russo;cursor:pointer}
+/* hero */
+.hero{position:relative;height:100vh;overflow:hidden}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.9) contrast(1.05)}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,5,.15) 40%,rgba(5,5,5,.85))}
+.hero .meta{position:absolute;left:5vw;top:calc(var(--lb) + 22px);display:flex;gap:28px;align-items:center}
+.rec{width:7px;height:7px;border-radius:50%;background:var(--hal);box-shadow:0 0 10px var(--hal);display:inline-block;margin-right:8px;animation:rec 1.6s steps(1) infinite}
+@keyframes rec{50%{opacity:0}}
+.hero h1{position:absolute;left:5vw;right:5vw;bottom:calc(var(--lb) + 6vh);font-size:clamp(54px,11.5vw,210px)}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}.hero h1 .ln>span{display:inline-block}
+.hero h1 .it{font-style:italic;color:#fff}
+.hero p.lead{position:absolute;right:5vw;bottom:calc(var(--lb) + 7.5vh);max-width:30ch;font-size:16px;color:rgba(232,227,214,.75);text-align:right}
+/* the reel */
+.reel{position:relative;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.reel .head{padding:0 5vw;display:flex;justify-content:space-between;align-items:end;margin-bottom:4vh}
+.reel .head h2{font-size:clamp(40px,6vw,96px)}
+.reel .head p{max-width:34ch;color:rgba(232,227,214,.65);font-size:15px}
+.strip{display:flex;gap:0;will-change:transform;padding:0 5vw;transform-origin:50% 50%}
+.frame{position:relative;flex:none;width:clamp(280px,34vw,560px);background:var(--base);padding:30px 14px;cursor:none}
+.frame:before,.frame:after{content:"";position:absolute;left:0;right:0;height:16px;background:radial-gradient(ellipse 6px 4.5px at 12px 8px,var(--blk) 98%,transparent) 0 0/24px 16px repeat-x}
+.frame:before{top:7px}.frame:after{bottom:7px}
+.frame .pic{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000}
+.frame img,.frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.frame video{opacity:0;transition:opacity .5s var(--ease)}.frame.on video{opacity:1}
+.frame.on .pic{box-shadow:0 0 0 1px rgba(184,50,31,.4),0 0 40px rgba(184,50,31,.25)}
+.frame .code{position:absolute;left:14px;top:-1px;transform:translateY(-100%)}.frame .code{top:28px;transform:none;left:16px;z-index:2;color:rgba(242,193,78,.8)}
+.frame figcaption{margin-top:14px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.frame figcaption b{font-family:Cormorant,serif;font-style:italic;font-weight:500;font-size:26px;line-height:1}
+.frame figcaption span{font-size:12.5px;color:rgba(232,227,214,.55)}
+/* close */
+.close{min-height:100vh;display:grid;place-items:center;text-align:center;padding:0 6vw}
+.close h2{font-size:clamp(48px,9vw,170px)}
+.close h2 .it{font-style:italic}
+.cta{display:inline-block;margin-top:6vh;padding:20px 34px;border-radius:999px;background:var(--amb);color:#111;text-decoration:none;font:700 16px Manrope;will-change:transform}
+.cta:focus-visible{outline:2px solid var(--slv);outline-offset:4px}
+/* custom play cursor over the reel */
+#pc{position:fixed;left:0;top:0;width:86px;height:86px;margin:-43px 0 0 -43px;border-radius:50%;border:1px solid rgba(232,227,214,.6);display:grid;place-items:center;
+ font:400 11px Russo;letter-spacing:.1em;color:var(--slv);pointer-events:none;z-index:60;transform:scale(0);transition:transform .35s var(--ease)}
+#pc.on{transform:scale(1)}
+dialog{border:0;padding:0;background:#000;width:min(1200px,94vw);max-height:90vh}dialog::backdrop{background:rgba(0,0,0,.92)}
+dialog video{display:block;width:100%;max-height:86vh}
+dialog button{position:absolute;right:10px;top:10px;z-index:2;background:rgba(0,0,0,.6);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:2px;padding:6px 10px;font:400 11px Russo;cursor:pointer}
+@media (max-width:760px){:root{--lb:7vh}.hero p.lead{left:5vw;right:auto;text-align:left;bottom:calc(var(--lb) + 3vh)}.hero h1{bottom:calc(var(--lb) + 24vh)}.reel .head{flex-direction:column;align-items:start;gap:12px}.frame{width:78vw}}
+@media (prefers-reduced-motion:reduce){#leader{display:none}.rec{animation:none}}
+</style>
+</head>
+<body>
+<div id="leader" aria-hidden="true"><canvas width="1120" height="1120"></canvas><button class="skip" type="button">Skip</button></div>
+<canvas id="grain" aria-hidden="true"></canvas><div id="beam" aria-hidden="true"></div>
+<div class="lb t"></div><div class="lb b"></div><div id="pc" aria-hidden="true">PLAY</div>
+<main>
+ <section class="hero">
+  <video src="media/showreel.mp4" poster="media/showreel.jpg" autoplay muted loop playsinline></video><div class="shade"></div>
+  <div class="meta slate"><span><i class="rec"></i>Scene 1 / Take 1</span><span id="tc">00:00:00:00</span><span>24 fps</span></div>
+  <h1 class="disp"><span class="ln"><span>Your product,</span></span><span class="ln"><span class="it">on film.</span></span></h1>
+  <p class="lead">AI films for your products and places. Seven to ten days from approved keyframes to the finished cut, and nobody books a shoot.</p>
+ </section>
+ <section class="reel" aria-label="Films">
+  <div class="head"><h2 class="disp">The reel</h2><p>Every frame on this strip was generated. Scroll to wind it, point to play, click to watch with sound.</p></div>
+  <div class="strip" id="strip"></div>
+ </section>
+ <section class="close"><div><h2 class="disp">Tell us the product.<br><span class="it">We'll bring the light.</span></h2><a class="cta" id="cta" href="https://bigdogma.tech/#contact">Book a 15-minute call</a></div></section>
+</main>
+<dialog id="lbx"><button type="button" onclick="this.parentNode.close()">Close</button><video controls playsinline></video></dialog>
+<script src="vendor/gsap/3.13.0/gsap.min.js"></script><script src="vendor/gsap/3.13.0/ScrollTrigger.min.js"></script><script src="vendor/lenis/1.3.30/lenis.min.js"></script>
+<script>
+(function () {
+  var RM = matchMedia('(prefers-reduced-motion: reduce)').matches, FINE = matchMedia('(hover: hover) and (pointer: fine)').matches, g = gsap;
+  g.registerPlugin(ScrollTrigger);
+  var FILMS = [['sec_origin','Origin','origin products'],['sec_coffee','From Cherry to Cup','coffee'],['sec_chocolate','Slow Gold','chocolate'],['sec_tiles','Stone, Water, Light','tiles and stone'],
+    ['sec_jewellery','Fine Light','fine jewellery'],['sec_pet','Real Ingredients, Real Joy','pet food'],['sec_paint','Colour Moves In','paint and colour'],['sec_gear','Into the Wild','outdoor gear'],
+    ['sec_logistics','On Time','logistics'],['sec_water','Pure','water'],['sec_it','Signal','IT and telecoms'],['sec_agri','The Season','agriculture']];
+  var strip = document.getElementById('strip');
+  FILMS.forEach(function (f, i) {
+    var el = document.createElement('figure'); el.className = 'frame'; el.dataset.src = 'films/' + f[0] + '.mp4';
+    el.innerHTML = '<span class="code slate">' + String(i + 1).padStart(2, '0') + 'A · KD ' + (4120 + i * 37) + '</span><div class="pic"><img src="films/' + f[0] + '.jpg" alt="" loading="lazy"></div><figcaption><b></b><span></span></figcaption>';
+    el.querySelector('b').textContent = f[1]; el.querySelector('figcaption span').textContent = f[2]; strip.appendChild(el);
+  });
+  // grain: four pre-rendered noise frames at half screen resolution, cycled at 12 fps (fine grain, no blocky stretching)
+  var gc = document.getElementById('grain'), gx = gc.getContext('2d'), FR = [], fi = 0;
+  function mk() { var w = Math.ceil(innerWidth / 2), h = Math.ceil(innerHeight / 2); gc.width = w; gc.height = h; FR = [];
+    for (var k = 0; k < 4; k++) { var d = gx.createImageData(w, h); for (var i = 0; i < d.data.length; i += 4) { var v = Math.random() * 255 | 0; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; } FR.push(d); }
+    gx.putImageData(FR[0], 0, 0); }
+  mk(); var rz; addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(mk, 300); });
+  if (!RM) setInterval(function () { fi = (fi + 1) % 4; gx.putImageData(FR[fi], 0, 0); }, 83);
+  // timecode
+  var tc = document.getElementById('tc'), t0 = performance.now();
+  if (!RM) (function tick() { var f = Math.floor((performance.now() - t0) / 1000 * 24), p = function (n) { return String(n).padStart(2, '0'); };
+    tc.textContent = p(Math.floor(f / 86400)) + ':' + p(Math.floor(f / 1440) % 60) + ':' + p(Math.floor(f / 24) % 60) + ':' + p(f % 24); requestAnimationFrame(tick); })();
+  // smooth scroll (Lenis on GSAP's ticker)
+  var lenis = null;
+  if (!RM) { lenis = new Lenis({ lerp: .085, wheelMultiplier: .9 }); lenis.on('scroll', ScrollTrigger.update); g.ticker.add(function (t) { lenis.raf(t * 1000); }); g.ticker.lagSmoothing(0); }
+  // THE one orchestrated moment: academy leader 5-4-3-2, hard cut, headline lines rise from behind their mask
+  function intro() {
+    g.set('.hero h1 .ln>span', { yPercent: 110 }); g.set('.hero .lead, .hero .meta', { opacity: 0 });
+    var tl = g.timeline();
+    tl.to('.hero h1 .ln>span', { yPercent: 0, duration: 1.5, ease: 'expo.out', stagger: .14 }, .15)
+      .to('.hero .meta', { opacity: 1, duration: .8 }, .9).to('.hero .lead', { opacity: 1, duration: 1 }, 1.1);
+  }
+  var L = document.getElementById('leader');
+  if (RM) { L.remove(); } else {
+    lenis && lenis.stop();
+    var c = L.querySelector('canvas'), x = c.getContext('2d'), W = c.width, n = 5, start = performance.now(), done = false;
+    function finish() { if (done) return; done = true; L.remove(); lenis && lenis.start(); intro(); }
+    L.querySelector('.skip').onclick = finish;
+    (function draw(now) {
+      if (done) return; var e = (now - start) / 1000, k = Math.floor(e / .6), frac = (e / .6) % 1, num = n - k;
+      if (num < 2) return finish();
+      x.fillStyle = '#1a1917'; x.fillRect(0, 0, W, W);
+      x.strokeStyle = 'rgba(232,227,214,.55)'; x.lineWidth = 3; x.beginPath(); x.arc(W / 2, W / 2, W * .42, 0, 7); x.stroke(); x.beginPath(); x.arc(W / 2, W / 2, W * .36, 0, 7); x.stroke();
+      x.beginPath(); x.moveTo(W / 2, 0); x.lineTo(W / 2, W); x.moveTo(0, W / 2); x.lineTo(W, W / 2); x.stroke();
+      x.fillStyle = 'rgba(232,227,214,.16)'; x.beginPath(); x.moveTo(W / 2, W / 2); x.arc(W / 2, W / 2, W, -Math.PI / 2, -Math.PI / 2 + frac * Math.PI * 2); x.fill();
+      x.fillStyle = '#E8E3D6'; x.font = '500 ' + (W * .42) + 'px Cormorant, Georgia, serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(num, W / 2, W / 2 + W * .02);
+      for (var i = 0; i < 40; i++) { x.fillStyle = 'rgba(255,255,255,' + Math.random() * .25 + ')'; x.fillRect(Math.random() * W, Math.random() * W, Math.random() * 3, Math.random() * 3); }
+      requestAnimationFrame(draw);
+    })(start);
+  }
+  if (RM) return;
+  // letterbox: 2.39:1 over the hero, opens to 1.85:1 for the reel, fully open for the close
+  var vh = function (r) { return innerWidth > innerHeight ? Math.max(0, (innerHeight - innerWidth / r) / 2) : innerHeight * .05; };   // phones in portrait keep a thin bar, not a cinema band
+  var setLB = function (r) { g.to(':root', { '--lb': (r ? vh(r) : 0) + 'px', duration: 1.1, ease: 'power3.inOut' }); };
+  setLB(2.39);
+  ScrollTrigger.create({ trigger: '.reel', start: 'top 60%', onEnter: function () { setLB(1.85); }, onLeaveBack: function () { setLB(2.39); } });
+  ScrollTrigger.create({ trigger: '.close', start: 'top 60%', onEnter: function () { setLB(0); }, onLeaveBack: function () { setLB(1.85); } });
+  // hero: the projector pulls back
+  g.to('.hero video', { scale: 1.12, yPercent: 8, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  // the reel: pinned, vertical scroll winds the strip; speed bends it like film through a gate
+  var dist = function () { return strip.scrollWidth - innerWidth + innerWidth * .1; };
+  var skew = g.quickTo(strip, 'skewX', { duration: .5, ease: 'power3' }), sy = g.quickTo(strip, 'scaleY', { duration: .5, ease: 'power3' });
+  g.to(strip, { x: function () { return -dist(); }, ease: 'none', scrollTrigger: { trigger: '.reel', start: 'top top', end: function () { return '+=' + dist(); }, pin: true, scrub: .6, invalidateOnRefresh: true,
+    onUpdate: function (s) { var v = g.utils.clamp(-12, 12, s.getVelocity() / -260); skew(v); sy(1 - Math.abs(v) / 120); } } });
+  // projector beam cursor + PLAY cursor over frames (desktop only)
+  if (FINE) {
+    var beam = document.getElementById('beam'), pc = document.getElementById('pc'), bx = g.quickTo(beam, 'x', { duration: .9, ease: 'power3' }), by = g.quickTo(beam, 'y', { duration: .9, ease: 'power3' }),
+      px = g.quickTo(pc, 'x', { duration: .25, ease: 'power3' }), py = g.quickTo(pc, 'y', { duration: .25, ease: 'power3' });
+    addEventListener('pointermove', function (e) { beam.style.opacity = 1; bx(e.clientX); by(e.clientY); px(e.clientX); py(e.clientY); });
+    [].forEach.call(document.querySelectorAll('.frame'), function (f) {
+      var v = null;
+      f.addEventListener('pointerenter', function () { pc.classList.add('on'); f.classList.add('on'); if (!v) { v = document.createElement('video'); v.muted = true; v.loop = true; v.playsInline = true; v.src = f.dataset.src + '#t=2'; f.querySelector('.pic').appendChild(v); } var p = v.play(); p && p.catch && p.catch(function () {}); });
+      f.addEventListener('pointerleave', function () { pc.classList.remove('on'); f.classList.remove('on'); v && v.pause(); });
+    });
+    // the one call to action pulls toward the pointer
+    var cta = document.getElementById('cta'), cx = g.quickTo(cta, 'x', { duration: .6, ease: 'elastic.out(1,.4)' }), cy = g.quickTo(cta, 'y', { duration: .6, ease: 'elastic.out(1,.4)' });
+    cta.addEventListener('pointermove', function (e) { var r = cta.getBoundingClientRect(); cx((e.clientX - r.left - r.width / 2) * .35); cy((e.clientY - r.top - r.height / 2) * .35); });
+    cta.addEventListener('pointerleave', function () { cx(0); cy(0); });
+  }
+  // click a frame: watch with sound
+  var dlg = document.getElementById('lbx'), dv = dlg.querySelector('video');
+  [].forEach.call(document.querySelectorAll('.frame'), function (f) { f.addEventListener('click', function () { dv.src = f.dataset.src; dlg.showModal(); dv.play(); }); });
+  dlg.addEventListener('close', function () { dv.pause(); dv.removeAttribute('src'); dv.load(); });
+  // closing headline: the second moment is the only other reveal on the page
+  g.from('.close h2', { yPercent: 18, opacity: 0, duration: 1.6, ease: 'expo.out', scrollTrigger: { trigger: '.close', start: 'top 55%', once: true } });
+})();
+</script>
+</body>
+</html>
