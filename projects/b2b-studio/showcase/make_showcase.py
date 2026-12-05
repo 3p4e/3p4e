@@ -970,6 +970,61 @@ F["sec_packaging"] = _f(67, None, 'Made to Hold', 'refined industrial still-life
 ORDER8 = ['sec_tiles', 'sec_coffee', 'sec_chocolate', 'sec_pet', 'sec_outdoor', 'sec_paint', 'sec_origin', 'sec_agri', 'sec_gear', 'sec_packaging']
 
 
+
+# ------------------------------------------------------------------ ORDER10 (owner 5 Dec 2026: "start the render batch for the missing sector films").
+# Generic studio films for the sectors that still borrowed the closest film: yachts, whisky, EV charging, hotels/resorts, perfume, insurance.
+# Written after the 5 Dec video QA: no hands in close-up, no faces, no crowds, no complex pouring liquids, no morphing transitions,
+# plain named objects instead of "no logo" (Qwen-Image paints lettering on implied brand surfaces), slow locked or single-axis camera moves.
+F["sec_yacht"] = _f(68, None, 'Open Water', 'luxury marine cinematography, golden hour, calm sea', {},
+ 'elegant cinematic, piano, warm strings, slow swell, 72 bpm, D major, open sea', [
+  ('A sleek white motor yacht cruising on a calm turquoise sea at golden hour, aerial three-quarter view, gentle white wake, no people, plain white hull', 'The yacht glides forward as the camera follows from above', 'drone follow', True, None, None),
+  ('The empty teak aft deck of a luxury yacht with cream sofa cushions, calm sea behind, warm evening light, no people', 'The camera dollies slowly across the deck', 'slow dolly', False, None, None),
+  ('Close view of a polished stainless steel bow rail with calm blue sea passing below, sunlight glints', 'Sea water slides past below the rail', 'locked', False, None, None),
+  ('A yacht anchored in a quiet bay with limestone cliffs and clear green water at sunset, wide view, no people', 'The camera rises slowly over the bay', 'drone rise', False, None, None),
+  ('A yacht interior saloon with cream leather sofas, walnut panels and wide windows onto the sea, soft daylight, no people', 'Light shimmers slowly on the ceiling from the water', 'slow push', False, None, None)],
+ 'BIG DOGMA · AI STUDIO | MK', 'the yacht framed tall', 'shot 1 (the yacht)', 'the anchored bay')
+F["sec_whisky"] = _f(69, None, 'Patience', 'dark warm cellar cinematography, amber spot light', {},
+ 'slow soulful blues, warm guitar, double bass, smoky and calm, 70 bpm, E minor, aged spirit', [
+  ('Long rows of oak casks stacked in a dim stone cellar, warm amber lamps, dust in the light beams, no people', 'The camera dollies slowly along the rows of casks', 'slow dolly', True, None, None),
+  ('A copper pot still in a distillery hall, warm light reflecting on the curved copper, no people, no text', 'The camera arcs slowly around the still', 'slow arc', False, None, None),
+  ('A crystal tumbler of amber whisky with one large clear ice sphere on a dark walnut table, warm side light, still liquid', 'Light moves slowly across the glass and the ice', 'macro locked', False, None, None),
+  ('Golden barley field under a stormy sky at dusk, wide view, wind moving the ears', 'The barley sways as the camera drifts low over the field', 'low drift', False, None, None),
+  ('A plain unlabelled glass decanter of amber spirit beside a closed oak cask end, dark background, warm light', 'The camera pushes in slowly on the decanter', 'slow push', False, None, None)],
+ 'BIG DOGMA · AI STUDIO | MK', 'the casks framed tall', 'shot 1 (the cellar)', 'the tumbler')
+F["sec_evcharge"] = _f(70, None, 'Charged', 'clean modern night cinematography, cool and warm contrast', {},
+ 'modern electronic, pulsing synth, soft beat, forward motion, 110 bpm, A minor, electric night', [
+  ('A modern EV charging station canopy at night with glowing white light strips, wet asphalt reflections, one silver electric car parked, no people, no text', 'The camera dollies slowly under the canopy', 'slow dolly', True, None, None),
+  ('A silver electric car driving on an empty coastal road at dusk, side tracking view, no people visible', 'The car drives along the coast as the camera tracks alongside', 'tracking', False, None, None),
+  ('Close view of a charging cable plugged into the side port of a silver car, a small green light glowing, night', 'The green light pulses slowly', 'macro locked', False, None, None),
+  ('Aerial view of a highway service area with a row of charging pillars lit at night, a few parked cars, no text', 'The camera rises slowly above the service area', 'drone rise', False, None, None),
+  ('A row of solar panels on a charging hub roof at sunrise, warm light, wide view, no people', 'The camera slides slowly along the panels', 'lateral dolly', False, None, None)],
+ 'BIG DOGMA · AI STUDIO | MK', 'the charging canopy framed tall', 'shot 1 (the canopy)', 'the coastal road')
+F["sec_hotel"] = _f(71, None, 'Stay', 'warm hospitality cinematography, soft natural light', {},
+ 'warm modern lounge, soft piano, brushed drums, relaxed, 88 bpm, F major, arrival and rest', [
+  ('An elegant hotel lobby with a marble floor, tall windows, warm pendant lights and green plants, empty, soft morning light', 'The camera glides slowly into the lobby', 'slow dolly', True, None, None),
+  ('A hotel suite with a crisp white bed, linen curtains moving slightly, a sea view through the open balcony door, no people', 'The curtains move gently as the camera pushes in', 'slow push', False, None, None),
+  ('An outdoor infinity pool of a hillside resort at sunset with empty sun loungers and the sea beyond, no people', 'The camera rises slowly over the pool edge', 'drone rise', False, None, None),
+  ('A breakfast table on a sunny terrace with fresh fruit, croissants, a white coffee cup and orange juice, no people', 'Sunlight and leaf shadows move slowly over the table', 'locked', False, None, None),
+  ('A resort at night with warm lit windows, palm trees and a calm lit pool, wide view, no people', 'The camera pulls back slowly', 'slow pull back', False, None, None)],
+ 'BIG DOGMA · AI STUDIO | MK', 'the lobby framed tall', 'shot 1 (the lobby)', 'the suite')
+F["sec_perfume"] = _f(72, None, 'Essence', 'luxurious still-life cinematography, soft gradient light', {},
+ 'sensual ambient, airy pads, soft harp, slow, 66 bpm, B minor, fragrance', [
+  ('A faceted clear glass perfume bottle with a smooth black cap on a plain pale stone plinth, soft pink gradient background, smooth blank glass', 'The camera arcs slowly around the bottle', 'slow arc', True, None, None),
+  ('Fresh white jasmine flowers and orange blossoms with dew, soft morning light, shallow depth of field', 'The petals tremble slightly in a light breeze', 'macro locked', False, None, None),
+  ('Wisps of soft white mist drifting slowly over dark water, black background, calm', 'The mist drifts and curls slowly', 'locked', False, None, None),
+  ('Dry amber resin pieces, a vanilla pod and dark wood chips arranged on dark slate, warm side light', 'Light sweeps slowly across the ingredients', 'locked', False, None, None),
+  ('The same faceted clear glass bottle with a black cap on wet black stone, small water droplets on the glass, a soft beam of light, smooth blank glass', 'The camera pushes in slowly as light glints', 'slow push', False, None, None)],
+ 'BIG DOGMA · AI STUDIO | MK', 'the bottle framed tall', 'shot 1 (the bottle)', 'the jasmine')
+F["sec_insurance"] = _f(73, None, 'Covered', 'warm reassuring lifestyle cinematography, soft daylight', {},
+ 'hopeful acoustic, piano and soft strings, gentle and steady, 90 bpm, C major, safety and home', [
+  ('A family house with a garden at golden hour, warm light in the windows, a bicycle leaning on the fence, wide view, no people', 'The camera rises slowly in front of the house', 'drone rise', True, None, None),
+  ('A quiet tree-lined street after rain, wet asphalt shining, a parked car under the trees, no people, no text', 'The camera dollies slowly along the street', 'slow dolly', False, None, None),
+  ('A sturdy umbrella open on a wooden porch in light rain, raindrops running off its edge', 'Raindrops fall and run off the umbrella edge', 'locked', False, None, None),
+  ('A bright modern kitchen in the morning with a vase of tulips on the table, no people', 'Morning light moves slowly across the room', 'slow pan', False, None, None),
+  ('A small sailboat moored safely in a calm harbour at sunset, wide view, no people', 'The boat rocks gently as the camera pulls back', 'slow pull back', False, None, None)],
+ 'BIG DOGMA · AI STUDIO | MK', 'the house framed tall', 'shot 1 (the house)', 'the harbour')
+ORDER10 = ["sec_yacht", "sec_whisky", "sec_evcharge", "sec_hotel", "sec_perfume", "sec_insurance"]
+
 # ------------------------------------------------------------------ Dongfeng (CN car maker; owner 4 Dec: "research this Chinese car manufacturer ... couple of videos
 # using the manufacturer's cars"). Pitched twice: Dongfeng international (EN + 中文 page) and the official MK importer ABC Brother (MK page). Cars come from
 # the official photos (dongfeng.mk / dongfeng-global.com, research 4 Dec); the edit model keeps each car's real shape, lights and accents. One car per film,

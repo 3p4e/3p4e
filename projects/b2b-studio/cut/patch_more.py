@@ -8,6 +8,8 @@ data-cats = studio industries of the films already on the page (studio_catalog.c
 import sys, os, re
 sys.path.insert(0, "/opt/bd_work"); from studio_catalog import cats_for
 P, VER = sys.argv[1:3]; ONLY = set(sys.argv[3:])
+# floating Slop Hunt button (owner 5 Dec: on the company pages too), served from the studio site
+FAB = __import__('hashlib').sha1(open('/opt/stacks/bigdogma-site/site/huntfab.js','rb').read()).hexdigest()[:10] if os.path.exists('/opt/stacks/bigdogma-site/site/huntfab.js') else ''
 TX = {
  "en": ("More from the studio", "More AI films from BIG DOGMA", "Films from your sector first, then the whole studio gallery by industry. Every film is made with AI, without a shoot.", "Open the full studio at bigdogma.tech →", "More films", "Studio ↗"),
  "mk": ("Повеќе од студиото", "Уште AI филмови од BIG DOGMA", "Прво филмови од вашиот сектор, па целата галерија на студиото по индустрија. Секој филм е направен со AI, без снимање.", "Целото студио на bigdogma.tech →", "Уште филмови", "Студио ↗"),
@@ -16,7 +18,7 @@ TX = {
  "sl": ("Več iz studia", "Več AI filmov BIG DOGMA", "Najprej filmi iz vašega sektorja, nato celotna galerija studia po panogah. Vsak film je narejen z AI, brez snemanja.", "Celoten studio na bigdogma.tech →", "Več filmov", "Studio ↗"),
  "zh": ("工作室更多作品", "BIG DOGMA 更多 AI 影片", "先看您所在行业的影片，再按行业浏览工作室的全部作品。每部影片均由 AI 制作，无需实拍。", "访问 bigdogma.tech 完整工作室 →", "更多影片", "工作室 ↗"),
 }
-RE_OLD = [r'<section id="more".*?</section>\n?', r'<script src="/_(?:bd)?studio/more\.js\?v=\w+" defer></script>', r'<a href="#more" data-more="1">[^<]*</a>', r'<a class="studio"[^>]*>[^<]*</a>']
+RE_OLD = [r'<script src="https://bigdogma\.tech/huntfab\.js\?v=\w+" defer></script>', r'<section id="more".*?</section>\n?', r'<script src="/_(?:bd)?studio/more\.js\?v=\w+" defer></script>', r'<a href="#more" data-more="1">[^<]*</a>', r'<a class="studio"[^>]*>[^<]*</a>']
 
 
 def patch(path):
@@ -40,7 +42,7 @@ def patch(path):
     if '<section id="bd"' not in h: return "nobd"
     h = h.replace('<section id="bd"', sec + '<section id="bd"', 1)
     h = re.sub(r'(<div class="links">.*?)(</div>)', lambda m: m.group(1) + f'<a href="#more" data-more="1">{t[4]}</a><a class="studio" href="https://bigdogma.tech/">{t[5]}</a>' + m.group(2), h, count=1, flags=re.S)
-    h = h.replace("</body>", f'<script src="/_bdstudio/more.js?v={VER}" defer></script></body>', 1)
+    h = h.replace("</body>", f'<script src="/_bdstudio/more.js?v={VER}" defer></script>' + (f'<script src="https://bigdogma.tech/huntfab.js?v={FAB}" defer></script>' if FAB else '') + '</body>', 1)
     if h != h0:
         tmp = path + ".tmp"; open(tmp, "w", encoding="utf-8").write(h); os.chmod(tmp, os.stat(path).st_mode & 0o777); os.replace(tmp, path)
         return "ok"

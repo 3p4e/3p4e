@@ -22,11 +22,13 @@
     '@keyframes bdfabP{0%,100%{box-shadow:0 6px 18px rgba(0,0,0,.45),0 0 0 0 rgba(242,193,78,.5)}60%{box-shadow:0 6px 18px rgba(0,0,0,.45),0 0 0 10px rgba(242,193,78,0)}}' +
     '@media(prefers-reduced-motion:reduce){#bdfab{animation:none;transition:none}}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
-  var a = document.createElement('a'); a.id = 'bdfab'; a.href = 'slophunt.html?play=1';
+  // on the company pitch pages (pitch.bigdogma.tech) the game lives on the studio site
+  var BASE = /(^|\.)bigdogma\.tech$/.test(location.hostname) && location.hostname !== 'bigdogma.tech' ? 'https://bigdogma.tech/' : '';
+  var a = document.createElement('a'); a.id = 'bdfab'; a.href = BASE + 'slophunt.html?play=1';
   a.innerHTML = '<span class="ic" aria-hidden="true"><i></i></span><span class="lb"><b></b><small></small></span>'; a.title = 'Slop Hunt';
   function lang() { var l = (document.documentElement.lang || 'en').slice(0, 2); return T[l] ? l : 'en'; }
   function paint() { var l = lang(), x = T[l]; a.querySelector('b').textContent = x[0]; a.querySelector('small').textContent = x[1];
-    a.setAttribute('aria-label', x[0] + ': ' + x[1]); a.href = 'slophunt.html?play=1&lang=' + l; }
+    a.setAttribute('aria-label', x[0] + ': ' + x[1]); a.href = BASE + 'slophunt.html?play=1&lang=' + l; }
   function vis() { var b = document.body; a.classList.toggle('off', b.classList.contains('lb-open') || b.classList.contains('menu-open') || !!document.querySelector('dialog[open]')); }
   function add() { document.body.appendChild(a); paint(); vis();
     new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
