@@ -867,7 +867,7 @@ for f in ("hls.light.min.js", "README.txt"): shutil.copy(f"{WORK}/vendor/{f}", f
 os.makedirs(f"{OUT}/media", exist_ok=True); shutil.copy(f"{WORK}/h3_mark.png", f"{OUT}/media/h3_mark.png")   # the MiniMax H3 mark for H3 thumbnails (site + pitch pages)
 import datetime
 open(f"{OUT}/sitemap.xml", "w").write(f'''<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{SITE_URL}/</loc><lastmod>{datetime.date.today()}</lastmod></url><url><loc>{SITE_URL}/privacy.html</loc><lastmod>{datetime.date.today()}</lastmod></url><url><loc>{SITE_URL}/slophunt.html</loc><lastmod>{datetime.date.today()}</lastmod></url></urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{SITE_URL}/</loc><lastmod>{datetime.date.today()}</lastmod></url><url><loc>{SITE_URL}/v3/privacy.html</loc><lastmod>{datetime.date.today()}</lastmod></url><url><loc>{SITE_URL}/v3/slophunt.html</loc><lastmod>{datetime.date.today()}</lastmod></url></urlset>
 ''')
 pub = page + open(f"{OUT}/i18n.js", encoding="utf-8").read()
 bad = ["example.mk", "example.com", "XXX", "googleapis", "gstatic"] + [x for x, f in (("tel:", "phone"), ("WhatsApp", "whatsapp"), ("wa.me", "whatsapp")) if not CONTACT[f]]

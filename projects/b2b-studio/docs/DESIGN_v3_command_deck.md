@@ -96,6 +96,10 @@ It was run on 5 Dec 2026; backup in `/opt/bd_work/site_pre_v3_golive_20261205_19
 2. **Without script** the header menu and footer are empty (they are built by `core.js`).
    Content and headings are there. Search engines that run script see everything.
 3. **Admin.** The dashboard behind the login was not seen. Check it once with an admin account.
+3b. **Classic sub-pages** redirect (301) to v3 since 5 Dec 2026: `/privacy.html`, `/slophunt.html`,
+   `/account.html`, `/admin.html` (nginx, `site_nginx.conf`). v3 reads the classic privacy text and dashboard
+   with `?bd3src=1`, which skips the redirect. `/v3/privacy.html` and `/v3/slophunt.html` are indexable and in the
+   sitemap; account and admin stay noindex. Backup: `/opt/bd_work/site_pre_v3_redirect_20261205_1934`.
 4. **404.** `v3/404.html` exists but nginx still serves the old one.
 5. **Privacy** text exists in Macedonian and English only (as on the live site).
 6. **Cloudflare cache.** Purge `/` after the switch; needs the owner's Cloudflare login.

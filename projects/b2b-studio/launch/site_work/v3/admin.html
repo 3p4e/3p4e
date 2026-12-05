@@ -39,7 +39,7 @@ d.classList.add('js');if(p==='xenon')d.setAttribute('data-lamp','xenon');if(l&&l
     var b = D.getElementById('gIn'); if (b) b.onclick = function () { B.auth({ mode: 'login' }).then(function (u) { if (u) start(); }); };
   }
   function run() {
-    return fetch('admin.html', { credentials: 'omit' }).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (html) {
+    return fetch('admin.html?bd3src=1', { credentials: 'omit' }).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (html) {
       var doc = new DOMParser().parseFromString(html, 'text/html'), main = doc.querySelector('main'), css = doc.querySelector('style'), js = '';
       B.each(doc.querySelectorAll('script:not([src])'), function (s) { js += s.textContent + '\n'; });
       if (!main || !js) throw 0;

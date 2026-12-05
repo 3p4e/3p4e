@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex,nofollow">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://bigdogma.tech/v3/privacy.html">
 <base href="/">
 <title>Приватност · BIG DOGMA · AI STUDIO | MK</title>
 <meta name="theme-color" content="#0F1113">
@@ -38,7 +39,7 @@ d.classList.add('js');if(p==='xenon')d.setAttribute('data-lamp','xenon');if(l&&l
     D.getElementById('pNote').hidden = l === 'mk' || B.lang() === 'en';
   }
   B.onLang(draw);
-  B.ready(function () { fetch('privacy.html', { credentials: 'omit' }).then(function (r) { return r.text(); }).then(function (h) { doc = new DOMParser().parseFromString(h, 'text/html'); draw(); }).catch(function () { box.innerHTML = '<p><a href="privacy.html">privacy.html</a></p>'; }); });
+  B.ready(function () { fetch('privacy.html?bd3src=1', { credentials: 'omit' }).then(function (r) { return r.text(); }).then(function (h) { doc = new DOMParser().parseFromString(h, 'text/html'); draw(); }).catch(function () { box.innerHTML = '<p><a href="privacy.html">privacy.html</a></p>'; }); });
 })();
 </script>
 </body>

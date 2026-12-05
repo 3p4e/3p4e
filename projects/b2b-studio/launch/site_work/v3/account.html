@@ -50,7 +50,8 @@ d.classList.add('js');if(p==='xenon')d.setAttribute('data-lamp','xenon');if(l&&l
    registration go through the shared terminal in core.js. ?next=hunt or ?next=admin sends the visitor on after a successful login. */
 (function () {
   var B = window.BD3, $ = function (s) { return document.querySelector(s); }, esc = B.esc, t = B.t, data = null, RANK = {};
-  var next = (location.search.match(/[?&]next=(hunt|admin)\b/) || [])[1];
+  var next = (location.search.match(/[?&]next=(hunt|admin|slophunt\.html|admin\.html)\b/) || [])[1];
+  if (next === 'slophunt.html') next = 'hunt'; else if (next === 'admin.html') next = 'admin';   // the classic game script asks for next=slophunt.html
   function tt(k, o) { var s = t('v3.a.' + k); for (var x in (o || {})) s = s.split('{' + x + '}').join(o[x]); return s; }
   function money(n) { var l = B.lang(); return '€' + Math.abs(n).toLocaleString('en').replace(/,/g, (l === 'en' || l === 'zh') ? ',' : '.'); }
   function day(ts) { return new Date(ts * 1000).toISOString().slice(0, 10); }
