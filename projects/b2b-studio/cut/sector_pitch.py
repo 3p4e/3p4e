@@ -179,16 +179,42 @@ def ijek(t):
 # rendered 4 Dec (showcase/make_showcase.py ORDER7/ORDER8, final cuts with music in <scratchpad>/showcase_cut) give them sets.
 # Only studio sector films are used as companions (no concept films for brands that have not been pitched yet). English only:
 # all 18 leads are English pages and emails.
-for _k, _t, _w in (("sec_jewellery", "Fine Light", "fine jewellery"), ("sec_industrial", "Made Here", "industry and manufacturing"),
-                   ("sec_tech", "Small Wonders", "consumer technology"), ("sec_ebike", "City in Motion", "e-bikes and urban mobility"),
-                   ("sec_it", "Signal", "IT and telecoms"), ("sec_logistics", "On Time", "logistics"), ("sec_fashion", "Thread", "fashion"),
-                   ("sec_tiles", "Stone, Water, Light", "tiles and building materials"), ("sec_outdoor", "The Outdoor Room", "outdoor living"),
-                   ("sec_gear", "Into the Wild", "outdoor gear"), ("sec_packaging", "Made to Hold", "packaging")):
-    F[_k] = (_t, _m(_w, _w, _w, _w))
+# film title + the sector words in each page language (en, mk, sr, sq); the grammatical case follows each _m template
+F.update({
+ "sec_jewellery": ("Fine Light", _m("fine jewellery", "накит", "nakita", "bizhuterisë")),
+ "sec_industrial": ("Made Here", _m("industry and manufacturing", "индустрија и производство", "industrije i proizvodnje", "industrisë dhe prodhimit")),
+ "sec_tech": ("Small Wonders", _m("consumer technology", "потрошувачка технологија", "potrošačke tehnologije", "teknologjisë së konsumit")),
+ "sec_ebike": ("City in Motion", _m("e-bikes and urban mobility", "електрични велосипеди", "električnih bicikala", "biçikletave elektrike")),
+ "sec_it": ("Signal", _m("IT and telecoms", "IT и телекомуникации", "IT-a i telekomunikacija", "IT-së dhe telekomunikacionit")),
+ "sec_logistics": ("On Time", _m("logistics", "логистика", "logistike", "logjistikës")),
+ "sec_fashion": ("Thread", _m("fashion", "мода", "mode", "modës")),
+ "sec_tiles": ("Stone, Water, Light", _m("tiles and building materials", "плочки и камен", "pločica i kamena", "pllakave dhe gurit")),
+ "sec_outdoor": ("The Outdoor Room", _m("outdoor living", "надворешен простор", "spoljnog prostora", "hapësirave të jashtme")),
+ "sec_gear": ("Into the Wild", _m("outdoor gear", "опрема за природа", "opreme za prirodu", "pajisjeve për natyrë")),
+ "sec_packaging": ("Made to Hold", _m("packaging", "пакување", "ambalaže", "paketimit")),
+ "sec_origin": ("Origin", _m("origin products", "производи со потекло", "proizvoda sa poreklom", "produkteve me origjinë")),
+ "sec_agri": ("The Season", _m("agriculture", "земјоделство", "poljoprivrede", "bujqësisë")),
+})
 SETS.update(jewellery=["sec_jewellery", "sec_fashion", "swissarabian"], ebike=["sec_ebike", "sec_outdoor", "sec_gear"],
             tech=["sec_tech", "sec_it", "sector_product_launch"], fashion=["sec_fashion", "sec_jewellery", "sec_cosmetics"],
             industrial=["sec_industrial", "sec_tiles", "sec_packaging"], packaging=["sec_packaging", "sec_industrial", "sector_product_launch"],
             it=["sec_it", "sec_tech", "sec_logistics"])
+# 5 Dec 2026 (owner: "proceed" with the analysis of the live pages). The sets above reused concept films made for named brands
+# (Smokva Bay, Clonakilty, Riviera, Eldrive, Swiss Arabian, Dyness, Quick Sigorta). Their line "Concept film for <brand>" was printed
+# on the pages of OTHER companies, i.e. a rival saw another client's concept film. Those brand films are removed from every
+# sector set; each set now uses only generic studio films (no brand name). Sets still have three films (the page copy says three).
+# The brand films remain in the studio's own gallery only where they are the brand's own pitch (Riviera/Eldrive/... pages).
+SETS.update(
+    resort=["sec_spa", "sec_water", "sec_outdoor"], coastal=["sec_outdoor", "sec_water", "sector_real_estate"],
+    residential=["sector_real_estate", "timelapse_developer", "sec_furniture"], spa=["sec_spa", "sec_water", "sec_outdoor"],
+    whisky=["sec_origin", "sec_water", "sec_packaging"], wine=["sector_wine", "sec_origin", "sec_agri"],
+    yacht=["sec_water", "sec_outdoor", "sector_product_launch"], ev=["sector_automotive", "timelapse_solar", "sec_ebike"],
+    cosmetics=["sec_cosmetics", "sector_product_launch", "sec_fashion"], perfume=["sec_cosmetics", "sec_origin", "sector_product_launch"],
+    battery=["sec_tech", "sec_industrial", "timelapse_solar"], solar=["timelapse_solar", "sec_industrial", "sec_outdoor"],
+    heatpump=["sec_heatpump", "timelapse_solar", "sec_industrial"], insurance=["sec_bank", "sector_recruitment", "sec_clinic"],
+    auto=["sector_automotive", "sec_ebike", "sec_industrial"], bank=["sec_bank", "sector_recruitment", "sec_it"],
+    jewellery=["sec_jewellery", "sec_cosmetics", "sec_fashion"], ebike=["sec_ebike", "sec_industrial", "sec_tech"],
+    it=["sec_it", "sec_tech", "sec_industrial"], packaging=["sec_packaging", "sec_industrial", "sec_tiles"])
 SW["en"].update(jewellery="fine jewellery", ebike="e-bikes and urban mobility", tech="consumer technology", fashion="fashion",
                 industrial="industry and building materials", packaging="packaging and materials", it="telecoms and IT")
 def src_file(fid, ar, page_lang):
