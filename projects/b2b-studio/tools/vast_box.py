@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Vast.ai GPU box for the showcase renders (5 Dec 2026). Rules: no boxes in the EU, UK, US, KR (or CN); reliability >= 0.95; direct SSH.
   vast_box.py scan [min_gpu_gb]                 cheapest suitable on-demand offers
-  vast_box.py create <offer_id> <onstart.sh> [disk_gb]   rent it (image tag exact, ssh_direct), wait for running, print id ip port
+  vast_box.py create <offer_id> <onstart.sh> [disk_gb] [bid $/h]   rent it (image tag exact, ssh_direct), wait for running, print id ip port;
+                                                with a bid price the box is interruptible (owner 5 Dec: ~3x cheaper; the pipeline resumes)
   vast_box.py show <id> | destroy <id> | credit
 Key from $VASTAI_API (never printed)."""
 import os, sys, json, time, urllib.request
@@ -34,7 +35,9 @@ if __name__ == "__main__":
                   f'rel {x.get("reliability2",0):.3f} disk {int(x.get("disk_space",0))} ram {int(x["cpu_ram"]/1000)}')
     elif a[0] == "create":
         oid, onstart = a[1], open(a[2]).read(); disk = int(a[3]) if len(a) > 3 else 160
-        r = call(f"/asks/{oid}/", {"client_id": "me", "image": IMAGE, "disk": disk, "runtype": "ssh_direct", "onstart": onstart, "label": "bd-showcase"}, "PUT")
+        body = {"client_id": "me", "image": IMAGE, "disk": disk, "runtype": "ssh_direct", "onstart": onstart, "label": "bd-showcase"}
+        if len(a) > 4: body["price"] = float(a[4])   # interruptible: GPU bid in $/h (disk is billed on top)
+        r = call(f"/asks/{oid}/", body, "PUT")
         iid = r.get("new_contract"); print("instance", iid, flush=True)
         for _ in range(90):
             i = call(f"/instances/{iid}/").get("instances") or {}
@@ -42,7 +45,8 @@ if __name__ == "__main__":
             if st == "running":
                 p = (i.get("ports") or {}).get("22/tcp") or [{}]
                 print("running", iid, i.get("public_ipaddr"), p[0].get("HostPort"), f'${i.get("dph_total",0):.3f}/h', i.get("geolocation")); break
-            if st in ("exited", "offline") or "error" in str(i.get("status_msg", "")).lower(): print("FAILED", st, i.get("status_msg")); break
+            if st in ("offline",) or "error" in str(i.get("status_msg", "")).lower(): print("FAILED", st, i.get("status_msg")); break
+            if st == "exited" and len(a) <= 4: print("FAILED", st, i.get("status_msg")); break   # an outbid interruptible box waits in "exited"
             time.sleep(10)
     elif a[0] == "show": i = call(f"/instances/{a[1]}/").get("instances") or {}; print(i.get("actual_status"), i.get("public_ipaddr"), (i.get("ports") or {}).get("22/tcp"), i.get("dph_total"))
     elif a[0] == "destroy": print(call(f"/instances/{a[1]}/", None, "DELETE"))
