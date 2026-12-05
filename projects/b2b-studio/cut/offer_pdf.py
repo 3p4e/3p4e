@@ -8,9 +8,7 @@ def render(keys=None):
     files = []
     for k in keys:
         c = N.CO[k]; d = f"/dev/shm/pub/{T[k]}"
-        h = (f'<html lang="{c["lang"]}"><meta charset="utf-8"><style>body{{font:15px/1.5 system-ui,sans-serif;margin:40px;color:#111}}h1{{font-size:28px}}.price{{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0}}'
-             f'.card{{border:1px solid #ccc;border-radius:12px;padding:14px;flex:1;min-width:200px}}.amt{{font-size:22px;font-weight:700}}.tag{{font-size:11px;background:#f2c14e;padding:2px 8px;border-radius:99px}}'
-             f'.eyebrow{{display:none}}.terms{{font-size:12px;color:#555}}.u{{font-size:12px;color:#555}}</style><body><h1>BIG DOGMA · AI STUDIO | MK</h1><p>{c["name"]}</p>{N.offer_section(c)}<p class="terms">inf.unit@bigdogma.tech · bigdogma.tech</p></body></html>')
+        h = N.pdf_html(c["lang"], c["name"], N.offer_section(c))
         open(f"{d}/offer.html", "w", encoding="utf-8").write(h); files.append(f"{d}/offer.html")
     subprocess.run(["node", "-e", JS] + files, check=True, env=dict(os.environ, NODE_PATH=subprocess.run(["npm", "root", "-g"], capture_output=True, text=True).stdout.strip(), TMPDIR="/dev/shm"))
     for f in files: os.remove(f)

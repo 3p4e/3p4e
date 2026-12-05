@@ -279,10 +279,7 @@ def page_pdf(pub, name, lang):
     for sid in ("special", "offer"):
         m = re.search(r'<section id="%s".*?</section>' % sid, h, re.S)
         if m: parts.append(re.sub(r"<(a|button)\b[^>]*>.*?</\1>", "", m.group(0), flags=re.S))
-    css = ("body{font:14px/1.5 system-ui,sans-serif;margin:36px;color:#111}h1{font-size:26px;margin:0}h2{font-size:20px;margin:22px 0 4px}h3{font-size:15px;margin:0 0 2px}"
-           ".price{display:flex;gap:12px;flex-wrap:wrap;margin:10px 0}.card{border:1px solid #ccc;border-radius:12px;padding:12px;flex:1;min-width:190px;break-inside:avoid}"
-           ".amt{font-size:20px;font-weight:700}.tag{font-size:11px;background:#f2c14e;padding:2px 8px;border-radius:99px}.eyebrow{display:none}.terms,.u,.sp{font-size:12px;color:#555}p{margin:4px 0}")
-    doc = f'<html lang="{lang}"><meta charset="utf-8"><style>{css}</style><body><h1>BIG DOGMA · AI STUDIO | MK</h1><p>{name}</p>{"".join(parts)}<p class="terms">inf.unit@bigdogma.tech · bigdogma.tech</p></body></html>'
+    doc = N.pdf_html(lang, name, "".join(parts))
     f = f"{pub}/offer.html"; open(f, "w", encoding="utf-8").write(doc)
     js = "const {chromium}=require('playwright');(async()=>{const b=await chromium.launch({args:['--disable-dev-shm-usage']});const p=await b.newPage();await p.goto('file://'+process.argv[1]);await p.pdf({path:process.argv[1].replace('offer.html','offer.pdf'),format:'A4',printBackground:true});await b.close()})()"
     subprocess.run(["node", "-e", js, f], check=True, env=dict(os.environ, NODE_PATH=subprocess.run(["npm", "root", "-g"], capture_output=True, text=True).stdout.strip(), TMPDIR="/dev/shm"))
