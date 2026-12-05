@@ -144,7 +144,7 @@
       tn.nodeValue.split(/(\s+)/).forEach(function (part) {
         if (!part) return;
         if (/^\s+$/.test(part)) { frag.appendChild(D.createTextNode(' ')); return; }
-        var w = D.createElement('span'); w.className = 'tw'; w.setAttribute('aria-hidden', 'true');
+        var w = D.createElement('span'); w.className = 'tfw'; w.setAttribute('aria-hidden', 'true');
         (seg ? Array.from(seg.segment(part), function (s) { return s.segment; }) : Array.from(part)).forEach(function (g) {
           var c = D.createElement('span'); c.className = 'tch'; c.textContent = g; w.appendChild(c);
         });
@@ -253,6 +253,7 @@
 
   function start(delay) {
     stop();
+    if (D.querySelector('.hero > .tv')) return;   // the video title (v3/title_video.js) is playing
     if (!split()) return;
     running = true;
     var tm = setTimeout(function () { next(null); }, delay == null ? 2600 : delay); timers.push(tm);
