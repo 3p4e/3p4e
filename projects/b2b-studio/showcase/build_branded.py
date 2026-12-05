@@ -7,6 +7,9 @@ import os, sys, json
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import build_dongfeng as B
 N = B.N
+# posters + email thumbnails: 7 s (shot 2, the product) for most films; overrides chosen by eye from 4/7 s frame sheets of all 40 cuts
+os.environ["POSTER_SS"] = "7"
+os.environ["POSTER_AT"] = json.dumps({"pearl_b": 4, "numarine_b": 4, "numarine_c": 4, "atara_b": 2})
 C = json.load(open(f"{HERE}/branded_pitch.json", encoding="utf-8"))["companies"]
 for k, c in C.items():
     B.FILM.update({fid: {f"t_{c['lang']}": t, f"l_{c['lang']}": l} for fid, t, l in c["films"]})

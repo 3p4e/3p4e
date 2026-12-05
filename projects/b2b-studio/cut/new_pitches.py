@@ -75,7 +75,7 @@ def thumb(src, dst):
     d = ImageDraw.Draw(im, "RGBA"); d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(242, 193, 78, 235))
     d.polygon([(cx - r * 0.3, cy - r * 0.5), (cx - r * 0.3, cy + r * 0.5), (cx + r * 0.55, cy)], fill=(17, 17, 17, 255)); im.save(dst, quality=88)
 
-def main(key):   # POSTER_SS: second of the poster/email frame (default 4 = first shot; product films use 7 = the product shot)
+def main(key):   # POSTER_SS: second of the poster/email frame (default 4 = first shot; product films use 7 = the product shot); POSTER_AT: JSON {film: second} per-film overrides
     c = CO[key]; FIN = os.environ.get("PITCH_FIN") or {"autonesi": "/dev/shm/vall/an/final", "drugitir": "/dev/shm/vall/dt/final"}.get(key, "/dev/shm/vall/cn/final")
     tokf = f"{S}/cut/page_tokens_new.json"; T = json.load(open(tokf)) if os.path.exists(tokf) else {}
     tok = T.setdefault(key, secrets.token_urlsafe(12)); json.dump(T, open(tokf, "w"))
@@ -85,7 +85,7 @@ def main(key):   # POSTER_SS: second of the poster/email frame (default 4 = firs
         for ar, suf in (("16x9", ""), ("9x16", "_9x16")):
             if not os.path.exists(f"{FIN}/{src}_{ar}.mp4"): continue
             shutil.copy(f"{FIN}/{src}_{ar}.mp4", f"{pub}/{fid}{suf}.mp4")
-            subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", os.environ.get("POSTER_SS", "4"), "-i", f"{pub}/{fid}{suf}.mp4", "-frames:v", "1", "-vf", "scale=" + ("1280:-2" if not suf else "-2:1280"), f"{pub}/{fid}{suf}.jpg"], check=True)
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(json.loads(os.environ.get("POSTER_AT", "{}")).get(fid.removesuffix("_film"), os.environ.get("POSTER_SS", "4"))), "-i", f"{pub}/{fid}{suf}.mp4", "-frames:v", "1", "-vf", "scale=" + ("1280:-2" if not suf else "-2:1280"), f"{pub}/{fid}{suf}.jpg"], check=True)
         thumb(f"{pub}/{fid}.jpg", f"{pub}/email/{fid}.jpg")
         hv = os.path.exists(f"{pub}/{fid}_9x16.mp4")
         films.append(dict(id=fid, t=title, l=line, src=f"{fid}.mp4", poster=f"{fid}.jpg", **(dict(v=f"{fid}_9x16.mp4", vposter=f"{fid}_9x16.jpg") if hv else {})))

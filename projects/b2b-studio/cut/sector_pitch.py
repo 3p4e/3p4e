@@ -175,6 +175,22 @@ IJ = [("Mesečni", "Mjesečni"), ("mesečno", "mjesečno"), ("meseca", "mjeseca"
 def ijek(t):
     for a, b in IJ: t = t.replace(a, b)
     return t
+# Wave 4, held companies (owner 4 Dec): 18 companies were held because no film fitted their sector. The 17 studio sector films
+# rendered 4 Dec (showcase/make_showcase.py ORDER7/ORDER8, final cuts with music in <scratchpad>/showcase_cut) give them sets.
+# Only studio sector films are used as companions (no concept films for brands that have not been pitched yet). English only:
+# all 18 leads are English pages and emails.
+for _k, _t, _w in (("sec_jewellery", "Fine Light", "fine jewellery"), ("sec_industrial", "Made Here", "industry and manufacturing"),
+                   ("sec_tech", "Small Wonders", "consumer technology"), ("sec_ebike", "City in Motion", "e-bikes and urban mobility"),
+                   ("sec_it", "Signal", "IT and telecoms"), ("sec_logistics", "On Time", "logistics"), ("sec_fashion", "Thread", "fashion"),
+                   ("sec_tiles", "Stone, Water, Light", "tiles and building materials"), ("sec_outdoor", "The Outdoor Room", "outdoor living"),
+                   ("sec_gear", "Into the Wild", "outdoor gear"), ("sec_packaging", "Made to Hold", "packaging")):
+    F[_k] = (_t, _m(_w, _w, _w, _w))
+SETS.update(jewellery=["sec_jewellery", "sec_fashion", "swissarabian"], ebike=["sec_ebike", "sec_outdoor", "sec_gear"],
+            tech=["sec_tech", "sec_it", "sector_product_launch"], fashion=["sec_fashion", "sec_jewellery", "sec_cosmetics"],
+            industrial=["sec_industrial", "sec_tiles", "sec_packaging"], packaging=["sec_packaging", "sec_industrial", "sector_product_launch"],
+            it=["sec_it", "sec_tech", "sec_logistics"])
+SW["en"].update(jewellery="fine jewellery", ebike="e-bikes and urban mobility", tech="consumer technology", fashion="fashion",
+                industrial="industry and building materials", packaging="packaging and materials", it="telecoms and IT")
 def src_file(fid, ar, page_lang):
     if fid.startswith(("sector_", "timelapse_")):   # owner 3 Dec: no speech in any film, music only (scratchpad/secf_music, made by tools/remove_speech.py)
         m = f"{N.S}/secf_music/{fid}.mp4"
