@@ -20,12 +20,12 @@ for i, e in enumerate(EDITS):
     if os.path.exists(dst): continue
     src = Image.open(os.path.join(KF, e["src"])).convert("RGB"); w, h = src.size
     ref = f"/workspace/hd_tmp/{e['src']}"
-    if not os.path.exists(ref): src.resize((2048, 872), Image.LANCZOS).save(ref)   # same 2.35:1 frame, at the model's native size
+    if not os.path.exists(ref): src.resize((2048, 864), Image.LANCZOS).save(ref)   # same 2.35:1 frame, at the model's native size
     t0 = time.time()
     try:
-        im = generate_image(model=model, processor=proc, prompt=e["prompt"], ref_image_paths=[ref], height=872, width=2048,
+        im = generate_image(model=model, processor=proc, prompt=e["prompt"], ref_image_paths=[ref], height=864, width=2048,
                             num_inference_steps=50, guidance_scale=5.0, shift=3.0, timesteps_list=None, scheduler_name="default",
-                            seed=4100 + i, keep_original_aspect=True, layout_bboxes=None)
+                            seed=4100 + i, keep_original_aspect=False, layout_bboxes=None)
     except Exception as x: log("FAIL", e["dst"], repr(x)[:400]); continue
     im.convert("RGB").resize((w, h), Image.LANCZOS).save(dst); log("OK", e["dst"], im.size, round(time.time() - t0, 1), "s")
 log("HD_DONE")
