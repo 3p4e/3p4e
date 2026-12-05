@@ -30,7 +30,7 @@
     // "before <em>gold</em>" = two lines; with text after the <em> as well (Chinese word order) the gold part stays inside the first line
     var cl = function (x) { return esc(x.replace(/<[^>]+>/g, '').trim()); };
     h.innerHTML = !m ? ln(s) : m[3].trim() ? '<span class="ln">' + cl(m[1]) + '<span class="k">' + cl(m[2]) + '</span></span>' + ln(m[3]) : ln(m[1]) + ln(m[2], 1);
-    if (W.BD3TFX) BD3TFX.refresh();   // the animated title (v3/title_fx.js) re-splits the new text
+    if (W.BD3TV) BD3TV.refresh(); else if (W.BD3TFX) BD3TFX.refresh();   // video title (MK/EN) or the live text animation   // the animated title (v3/title_fx.js) re-splits the new text
   }
   function arm() { var h = $('.hero'); if (h) h.classList.add('arm'); }
   var total = 0;

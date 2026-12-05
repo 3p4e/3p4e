@@ -174,11 +174,20 @@ html.boot body{overflow:hidden}
 .hero h1 .k{color:var(--gold)}
 /* animated title (v3/title_fx.js): words stay whole, letters move one by one; splash layer sits behind the letters */
 .hero h1{position:relative;isolation:isolate}
-.hero h1 .tw{display:inline-block;white-space:nowrap}
+.hero h1 .tfw{display:inline-block;white-space:nowrap}
 .hero h1 .tch{display:inline-block}
 .hero h1.tfx-on .tch{will-change:transform,opacity,filter}
 .hero h1 .tfx-sp{position:absolute;inset:0;z-index:-1;pointer-events:none}
 .hero h1 .tfx-sp i{position:absolute;display:block}
+/* video title (v3/title_video.js): two clips take turns and cross-fade; black clip background removed by screen blending */
+.hero > .tv{position:absolute;pointer-events:none;mix-blend-mode:screen;z-index:4}
+.hero > .tv video{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .25s linear;background:transparent}
+.hero > .tv video.on{opacity:1}
+.hero h1.tv-on{isolation:auto}
+.hero h1.tv-on .ln{opacity:0!important;animation:none!important}
+.tv-pause{position:relative;z-index:2;margin:6px 0 0;width:34px;height:26px;border:1px solid rgba(237,230,214,.28);background:rgba(10,10,10,.55);color:var(--bone);font:600 11px/1 var(--disp);letter-spacing:.08em;cursor:pointer;opacity:.6}
+.tv-pause:hover,.tv-pause:focus-visible{opacity:1}
+.tv-pause:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .hero .sub{max-width:44ch;font-size:clamp(16px,1.35vw,20px);line-height:1.45;color:var(--bone)}
 .hero .btns{display:flex;flex-wrap:wrap;gap:12px}
 html.js .hero.arm h1 .ln{animation:lock .5s steps(5) both}
