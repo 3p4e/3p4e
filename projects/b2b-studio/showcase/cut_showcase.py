@@ -113,6 +113,7 @@ EDL.update({
  "sec_packaging": _v3(None, 'Made to Hold', 1, trim={4: 2.5}),   # s4_h the stacked boxes double into a ghost in the second half (9:16 is clean)
  "sec_yacht": _v3(None, 'Open Water', 1, pick={1: 2}, trim={2: 2.8}),   # s1_h_c1 ghosts the superstructure as it burns out at the end (c2 turns clean); s2_h new cushions grow on the sofa after ~2.9 s
  "sec_whisky": _v3(None, 'Patience', 1, trim={2: 3.0, 5: 2.6}),   # s2_h the still's lyne arm reshapes after ~3 s; s5_h the decanter neck swells into a jar after ~2.7 s; s1_v the barrels bend into arcs: re-rolled (seed +7919)
+ "sec_evcharge": dict(_v3(None, 'Charged', 1, trim={2: 3.0, 5: 2.8}), v=[("s1_v", 0, 2.6), ("s2_v", 0, 2.8), ("s3_v",), ("s4_v",), ("s5_v",)]),   # s1 c1 (c2 drives the parked car); s2_h the round headlights read as eyes late; s5_h a white object crawls over the panels; s1_v/s2_v the car turns into a bigger SUV after ~2.7 s
  "dongfeng_a": _v3('Dongfeng', 'Shine GS · After Dark', 2), "dongfeng_b": _v3('Dongfeng', 'Mage PHEV · Quiet Power', 2),
  "dongfeng_c": dict(_v3('Dongfeng', 'Huge · Roads of Macedonia', 2), v=[("s1_v",), ("s2_v",), ("s3_v",), ("s4_v",), ("s5_v", 0, 3.5)]),   # s5_v the roof distorts as the camera sweeps past in the last second
  "dongfeng_d": _v3('Dongfeng', 'Vigo · Weekend Wild', 2),
