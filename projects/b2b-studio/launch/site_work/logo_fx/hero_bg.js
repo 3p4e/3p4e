@@ -1,6 +1,3 @@
-// 2026-12-05 (owner: "the transition between logo effects is crap, remove and upgrade it"): mark-matte match cut instead of a
-// crossfade. The incoming film is revealed through the BD mark (CSS mask from media/bd_mark.svg) growing from logo size past the screen,
-// while the outgoing film eases back and darkens. Falls back to the plain fade if the mark cannot be loaded.
 // Page background: the AI logo films in random order, all the time, in a fixed layer behind the whole page (owner, 2026-11-26: "BD logo
 // videos rotating at random all the time in the background, even when you scroll").
 // 2026-11-27 (owner: "poor resolution and takes time to load"): desktop plays sharper 720p copies (media/lite/intro, 1280x704), phones and
@@ -31,27 +28,11 @@
       setSrc(nv, url);
     }).catch(function () { if (want !== src && tries < 2) { LOW = false; } if (tries < 4) setTimeout(function () { prefetch(tries + 1); }, 800); });
   }
-  var MASK = null;   // blob URL of the vector mark, for the mask
-  fetch('https://bigdogma.tech/media/bd_mark.svg', { mode: 'cors', credentials: 'omit' }).then(function (r) { return r.ok ? r.text() : Promise.reject(); })
-    .then(function (x) { MASK = URL.createObjectURL(new Blob([x.replace(/fill="url\(#g\)"/g, 'fill="#fff"')], { type: 'image/svg+xml' })); }).catch(function () {});
-  function matte(nv, ov, done) {
-    var M = 'url(' + MASK + ')', D = 1400;
-    [nv, ov].forEach(function (v) { v.style.transition = 'none'; });
-    nv.style.zIndex = 2; ov.style.zIndex = 1; nv.style.opacity = 1;
-    ['mask', 'webkitMask'].forEach(function (p) { nv.style[p + 'Image'] = M; nv.style[p + 'Repeat'] = 'no-repeat'; nv.style[p + 'Position'] = '50% 50%'; });
-    var ez = 'cubic-bezier(.7,0,.2,1)';
-    var a = nv.animate([{ maskSize: '22vmin', webkitMaskSize: '22vmin' }, { maskSize: '3200vmax', webkitMaskSize: '3200vmax' }], { duration: D, easing: ez, fill: 'forwards' });
-    ov.animate([{ transform: 'scale(1)', filter: 'brightness(1)' }, { transform: 'scale(1.06)', filter: 'brightness(.35)' }], { duration: D, easing: ez, fill: 'forwards' });
-    a.onfinish = function () { ['mask', 'webkitMask'].forEach(function (p) { nv.style[p + 'Image'] = ''; });
-      nv.getAnimations().forEach(function (x) { x.cancel(); }); ov.style.opacity = 0; ov.getAnimations().forEach(function (x) { x.cancel(); }); nv.style.zIndex = ''; ov.style.zIndex = '';
-      [nv, ov].forEach(function (v) { v.style.transition = 'opacity .9s'; }); done(); };
-  }
-  function swap() {   // the next film is in memory: start it and cut to it through the mark
+  function swap() {   // the next film is in memory: start it and crossfade
     if (busy || !next || (document.hidden||document.body.classList.contains("lb-open"))) return; busy = true;
     var nv = vs[1 - cur], ov = vs[cur];
-    function go() { nv.removeEventListener('playing', go); cur = 1 - cur; curSrc = next; next = null;
-      var fin = function () { busy = false; setTimeout(function () { ov.pause(); prefetch(); }, 200); };
-      if (MASK && nv.animate) matte(nv, ov, fin); else { nv.style.opacity = 1; ov.style.opacity = 0; setTimeout(fin, 950); } }
+    function go() { nv.removeEventListener('playing', go); nv.style.opacity = 1; ov.style.opacity = 0; cur = 1 - cur; curSrc = next; next = null; busy = false;
+      setTimeout(function () { ov.pause(); prefetch(); }, 950); }
     nv.addEventListener('playing', go); nv.currentTime = 0; play(nv);
   }
   vs.forEach(function (v) {

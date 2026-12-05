@@ -93,13 +93,8 @@
   function frame(now) {
     requestAnimationFrame(frame); if ((document.hidden||document.body.classList.contains("lb-open"))) return;
     if (mode === 'video') key();
-    var left = segEnd - now;
-    if (left <= TR) {
-      if (!inT) { inT = true; colOut = mode === 'video' && curItem ? curItem.col : sampleEngine(); colIn = nextItem ? nextItem.col : GOLD; spawn(); }
-      var q = Math.min(1, 1 - left / TR); trans(q);
-      if (q >= .5 && !swapped) { swapped = true; swap(); }
-      if (left <= 0) { inT = false; t.clearRect(0, 0, tv.width, tv.height); cv.style.opacity = mode === 'video' ? 1 : 0; fx.cv.style.opacity = mode === 'video' ? 0 : 1; startSeg(now); }
-    }
+    // owner 5 Dec 2026: no transition at all between effects, a clean hard cut
+    if (segEnd - now <= 0) { swap(); cv.style.opacity = mode === 'video' ? 1 : 0; fx.cv.style.opacity = mode === 'video' ? 0 : 1; startSeg(now); }
   }
   document.addEventListener('visibilitychange', function () { if ((document.hidden||document.body.classList.contains("lb-open"))) { if (cur) cur.pause(); } else { if (mode === 'video' && cur) cur.play().catch(function () {}); segEnd = performance.now() + 3000; inT = false; } });
   startSeg(performance.now()); requestAnimationFrame(frame);
