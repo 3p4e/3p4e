@@ -271,3 +271,10 @@ with the vision judge `tools/vqa/bd_qa2.py`. The pattern behind the failures is 
 - W3C (2023). *Web Content Accessibility Guidelines (WCAG) 2.2*, W3C Recommendation, 5 Oct 2023: SC 2.2.2 Pause, Stop, Hide; SC 2.3.1 Three Flashes or Below Threshold; SC 2.3.3 Animation from Interactions. https://www.w3.org/TR/WCAG22/
 - W3C (2021). *Media Queries Level 5*, `prefers-reduced-motion`. https://www.w3.org/TR/mediaqueries-5/#prefers-reduced-motion
 - NVIDIA NIM API (vision-language models used as judges): https://build.nvidia.com/ (judge nvidia/nemotron-3.5-super-vl-120b-a12b, second opinion nvidia/nemotron-3-nano-omni-30b-a3b-reasoning).
+
+### 12b. Keyframe image models (owner 6 Dec 2026, binding)
+- **Keyframes** (start frames for LTX and other image-to-video, scene stills): **HiDream-O1-Image**.
+- **Product shots**: **Ming-Image-0.2-Design** as the second model.
+- Never use either model to draw the BD mark or the "Big Dogma" wordmark: logo pixels come from the vector (§12, rule 1). Keyframes stay logo-free, as in `LTX_PROMPTS.md`.
+- Every keyframe batch passes the same judge-and-eye gate as films (§12) before it feeds a video model; record the model name in the batch notes.
+- Access path (endpoint, key name, parameters) for these two models is not yet documented here: add it to this section the first time it is confirmed, with no secrets.
