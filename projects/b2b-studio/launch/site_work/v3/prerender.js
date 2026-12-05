@@ -14,7 +14,7 @@ const fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
 const ROOT = path.resolve(__dirname, '..'), TPL = path.join(ROOT, 'v3.html'), DIST = path.join(__dirname, 'dist');
 const BASE = process.env.BD3_BASE || 'http://localhost:8733';
-const IDS = ['fchips', 'grid', 'cchips', 'cgrid', 'stabs', 'spanel', 'pairs', 'btabs', 'bview', 'ranks', 'faqs', 'ways', 'qfw'];
+const IDS = ['bar', 'foot', 'fchips', 'grid', 'cchips', 'cgrid', 'stabs', 'spanel', 'pairs', 'btabs', 'bview', 'ranks', 'faqs', 'ways', 'qfw'];
 const LIVE_HOME = './', LIVE_CONTENT = 'classic.html';
 
 const between = (s, id, v) => {
@@ -42,7 +42,8 @@ const seo = (s, v) => { const a = '<!--seo-->', b = '<!--/seo-->', i = s.indexOf
       c.querySelectorAll('video').forEach(v => { v.removeAttribute('src'); v.removeAttribute('autoplay'); v.setAttribute('preload', 'none'); v.innerHTML = ''; });
       c.querySelectorAll('[style]').forEach(x => { if (!/--/.test(x.getAttribute('style'))) x.removeAttribute('style'); });
       c.querySelectorAll('.in,.on,.live').forEach(x => x.classList.remove('in', 'on', 'live'));
-      c.querySelectorAll('script,link').forEach(x => x.remove());
+      c.querySelectorAll('script,link,canvas').forEach(x => x.remove());
+      c.querySelectorAll('[aria-expanded="true"]').forEach(x => x.setAttribute('aria-expanded', 'false'));
       c.querySelectorAll('img').forEach(i => { i.setAttribute('loading', 'lazy'); i.setAttribute('decoding', 'async'); });
       r[id] = c.innerHTML;
     });
