@@ -7,7 +7,10 @@ sys.path.insert(0, "/workspace/hdo1")
 from PIL import Image
 from transformers import AutoProcessor
 from models.qwen3_vl_transformers import Qwen3VLForConditionalGeneration
+import models.pipeline as P
 from models.pipeline import generate_image
+# the pipeline snaps every size to its ~4 MP preset list (2048x864 -> 3104x1312, ~6 min/frame); keep the requested 2048x864 (1.8 MP)
+P.find_closest_resolution = lambda w, h: (w, h)
 EDITS, KF, MP = json.load(open(sys.argv[1])), sys.argv[2], sys.argv[3]
 def log(*a): print(time.strftime("%H:%M:%S"), *a, flush=True)
 proc = AutoProcessor.from_pretrained(MP)
