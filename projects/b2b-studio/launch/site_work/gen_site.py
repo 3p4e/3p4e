@@ -6,6 +6,8 @@ import os, re, json, html, shutil, subprocess, hashlib, glob
 SITE_V2 = os.environ.get("SITE_V2") == "1"   # owner 2026-11-28: new showreel, video gallery and pricing only in the v2 build until approved
 S = "/tmp/claude-0/-home-user-3p4e/50442171-da10-52d9-9948-b5cc07f6bc8a/scratchpad"
 OUT = os.environ.get("SITE_OUT", f"{S}/launch/site"); WORK = os.environ.get("SITE_WORK", f"{S}/launch/site_work")   # env overrides: build a preview elsewhere
+PAGE_NAME = os.environ.get("SITE_PAGE", "classic.html")   # SITE_PAGE=index.html only if v3 is ever taken down again
+ROBOTS = "index,follow,max-image-preview:large" if PAGE_NAME == "index.html" else "noindex,follow"
 SITE_URL = "https://bigdogma.tech"
 E = html.escape
 import sys; sys.path.insert(0, f"{S}/launch/site_work"); import gallery_data as G
@@ -494,7 +496,7 @@ PAGE = f"""<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="robots" content="{ROBOTS}">
 <link rel="canonical" href="{SITE_URL}/">
 <title @="meta.title"></title>
 <meta name="description" @a="content:meta.desc">
@@ -777,7 +779,9 @@ def expand(page):
 V = subprocess.run(["date", "+%Y%m%d%H%M"], capture_output=True, text=True).stdout.strip()
 page = expand(PAGE.replace("{V}", V))
 missing = set(TX) - used
-open(f"{OUT}/index.html", "w", encoding="utf-8").write(page)
+# Since the v3 go-live (5 Dec 2026) index.html is the v3 home page (v3/dist/index.html, built by v3/prerender.js).
+# This build is the content source that v3 reads, so it is written as classic.html and kept out of search results.
+open(f"{OUT}/{PAGE_NAME}", "w", encoding="utf-8").write(page)
 i18n = {"mk": {k: v[0] for k, v in TX.items()}, "en": {k: v[1] for k, v in TX.items()}}
 # five more languages (owner, 2026-11-26): sq, sr, hr, sl, bg come from translate_site.py (Gemini, cached per English string);
 # the source strings are exported here, and a key without a translation yet falls back to English
@@ -863,10 +867,10 @@ for f in ("hls.light.min.js", "README.txt"): shutil.copy(f"{WORK}/vendor/{f}", f
 os.makedirs(f"{OUT}/media", exist_ok=True); shutil.copy(f"{WORK}/h3_mark.png", f"{OUT}/media/h3_mark.png")   # the MiniMax H3 mark for H3 thumbnails (site + pitch pages)
 import datetime
 open(f"{OUT}/sitemap.xml", "w").write(f'''<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{SITE_URL}/</loc><lastmod>{datetime.date.today()}</lastmod></url><url><loc>{SITE_URL}/privacy.html</loc><lastmod>{datetime.date.today()}</lastmod></url><url><loc>{SITE_URL}/slophunt.html</loc><lastmod>{datetime.date.today()}</lastmod></url></urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{SITE_URL}/</loc><lastmod>{datetime.date.today()}</lastmod></url><url><loc>{SITE_URL}/v3/privacy.html</loc><lastmod>{datetime.date.today()}</lastmod></url><url><loc>{SITE_URL}/v3/slophunt.html</loc><lastmod>{datetime.date.today()}</lastmod></url></urlset>
 ''')
 pub = page + open(f"{OUT}/i18n.js", encoding="utf-8").read()
 bad = ["example.mk", "example.com", "XXX", "googleapis", "gstatic"] + [x for x, f in (("tel:", "phone"), ("WhatsApp", "whatsapp"), ("wa.me", "whatsapp")) if not CONTACT[f]]
 leak = [x for x in bad if x.lower() in pub.lower()]
-if leak: raise SystemExit(f"placeholder / unused contact text or third-party host in index.html or i18n.js: {leak}")
+if leak: raise SystemExit(f"placeholder / unused contact text or third-party host in the page or i18n.js: {leak}")
 print("OK", len(page), "bytes;", len(TX), "keys; unused:", sorted(missing))

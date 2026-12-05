@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="mk" class="v3" data-lamp="tungsten">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<base href="/">
+<title>Studio dashboard · BIG DOGMA · AI STUDIO | MK</title>
+<meta name="theme-color" content="#0F1113">
+<meta name="bd3-home" content="./"><meta name="bd3-v" content="20261205a">
+<link rel="icon" type="image/png" sizes="32x32" href="i32.png">
+<link rel="preload" href="v3/fonts/sofia-xc-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/cormorant.css">
+<link rel="stylesheet" href="v3/v3.css?v=20261205a">
+<script>(function(){var d=document.documentElement,l=null,p=null;try{l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('bd_lang');p=localStorage.getItem('bd_lamp')}catch(e){}
+d.classList.add('js');if(p==='xenon')d.setAttribute('data-lamp','xenon');if(l&&l!=='mk'&&['en','sq','sr','hr','sl','bg','zh'].indexOf(l)>=0){d.lang=l;d.classList.add('lw')}})();</script>
+</head>
+<body data-page="admin">
+<a class="skip" href="v3/admin.html#main" data-i="skip">Прескокнете до содржината</a>
+<header class="bar" id="bar"></header>
+<script src="v3/i18n3.js?v=20261205a"></script><script src="v3/core.js?v=20261205a"></script>
+<main class="page" id="main"><div class="wrap" style="max-width:1500px">
+ <div class="seam"><span class="code">Command</span><span class="code" id="cSt">LOCKED</span></div>
+ <div id="adm"><p class="msg">Loading…</p></div>
+</div></main>
+<footer class="foot" id="foot"></footer>
+
+<script>
+/* v3 studio dashboard. Nothing private is in this file. The dashboard markup and its script are read from the live admin.html at
+   run time and run here unchanged, so every number still comes from GET /api/offer/admin/dashboard (admin accounts only) and a change
+   to the live dashboard reaches v3 without a second copy to maintain. Its own layout rules are kept, scoped to #adm by CSS nesting;
+   v3.css only re-plates them. Logged-out or non-admin visitors get the v3 terminal instead of the classic account page. */
+(function () {
+  var B = window.BD3, D = document, box = D.getElementById('adm');
+  function fail(m) { box.innerHTML = '<p class="msg">' + B.esc(m) + '</p>'; }
+  function gate(msg, login) {
+    D.getElementById('cSt').textContent = 'LOCKED';
+    box.innerHTML = '<div class="pl gate"><h1>Studio dashboard</h1><p class="msg">' + B.esc(msg) + '</p>' + (login ? '<p><button class="btn a" type="button" id="gIn">Log in</button></p>' : '') + '</div>';
+    var b = D.getElementById('gIn'); if (b) b.onclick = function () { B.auth({ mode: 'login' }).then(function (u) { if (u) start(); }); };
+  }
+  function run() {
+    return fetch('admin.html?bd3src=1', { credentials: 'omit' }).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (html) {
+      var doc = new DOMParser().parseFromString(html, 'text/html'), main = doc.querySelector('main'), css = doc.querySelector('style'), js = '';
+      B.each(doc.querySelectorAll('script:not([src])'), function (s) { js += s.textContent + '\n'; });
+      if (!main || !js) throw 0;
+      if (css && !D.getElementById('admCss')) { var st = D.createElement('style'); st.id = 'admCss'; st.textContent = '#adm{' + css.textContent + '}'; D.head.appendChild(st); }
+      box.innerHTML = ''; B.each(main.childNodes, function (n) { box.appendChild(D.importNode(n, true)); });
+      B.each(box.querySelectorAll('.brand'), function (n) { n.remove(); });
+      var app = D.getElementById('app');
+      if (app && window.MutationObserver) new MutationObserver(function () { D.getElementById('cSt').textContent = app.hidden ? 'LOCKED' : 'ONLINE'; }).observe(app, { attributes: true, attributeFilter: ['hidden'] });
+      // the classic dashboard sends a logged-out visitor to the classic account page: keep them in v3
+      js = js.split("'account.html?next=admin.html'").join("'v3/account.html?next=admin'").split("'account.html'").join("'v3/account.html'");
+      var s = D.createElement('script'); s.textContent = js; D.body.appendChild(s);
+    }).catch(function () { fail('The dashboard did not load. Reload the page.'); });
+  }
+  function start() {
+    B.me(true).then(function (u) {
+      if (!u) return gate('Log in with a studio account to open the dashboard.', true);
+      if (!u.admin) return gate('This account has no access to the studio dashboard.', false);
+      run();
+    });
+  }
+  B.ready(start);
+})();
+</script>
+</body>
+</html>
