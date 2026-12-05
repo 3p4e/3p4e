@@ -255,6 +255,8 @@ with the vision judge `tools/vqa/bd_qa2.py`. The pattern behind the failures is 
 **Mandatory gate for any logo film / header effect / background**
 - Run `tools/vqa/bd_qa2.py run <hdr|bg> <dir> <out>` then `report`. Use the **median of ≥ 3 runs** (the judge is noisy at tiny sizes; the same header clip scored B and D).
 - Ship **A or B only**. Fidelity < 4 is F by rule. The model proposes, the studio decides: a human eye-check on the real page (375 px and 1440 px) is the last step.
+- Compare like with like: re-judge the shipped baseline in the same session before claiming an improvement (6 Dec experiment: the same file scored A 8.4 / C 6.05 / C 6.05, the baseline B 7.5 / A 8.25 / A 8.05; a ±2-point spread is normal).
+- Below ~100 px the judge cannot rank small design changes. Do not tune a header effect against it; rely on fidelity by construction (vector mark) and the human eye-check, and use the judge only to catch gross failures (F/D).
 - Honest reporting: say the median grade. (The v5 header "Gilded Sheen" is a **C median**, the projector background is **A 8.55**; both are documented as such.)
 
 **Motion safety and performance (binding)**

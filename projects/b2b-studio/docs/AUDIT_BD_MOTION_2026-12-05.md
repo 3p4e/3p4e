@@ -35,6 +35,10 @@ See `VIDEO_STANDARD_PRACTICE.md` §12 (AI redraw of the mark; stock-VFX filters;
 Server backup `/opt/bd_work/bd_motion_pre_v5_20261205/` (site files + 995 pitch HTML). New cache key `20261205bd5`. Patch: `launch/site_work/tools_bd/patch_bd5.py`
 (947 files changed, second run 0). Live check (Chromium, 1440/375/reduced motion): no console errors, no 4xx, film loops, one header canvas.
 
+## Follow-up experiment: projector v6 with camera drift (not shipped)
+Slow periodic camera drift (±0.6 % position, 2 % push-in per 12 s loop) was rendered and judged 3×: A 8.4 / C 6.05 / C 6.05 (median C). The shipped v5 re-judged 3× in the same
+session: B 7.5 / A 8.25 / A 8.05 (median **A 8.05**). No evidence that drift helps, so v5 stays live and the drift change was reverted.
+
 ## Open items
-- Header median C: next iteration should try a mark-only gold "draw-on" at the real size and re-judge with ≥ 3 runs.
-- The projector film is close to static (judge note): add very slow camera drift in a v6 render.
+- Header median C: the judge cannot rank changes at this size (±2 points run to run). Any header change needs an owner eye-check on a real phone; the judge only screens for F/D.
+- Projector drift was tried and did not score better (see above); a bolder change (parallax layers, real depth of field) is the next candidate, not more of the same.
