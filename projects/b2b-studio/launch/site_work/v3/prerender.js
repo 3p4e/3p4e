@@ -32,6 +32,7 @@ const seo = (s, v) => { const a = '<!--seo-->', b = '<!--/seo-->', i = s.indexOf
   const errs = []; page.on('pageerror', e => errs.push(e.message));
   // prices depend on the visitor's market, so they are never baked in: the cards go out with the same placeholder as the classic page
   await page.route('**/configurator.js*', r => r.abort());
+  await page.route('**/title3d.min.js*', r => r.abort());   // 3D titles draw at run time; keep the saved page free of the canvas and the split subtitle
   await page.goto(`${BASE}/v3.html?noboot&lang=mk`, { waitUntil: 'load' });
   await page.waitForSelector('#grid .unit', { timeout: 30000 });
   await page.waitForSelector('#ranks article', { timeout: 30000 });
