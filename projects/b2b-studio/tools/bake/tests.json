@@ -1,0 +1,39 @@
+{
+ "shots": [
+  {
+   "id": "sec_yacht_s1_h",
+   "kf_prompt": "A sleek white motor yacht cruising on a calm turquoise sea at golden hour, aerial three-quarter view, gentle white wake, no people, plain white hull Wide 16:9 composition. Photorealistic, high detail.",
+   "video_prompt": "The yacht glides forward as the camera follows from above. Camera: drone follow. Smooth continuous motion, stable shapes, premium cinematic lighting, crisp detail.",
+   "seed": 10461,
+   "frames": 121,
+   "base_jobs": [
+    "sec_yacht_s1_h_c1",
+    "sec_yacht_s1_h_c2"
+   ]
+  },
+  {
+   "id": "sec_perfume_s1_h",
+   "kf_prompt": "A faceted clear glass perfume bottle with a smooth black cap on a plain pale stone plinth, soft pink gradient background, smooth blank glass Wide 16:9 composition. Photorealistic, high detail.",
+   "video_prompt": "The camera arcs slowly around the bottle. Camera: slow arc. Smooth continuous motion, stable shapes, premium cinematic lighting, crisp detail.",
+   "seed": 10541,
+   "frames": 121,
+   "base_jobs": [
+    "sec_perfume_s1_h_c1",
+    "sec_perfume_s1_h_c2"
+   ]
+  },
+  {
+   "id": "sec_evcharge_s2_h",
+   "kf_prompt": "A generic silver compact electric crossover with an upright rounded body and a smooth blank front panel with a thin light bar, with no badge, no emblem and no lettering anywhere on the car driving on an empty coastal road at dusk, side tracking view, sea on the left, no people visible Plain surfaces with no signs, no lettering, no logos, no text anywhere. Wide 16:9 composition. Photorealistic, high detail.",
+   "video_prompt": "The car drives along the coast as the camera tracks alongside. Camera: tracking. Smooth continuous motion, stable shapes, premium cinematic lighting, crisp detail.",
+   "seed": 10502,
+   "frames": 121,
+   "base_jobs": [
+    "sec_evcharge_s2_h"
+   ]
+  }
+ ],
+ "negative": "blurry, low detail, flicker, jitter, warped geometry, morphing objects, melting shapes, extra limbs, deformed hands, faces in objects, letters, words, subtitles, watermark, logo, cartoonish low quality, oversaturated",
+ "fps": 24,
+ "strength": 0.85
+}
