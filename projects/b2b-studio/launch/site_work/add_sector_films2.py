@@ -68,5 +68,5 @@ h = h[:m.start(1)] + json.dumps(L, ensure_ascii=False) + h[m.end(1):]
 # the page loads i18n.js?v=<tag>; browsers and Cloudflare keep the old file under the old tag, so the new keys would be missing and
 # site.js would blank the new titles (seen live 5 Dec). Tag the new file with its own hash.
 h = re.sub(r"i18n\.js\?v=[\w-]+", "i18n.js?v=" + v(f"{OUT}/i18n.js"), h)
-open(f"{OUT}/index.html", "w", encoding="utf-8").write(h)
+open(f"{OUT}/{os.path.basename(IDX)}", "w", encoding="utf-8").write(h)   # same name as the page given: classic.html since the v3 go-live
 print("patched", len(FILMS), "films")

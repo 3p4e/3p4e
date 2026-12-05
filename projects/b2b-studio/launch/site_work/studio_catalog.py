@@ -53,7 +53,7 @@ def cats_for(fid):
 
 def main():
     S, P = sys.argv[1:3]
-    h = open(f"{S}/index.html", encoding="utf-8").read()
+    h = open(f"{S}/classic.html" if os.path.exists(f"{S}/classic.html") else f"{S}/index.html", encoding="utf-8").read()   # classic.html is the studio page since the v3 go-live
     s = open(f"{S}/i18n.js", encoding="utf-8").read(); D = json.loads(s[s.index("{"):s.rindex("}") + 1])
     A = json.load(open(f"{S}/films/added.json")) if os.path.exists(f"{S}/films/added.json") else {}
     X = set(json.load(open(EXCL)).get("ids", [])) if os.path.exists(EXCL) else set()

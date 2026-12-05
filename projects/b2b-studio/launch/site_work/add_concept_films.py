@@ -47,5 +47,5 @@ h = h[:e] + "\n".join(cards) + "\n" + h[e:]
 m = re.search(r"window\.BD_FILMS=(\[.*?\]);", h, re.S); L = json.loads(m.group(1))
 L += [{"id": f"con_{k}", "src": f"films/con_{k}.mp4?v={v(f'{FD}/con_{k}.mp4')}", "poster": f"films/con_{k}.jpg?v={v(f'{FD}/con_{k}.jpg')}", "sub": {}} for k, _, _ in FILMS]
 h = h[:m.start(1)] + json.dumps(L, ensure_ascii=False) + h[m.end(1):]
-open(f"{OUT}/index.html", "w", encoding="utf-8").write(h)
+open(f"{OUT}/{os.path.basename(IDX)}", "w", encoding="utf-8").write(h)   # same name as the page given: classic.html since the v3 go-live
 print("patched", len(FILMS), "films")

@@ -1,7 +1,7 @@
 # bigdogma.tech v3: "command deck"
 
-Status: preview, noindex, built next to the live site. Nothing live was changed.
-Preview: https://bigdogma.tech/v3.html
+Status: LIVE as the home page since 5 Dec 2026 (owner approved). The former home page is `classic.html` (noindex) and is the content source.
+Staging copy: https://bigdogma.tech/v3.html (noindex)
 Source: `launch/site_work/v3.html` and `launch/site_work/v3/` (mirror of the server files).
 
 ## Idea
@@ -66,7 +66,7 @@ fills the boxes marked `<!--pre:ID-->` in `v3.html` and writes two files:
 
 | File | Use |
 |---|---|
-| `v3.html` | preview, noindex, reads `index.html` |
+| `v3.html` | staging copy, noindex, reads `classic.html` |
 | `v3/dist/index.html` | go-live file: indexable, canonical, Open Graph and JSON-LD copied from the classic page, reads `classic.html` |
 
 On load the page still redraws those boxes from the live content page, so a stale pre-render
@@ -86,12 +86,13 @@ node v3/prerender.js
 The switch is one script, `v3/golive.sh`, run on the server **only after owner approval**.
 It backs up to `/opt/bd_work/`, keeps today's page as `classic.html` (noindex), installs the
 go-live file as `index.html` and points the sub-pages to `/`. `--rollback <backup>` undoes it.
-It has not been run.
+It was run on 5 Dec 2026; backup in `/opt/bd_work/site_pre_v3_golive_20261205_193058`.
 
-## Still open before go-live (owner decisions)
+## Still open
 
-1. **Generator.** After the switch `gen_site.py` must write `classic.html` instead of
-   `index.html` (one line), or the next site build overwrites v3.
+1. **Generator.** Done: `gen_site.py` writes `classic.html` (noindex), the film patch scripts keep the
+   name of the page they are given, the catalogue cron reads `classic.html`. `deploy_site.sh` is disabled:
+   it swaps the whole site folder and would delete `/v3`.
 2. **Without script** the header menu and footer are empty (they are built by `core.js`).
    Content and headings are there. Search engines that run script see everything.
 3. **Admin.** The dashboard behind the login was not seen. Check it once with an admin account.
