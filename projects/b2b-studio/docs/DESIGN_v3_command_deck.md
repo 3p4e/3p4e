@@ -58,21 +58,46 @@ or with `?noboot`. Header logo effects stay hard cuts.
   uses the live `i18n.js`.
 - No API change, no change to any shared file, no new third-party host.
 
-## Before go-live (owner decisions)
+## Pre-render and go-live
 
-1. **Content source.** v3 reads its content from `index.html`. If v3 replaces `index.html`,
-   the old page must stay reachable (for example as `/classic.html`) or the content must
-   move to a JSON file. Until that is done v3 cannot be the home page.
-2. **Search engines.** The film list, prices and FAQ are drawn by script. The current page
-   has them in the HTML. Going live without a pre-rendered version would be a step back
-   for search. Pre-render in `gen_site.py` (or a new generator) first.
-3. **Admin.** The dashboard behind the login was not seen: there is no admin login in the
-   build session. Only the gate was tested. Check it once with an admin account.
+The home page ships with its content already in the HTML: 36 film cards, the 9 price cards,
+the FAQ, the image-to-video pairs, the timelapse and the contact block. `v3/prerender.js`
+fills the boxes marked `<!--pre:ID-->` in `v3.html` and writes two files:
+
+| File | Use |
+|---|---|
+| `v3.html` | preview, noindex, reads `index.html` |
+| `v3/dist/index.html` | go-live file: indexable, canonical, Open Graph and JSON-LD copied from the classic page, reads `classic.html` |
+
+On load the page still redraws those boxes from the live content page, so a stale pre-render
+never shows visitors old films. Prices are not baked in, because they depend on the visitor's
+market; the cards carry the same placeholder as the classic page until the configurator fills them.
+
+Run after each content change:
+
+```bash
+python3 v3/dev_server.py &
+```
+
+```bash
+node v3/prerender.js
+```
+
+The switch is one script, `v3/golive.sh`, run on the server **only after owner approval**.
+It backs up to `/opt/bd_work/`, keeps today's page as `classic.html` (noindex), installs the
+go-live file as `index.html` and points the sub-pages to `/`. `--rollback <backup>` undoes it.
+It has not been run.
+
+## Still open before go-live (owner decisions)
+
+1. **Generator.** After the switch `gen_site.py` must write `classic.html` instead of
+   `index.html` (one line), or the next site build overwrites v3.
+2. **Without script** the header menu and footer are empty (they are built by `core.js`).
+   Content and headings are there. Search engines that run script see everything.
+3. **Admin.** The dashboard behind the login was not seen. Check it once with an admin account.
 4. **404.** `v3/404.html` exists but nginx still serves the old one.
 5. **Privacy** text exists in Macedonian and English only (as on the live site).
-6. **Cloudflare cache.** CSS and JS are cached for 7 days; bump `?v=` on each change.
-   A full purge needs the owner's Cloudflare login.
-7. Add `og:image` and descriptions to sub-pages, remove `noindex`.
+6. **Cloudflare cache.** Purge `/` after the switch; needs the owner's Cloudflare login.
 
 ## Dropped from v2 on purpose
 

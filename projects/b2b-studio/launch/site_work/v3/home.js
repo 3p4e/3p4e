@@ -348,9 +348,11 @@
     }
     return null;
   }
-  function fail() { ['#grid', '#cgrid'].forEach(function (s) { var u = $(s); if (u) u.innerHTML = '<li class="gh"><p role="alert">' + esc(t('v3.load_err')) + '</p></li>'; }); map(); }
+  function fail() { ['#grid', '#cgrid'].forEach(function (s) { var u = $(s); if (u && !$('.unit', u)) u.innerHTML = '<li class="gh"><p role="alert">' + esc(t('v3.load_err')) + '</p></li>'; }); map(); }
   function build(html) {
     var doc = new DOMParser().parseFromString(html, 'text/html');
+    // the page ships with these boxes already filled (v3/prerender.js) so readers without script and search engines get the content; redraw them live
+    ['fchips', 'grid', 'cchips', 'cgrid', 'stabs', 'spanel', 'pairs', 'btabs', 'bview', 'ranks', 'faqs', 'ways', 'qfw'].forEach(function (id) { var e = D.getElementById(id); if (e) e.innerHTML = ''; });
     (grab(html, 'BD_FILMS') || []).forEach(function (f) { FILMS[f.id] = { id: f.id, src: f.src, poster: f.poster, sub: f.sub || {} }; });
     W.BD_SHOWREEL = grab(html, 'BD_SHOWREEL') || []; W.DOGMA_HERO = grab(html, 'DOGMA_HERO'); var CT = grab(html, 'BD_CONTACT') || {};
     var steps = [[films, doc], [industries, doc], [sectors, doc], [i2v, doc], [buildup, doc], [pricing, doc], [faq, doc]];
