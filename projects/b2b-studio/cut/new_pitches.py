@@ -87,6 +87,23 @@ body{margin:0;font:12.5px/1.55 "Helvetica Neue",Arial,sans-serif;color:#17171c;b
 .tag{display:inline-block;background:#f2c14e;color:#0d0d11;font-size:9.5px;font-weight:700;padding:2px 8px;border-radius:99px;margin-bottom:6px;letter-spacing:.04em}
 .terms{font-size:10px;color:#6b6760;margin:22px 0 0;padding-top:12px;border-top:1px solid #e7e3d9;line-height:1.55}
 .foot{font-size:10px;color:#6b6760;padding:14px 48px 26px}
+section.sl{padding:0;color:#17171c}
+.sl-wrap{padding:0}
+.sl-eb{color:#8a6a10}.sl-h{font-family:Arial,sans-serif;font-size:20px;margin:6px 0 4px}
+.sl-sub{color:#6b6760;font-size:11.5px;margin:0 0 14px}
+.sl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.sl-card{break-inside:avoid;display:block}
+.sl-card{background:#fff;border:1px solid #e7e3d9;border-top:3px solid #f2c14e;border-radius:10px;padding:14px 15px;box-shadow:none}
+.sl-card.hot{background:#fbf6e4;border:1px solid #e7e3d9;border-top:3px solid #f2c14e;box-shadow:none}
+.sl-tag{position:static;display:inline-block;margin-bottom:6px;font-size:9px}
+.sl-rk{color:#17171c;font-family:Arial,sans-serif;font-size:13px;letter-spacing:.06em;font-weight:700}
+.sl-pk{color:#6b6760;font-size:10.5px}
+.sl-amt{font-family:Arial,sans-serif;font-size:18px;font-weight:800;color:#0d0d11;margin:6px 0 2px}
+.sl-card.hot .sl-amt{color:#0d0d11}
+.sl-card ul{list-style:none;padding:0;display:grid;gap:4px;margin:8px 0 0}
+.sl-card li{display:flex;gap:6px;font-size:10.5px;color:#3b3934;line-height:1.45}
+.sl-card li:before{content:"✓";color:#b8860b;font-weight:700;flex:none}
+.sl-btn{display:none}.sl-terms{font-size:10px;color:#6b6760;border-top:1px solid #e7e3d9;padding-top:10px}
 """
 def pdf_html(lang, name, body):
     return (f'<html lang="{lang}"><meta charset="utf-8"><style>{PDF_CSS}</style><body>'
