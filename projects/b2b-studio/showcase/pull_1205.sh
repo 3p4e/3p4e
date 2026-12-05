@@ -1,0 +1,8 @@
+#!/bin/bash
+# relay: stream the 5 Dec sector-film assets from the showcase box straight to Mumbai /opt/bd_masters/showcase_20261205/
+cd /opt/abra-v3; D=/opt/bd_masters/showcase_20261205
+M="ssh -i /opt/abra-v3/bd_deploy_key -o BatchMode=yes -o StrictHostKeyChecking=accept-new -o ConnectTimeout=20 -o ServerAliveInterval=15 root@189.72.149.20"
+./fvBC.sh 'cd /workspace && tar cf - showcase/out/sec_yacht showcase/out/sec_whisky showcase/out/sec_evcharge showcase/out/sec_hotel showcase/out/sec_perfume showcase/out/sec_insurance showcase/out/_rej showcase/kf/sec_yacht showcase/kf/sec_whisky showcase/kf/sec_evcharge showcase/kf/sec_hotel showcase/kf/sec_perfume showcase/kf/sec_insurance showcase/cut/sec_yacht_16x9.mp4 showcase/cut/sec_yacht_9x16.mp4 showcase/cut/sec_whisky_16x9.mp4 showcase/cut/sec_whisky_9x16.mp4 showcase/cut/sec_evcharge_16x9.mp4 showcase/cut/sec_evcharge_9x16.mp4 showcase/cut/sec_hotel_16x9.mp4 showcase/cut/sec_hotel_9x16.mp4 showcase/cut/sec_perfume_16x9.mp4 showcase/cut/sec_perfume_9x16.mp4 showcase/cut/sec_insurance_16x9.mp4 showcase/cut/sec_insurance_9x16.mp4 ace_sc showcase.log showcase_render.log showcase_kf.log cut_1205.log ace_sc.log showcase/films/sec_yacht showcase/films/sec_whisky showcase/films/sec_evcharge showcase/films/sec_hotel showcase/films/sec_perfume showcase/films/sec_insurance' 2>/dev/null \
+  | $M "mkdir -p $D && tar xf - -C $D && echo EXTRACTED"
+$M "cd $D && find . -name '*.mp4' | wc -l; find . -name '*.png' | wc -l; ls ace_sc | wc -l; du -sh ."
+./fvBC.sh 'cd /workspace && find showcase/out/sec_* showcase/out/_rej showcase/cut -name "sec_*.mp4" | wc -l; find showcase/kf/sec_* -name "*.png" | wc -l; ls ace_sc | wc -l' 2>/dev/null

@@ -1,0 +1,389 @@
+{
+ "nvidia/nemotron-3.5-super-vl-120b-a12b|sec_yacht_s1_h|0": {
+  "rank": [
+   "flux3",
+   "base",
+   "qwen",
+   "ming",
+   "hidream"
+  ],
+  "viol": {
+   "flux3": [],
+   "base": [],
+   "hidream": [
+    "people visible on deck",
+    "landmass in background violates plain sea setting",
+    "lettering on hull"
+   ],
+   "qwen": [],
+   "ming": []
+  },
+  "scores": {
+   "flux3": 9,
+   "base": 9,
+   "hidream": 6,
+   "qwen": 9,
+   "ming": 9
+  }
+ },
+ "nvidia/nemotron-3.5-super-vl-120b-a12b|sec_yacht_s1_h|1": {
+  "rank": [
+   "qwen",
+   "ming",
+   "base",
+   "flux3",
+   "hidream"
+  ],
+  "viol": {
+   "qwen": [],
+   "base": [],
+   "hidream": [
+    "people visible on deck",
+    "landmass in background not plain sea"
+   ],
+   "ming": [],
+   "flux3": []
+  },
+  "scores": {
+   "qwen": 9,
+   "base": 8,
+   "hidream": 6,
+   "ming": 9,
+   "flux3": 8
+  }
+ },
+ "nvidia/nemotron-3.5-super-vl-120b-a12b|sec_perfume_s1_h|0": {
+  "rank": [
+   "ming",
+   "qwen",
+   "flux3",
+   "base",
+   "hidream"
+  ],
+  "viol": {
+   "base": [
+    "cap is faceted black rather than smooth black",
+    "background is solid pink rather than a soft pink gradient",
+    "plinth is rounded and soft rather than plain pale stone",
+    "cap facets are slightly soft and not perfectly sharp",
+    "glass edge on the right shoulder has a minor warp"
+   ],
+   "ming": [
+    "plinth is a smooth concrete block rather than pale stone texture",
+    "none visible"
+   ],
+   "qwen": [
+    "plinth texture is more concrete than pale stone",
+    "glass facets are slightly soft at the base"
+   ],
+   "hidream": [
+    "background includes a window and wall on the left rather than plain pale pink gradient",
+    "plinth sits on a marble surface rather than being isolated",
+    "cap is smooth but bottle is overly faceted and less clean",
+    "background geometry is slightly inconsistent near the window",
+    "reflections on glass are a bit busy"
+   ],
+   "flux3": [
+    "cap has a ribbed detail rather than being perfectly smooth",
+    "plinth is more concrete block than pale stone",
+    "minor softness on cap rim"
+   ]
+  },
+  "scores": {
+   "base": 7,
+   "ming": 9,
+   "qwen": 8,
+   "hidream": 7,
+   "flux3": 8
+  }
+ },
+ "nvidia/nemotron-3.5-super-vl-120b-a12b|sec_perfume_s1_h|1": {
+  "rank": [
+   "ming",
+   "qwen",
+   "flux3",
+   "base",
+   "hidream"
+  ],
+  "viol": {
+   "ming": [],
+   "base": [
+    "cap is faceted black rather than smooth",
+    "liquid inside is tinted pink rather than clear/blank"
+   ],
+   "hidream": [
+    "plinth is a flat slab rather than a block/plinth",
+    "window frame visible in background violates plain background"
+   ],
+   "qwen": [],
+   "flux3": []
+  },
+  "scores": {
+   "ming": 9,
+   "base": 8,
+   "hidream": 8,
+   "qwen": 9,
+   "flux3": 9
+  }
+ },
+ "nvidia/nemotron-3.5-super-vl-120b-a12b|sec_evcharge_s2_h|0": {
+  "rank": [
+   "hidream",
+   "ming",
+   "flux3",
+   "qwen",
+   "base"
+  ],
+  "viol": {
+   "flux3": [
+    "visible circular badge/emblem on front hood",
+    "thin light bar present but badge violates 'no emblem'",
+    "badge on hood is a clear logo/emblem"
+   ],
+   "qwen": [
+    "blank white rectangular plate on front where no badge/lettering should be",
+    "small antenna on roof",
+    "blank plate reads as a placeholder/sign-like element"
+   ],
+   "hidream": [
+    "none visible",
+    "none significant"
+   ],
+   "base": [
+    "visible badge/emblem on hood",
+    "diamond-shaped road sign on right side",
+    "round headlights instead of thin light bar",
+    "badge on hood",
+    "road sign violates 'no signs'"
+   ],
+   "ming": [
+    "blank white rectangular plate on front bumper",
+    "blank plate is a text/sign placeholder"
+   ]
+  },
+  "scores": {
+   "flux3": 6,
+   "qwen": 6,
+   "hidream": 9,
+   "base": 5,
+   "ming": 7
+  }
+ },
+ "nvidia/nemotron-3.5-super-vl-120b-a12b|sec_evcharge_s2_h|1": {
+  "rank": [
+   "hidream",
+   "ming",
+   "qwen",
+   "flux3",
+   "base"
+  ],
+  "viol": {
+   "qwen": [
+    "blank front plate area reads as a placeholder plate rather than a truly blank surface",
+    "front wheel spokes slightly soft/motion-blurred in a way that could read as AI blur"
+   ],
+   "base": [
+    "prominent badge/emblem on hood",
+    "circular headlights instead of thin light bar",
+    "diamond road sign visible",
+    "distant pole signs visible",
+    "badge is garbled/symbol-like",
+    "headlight rings look slightly stylized"
+   ],
+   "hidream": [
+    "none significant",
+    "none significant"
+   ],
+   "flux3": [
+    "circular badge/emblem on hood",
+    "badge is a clear logo violation"
+   ],
+   "ming": [
+    "none significant",
+    "none significant"
+   ]
+  },
+  "scores": {
+   "qwen": 8,
+   "base": 5,
+   "hidream": 9,
+   "flux3": 6,
+   "ming": 9
+  }
+ },
+ "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning|sec_yacht_s1_h|0": {
+  "rank": [
+   "ming",
+   "flux3",
+   "base",
+   "qwen",
+   "hidream"
+  ],
+  "viol": {
+   "flux3": [],
+   "base": [
+    "different object than described (extra deck level)",
+    "wrong view (side instead of three-quarter)"
+   ],
+   "hidream": [
+    "people when the prompt says no people",
+    "different object than described (black canopy)"
+   ],
+   "qwen": [
+    "different object than described (extra deck level)",
+    "different view (more frontal)"
+   ],
+   "ming": []
+  },
+  "scores": {
+   "flux3": 10,
+   "base": 9,
+   "hidream": 8,
+   "qwen": 9,
+   "ming": 10
+  }
+ },
+ "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning|sec_yacht_s1_h|1": {
+  "rank": [
+   "qwen",
+   "base",
+   "hidream",
+   "ming",
+   "flux3"
+  ],
+  "viol": {
+   "qwen": [],
+   "base": [
+    "different object than described: has a logo on the side",
+    "different view: side view instead of aerial three-quarter view"
+   ],
+   "hidream": [
+    "people when the prompt says no people"
+   ],
+   "ming": [
+    "different object than described: has a logo on the side",
+    "different view: side view instead of aerial three-quarter view"
+   ],
+   "flux3": [
+    "different object than described: has a logo on the side",
+    "different view: side view instead of aerial three-quarter view"
+   ]
+  },
+  "scores": {
+   "qwen": 10,
+   "base": 9,
+   "hidream": 9,
+   "ming": 9,
+   "flux3": 9
+  }
+ },
+ "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning|sec_perfume_s1_h|0": {
+  "rank": [
+   "base",
+   "ming",
+   "qwen",
+   "hidream",
+   "flux3"
+  ],
+  "viol": {
+   "base": [],
+   "ming": [],
+   "qwen": [],
+   "hidream": [],
+   "flux3": []
+  },
+  "scores": {
+   "base": 10,
+   "ming": 10,
+   "qwen": 10,
+   "hidream": 10,
+   "flux3": 10
+  }
+ },
+ "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning|sec_perfume_s1_h|1": {
+  "rank": [
+   "ming",
+   "flux3",
+   "qwen",
+   "hidream",
+   "base"
+  ],
+  "viol": {
+   "ming": [],
+   "base": [
+    "different object than described (pink liquid)",
+    "different cap (faceted black gem)"
+   ],
+   "hidream": [
+    "different surface (window sill)"
+   ],
+   "qwen": [],
+   "flux3": []
+  },
+  "scores": {
+   "ming": 10,
+   "base": 9,
+   "hidream": 9,
+   "qwen": 9,
+   "flux3": 10
+  }
+ },
+ "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning|sec_evcharge_s2_h|0": {
+  "rank": [
+   "flux3",
+   "hidream",
+   "qwen",
+   "base",
+   "ming"
+  ],
+  "viol": {
+   "flux3": [],
+   "qwen": [
+    "logo on front panel"
+   ],
+   "hidream": [],
+   "base": [
+    "logo on front panel",
+    "different car shape"
+   ],
+   "ming": [
+    "logo on front panel"
+   ]
+  },
+  "scores": {
+   "flux3": 9,
+   "qwen": 8,
+   "hidream": 9,
+   "base": 8,
+   "ming": 8
+  }
+ },
+ "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning|sec_evcharge_s2_h|1": {
+  "rank": [
+   "qwen",
+   "hidream",
+   "flux3",
+   "ming",
+   "base"
+  ],
+  "viol": {
+   "qwen": [],
+   "base": [
+    "logo on front panel",
+    "circular headlights instead of thin light bar",
+    "different body shape (more rounded, less crossover)",
+    "different view (front 3/4 instead of side tracking)"
+   ],
+   "hidream": [],
+   "flux3": [],
+   "ming": []
+  },
+  "scores": {
+   "qwen": 9,
+   "base": 7,
+   "hidream": 9,
+   "flux3": 9,
+   "ming": 9
+  }
+ }
+}

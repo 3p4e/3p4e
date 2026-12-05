@@ -1,0 +1,12 @@
+nemotron-3.5-super-vl-120b-a sec_yacht_s1_h     rep0 tau=+0.20 rank=['flux3', 'base', 'qwen', 'ming', 'hidream'] hard_found={'hidream': True}
+nemotron-3.5-super-vl-120b-a sec_yacht_s1_h     rep1 tau=-0.40 rank=['qwen', 'ming', 'base', 'flux3', 'hidream'] hard_found={'hidream': True}
+nemotron-3.5-super-vl-120b-a sec_perfume_s1_h   rep0 tau=+0.00 rank=['ming', 'qwen', 'flux3', 'base', 'hidream'] hard_found={}
+nemotron-3.5-super-vl-120b-a sec_perfume_s1_h   rep1 tau=+0.00 rank=['ming', 'qwen', 'flux3', 'base', 'hidream'] hard_found={}
+nemotron-3.5-super-vl-120b-a sec_evcharge_s2_h  rep0 tau=-1.00 rank=['hidream', 'ming', 'flux3', 'qwen', 'base'] hard_found={'base': True}
+nemotron-3.5-super-vl-120b-a sec_evcharge_s2_h  rep1 tau=-0.80 rank=['hidream', 'ming', 'qwen', 'flux3', 'base'] hard_found={'base': True}
+nemotron-3-nano-omni-30b-a3b sec_yacht_s1_h     rep0 tau=-0.40 rank=['ming', 'flux3', 'base', 'qwen', 'hidream'] hard_found={'hidream': True}
+nemotron-3-nano-omni-30b-a3b sec_yacht_s1_h     rep1 tau=+0.20 rank=['qwen', 'base', 'hidream', 'ming', 'flux3'] hard_found={'hidream': True}
+nemotron-3-nano-omni-30b-a3b sec_perfume_s1_h   rep0 tau=+0.00 rank=['base', 'ming', 'qwen', 'hidream', 'flux3'] hard_found={}
+nemotron-3-nano-omni-30b-a3b sec_perfume_s1_h   rep1 tau=+0.00 rank=['ming', 'flux3', 'qwen', 'hidream', 'base'] hard_found={}
+nemotron-3-nano-omni-30b-a3b sec_evcharge_s2_h  rep0 tau=-0.20 rank=['flux3', 'hidream', 'qwen', 'base', 'ming'] hard_found={'base': True}
+nemotron-3-nano-omni-30b-a3b sec_evcharge_s2_h  rep1 tau=-0.20 rank=['qwen', 'hidream', 'flux3', 'ming', 'base'] hard_found={'base': True}
