@@ -231,3 +231,41 @@ Owner: films for new leads must show off what the AI can do, as striking animati
   one caption 16 times) and `showcase/deploy_pitch.sh` (Mumbai `/opt/stacks/ai-studio-pitch/site`, checks page, PDF and film return 200).
   Tokens: scratchpad `cut/page_tokens_new.json` plus a private copy in `/opt/bd_work/private/` (the scratchpad copy was lost once).
 - **Costs of the run:** Vast ≈ $3.60 for keyframes, 101 clips, re-rolls and music.
+
+## 12. Logo films, header effects and page backgrounds (owner 5 Dec 2026, binding)
+
+Origin: the NIM audit of 5 Dec 2026 (`docs/AUDIT_BD_MOTION_2026-12-05.md`) graded all 52 header clips (1 B, 2 D, 49 F) and all 32 background films (3 C, 4 D, 25 F)
+with the vision judge `tools/vqa/bd_qa2.py`. The pattern behind the failures is below; each lesson is a rule.
+
+**Root causes → rules**
+1. *AI redraws the mark.* Generators re-invented the BD mark (extra or missing triangles, melted strokes). → The mark is **never** generated. Logo motion is
+   **code-rendered from the vector** (`brand/mark.svg`, `logo_motion/`, Playwright canvas → ffmpeg) so fidelity is exact by construction.
+2. *Stock-VFX filter instead of design.* 40+ "effects" (fire, lava, vortex, toxic, rainbow…) were generic overlays with off-brand colour. → Palette is **brand only**:
+   warm white and gold `#F2C14E` on near-black. One idea per asset. No neon, rainbow, pink, toxic green.
+3. *Judged at the wrong size.* The header slot is ~52×32 px (mark) and ~48×38 px (wordmark); the hairline mark turns to mush there. → Use `brand/mark_bold.svg`
+   (the brand's small-size variant) at ≤ 64 px, and **judge at the real size** (160 px frames for the header, 640 px for backgrounds).
+4. *Random rotation as a concept.* 52 random header effects and 32 random background films meant any visit could land on a weak one, and nothing was ever calm. →
+   **One** header effect, **one** background film, deterministic, no random picking. Showpieces belong in the gallery (opt-in), never behind text.
+5. *Backgrounds that fight the content.* Busy, bright, chaotic openings behind headline text. → A background is low-contrast in the text area, has no flashes,
+   no chaotic first seconds, and loops **seamlessly** (build periodic animation with T = 12 s so no crossfade is needed).
+6. *No gate.* Nothing graded a clip before it shipped. → **No grade, no ship** (below).
+7. *Weight.* The old header pulled ~2.4 MB of clips for a 52 px logo. → Header = one canvas, drawn only while the sheen moves (no rAF at rest); background = one film
+   (≈ 0.5 MB at 480p for phones, `lite480/`), fetched once and looped.
+
+**Mandatory gate for any logo film / header effect / background**
+- Run `tools/vqa/bd_qa2.py run <hdr|bg> <dir> <out>` then `report`. Use the **median of ≥ 3 runs** (the judge is noisy at tiny sizes; the same header clip scored B and D).
+- Ship **A or B only**. Fidelity < 4 is F by rule. The model proposes, the studio decides: a human eye-check on the real page (375 px and 1440 px) is the last step.
+- Honest reporting: say the median grade. (The v5 header "Gilded Sheen" is a **C median**, the projector background is **A 8.55**; both are documented as such.)
+
+**Motion safety and performance (binding)**
+- No flashing: nothing may flash more than 3 times per second (WCAG 2.2 SC 2.3.1). Sheens are slow (≥ 1.3 s) and soft.
+- `prefers-reduced-motion: reduce` and Save-Data → static mark, paused poster, no film download (SC 2.2.2, 2.3.3).
+- Pause while the tab is hidden and while a lightbox is open. Never autoplay audio.
+- Cloudflare cannot be purged from here: **every change ships under a new `?v=` key or a new file name**, with a server backup first.
+- The shared files serve the studio site and all pitch pages: change them once, test over HTTP the way the pitch pages load them, and keep patches idempotent
+  (`launch/site_work/tools_bd/patch_bd5.py` is the model: dry-run → apply → dry-run shows 0 changes).
+
+**References**
+- W3C (2023). *Web Content Accessibility Guidelines (WCAG) 2.2*, W3C Recommendation, 5 Oct 2023: SC 2.2.2 Pause, Stop, Hide; SC 2.3.1 Three Flashes or Below Threshold; SC 2.3.3 Animation from Interactions. https://www.w3.org/TR/WCAG22/
+- W3C (2021). *Media Queries Level 5*, `prefers-reduced-motion`. https://www.w3.org/TR/mediaqueries-5/#prefers-reduced-motion
+- NVIDIA NIM API (vision-language models used as judges): https://build.nvidia.com/ (judge nvidia/nemotron-3.5-super-vl-120b-a12b, second opinion nvidia/nemotron-3-nano-omni-30b-a3b-reasoning).

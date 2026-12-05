@@ -12,7 +12,7 @@
   var LOW = Math.min(screen.width, screen.height) < 600 || innerWidth < 760 || /(^|-)2g|3g/.test(C.effectiveType || '') || (C.downlink && C.downlink < 1.5);
   var vs = [first, first.cloneNode(false)], cur = 0, all = [], bag = [], curSrc = null, next = null, busy = false;
   vs[1].innerHTML = ''; first.parentNode.insertBefore(vs[1], first.nextSibling);
-  vs.forEach(function (v) { v.removeAttribute('loop'); v.removeAttribute('autoplay'); v.removeAttribute('src'); v.muted = true; v.playsInline = true; v.preload = 'auto'; v.style.transition = 'opacity .9s'; });
+  vs.forEach(function (v) { if (v !== first) v.removeAttribute('loop'); v.removeAttribute('autoplay'); v.removeAttribute('src'); v.muted = true; v.playsInline = true; v.preload = 'auto'; v.style.transition = 'opacity .9s'; });
   vs[1].style.opacity = 0; first.style.opacity = 1;   // the first video shows its poster until the first film is in memory
   function shuffle(a) { a = a.slice(); for (var k = a.length - 1; k > 0; k--) { var j = Math.floor(Math.random() * (k + 1)), t = a[k]; a[k] = a[j]; a[j] = t; } return a; }
   function variant(src) { return LOW ? src.replace('/lite/intro/', '/lite480/intro/') : src; }
@@ -40,6 +40,13 @@
     v.addEventListener('ended', function () { if (v !== vs[cur]) return; if (next) swap(); else { v.currentTime = 0; play(v); } });   // not ready yet: loop
   });
   document.addEventListener('visibilitychange', function () { if ((document.hidden||document.body.classList.contains("lb-open"))) vs.forEach(function (v) { v.pause(); }); else if (curSrc) { busy = false; play(vs[cur]); } });
-  function start() { if (start.done) return; start.done = true; all = (D.intro || []).slice(); if (!all.length) return; prefetch(); }
+  // 5 Dec 2026 (NIM audit, docs/AUDIT_BD_MOTION_2026-12-05.md): the 32 random logo showpieces are retired as page backgrounds (25 of 32 graded F: they are made
+  // to be watched, not to sit behind text). One calm, seamless 12 s loop replaces them: the real vector mark lit by a projector beam (graded A). The page's own
+  // list is only used to find the media folder, so the same file works on the studio site (relative URLs) and on the pitch pages (absolute URLs).
+  function start() {
+    if (start.done) return; start.done = true; if (!(D.intro || []).length) return;
+    var u = D.intro[0].replace(/[^\/]+$/, 'bd_projector.mp4?v=bd5'); first.loop = true; first.muted = true;
+    fetch(variant(u), { mode: 'cors', credentials: 'omit' }).then(function (r) { if (!r.ok) throw r.status; return r.blob(); }).then(function (b) { setSrc(first, URL.createObjectURL(b)); play(first); }).catch(function () {});
+  }
   if (window.BDBG_WAIT) window.BDBG_START = start; else start();   // company pages start it when their splash ends
 })();
