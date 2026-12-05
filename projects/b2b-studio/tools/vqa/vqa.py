@@ -483,8 +483,11 @@ def cmd_run(args):
 
 
 # ---------------------------------------------------------------- report
+DISSOLVE = re.compile(r"superimpos|double.?exposure|translucent|semi-transparent|ghost|crossfade|cross-fade|dissolv|overlay of two|fades? (in|out) over", re.I)   # soft dissolves the cut detector missed (eye review 16:54)
+
+
 def status(m, r):
-    conf = [d for d in r.get("defects", []) if d.get("confirmed") and d.get("type") != "intent"]
+    conf = [d for d in r.get("defects", []) if d.get("confirmed") and d.get("type") != "intent" and not DISSOLVE.search((d.get("what") or "") + " " + str((d.get("verify") or {}).get("v1", {}).get("what", "")))]
     s3 = [d for d in conf if d.get("sev_final", 0) >= 3]; s2 = [d for d in conf if d.get("sev_final", 0) == 2]
     c = r.get("critique", {}); ov = c.get("overall") or 0
     try: ov = float(ov)
@@ -507,7 +510,7 @@ def grade(st, trim, r):
     c = r.get("critique", {}) or {}
     try: ov = float(c.get("overall") or 0)
     except (TypeError, ValueError): ov = 0.0
-    conf = [d for d in r.get("defects", []) if d.get("confirmed") and d.get("type") != "intent"]
+    conf = [d for d in r.get("defects", []) if d.get("confirmed") and d.get("type") != "intent" and not DISSOLVE.search((d.get("what") or "") + " " + str((d.get("verify") or {}).get("v1", {}).get("what", "")))]
     s3 = sum(1 for d in conf if d.get("sev_final", 0) >= 3); s2 = sum(1 for d in conf if d.get("sev_final", 0) == 2)
     if st == "slop": return "D" if trim and ov >= 5 else "F"
     if ov and ov <= 4: return "F"

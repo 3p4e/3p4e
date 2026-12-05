@@ -1,6 +1,8 @@
 /* BIG DOGMA reel v2 (owner, 2026-11-26): full screen, all BD videos in random order (the BD logo films and the BD logo effects),
-   no text. Between every two videos the header logo's transition runs at full size: the outgoing video sheds particles off the
-   BD strokes in its own colour, an energy front sweeps the strokes in the incoming colour, and the videos cross underneath.
+   no text. Transition v3 (owner 5 Dec 2026: "the transition between logo effects is crap, remove and upgrade it"): a mark-matte
+   match cut. The incoming video is revealed THROUGH the BD mark (the real vector path, media/bd_mark.svg), which grows from the
+   mark box to fill the screen (expo ease); the outgoing video eases back and darkens; a thin gold rim lights the matte while it is
+   small and a short warm light leak marks the cut. Replaces the particle / energy-front transition.
    Effect clips are placed so their mark lands exactly on the screen's mark box (bb from logo_fx/reel_bb.js); logo films fill the screen.
    - First visit of a session: the reel is the splash (ends on any interaction, or after ~12 s).
    - After 3 minutes without input it returns as a screensaver; any mouse move, click, key, touch or scroll goes back to the page.
@@ -10,7 +12,7 @@
 (function () {
   if (window.BDReel) return;
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches, SAVE = navigator.connection && navigator.connection.saveData;
-  const SHOW = 5200, TR = 1300, GOLD = [242, 193, 78];
+  const SHOW = 5200, TR = 1500, GOLD = [242, 193, 78];
   let VB = [0, 0, 4436, 3625], SEG = [], ORD = [];
   function geo() { const M = window.DOGMA_FXMARK; if (!M || SEG.length) return; VB = M.viewBox; SEG = M.segs; ORD = SEG.map((s, i) => [Math.min(s[0], s[2]), i]).sort((a, b) => a[0] - b[0]).map(x => x[1]); }
   let el = null, vs = [], tv = null, t = null, cur = 0, on = false, list = [], order = [], k = 0, paused = [], since = 0, mx = -1, my = -1;
@@ -44,31 +46,38 @@
   }
   function load(v, it) { v.poster = it.poster || ''; v.src = it.src; v.load(); place(v, it); }
   function pick() { if (k >= order.length) { order = shuffle(list); k = 0; } return order[k++]; }
-  // ---- the header transition, full size
-  const pt = (s, u) => [box.x + (s[0] + (s[2] - s[0]) * u - VB[0]) * box.k, box.y + (s[1] + (s[3] - s[1]) * u - VB[1]) * box.k];
-  const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
-  function spawn() { P = []; for (let i = 0; i < 420 && SEG.length; i++) { const s = SEG[i % SEG.length], p = pt(s, Math.random()); P.push({ x: p[0], y: p[1], a: Math.random() * 6.283, sp: .4 + Math.random(), r: .8 + Math.random() * 2.2, ph: Math.random() }); } }
-  function trans(q) {
-    const W = innerWidth, H = innerHeight, u = box.h / 300; t.clearRect(0, 0, W, H); t.globalCompositeOperation = 'lighter';
-    const out = Math.max(0, 1 - q / .55), inn = Math.max(0, (q - .45) / .55);
-    P.forEach(p => {
-      if (out > 0) { const dd = (1 - out) * 60 * u * p.sp; t.fillStyle = rgba(colOut, out * .9); t.beginPath(); t.arc(p.x + Math.cos(p.a) * dd, p.y + Math.sin(p.a) * dd - (1 - out) * 26 * u, p.r * u, 0, 6.283); t.fill(); }
-      if (inn > 0) { const di = (1 - inn) * 70 * u * p.sp; t.fillStyle = rgba(colIn, inn * (1 - inn) * 3); t.beginPath(); t.arc(p.x - Math.cos(p.a + p.ph) * di, p.y - Math.sin(p.a + p.ph) * di, p.r * u * .9, 0, 6.283); t.fill(); }
-    });
-    const front = Math.min(1, q / .62) * (ORD.length + 8), lw = Math.max(3, 58 * box.k); t.lineCap = 'round'; t.shadowBlur = Math.max(14, box.h / 14);   // bolder than the header: full-screen size
-    for (let j = 0; j < ORD.length; j++) {
-      const age = front - j; if (age <= 0) break; const s = SEG[ORD[j]];
-      const g = Math.max(0, 1 - age / 8) + .35 * Math.sin(Math.PI * Math.min(1, q * 1.3)) * (q < .8 ? 1 : (1 - q) / .2); if (g <= .01) continue;
-      const a = pt(s, 0), b = pt(s, 1), mix = Math.min(1, age / 4), col = colIn.map(c => c * mix + 255 * (1 - mix) | 0);
-      t.shadowColor = rgba(colIn, 1); t.strokeStyle = rgba(col, Math.min(1, g)); t.lineWidth = lw * (.6 + .5 * Math.max(0, 1 - age / 6));
-      t.beginPath(); t.moveTo(a[0], a[1]); t.lineTo(b[0], b[1]); t.stroke();
-    }
-    t.shadowBlur = 0; t.globalCompositeOperation = 'source-over';
+  // ---- transition v3: mark-matte match cut
+  let MP = null, MVB = null;   // the mark as Path2D (vector, from media/bd_mark.svg) and its viewBox
+  (function loadMark() { const base = (document.currentScript && document.currentScript.src) ? new URL('.', document.currentScript.src).href : 'https://bigdogma.tech/';
+    fetch(base + 'media/bd_mark.svg').then(r => r.text()).then(x => { const vb = (x.match(/viewBox="([^"]+)"/) || [])[1]; MVB = vb ? vb.split(/\s+/).map(Number) : [0, 0, 4436, 3625];
+      MP = new Path2D(); (x.match(/\sd="[^"]+"/g) || []).forEach(d => MP.addPath(new Path2D(d.slice(4, -1)))); }).catch(() => {}); })();
+  const ease = q => q < .5 ? 16 * q ** 5 : 1 - Math.pow(-2 * q + 2, 5) / 2;   // quintic in-out: slow start, fast middle, soft landing
+  function spawn() {}
+  function matte(sc) {   // the mark path in screen space, scaled by sc around the mark box centre
+    const cx = box.x + box.w / 2, cy = box.y + box.h / 2, k = (box.w / (MVB[2] - MVB[0])) * sc;
+    t.translate(cx, cy); t.scale(k, k); t.translate(-(MVB[0] + (MVB[2] - MVB[0]) / 2), -(MVB[1] + (MVB[3] - MVB[1]) / 2));
   }
+  function trans(q) {
+    const W = innerWidth, H = innerHeight, vin = vs[1 - cur], vout = vs[cur]; t.setTransform(t.getTransform()); t.clearRect(0, 0, W, H);
+    const e = ease(q), cover = Math.hypot(W, H) / Math.min(box.w, box.h) * 9;   // the mark has gaps: grow far past the screen size
+    vout.style.transform = `scale(${1 + .06 * e})`; vout.style.filter = `brightness(${1 - .55 * e}) blur(${(2 * e).toFixed(2)}px)`;
+    if (!MP) { vin.style.opacity = e; return; }   // vector mark not loaded yet: plain dissolve
+    const sc = .9 + (cover - .9) * e, r = vin.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
+    t.save(); matte(sc); t.clip(MP); t.setTransform(d, 0, 0, d, 0, 0);
+    try { if (vin.readyState >= 2) t.drawImage(vin, r.left, r.top, r.width, r.height); } catch (x) {}
+    t.restore();
+    if (e < .35) { t.save(); matte(sc); t.globalAlpha = 1 - e / .35; t.lineWidth = 26 / ((box.w / (MVB[2] - MVB[0])) * sc); t.strokeStyle = rgba(colIn, 1);
+      t.shadowColor = rgba(colIn, .9); t.shadowBlur = 24; t.stroke(MP); t.restore(); t.setTransform(d, 0, 0, d, 0, 0); }
+    const lk = Math.max(0, 1 - Math.abs(q - .78) / .1);   // warm light leak at the cut
+    if (lk > 0) { const g = t.createRadialGradient(W * .78, H * .2, 0, W * .78, H * .2, Math.max(W, H) * .9); g.addColorStop(0, `rgba(255,214,150,${.42 * lk})`);
+      g.addColorStop(.45, `rgba(255,140,60,${.16 * lk})`); g.addColorStop(1, 'rgba(0,0,0,0)'); t.globalCompositeOperation = 'screen'; t.fillStyle = g; t.fillRect(0, 0, W, H); t.globalCompositeOperation = 'source-over'; }
+  }
+  const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
   let ready = null, waited = 0;   // the item already loading in the hidden video
   function prep() { ready = pick(); const v = vs[1 - cur]; v.loop = !!ready.bb; load(v, ready); }
   function swap() {   // the incoming video (started at the transition's start) becomes current; the next one starts loading right away
-    const v = vs[1 - cur], o = vs[cur]; v.classList.add('v'); o.classList.remove('v'); cur = 1 - cur; curItem = nextItem;
+    const v = vs[1 - cur], o = vs[cur]; v.style.transition = 'none'; v.style.opacity = ''; v.classList.add('v'); o.classList.remove('v'); cur = 1 - cur; curItem = nextItem;
+    setTimeout(() => { o.style.transform = ''; o.style.filter = ''; v.style.transition = ''; }, 500);
     setTimeout(() => { if (!o.classList.contains('v')) o.pause(); if (on) prep(); }, 600);
   }
   // a logo film plays whole (it ends on the formed logo); an effect loop shows SHOW ms
@@ -83,8 +92,8 @@
         inT = true; waited = 0; nextItem = ready; ready = null; v.currentTime = 0; v.play().catch(() => {});
         colOut = (curItem && curItem.col) || GOLD; colIn = nextItem.col || GOLD; spawn(); }
       const q = Math.min(1, 1 - left / TR); trans(q);
-      if (q >= .5 && !swapped) { swapped = true; swap(); }
-      if (left <= 0) { inT = false; t.clearRect(0, 0, innerWidth, innerHeight); startSeg(now + TR / 2); }   // the new video started TR/2 ago
+      if (q >= .96 && !swapped) { swapped = true; swap(); t.clearRect(0, 0, innerWidth, innerHeight); }
+      if (left <= 0) { inT = false; t.clearRect(0, 0, innerWidth, innerHeight); startSeg(now); }   // the new video started TR/2 ago
     }
   }
   function show(l, skipLabel) {
