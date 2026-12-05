@@ -172,6 +172,13 @@ html.boot body{overflow:hidden}
 .hero h1{max-width:min(100%,1180px)}
 .hero h1 .ln{display:block;white-space:nowrap;width:max-content;max-width:100%}
 .hero h1 .k{color:var(--gold)}
+/* animated title (v3/title_fx.js): words stay whole, letters move one by one; splash layer sits behind the letters */
+.hero h1{position:relative;isolation:isolate}
+.hero h1 .tw{display:inline-block;white-space:nowrap}
+.hero h1 .tch{display:inline-block}
+.hero h1.tfx-on .tch{will-change:transform,opacity,filter}
+.hero h1 .tfx-sp{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.hero h1 .tfx-sp i{position:absolute;display:block}
 .hero .sub{max-width:44ch;font-size:clamp(16px,1.35vw,20px);line-height:1.45;color:var(--bone)}
 .hero .btns{display:flex;flex-wrap:wrap;gap:12px}
 html.js .hero.arm h1 .ln{animation:lock .5s steps(5) both}
