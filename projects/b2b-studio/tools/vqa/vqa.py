@@ -84,6 +84,8 @@ def ask(content, model=M1, think=True, max_tokens=7000, tries=5):
             return re.sub(r"(?s)<think>.*?</think>", "", txt).strip()
         except urllib.error.HTTPError as e:
             last = f"HTTP {e.code} {e.read()[:160]!r}"
+            if e.code == 429:
+                with open(f"{W}/http429.log", "a") as fh: fh.write(time.strftime("%H:%M:%S") + "\n")
             if e.code in (400, 401, 403, 404, 413): break
         except Exception as e: last = str(e)[:160]
         time.sleep(min(90, 8 * 2 ** i) + random.random() * 3)

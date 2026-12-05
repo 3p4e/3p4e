@@ -51,6 +51,7 @@ dialog::backdrop{background:rgba(0,0,0,.75)}
 .tabs button[aria-pressed=true]{border-color:var(--ac);color:var(--ac)}.err{color:#ff8a7a;font-size:14px;min-height:1.2em;margin:10px 0 0}
 footer{border-top:1px solid var(--ln);color:var(--mu);font-size:13px;padding:20px 0 40px}
 @media(max-width:640px){.tiers{grid-template-columns:1fr}.stats{margin-left:0;width:100%}}
+.game{margin:26px 0 60px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}.go.big{font-size:20px;padding:16px 34px;min-height:58px;box-shadow:0 0 0 0 rgba(242,193,78,.6);animation:pulse 2.2s infinite}@keyframes pulse{70%{box-shadow:0 0 0 16px rgba(242,193,78,0)}100%{box-shadow:0 0 0 0 rgba(242,193,78,0)}}@media(prefers-reduced-motion:reduce){.go.big{animation:none}}.pool{color:var(--mu);margin:0}.stats{margin:0}.go.nx{background:transparent;color:var(--ac);border:1px solid var(--ac)}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -61,13 +62,11 @@ footer{border-top:1px solid var(--ln);color:var(--mu);font-size:13px;padding:20p
  <section class="hero"><div class="eyebrow" data-t="eyebrow"></div><h1 data-t="h1"></h1><p class="lead" data-t="lead"></p>
   <div class="tiers"><div class="tier t1"><b>1 %</b><span data-t="t1"></span></div><div class="tier t2"><b>2 %</b><span data-t="t2"></span></div><div class="tier t3"><b>3 %</b><span data-t="t3"></span></div></div>
   <p class="rules" data-t="rules"></p></section>
- <div class="bar" role="group"><button class="chip" data-f="all" aria-pressed="true"></button><button class="chip" data-f="1" aria-pressed="false"></button><button class="chip" data-f="2" aria-pressed="false"></button><button class="chip" data-f="3" aria-pressed="false"></button>
-  <select id="cat" aria-label="Industry"></select><span class="stats" id="stats"></span></div>
- <ul class="grid" id="grid"></ul><button class="more" id="more" hidden></button>
+ <section class="game"><button class="go big" id="start" type="button"></button><p class="pool" id="pool"></p><p class="msg" id="pM0" role="status"></p><span class="stats" id="stats"></span></section>
 </main>
 <footer><div class="wrap"><a href="./">bigdogma.tech</a> · <a href="account.html" data-t="myacc"></a> · <a href="privacy.html" data-t="priv"></a></div></footer>
 <dialog id="pd" aria-labelledby="pT"><div class="pl"><div id="ov" hidden></div><span id="dot" hidden></span><video controls playsinline controlslist="nodownload noplaybackrate" disablepictureinpicture preload="metadata"></video></div>
  <div class="pm"><h2 id="pT"></h2><div class="badges" id="pB"></div>
-  <div class="row"><button class="go" id="mark" type="button"></button><button class="x" id="close" type="button"></button></div><p class="msg" id="pM" role="status" aria-live="polite"></p></div></dialog>
-<script src="i18n.js?v=h1129"></script><script src="vplay.js?v=h1129"></script><script src="hunt.js?v=h1204"></script>
+  <div class="row"><button class="go" id="mark" type="button"></button><button class="go nx" id="next" type="button"></button><button class="x" id="close" type="button"></button></div><p class="msg" id="pM" role="status" aria-live="polite"></p></div></dialog>
+<script src="i18n.js?v=h1129"></script><script src="vplay.js?v=h1129"></script><script src="hunt.js?v=h1205b"></script>
 </body></html>

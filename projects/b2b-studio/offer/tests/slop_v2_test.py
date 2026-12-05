@@ -14,7 +14,7 @@ n = 0
 def check(cond, m):
     global n; n += 1
     if not cond: raise SystemExit("FAIL " + m)
-h = AC.hunt(c, D, None); check([f["film"] for f in h["films"]] == ["film_a", "film_b"], "all films listed")
+h = AC.hunt(c, D, None); check([f["film"] for f in h["films"]] == ["film_a"], "pool: defective originals only (clean live film_b not in the game)")
 r = AC.claim(c, D, "p1@x.io", {"film": "film_b", "t": 10, "x": .7, "y": .5}, referee=ref)
 check(r["hit"] and r["pct"] == 2 and r["ai"] and len(calls) == 1, "AI hit")
 check(r["tiers"]["2"] == [1, 1], "AI target counted")
