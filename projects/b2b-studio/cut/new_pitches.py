@@ -62,6 +62,37 @@ CO = {
 
 CO.update({k: _led(k, n, t) for k, n, t in (("nexnovo", "Nexnovo", "sale@nexnovo.com"), ("muxwave", "Muxwave", "info@muxwave.com"), ("sostron", "SoStron", "info@sostron.com"), ("gloshine", "Gloshine", "international@gloshine.cn"), ("yestech", "YES TECH", "yestech@yes-led.com"), ("aoto", "AOTO", "led@aoto.com"), ("ledman", "Ledman", "marketing@ledman.com"), ("qiangli", "Qiangli Jucai", "sales@qiangliled.com"), ("esdlumen", "ESDlumen", "sale@esdled.com"))})
 
+# Offer PDF look (5 Dec 2026: the plain grey-box version read as unfinished). One template for every offer PDF: the studio
+# header in black and gold, the company name, the offer cards on a grid, and the terms and contact at the foot. Text and prices are
+# unchanged; only the presentation changes. Used by offer_pdf.render and sector_pitch.page_pdf.
+PDF_CSS = """@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;font:12.5px/1.55 "Helvetica Neue",Arial,sans-serif;color:#17171c;background:#fff}
+.hero{background:#0d0d11;color:#f4f1ea;padding:40px 48px 34px}
+.brand{color:#f2c14e;font-size:10.5px;font-weight:700;letter-spacing:.24em}
+.brand b{display:block;color:#f4f1ea;font-size:18px;letter-spacing:.14em;margin-top:6px}
+.hero h1{font-size:30px;line-height:1.15;margin:30px 0 6px;font-weight:800;letter-spacing:-.01em}
+.hero .sub{color:#b9b5ab;font-size:13px;margin:0}
+.content{padding:24px 48px 0}
+.sh,.bh{font-size:10.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#8a6a10;margin:22px 0 10px}
+.eyebrow{display:none}
+.price,.bund{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.bund{grid-template-columns:repeat(2,1fr)}
+.card{border:1px solid #e7e3d9;border-top:3px solid #f2c14e;border-radius:10px;padding:14px 15px;background:#fff;break-inside:avoid}
+.card.hot{background:#fbf6e4}
+.card h3{font-size:13px;margin:0 0 2px;font-weight:700}
+.amt{font-size:22px;font-weight:800;color:#0d0d11;margin:6px 0 1px;line-height:1.2}
+.u{display:block;font-size:10.5px;color:#6b6760}
+.card p{font-size:11px;color:#3b3934;margin:9px 0 0;line-height:1.5}
+.tag{display:inline-block;background:#f2c14e;color:#0d0d11;font-size:9.5px;font-weight:700;padding:2px 8px;border-radius:99px;margin-bottom:6px;letter-spacing:.04em}
+.terms{font-size:10px;color:#6b6760;margin:22px 0 0;padding-top:12px;border-top:1px solid #e7e3d9;line-height:1.55}
+.foot{font-size:10px;color:#6b6760;padding:14px 48px 26px}
+"""
+def pdf_html(lang, name, body):
+    return (f'<html lang="{lang}"><meta charset="utf-8"><style>{PDF_CSS}</style><body>'
+            f'<div class="hero"><div class="brand">BIG DOGMA<b>AI STUDIO | MK</b></div><h1>{H.escape(name)}</h1></div>'
+            f'<div class="content">{body}</div><div class="foot">inf.unit@bigdogma.tech · bigdogma.tech</div></body></html>')
+
 def offer_section(c):
     t = OFFER_TXT[c["lang"]]; pr = PRICES[c["lang"]]; mo = t["mo"]
     cards = lambda ids: "".join(f'<div class="card rv"><h3>{H.escape(t["pk"][i][0])}</h3><div class="amt">{pr[i + ".a"]}</div><span class="u">{H.escape(t["pk"][i][1])}</span><p>{H.escape(t["pk"][i][2])}</p></div>' for i in ids)
