@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="mk" class="v3" data-lamp="tungsten">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<base href="/">
+<title>Мој профил · BIG DOGMA · AI STUDIO | MK</title>
+<meta name="theme-color" content="#0F1113">
+<meta name="bd3-home" content="v3.html"><meta name="bd3-v" content="20261205a">
+<link rel="icon" type="image/png" sizes="32x32" href="i32.png">
+<link rel="preload" href="v3/fonts/sofia-xc-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/cormorant.css">
+<link rel="stylesheet" href="v3/v3.css?v=20261205a">
+<script>(function(){var d=document.documentElement,l=null,p=null;try{l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('bd_lang');p=localStorage.getItem('bd_lamp')}catch(e){}
+d.classList.add('js');if(p==='xenon')d.setAttribute('data-lamp','xenon');if(l&&l!=='mk'&&['en','sq','sr','hr','sl','bg','zh'].indexOf(l)>=0){d.lang=l;d.classList.add('lw')}})();</script>
+</head>
+<body data-page="account">
+<a class="skip" href="v3/account.html#main" data-i="skip">Прескокнете до содржината</a>
+<header class="bar" id="bar"></header>
+<script src="v3/i18n3.js?v=20261205a"></script><script src="v3/core.js?v=20261205a"></script>
+<main class="page" id="main"><div class="wrap">
+ <div class="seam"><span class="code" data-i="v3.a.h_acc">Профил</span><span class="code" id="aSt">OFFLINE</span></div>
+ <h1 data-i="v3.a.title">Мој профил</h1>
+ <p class="lead" data-i="v3.a.intro">Вашите понуди и АИ грешките што сте ги пронашле во нашите филмови. Секоја пронајдена дава 1–3 % попуст на една нарачка.</p>
+ <div id="aOutBox" hidden>
+  <div class="who"><button class="btn a" type="button" id="aLog" data-i="v3.a.log">Најава</button><button class="btn b" type="button" id="aReg" data-i="v3.a.reg">Отвори профил</button></div>
+  <p class="msg" id="aMsg" role="status"></p>
+ </div>
+ <div id="aInBox" hidden>
+  <div class="who"><span class="code" data-i="v3.a.as">Најавени како</span><b id="aMail"></b><a class="btn b sm" id="aAdm" href="v3/admin.html" hidden>Studio dashboard</a></div>
+  <div class="gauge pl au"><div class="v num" id="aPct">0 %</div><div><p id="aCr"></p><div class="segs" id="aSeg" aria-hidden="true"><i></i><i></i><i></i></div></div></div>
+  <div class="who"><a class="btn a" id="aPlay" href="v3/slophunt.html?play=1"><span class="tri" aria-hidden="true"></span><span data-i="nav.hunt">Лов на грешки</span></a><a class="btn b" href="v3.html#pricing" data-i="nav.cta">Побарајте понуда</a></div>
+  <h2 data-i="v3.a.h_off">Мои понуди</h2><div class="tw" id="aOff"></div>
+  <h2 data-i="v3.a.h_find">Пронајдени грешки</h2><div class="tw" id="aFind"></div>
+  <h2 data-i="v3.a.h_acc">Профил</h2>
+  <div class="who"><button class="btn b" type="button" id="aOut" data-i="v3.a.out">Одјава</button><button class="lnk" type="button" id="aDel" data-i="v3.a.del">Избриши профил</button></div>
+ </div>
+</div></main>
+<dialog class="dlg term" id="aDlg" aria-labelledby="aDh"><div class="pl hot"><form class="in" novalidate>
+ <button type="button" class="x" aria-label="Close" data-ia="aria-label:lb.close">×</button>
+ <h2 id="aDh" data-i="v3.a.del">Избриши профил</h2><p class="plain" data-i="v3.a.del_q"></p>
+ <label class="fld"><span data-i="v3.a.pw0">Лозинка</span><input type="password" name="password" autocomplete="current-password" required></label>
+ <p class="err" role="alert"></p><button class="btn a" type="submit" data-i="v3.a.del_go">Избриши го мојот профил</button>
+</form></div></dialog>
+<footer class="foot" id="foot"></footer>
+<script defer src="i18n.js?v=20261205a"></script>
+<script>
+/* v3 account page: the same calls and the same wording as account.html (/api/offer/acct/me, /overview, /logout, /delete); login and
+   registration go through the shared terminal in core.js. ?next=hunt or ?next=admin sends the visitor on after a successful login. */
+(function () {
+  var B = window.BD3, $ = function (s) { return document.querySelector(s); }, esc = B.esc, t = B.t, data = null, RANK = {};
+  var next = (location.search.match(/[?&]next=(hunt|admin)\b/) || [])[1];
+  function tt(k, o) { var s = t('v3.a.' + k); for (var x in (o || {})) s = s.split('{' + x + '}').join(o[x]); return s; }
+  function money(n) { var l = B.lang(); return '€' + Math.abs(n).toLocaleString('en').replace(/,/g, (l === 'en' || l === 'zh') ? ',' : '.'); }
+  function day(ts) { return new Date(ts * 1000).toISOString().slice(0, 10); }
+  function table(head, rows) { return '<table class="tb"><thead><tr>' + head.map(function (h) { return '<th' + (h[1] ? ' class="r"' : '') + ' scope="col">' + esc(h[0]) + '</th>'; }).join('') + '</tr></thead><tbody>' + rows.join('') + '</tbody></table>'; }
+  function paint() {
+    $('#aOutBox').hidden = !!data; $('#aInBox').hidden = !data; $('#aSt').textContent = data ? 'ONLINE' : 'OFFLINE';
+    if (!data) return;
+    var pct = data.unused ? (data.credit_pct || 1) : 0;
+    $('#aMail').textContent = data.email; $('#aAdm').hidden = !data.admin;
+    $('#aPct').textContent = pct + ' %'; $('#aCr').textContent = data.unused ? tt('credit', { u: data.unused, p: pct }) : tt('nocredit');
+    B.each(document.querySelectorAll('#aSeg i'), function (i, k) { i.className = k < pct ? 'on' : ''; });
+    $('#aPlay').href = B.P + 'slophunt.html?play=1&lang=' + B.lang();
+    $('#aOff').innerHTML = !data.offers.length ? '<p class="msg">' + esc(tt('none_off')) + '</p>' : table([[tt('c_num')], [tt('c_date')], [tt('c_pkg')], [tt('c_tot'), 1], ['PDF']], data.offers.map(function (o) {
+      return '<tr><td class="num">' + esc(o.number) + '</td><td class="num">' + day(o.ts) + '</td><td>' + esc(RANK[o.pkg] || o.pkg) + '</td><td class="r">' + (o.total ? money(o.total) : esc(tt('quote'))) + '</td><td><a href="' + esc(o.url) + '" download="' + esc(o.number) + '.pdf">' + esc(tt('pdf')) + '</a></td></tr>'; }));
+    $('#aFind').innerHTML = !data.finds.length ? '<p class="msg">' + esc(tt('none_find')) + '</p>' : table([[tt('c_film')], ['%', 1], [tt('c_date')], [tt('c_used')]], data.finds.map(function (f) {
+      return '<tr><td class="film">' + esc(t(f.film + '.t') || f.film) + '</td><td class="r">' + (f.pct || 1) + ' %</td><td class="num">' + day(f.ts) + '</td><td>' + esc(f.used && !/^hold:/.test(f.used) ? f.used : tt('unused')) + '</td></tr>'; }));
+  }
+  function load() {
+    return B.me(true).then(function (m) { return m ? B.api('/acct/overview') : null; }).then(function (r) {
+      data = r && r.ok ? r.j : null;
+      if (data && next === 'admin' && data.admin) { location.replace(B.P + 'admin.html'); return; }
+      if (data && next === 'hunt') { location.replace(B.P + 'slophunt.html?play=1&lang=' + B.lang()); return; }
+      paint();
+    }, function () { data = null; paint(); });
+  }
+  function login(mode) { B.auth({ mode: mode }).then(function (u) { if (u) load(); }); }
+  $('#aLog').onclick = function () { login('login'); }; $('#aReg').onclick = function () { login('register'); };
+  $('#aOut').onclick = function () { B.api('/acct/logout', {}).then(function () { data = null; load(); }); };
+  var dlg = $('#aDlg'), df = dlg.querySelector('form'), derr = dlg.querySelector('.err');
+  $('#aDel').onclick = function () { derr.textContent = ''; df.password.value = ''; dlg.showModal(); df.password.focus(); };
+  dlg.querySelector('.x').onclick = function () { dlg.close(); }; dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+  df.addEventListener('submit', function (e) {
+    e.preventDefault(); derr.textContent = '';
+    B.api('/acct/delete', { password: df.password.value }).then(function (r) {
+      if (!r.ok) { derr.textContent = tt(r.j.error === 'rate' ? 'e_rate' : 'e_login'); return; }
+      dlg.close(); data = null; load().then(function () { $('#aMsg').textContent = tt('deleted'); });
+    }, function () { derr.textContent = tt('e_x'); });
+  });
+  B.onLang(paint);
+  fetch('/api/offer/catalog/en.json').then(function (r) { return r.json(); }).then(function (c) { RANK = c.rank || {}; if (data) paint(); }).catch(function () {});
+  B.ready(function () { load().then(function () { if (!data && next) login('login'); }); });
+})();
+</script>
+</body>
+</html>
