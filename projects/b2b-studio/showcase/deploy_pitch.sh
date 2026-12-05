@@ -11,6 +11,8 @@ python3 $R/tools/remote.py put /dev/shm/pub_$K.tar /opt/stacks/_upload/pub_$K.ta
 python3 $R/tools/remote.py india "cd /opt/stacks/ai-studio-pitch/site && tar xf /opt/stacks/_upload/pub_$K.tar && cp mh40CJuLNCeMzLTm/icon.png mh40CJuLNCeMzLTm/russo.ttf ./$TOK/ && chmod -R a+rX ./$TOK && rm -f /opt/stacks/_upload/pub_$K.tar && echo unpacked" 120
 # "More from the studio" section + bigdogma.tech links (cut/patch_more.py, 5 Dec 2026), on every newly published page
 python3 $R/tools/remote.py india "P=/opt/stacks/ai-studio-pitch/site; python3 /opt/bd_work/patch_more.py \$P \$(sha1sum \$P/_bdstudio/more.js | cut -c1-10) $TOK >/dev/null" 120
+# stacked BIG DOGMA lockup in the nav (cut/patch_lockup.py, 5 Dec 2026)
+python3 $R/tools/remote.py india "P=/opt/stacks/ai-studio-pitch/site; for t in $TOK; do python3 /opt/bd_work/patch_lockup.py /opt/bd_work/lockup_stack.svg \$P/\$t/index.html; done >/dev/null" 120
 F1=$(grep -o "[a-z0-9_]*_film.mp4" /dev/shm/pub/$TOK/index.html | head -1)
 echo "$K page $(curl -s -o /dev/null -w '%{http_code}' https://pitch.bigdogma.tech/$TOK/) pdf $(curl -s -o /dev/null -w '%{http_code}' https://pitch.bigdogma.tech/$TOK/offer.pdf) film $F1 $(curl -s -o /dev/null -w '%{http_code}' https://pitch.bigdogma.tech/$TOK/$F1)"
 rm -f /dev/shm/pub_$K.tar

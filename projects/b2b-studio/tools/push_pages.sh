@@ -23,3 +23,5 @@ fi
 python3 $R/remote.py india "python3 /opt/bd_work/link_or_list.py /opt/stacks/ai-studio-pitch/site /opt/bd_work/push_manifest.txt" 600 | grep -c MISSING || true
 # "More from the studio" section + bigdogma.tech links on the pushed pages (cut/patch_more.py, 5 Dec 2026)
 python3 $R/remote.py india "P=/opt/stacks/ai-studio-pitch/site; python3 /opt/bd_work/patch_more.py \$P \$(sha1sum \$P/_bdstudio/more.js | cut -c1-10) $* >/dev/null" 300
+# stacked BIG DOGMA lockup in the nav (cut/patch_lockup.py, 5 Dec 2026)
+python3 $R/remote.py india "P=/opt/stacks/ai-studio-pitch/site; for t in $*; do python3 /opt/bd_work/patch_lockup.py /opt/bd_work/lockup_stack.svg \$P/\$t/index.html; done >/dev/null" 120
