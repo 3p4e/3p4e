@@ -8,8 +8,13 @@ if "--only" in sys.argv: keep = set(sys.argv[sys.argv.index("--only") + 1].split
 info = json.load(urllib.request.urlopen(BASE + "/object_info", timeout=120))
 sk = list(info["LTXVScheduler"]["input"]["required"].keys()); sh = [k for k in sk if "shift" in k.lower()]
 MAXK = "max_shift" if "max_shift" in sk else sh[0]; BASEK = [k for k in sh if k != MAXK][0]
-UNETS = {"distilled": "ltx-2.5-22b-distilled-transformer-comfy-int8-convrot.safetensors", "dev": "ltx-2.5-22b-dev-transformer-comfy-int8-convrot.safetensors"}
-TE = "gemma4-12b-with-proj-ltx-2.5-comfy-int8-convrot.safetensors"; VVAE = "ltx-2.5-video-vae-bf16.safetensors"
+if os.environ.get("SHOWCASE_LEGACY") == "1":   # int8 weights (before the 5 Dec bake-off)
+    UNETS = {"distilled": "ltx-2.5-22b-distilled-transformer-comfy-int8-convrot.safetensors", "dev": "ltx-2.5-22b-dev-transformer-comfy-int8-convrot.safetensors"}
+    TE = "gemma4-12b-with-proj-ltx-2.5-comfy-int8-convrot.safetensors"
+else:                                              # v2: full-precision dev transformer and text encoder (bake-off winner)
+    UNETS = {"distilled": "ltx-2.5-22b-dev-transformer-bf16.safetensors", "dev": "ltx-2.5-22b-dev-transformer-bf16.safetensors"}
+    TE = "gemma4-12b-with-proj-ltx-2.5-bf16.safetensors"
+VVAE = "ltx-2.5-video-vae-bf16.safetensors"
 def log(*a): print(time.strftime("%H:%M:%S"), *a, flush=True)
 def graph(j):
     # optional character LoRA: cfg/job "lora": {"name": "<file in models/loras>", "strength": 0.95}
