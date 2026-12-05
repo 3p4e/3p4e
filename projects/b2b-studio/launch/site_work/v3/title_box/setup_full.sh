@@ -8,8 +8,8 @@ which git >/dev/null || apt-get install -y -qq git
 [ -d ComfyUI ] || git clone --depth 1 https://github.com/comfyanonymous/ComfyUI
 cd ComfyUI
 [ -d custom_nodes/ComfyUI-LTXVideo ] || git clone --depth 1 https://github.com/Lightricks/ComfyUI-LTXVideo custom_nodes/ComfyUI-LTXVideo
-# torch: keep the image's working build; install the doc-verified 2.8.0+cu126 only if missing
-python3 -c 'import torch; assert torch.cuda.is_available()' 2>/dev/null || pip install -q torch==2.8.0 torchvision==0.23.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cu126
+# torch: keep the image's working build; install the doc-verified 2.8.0+cu128 only if missing
+python3 -c 'import torch; assert torch.cuda.is_available()' 2>/dev/null || pip install -q torch==2.8.0 torchvision==0.23.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cu128
 python3 -c 'import torch; print("TORCH", torch.__version__, torch.cuda.is_available())'
 # never let pip replace the box's working torch (doc 42/64): constrain to what is installed
 pip freeze 2>/dev/null | grep -iE '^(torch|torchvision|torchaudio)==' > /workspace/torch_pin.txt
