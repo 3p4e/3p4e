@@ -21,3 +21,5 @@ if [ -s /dev/shm/push_list.txt ]; then
   python3 $R/remote.py india "cd /opt/stacks/ai-studio-pitch/site && tar xf /opt/bd_work/push.tar && rm /opt/bd_work/push.tar && echo extracted"
 fi
 python3 $R/remote.py india "python3 /opt/bd_work/link_or_list.py /opt/stacks/ai-studio-pitch/site /opt/bd_work/push_manifest.txt" 600 | grep -c MISSING || true
+# "More from the studio" section + bigdogma.tech links on the pushed pages (cut/patch_more.py, 5 Dec 2026)
+python3 $R/remote.py india "P=/opt/stacks/ai-studio-pitch/site; python3 /opt/bd_work/patch_more.py \$P \$(sha1sum \$P/_bdstudio/more.js | cut -c1-10) $* >/dev/null" 300

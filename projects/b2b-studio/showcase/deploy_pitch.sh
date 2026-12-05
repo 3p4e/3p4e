@@ -9,6 +9,8 @@ NEED=$(( 2 * $(du -m /dev/shm/pub_$K.tar | cut -f1) + 800 )); FREE=$(python3 $R/
 if [ -z "$FREE" ] || [ "$FREE" -lt "$NEED" ]; then echo "REFUSED $K: server has ${FREE:-?} MB free, needs $NEED MB" >&2; rm -f /dev/shm/pub_$K.tar; exit 3; fi
 python3 $R/tools/remote.py put /dev/shm/pub_$K.tar /opt/stacks/_upload/pub_$K.tar >/dev/null
 python3 $R/tools/remote.py india "cd /opt/stacks/ai-studio-pitch/site && tar xf /opt/stacks/_upload/pub_$K.tar && cp mh40CJuLNCeMzLTm/icon.png mh40CJuLNCeMzLTm/russo.ttf ./$TOK/ && chmod -R a+rX ./$TOK && rm -f /opt/stacks/_upload/pub_$K.tar && echo unpacked" 120
+# "More from the studio" section + bigdogma.tech links (cut/patch_more.py, 5 Dec 2026), on every newly published page
+python3 $R/tools/remote.py india "P=/opt/stacks/ai-studio-pitch/site; python3 /opt/bd_work/patch_more.py \$P \$(sha1sum \$P/_bdstudio/more.js | cut -c1-10) $TOK >/dev/null" 120
 F1=$(grep -o "[a-z0-9_]*_film.mp4" /dev/shm/pub/$TOK/index.html | head -1)
 echo "$K page $(curl -s -o /dev/null -w '%{http_code}' https://pitch.bigdogma.tech/$TOK/) pdf $(curl -s -o /dev/null -w '%{http_code}' https://pitch.bigdogma.tech/$TOK/offer.pdf) film $F1 $(curl -s -o /dev/null -w '%{http_code}' https://pitch.bigdogma.tech/$TOK/$F1)"
 rm -f /dev/shm/pub_$K.tar
