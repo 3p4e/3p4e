@@ -77,3 +77,21 @@ existing film review ("send only what passes").
 - `tools/vqa/`: the video defect pipeline (frames and clips, two models, confirmed defects, grades A–F).
 - Next to build: `judge_vid.py` (the video comparison above, with optical-flow motion and the consistency metrics), reusing `vqa.py`'s
   NIM client.
+
+## 5. Result of the speed test (LTX-2.5 dev bf16, EV shot, same HiDream keyframe, RTX PRO 6000 96 GB)
+| Setting | Time per 5 s clip | Look |
+|---|---|---|
+| A 1920x1088, 30 steps | 6.6 min | best, crisp and stable |
+| B 1920x1088, 20 steps | 4.5 min | **rejected**: heavy smear and ghosting on the moving car |
+| C 1536x864, 30 steps | 3.6 min | very close to A; **default for production** |
+| D 1280x704, 30 steps + SeedVR2 7B to 1080p | 2.8 + 2.7 = 5.5 min | crisp, but no faster than A |
+| (reference) Kandinsky 6.0 Pro, 1280x720 | 30 min | good, too slow |
+| (reference) SeedVR2 7B to 1440p after A | +4.6-5.2 min | visibly crisper detail; for hero and web masters |
+
+Rule:
+- Never drop below 30 steps.
+- Use C for every shot.
+- Use A, optionally with SeedVR2, for hero shots and client deliveries.
+
+All test assets are on Mumbai /opt/bd_masters/bakeoff_20261205/: 27 keyframes, 14 clips and the logs. Both boxes are destroyed;
+Vast credit is $5.11.
