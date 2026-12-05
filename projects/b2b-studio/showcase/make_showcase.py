@@ -8,9 +8,12 @@ Prompts use positive wording only (describe what is in the frame). Logos, names 
 import json, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 FPS, FRAMES = 24, 121                     # 121 frames = 5.04 s at 24 fps, as in every LTX job so far
+# v2 (5 Dec 2026 bake-off, docs/METHOD_model_judging_2026-12-05.md): every shot on the full-precision dev model, 30 steps, CFG 3.5, at
+# 1536x864 (3.6 min per clip on an RTX PRO 6000; fewer steps smeared moving objects); SHOWCASE_LEGACY=1 = old 8-step distilled at 1280x704.
+LEGACY = os.environ.get("SHOWCASE_LEGACY") == "1"
 DEV = dict(model="dev", steps=30, cfg=3.5)
-DIS = dict(model="distilled", steps=8, cfg=1.0)
-SIZE = {"h": (1280, 704), "v": (704, 1280)}
+DIS = dict(model="distilled", steps=8, cfg=1.0) if LEGACY else DEV
+SIZE = {"h": (1280, 704), "v": (704, 1280)} if LEGACY else {"h": (1536, 864), "v": (864, 1536)}
 NEG = ("blurry, low detail, flicker, jitter, warped geometry, morphing objects, melting shapes, extra limbs, deformed hands, faces in "
        "objects, letters, words, subtitles, watermark, logo, cartoonish low quality, oversaturated")
 STY = " Smooth continuous motion, stable shapes, premium cinematic lighting, crisp detail."
