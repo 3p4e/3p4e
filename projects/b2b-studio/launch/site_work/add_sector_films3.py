@@ -7,7 +7,7 @@ Films: films/sec_<key>.mp4 (720p web copy of the final 16:9 cut with music) + .j
 Since the v3 go-live (5 Dec, launch/site_work/v3/golive.sh) the home page is the v3 design and reads its films from classic.html:
 pass classic.html as <content page> and install <out dir>/index.html AS classic.html. Then point the i18n.js?v= tag of the live
 index.html (v3) at the new hash too: the v3 cards take their titles only from i18n.js, so a stale cached file shows untitled cards.
-Deployed 5 Dec 23:05 UTC: yacht, whisky, hotel, insurance (QA grade C); evcharge and perfume failed QA (F) and wait for the O1 re-render."""
+Deployed 5 Dec 22:58 UTC: yacht, whisky, hotel, insurance (QA grade C); evcharge and perfume failed QA (F) and wait for the O1 re-render."""
 import sys, os, re, json, hashlib
 IDX, I18N, FD, OUT = sys.argv[1:5]
 FILMS = [("yacht", "Open Water"), ("whisky", "Patience"), ("evcharge", "Charged"), ("hotel", "Stay"), ("perfume", "Essence"), ("insurance", "Covered")]
