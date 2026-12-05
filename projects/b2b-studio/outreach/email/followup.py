@@ -11,6 +11,7 @@ import sys, os, re, json, glob, time, ssl, smtplib, imaplib, email, email.utils,
 from email.message import EmailMessage
 from email.header import decode_header, make_header
 P = "/opt/bd_work/private"; FU = f"{P}/followup"
+sys.path.insert(0, "/opt/bd_work/private"); import sentcopy
 E = dict(l.strip().split("=", 1) for l in open("/opt/stacks/offer/.env") if "=" in l and not l.startswith("#"))
 T = json.load(open(f"{FU}/followup_templates.json", encoding="utf-8"))
 sys.path.insert(0, P); from ai_line import AI
@@ -92,15 +93,13 @@ def main():
         m["To"] = to; m["Reply-To"] = E["SMTP_USER"]; m["Date"] = email.utils.formatdate(localtime=False); m["Message-ID"] = email.utils.make_msgid(domain="bigdogma.tech")
         if msgid: m["In-Reply-To"] = msgid; m["References"] = msgid
         m.set_content(body)
+        sentcopy.stash(m, LOG)
         now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         try:
             with smtplib.SMTP_SSL(E["SMTP_HOST"], int(E.get("SMTP_PORT", 465)), context=ssl.create_default_context(), timeout=60) as s:
                 s.login(E["SMTP_USER"], E["SMTP_PASS"]); s.send_message(m)
             line = f"{now} {k} {to} OK"
-            try:
-                with imaplib.IMAP4_SSL(E["SMTP_HOST"].replace("smtp.", "imap."), 993) as im:
-                    im.login(E["SMTP_USER"], E["SMTP_PASS"]); im.append("INBOX.Sent", "\\Seen", imaplib.Time2Internaldate(time.time()), m.as_bytes())
-            except Exception as ex: line += f" (no Sent copy: {type(ex).__name__})"
+            line += " " + sentcopy.save(m, E, LOG)
         except Exception as ex: line = f"{now} {k} {to} FAIL {type(ex).__name__}: {str(ex)[:120]}"
         open(LOG, "a").write(line + "\n"); print(line, flush=True)
 

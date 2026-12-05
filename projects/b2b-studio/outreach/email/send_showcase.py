@@ -7,6 +7,7 @@ recipients' local morning). Reads <draft dir>/email_<key>.{json,html,txt} and th
 import sys, json, time, smtplib, imaplib, ssl, datetime, email.utils
 from email.message import EmailMessage
 D, RF, LOG, KEYS = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4:]
+sys.path.insert(0, "/opt/bd_work/private"); import sentcopy
 E = dict(l.strip().split("=", 1) for l in open("/opt/stacks/offer/.env") if "=" in l and not l.startswith("#"))
 R = json.load(open(RF)); done = open(LOG).read() if __import__("os").path.exists(LOG) else ""
 first = True
@@ -21,15 +22,13 @@ for k in KEYS:
     m["Message-ID"] = email.utils.make_msgid(domain="bigdogma.tech")
     m.set_content(open(f"{D}/email_{k}.txt", encoding="utf-8").read())
     m.add_alternative(open(f"{D}/email_{k}.html", encoding="utf-8").read(), subtype="html")
+    sentcopy.stash(m, LOG)
     now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     try:
         with smtplib.SMTP_SSL(E["SMTP_HOST"], int(E.get("SMTP_PORT", 465)), context=ssl.create_default_context(), timeout=60) as s:
             s.login(E["SMTP_USER"], E["SMTP_PASS"]); s.send_message(m)
         line = f"{now} {k} {','.join(to)} OK"
-        try:
-            with imaplib.IMAP4_SSL(E["SMTP_HOST"].replace("smtp.", "imap."), 993) as im:
-                im.login(E["SMTP_USER"], E["SMTP_PASS"]); im.append("INBOX.Sent", "\\Seen", imaplib.Time2Internaldate(time.time()), m.as_bytes())
-        except Exception as ex: line += f" (no Sent copy: {type(ex).__name__})"
+        line += " " + sentcopy.save(m, E, LOG)
     except Exception as ex:
         line = f"{now} {k} {','.join(to)} FAIL {type(ex).__name__}: {str(ex)[:120]}"
     open(LOG, "a").write(line + "\n"); print(line, flush=True)
