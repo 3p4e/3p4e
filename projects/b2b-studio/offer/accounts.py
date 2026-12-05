@@ -113,6 +113,15 @@ def catalog(data):
 def films_all(data):
     return sorted(set(key(data)) | set(catalog(data)))
 
+def pool(c, data):
+    """The game pool (owner 5 Dec 2026: the live sites are clean, Slop Hunt holds ALL the defective films): films with answer-key targets,
+    films with AI-confirmed finds, and catalogue entries that are defective originals (src "hunt"/"pitch") or flagged "pool": true.
+    A clean live film (src "live", no targets) is not part of the game."""
+    C = catalog(data)
+    out = set(key(data)) | {f for f, e in C.items() if e.get("pool") or e.get("src") in ("hunt", "pitch")}
+    out |= {r[0] for r in c.execute("select distinct film from ai_target")}
+    return sorted(f for f in out if not (C.get(f) or {}).get("pool") is False)
+
 def _tiers(c, data, email, film):
     """[found, total] per tier: audit-key targets plus AI-confirmed targets of this film."""
     K = key(data); ts = targets(K, film)
@@ -133,9 +142,10 @@ def _status_old(c, data, email, film):
     return {"targets": len(ts), "found": len(got), "tiers": tiers, "left": _left(c, email, film) if email else MISS_FILM}
 
 def hunt(c, data, email):
-    """Every film (all of the site's films) with its tier counts (never the times) and, for a logged-in visitor, what was found."""
+    """The game pool (pool()) with tier counts (never the times) and, for a logged-in visitor, what was found."""
     C = catalog(data)
-    out = [{"film": f, "tiers": _tiers(c, data, email, f)[0], "src": (C.get(f) or {}).get("src", "hunt"), "dur": (C.get(f) or {}).get("dur", 0)} for f in films_all(data)]
+    out = [{"film": f, "tiers": _tiers(c, data, email, f)[0], "src": (C.get(f) or {}).get("src", "hunt"), "dur": (C.get(f) or {}).get("dur", 0),
+            "title": (C.get(f) or {}).get("title", "")} for f in pool(c, data)]
     return {"films": out, "me": me(c, email)}
 
 def _left(c, email, film):
