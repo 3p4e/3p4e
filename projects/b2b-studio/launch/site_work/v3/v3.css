@@ -98,6 +98,7 @@ html[data-lamp=xenon] .bar{background:rgba(6,9,19,.88)}
 .brand .lfx-in{position:absolute;inset:-27% -22%;pointer-events:none}
 .brand .lfx img{position:absolute;inset:6px 8px;width:calc(100% - 16px);height:calc(100% - 12px);object-fit:contain}
 .brand .lfx.live img{display:none}
+.brand .lfx video.lv{position:absolute;left:-4px;top:-3px;width:calc(100% + 8px);height:calc(100% + 6px);object-fit:contain;mix-blend-mode:screen;opacity:0;pointer-events:none}.brand .lfx video.lv.on{opacity:1}
 .brand .bdlk{display:block;height:38px;width:auto}
 .links{display:flex;align-items:center;gap:clamp(8px,1.5vw,22px);margin-left:auto}
 .links a{color:var(--ink);text-decoration:none;font-size:14.5px;font-weight:600;padding:8px 0;white-space:nowrap}
