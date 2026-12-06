@@ -277,4 +277,8 @@ with the vision judge `tools/vqa/bd_qa2.py`. The pattern behind the failures is 
 - **Product shots**: **Ming-Image-0.2-Design** as the second model.
 - Never use either model to draw the BD mark or the "Big Dogma" wordmark: logo pixels come from the vector (§12, rule 1). Keyframes stay logo-free, as in `LTX_PROMPTS.md`.
 - Every keyframe batch passes the same judge-and-eye gate as films (§12) before it feeds a video model; record the model name in the batch notes.
-- Access path (endpoint, key name, parameters) for these two models is not yet documented here: add it to this section the first time it is confirmed, with no secrets.
+- **Access path (from the 5 Dec 2026 bake-off, `tools/bake/`)**: both models run on a rented Vast box, not through an API. Rent with `tools/vast_box.py` (key from `$VASTAI_API`, never printed;
+  rules in §7 and `tools/VAST_SSH.md`), set up with `tools/bake/setup.sh` / `venv_img.sh` (weights `HiDream-ai/HiDream-O1-Image` and `inclusionAI/Ming-Image-0.2-Design` from Hugging Face; code from
+  the HiDream-ai/HiDream-O1-Image and inclusionAI/Ming-Image GitHub repos), and generate with `tools/bake/kf_hm.py hidream|ming`. HiDream needs the SDPA patch `patch_hidream.py` when flash-attn is absent.
+  Settings used: HiDream `--model_type full`, 2048×1152, seeds 7 and 1234; Ming `--task text-to-image`, 2560×1440. Bake-off picks (`tools/bake/picks.json`): HiDream for the yacht and EV-charger
+  keyframes, Ming for the perfume product shot, which matches this rule. Pull outputs to the relay and destroy the box (§7).
