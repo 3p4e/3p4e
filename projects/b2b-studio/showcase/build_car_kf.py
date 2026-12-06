@@ -52,7 +52,7 @@ FOTON_FIX = [("(on the road, not on the pedestrian Stone Bridge)", "(on the rive
              ("(no statue in frame, no text anywhere on buildings or monuments)", "(plain facades, open paving in front)")]
 FOTON_STYLE = (" Photorealistic premium automotive commercial still, cinematic colour grade, the pickup composed near the centre of the "
                "frame, the only vehicle in the scene, clean plain surroundings with smooth unmarked surfaces. The pickup matches the reference "
-               "photos exactly: same body, wheels and FOTON badges, a clean low roofline with two slim flush roof rails, the black sports bar behind the "
+               "photos exactly: same body, wheels and FOTON badges, the roof clean and empty apart from two thin silver rails along its edges, the black sports bar behind the "
                "cab, the whole body painted in one uniform colour.")
 # 09:25 review of fv01: from a red and a white V9 photo O1 painted one pickup half red, half white, and it added a roof rack / a
 # lettered roof light bar. Each keyframe now gets the photo of the paint its brief names ("painted Fire Red ..."), sent twice; a paint
