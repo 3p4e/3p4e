@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
-"""QA of the 6 new sector films (12 cuts, 5 Dec) with the same vqa.py passes and grading. Results in /opt/bd_work/vqa/res_new/."""
+"""QA of the 6 new sector films (12 cuts) with the same vqa.py passes and grading.
+  vqa_new.py [<showcase dir> <work dir>]   default: the 5 Dec cuts -> /opt/bd_work/vqa_new
+  6 Dec O1 re-render: vqa_new.py /opt/bd_masters/showcase_o1_20261206 /opt/bd_work/vqa_o1"""
 import sys, os, json, hashlib, time
 sys.path.insert(0, "/opt/bd_work/vqa"); import vqa
-vqa.W = "/opt/bd_work/vqa_new"; os.makedirs(f"{vqa.W}/res", exist_ok=True); vqa.KEY = vqa.key()
-R = "/opt/bd_masters/showcase_20261205/showcase"
+R = sys.argv[1] if len(sys.argv) > 2 else "/opt/bd_masters/showcase_20261205/showcase"
+vqa.W = sys.argv[2] if len(sys.argv) > 2 else "/opt/bd_work/vqa_new"; os.makedirs(f"{vqa.W}/res", exist_ok=True); vqa.KEY = vqa.key()
+OLD = R.endswith("showcase_20261205/showcase")   # the 5 Dec 9:16 whisky cut had no shot 1
 FILMS = {"sec_yacht": ("Open Water", "yacht charter and marine"), "sec_whisky": ("Patience", "whisky and spirits"), "sec_evcharge": ("Charged", "EV charging"),
          "sec_hotel": ("Stay", "hotels and resorts"), "sec_perfume": ("Essence", "perfume and fragrance"), "sec_insurance": ("Covered", "insurance")}
 meta = []
@@ -13,7 +16,7 @@ for f, (title, sector) in FILMS.items():
         p = f"{R}/cut/{f}_{'16x9' if tag == 'h' else '9x16'}.mp4"
         shots = []
         for i in range(1, 6):
-            if f == "sec_whisky" and tag == "v" and i == 1: continue
+            if OLD and f == "sec_whisky" and tag == "v" and i == 1: continue
             j = [x for x in J["jobs"] if x["id"].startswith(f"{f}_s{i}_{tag}")][0]
             shots.append(f"Keyframe: {K.get(j['start'], '')} | Motion: {j['prompt']}")
         meta.append({"vid": hashlib.sha1(p.encode()).hexdigest()[:12], "path": p, "probe": vqa.probe(p), "aspect": asp, "site": [], "pitch_names": [], "n_pages": 0,

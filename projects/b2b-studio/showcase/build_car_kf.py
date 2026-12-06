@@ -26,10 +26,17 @@ def dongfeng():
         for k in d["keyframes"]:
             w, h = SZ[k["w"] > k["h"]]
             e = dict(film=d["film"], file=k["file"], w=w, h=h, prompt=positive_df(k["prompt"]), seed=k.get("seed", 7))
-            if k["mode"] == "edit": e["refs"] = [f"{BOX}/refs/dongfeng/{d['film']}_{k['ref']}.png"]; e["ref_key"] = k["ref"]
+            if k["mode"] == "edit":
+                e["refs"] = [f"{BOX}/refs/dongfeng/{d['film']}_{k['ref']}.png"]; e["ref_key"] = k["ref"]
+                e["prompt"] += DF_MATCH + ("" if INTERIOR.search(e["prompt"]) else PLATE)
             kfs.append(e)
     return kfs
 
+# A/B test 6 Dec 06:31: one photo sent twice (REFMODE=dup, subject personalization) kept the car's colour and body; the plates came
+# out with stray characters and the pickups gained roof racks, hence the plate and exact-match wording below
+PLATE = " The licence plates are smooth, clean blank white plates."
+DF_MATCH = " The car matches the reference photo exactly: same paint colour, body shape, wheels and badges."
+INTERIOR = re.compile(r"\b(interior|cabin|dashboard|steering|seat|screen|console)\b", re.I)
 FOTON_FIX = [("(on the road, not on the pedestrian Stone Bridge)", "(on the riverside road)"),
              ("Interior macro only, no exterior visible:", "Interior macro, entirely inside the cabin:"),
              ("no readable screen text", "a dark, softly glowing blank screen"), ("no readable text", "smooth unmarked surfaces"),
@@ -37,7 +44,8 @@ FOTON_FIX = [("(on the road, not on the pedestrian Stone Bridge)", "(on the rive
              ("signs without readable text", "plain, unlit shopfronts"),
              ("(no statue in frame, no text anywhere on buildings or monuments)", "(plain facades, open paving in front)")]
 FOTON_STYLE = (" Photorealistic premium automotive commercial still, cinematic colour grade, the pickup composed near the centre of the "
-               "frame, the only vehicle in the scene, clean plain surroundings with smooth unmarked surfaces.")
+               "frame, the only vehicle in the scene, clean plain surroundings with smooth unmarked surfaces. The pickup matches the reference "
+               "photos exactly: same paint colour, body, smooth bare roof, wheels and FOTON badges.")
 FOTON_REFS = {"V9": ["v9_fire-red.png", "v9_flare-white.png"], "V7": ["v7_aurora-green.png", "v7_fire-red.png"],
               "G7": ["g7_blue-studio.png", "g7_blue-mountain.png"]}
 
@@ -48,7 +56,8 @@ def foton():
         for i, d in enumerate(f["shot_defs"]):
             p = d["kf"]
             for a, b in FOTON_FIX: p = p.replace(a, b)
-            kfs.append(dict(film=f["id"], file=f"{d['id']}.png", w=1536, h=864, prompt=p + FOTON_STYLE, seed=101 + i,
+            p += FOTON_STYLE + ("" if INTERIOR.search(p) else PLATE)
+            kfs.append(dict(film=f["id"], file=f"{d['id']}.png", w=1536, h=864, prompt=p, seed=101 + i,
                             refs=[f"{BOX}/refs/foton/{r}" for r in FOTON_REFS[f["model"]]], ref_key=f["model"]))
     return kfs
 

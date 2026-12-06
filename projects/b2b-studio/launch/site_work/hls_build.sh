@@ -2,7 +2,8 @@
 # Adaptive streaming copies (HLS) of every film with a player, built ON the Mumbai server (it holds all sources; owner 2026-11-27:
 # "720p versions and one or two lower resolutions, the real originals never on the web page"):
 #   <dir>/<name>.mp4  ->  <dir>/hls/<name>/master.m3u8 + v0 (720p) v1 (480p) v2 (360p), 4 s segments, keyframe every 2 s.
-# Sources: the v3 category-film masters (/opt/bd_masters/catfilms_v3) where they exist, else the 720p web copy itself.
+# Sources: the v3 category-film masters (/opt/bd_masters/catfilms_v3) where they exist AND still have the web copy's length (a web copy
+# trimmed later, e.g. by the 6 Dec video-QA trims, no longer matches its master), else the 720p web copy itself.
 # Sound always comes from the web copy (owner 2026-12-03: music only; the masters keep the old voice-over), picture from the master.
 # Identical sources (company pages share files) are encoded once (cache by md5) and hard-linked. Loops under 8 s are skipped.
 # Runs at the lowest CPU/IO priority with one thread so the site keeps answering.   bash hls_build.sh [list-file]
@@ -34,7 +35,10 @@ for f in $( [ -n "$1" ] && cat "$1" || list ); do
   n=$((n+1)); d=$(dirname $f); b=$(basename $f .mp4); out=$d/hls/$b
   [ -f $out/master.m3u8 ] && [ $out/master.m3u8 -nt $f ] && { skip=$((skip+1)); continue; }
   dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 $f | cut -d. -f1); [ "${dur:-0}" -lt 8 ] && { skip=$((skip+1)); continue; }
-  src=$f; [ -f $MAST/$b.mp4 ] && src=$MAST/$b.mp4
+  src=$f
+  if [ -f $MAST/$b.mp4 ]; then md=$(ffprobe -v error -show_entries format=duration -of csv=p=0 $MAST/$b.mp4)
+    wd=$(ffprobe -v error -show_entries format=duration -of csv=p=0 $f)
+    awk -v a="$md" -v b="$wd" 'BEGIN{d=a-b; exit !(d < 0.5 && d > -0.5)}' && src=$MAST/$b.mp4; fi
   key=$( (md5sum < $src; md5sum < $f) | md5sum | cut -c1-16)
   if [ ! -f $CACHE/$key/master.m3u8 ]; then enc $src $CACHE/$key $f || { echo "$(date +%T) FAIL $f" >> $LOG; continue; }; fi
   mkdir -p $d/hls; rm -rf $out; cp -al $CACHE/$key $out && ok=$((ok+1)) && echo "$(date +%T) OK $out" >> $LOG

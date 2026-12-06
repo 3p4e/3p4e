@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Clip review sheet: one row per clip of a film, 6 frames across the 5 s (0.2 1.0 2.0 3.0 4.0 4.9), labelled.
 usage: cliprev.py <film> <out.jpg> [h|v]"""
-import sys, glob, os, subprocess, tempfile
+import sys, glob, os, re, subprocess, tempfile
 from PIL import Image, ImageDraw
 f, out = sys.argv[1], sys.argv[2]; asp = sys.argv[3] if len(sys.argv) > 3 else "h"
-clips = sorted(c for c in glob.glob(f"/workspace/showcase/out/{f}/*.mp4") if (f"_{asp}" in os.path.basename(c)))
+clips = sorted(c for c in glob.glob(f"/workspace/showcase/out/{f}/*.mp4") if re.search(rf"_s\d+_{asp}(_c\d+)?\.mp4$", os.path.basename(c)))
 T = [0.2, 1.0, 2.0, 3.0, 4.0, 4.9]; W = 300 if asp == "h" else 150
 rows = []
 for c in clips:
