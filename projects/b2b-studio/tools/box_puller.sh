@@ -5,7 +5,7 @@ cd /opt/abra-v3; mkdir -p /opt/bd_pull; L=/opt/bd_pull/puller.log; echo "$(date 
 M="ssh -i /opt/abra-v3/bd_deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=20 root@189.72.149.20"
 DIRS="/workspace/tb/kfq /workspace/ice /workspace/icev/out /workspace/icevout /workspace/out /workspace/vout"
 while true; do
-  for box in fvt fvn fv3; do
+  for box in fvt fvn fv3 fza; do
     [ -x ./$box.sh ] || continue
     H=/opt/bd_pull/$box.have; [ -s $H ] || echo "__none__" > $H
     list=$(timeout 60 ./$box.sh "for d in $DIRS; do [ -d \$d ] && find \$d -maxdepth 1 -type f \( -name \"*.png\" -o -name \"*.mp4\" -o -name \"*.jpg\" \) -mmin +1 -printf \"%p %s\n\"; done" 2>/dev/null)
