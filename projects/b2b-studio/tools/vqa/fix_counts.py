@@ -12,8 +12,11 @@ for b in sorted(glob.glob(f"{BK}/*/index.html")):
     m = re.search(r'<h2 class="sh rv">((\d+)\s[^<]*)</h2>', h[a:g.start()])   # any language: the heading starts with the count
     if not m: continue
     t = m.group(1); new = re.sub(r"^\d+", str(cards), t)
-    if cards == 1:   # singular: English and Macedonian headings
+    if cards == 1:   # singular, in every page language (en, mk, sr/hr/bs, sq, sl, bg)
         new = re.sub(r"\bfilms\b", "film", new, count=1).replace("примери-филмови", "пример-филм", 1).replace("филмови", "филм", 1)
+        for pl, sg in (("1 primera filmova", "1 primer filma"), ("1 primjera filmova", "1 primjer filma"), ("1 filmova", "1 film"),
+                     ("1 filma", "1 film"), ("1 filmov", "1 film"), ("1 примерни филма", "1 примерен филм"), ("1 филма", "1 филм")):
+            if new.startswith(pl + " ") or new == pl: new = sg + new[len(pl):]; break
     if new == t: continue
     print(os.path.basename(os.path.dirname(idx)), "|", t[:55], "->", new[:55]); n += 1
     if not DRY:

@@ -7,12 +7,14 @@ Targets from sev2_targets.json (sev2_targets.py) plus the gallery films taken of
   - hero banner loops (hero.mp4, flagged content only): the loop stops and the banner shows its still poster (hero.jpg)
   - a section whose film grid / 9:16 row is left empty is removed whole (owner 12:20: "hide the empty section", 23 company pages)
 Video files stay. Backup of every changed page in /opt/bd_work/backup_qa_retire_sev2_20261206/<id>/index.html.
-  retire_sev2.py [--dry]"""
+  retire_sev2.py [--dry] [--targets <json> --backup <dir>]   (12:40: the same for the low-score F films, lowf_targets.json)"""
 import glob, hashlib, json, os, re, shutil, sys
-DRY = "--dry" in sys.argv; SITE = "/opt/stacks/ai-studio-pitch/site"; BK = "/opt/bd_work/backup_qa_retire_sev2_20261206"
-T = json.load(open("/opt/bd_work/vqa/sev2_targets.json"))
+def arg(k, d): return sys.argv[sys.argv.index(k) + 1] if k in sys.argv else d
+DRY = "--dry" in sys.argv; SITE = "/opt/stacks/ai-studio-pitch/site"; BK = arg("--backup", "/opt/bd_work/backup_qa_retire_sev2_20261206")
+T = json.load(open(arg("--targets", "/opt/bd_work/vqa/sev2_targets.json")))
 PITCH = {k: set(v) for k, v in T["pitch"].items()}
-STUDIO = set(T["studio"]) | {s[0] for s in T["skip"] if s[0].startswith("showreel_macedonian")} | set(open("/opt/bd_work/backup_qa_hide_20261206/ids.txt").read().split())
+STUDIO = set(T["studio"]) | {s[0] for s in T["skip"] if s[0].startswith("showreel_macedonian")}
+if "--targets" not in sys.argv: STUDIO |= set(open("/opt/bd_work/backup_qa_hide_20261206/ids.txt").read().split())
 HERO = {e["md5"] for e in T["excerpt"] if os.path.basename(e["path"]) == "hero.mp4"}
 _md5 = {}
 def md5(p):
