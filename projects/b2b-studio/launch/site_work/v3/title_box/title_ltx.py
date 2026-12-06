@@ -23,6 +23,7 @@ def graph(j):
      "1m": {"class_type": "LoadImage", "inputs": {"image": j["mid"]}},
      "1b": {"class_type": "LoadImage", "inputs": {"image": j["end"]}},
      "1d": {"class_type": "ImageBatch", "inputs": {"image1": ["1", 0], "image2": ["1m", 0]}},
+     "1fl": {"class_type": "ImageBatch", "inputs": {"image1": ["1", 0], "image2": ["1b", 0]}},
      "1c": {"class_type": "ImageBatch", "inputs": {"image1": ["1d", 0], "image2": ["1b", 0]}},
      "2": {"class_type": "UNETLoader", "inputs": {"unet_name": UNETS[j.get("model", "distilled")], "weight_dtype": "default"}},
      **({"2l": {"class_type": "LoraLoaderModelOnly", "inputs": {"model": ["2", 0], "lora_name": L["name"], "strength_model": L.get("strength", 0.95)}}} if L else {}),
@@ -38,7 +39,9 @@ def graph(j):
      "12": {"class_type": "LTXVBaseSampler", "inputs": {"model": M, "vae": ["3", 0], "width": j["w"], "height": j["h"], "num_frames": j["frames"],
             "guider": ["11", 0], "sampler": ["9", 0], "sigmas": ["8", 0], "noise": ["10", 0],
             # "i2v": true = condition on the first frame only, so the model animates freely (no frozen mid/end frames = no slideshow look)
-            **({"optional_cond_images": ["1", 0], "optional_cond_indices": "0"} if j.get("i2v") else
+            # "fl": true = anchor first + last frame only: the mark returns at the end (no vanishing) while the middle moves freely; also loops
+            **({"optional_cond_images": ["1fl", 0], "optional_cond_indices": f"0,{j['frames'] - 1}"} if j.get("fl") else
+               {"optional_cond_images": ["1", 0], "optional_cond_indices": "0"} if j.get("i2v") else
                {"optional_cond_images": ["1c" if j.get("end") else "1", 0], "optional_cond_indices": f"0,{(j['frames'] - 1) // 2},{j['frames'] - 1}"} if j.get("start") else {}),
             "strength": j.get("strength", cfg["strength"])}},
      "13": {"class_type": "LTXVSpatioTemporalTiledVAEDecode", "inputs": {"vae": ["3", 0], "latents": ["12", 0], "spatial_tiles": 4, "spatial_overlap": 1,
