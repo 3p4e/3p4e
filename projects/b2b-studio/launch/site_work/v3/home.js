@@ -168,34 +168,53 @@
   }
 
   // ---------- video gallery by industry (#industries): overview = 4 newest per industry, a chip = the whole industry
-  var C = { cats: [], by: {}, sel: '', n: 6 };
+  // 6 Dec 2026 (owner: "restructure and redesign the section with the categories"): 39 equal chips became two levels.
+  // Level 1 = 6 sector tabs (+ All, + BD logo) as large tiles with a film count; level 2 = only that sector's industries.
+  var SG = [['ind', ['energy', 'solar', 'steel_cement', 'construction', 'road', 'agro', 'landscaping', 'logistics', 'industry_showreel']],
+    ['ret', ['retail', 'food', 'beverages', 'wine', 'horeca', 'textile', 'store_fitout', 'expo_stand', 'product_launch']],
+    ['re', ['real_estate', 'developer', 'interior_design', 'furniture', 'office_fitout', 'apartment_staging']],
+    ['fin', ['banking', 'insurance', 'it', 'telecom', 'oled', 'automotive', 'recruitment']],
+    ['hea', ['health', 'pharma', 'beauty', 'fitness']],
+    ['tou', ['tourism', 'events', 'education']]];
+  var C = { cats: [], by: {}, sel: '', sec: '', n: 6 };
+  function secOf(id) { if (id === 'bd') return 'bd'; for (var i = 0; i < SG.length; i++) if (SG[i][1].indexOf(id) > -1) return SG[i][0]; return 'ind'; }
+  function inSec(c) { return !C.sec || secOf(c.id) === C.sec; }
   function drawInd() {
-    var ul = $('#cgrid'), h = '', cats = C.sel ? C.cats.filter(function (c) { return c.id === C.sel; }) : C.cats.slice(0, C.n);
+    var ul = $('#cgrid'), h = '', pool = C.cats.filter(inSec), cats = C.sel ? pool.filter(function (c) { return c.id === C.sel; }) : pool.slice(0, C.n);
     cats.forEach(function (c) {
       var l = C.by[c.id] || [];
       h += '<li class="gh"><h3 data-i="cc.' + esc(c.id) + '"></h3><b class="num">' + l.length + '</b>' + (!C.sel && l.length > 4 ? '<button type="button" class="lnk" data-c="' + esc(c.id) + '" data-n="' + l.length + '"></button>' : '') + '</li>';
       h += (C.sel ? l : l.slice(0, 4)).map(function (f) { return unit(f); }).join('');
     });
     ul.innerHTML = h; B.apply(ul); catall();
-    $('#cmore').hidden = !!C.sel || C.cats.length <= C.n;
-    $$('#cchips .chip').forEach(function (c) { c.setAttribute('aria-pressed', String(c.getAttribute('data-c') === C.sel)); });
+    $('#cmore').hidden = !!C.sel || pool.length <= C.n;
+    // level 2: the industries of the chosen sector only (hidden for All and for BD logo)
+    var sub = C.sec && C.sec !== 'bd' ? pool : [];
+    $('#cchips').hidden = !sub.length;
+    $('#cchips').innerHTML = sub.length ? '<button type="button" class="chip" data-c="" aria-pressed="' + !C.sel + '"><span data-i="f.all"></span> <b class="num">' + pool.reduce(function (n, c) { return n + C.by[c.id].length; }, 0) + '</b></button>' +
+      sub.map(function (c) { return '<button type="button" class="chip" data-c="' + esc(c.id) + '" aria-pressed="' + (c.id === C.sel) + '"><span data-i="cc.' + esc(c.id) + '"></span> <b class="num">' + C.by[c.id].length + '</b></button>'; }).join('') : '';
+    B.apply($('#cchips'));
+    $$('#ctabs .stile').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-s') === C.sec)); });
   }
   function catall() { $$('#cgrid .lnk[data-n]').forEach(function (b) { b.textContent = (t('cf.catall') || 'All {n} →').replace('{n}', b.getAttribute('data-n')); }); }
   function industries(doc) {
     $$('#cgrid li.fc', doc).forEach(function (li) { var c = li.getAttribute('data-c'), f = film($('a', li)); if (!f) return; (C.by[c] || (C.by[c] = [])).push(f); });
     C.cats = $$('#industries .chip[data-c]', doc).map(function (b) { return { id: b.getAttribute('data-c') }; }).filter(function (c) { return c.id && C.by[c.id]; });
     Object.keys(C.by).forEach(function (c) { C.by[c] = newest(C.by[c]); if (!C.cats.some(function (x) { return x.id === c; })) C.cats.push({ id: c }); });
-    var n = 0; C.cats.forEach(function (c) { n += C.by[c.id].length; }); count('n-ind', n);
-    $('#cchips').className = 'chips scroll';
-    $('#cchips').innerHTML = '<button type="button" class="chip" data-c="" aria-pressed="true"><span data-i="f.all"></span> <b class="num">' + n + '</b></button>' +
-      C.cats.map(function (c) { return '<button type="button" class="chip" data-c="' + esc(c.id) + '" aria-pressed="false"><span data-i="cc.' + esc(c.id) + '"></span> <b class="num">' + C.by[c.id].length + '</b></button>'; }).join('');
-    B.apply($('#cchips')); drawInd();
+    var n = 0, cnt = {}; C.cats.forEach(function (c) { n += C.by[c.id].length; var s = secOf(c.id); cnt[s] = (cnt[s] || 0) + C.by[c.id].length; }); count('n-ind', n);
+    var tabs = $('#ctabs'); if (!tabs) { tabs = D.createElement('div'); tabs.id = 'ctabs'; tabs.className = 'stiles'; tabs.setAttribute('role', 'group'); $('#cchips').parentNode.insertBefore(tabs, $('#cchips')); }
+    var tile = function (id, key, k) { var c = id ? C.cats.filter(function (x) { return secOf(x.id) === id; })[0] : null, f = c && C.by[c.id][0];
+      return '<button type="button" class="stile" data-s="' + id + '" aria-pressed="false">' + (f && f.poster ? '<img src="' + esc(f.poster) + '" alt="" loading="lazy" decoding="async">' : '') +
+        '<span class="st-t" data-i="' + key + '"></span><b class="num">' + k + '</b></button>'; };
+    tabs.innerHTML = tile('', 'v3.sg.all', n) + SG.filter(function (g) { return cnt[g[0]]; }).map(function (g) { return tile(g[0], 'v3.sg.' + g[0], cnt[g[0]]); }).join('') + (cnt.bd ? tile('bd', 'cc.bd', cnt.bd) : '');
+    B.apply(tabs);
+    $('#cchips').className = 'chips scroll sub'; drawInd();
     var pick = function (c) { C.sel = c; drawInd(); };
+    tabs.addEventListener('click', function (e) { var b = e.target.closest('.stile'); if (!b) return; C.sec = b.getAttribute('data-s'); C.sel = C.sec === 'bd' ? 'bd' : ''; C.n = 6; drawInd(); });
     $('#cchips').addEventListener('click', function (e) { var c = e.target.closest('.chip'); if (c) pick(c.getAttribute('data-c')); });
     $('#cgrid').addEventListener('click', function (e) { var b = e.target.closest('.lnk[data-c]'); if (!b) return; pick(b.getAttribute('data-c')); $('#industries').scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }); });
     $('#cmore').addEventListener('click', function () { C.n += 6; drawInd(); });
   }
-
   // ---------- sectors: one film plus loose shots from the same sector
   var S = { list: [], cur: 0 };
   function drawSec() {
