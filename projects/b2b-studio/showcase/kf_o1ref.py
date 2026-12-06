@@ -22,6 +22,7 @@ for k in json.load(open(SPEC))["keyframes"]:
     if os.path.exists(dst): continue
     land = k["w"] > k["h"]; gw, gh = (2048, 1152) if land else (1152, 2048); raw = f"{d}/_raw/{k['file']}"
     refs = list(k.get("refs") or [])
+    if any(not os.path.exists(r) for r in refs): log("SKIP (reference missing)", k["file"]); continue   # e.g. a paint ref being redone
     if len(refs) == 1 and REFMODE == "dup": refs = refs * 2
     cmd = [PY, "inference.py", "--model_path", HD, "--prompt", k["prompt"], "--output_image", raw, "--height", str(gh), "--width", str(gw),
            "--model_type", "full", "--seed", str(k.get("seed", 7))]
