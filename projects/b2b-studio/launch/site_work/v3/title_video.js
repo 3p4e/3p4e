@@ -50,7 +50,7 @@
     if (paused || !onScreen || D.hidden) return;
     var a = vids[cur], b = vids[1 - cur];
     var go = b.play(); if (go && go.catch) go.catch(function () {});
-    b.classList.add('on'); a.classList.remove('on');
+    place(); b.classList.add('on'); a.classList.remove('on');
     cur = 1 - cur;
     setTimeout(function () { if (vids[1 - cur] === a) { a.pause(); queue(a); } }, FADE + 60);
   }
@@ -115,6 +115,8 @@
     if (hero) new IntersectionObserver(function (e) { onScreen = e[0].isIntersecting; vis(); }, { threshold: .1 }).observe(hero);
     start();
     if (D.fonts && D.fonts.ready) D.fonts.ready.then(place);
+    // re-fit whenever the title box changes size (late CSS, font swap, language change)
+    var t = D.getElementById('h1'); if (t && 'ResizeObserver' in W) new ResizeObserver(function () { place(); }).observe(t);
   }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', init); else init();
 })();

@@ -506,7 +506,7 @@ body.menu-open{overflow:hidden}
 }
 
 /* 6 Dec: hero fixes — feathered title-video box, smaller title, projector beam over the BD background */
-.hero > .tv{-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 55%,rgba(0,0,0,.6) 75%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 55%,rgba(0,0,0,.6) 75%,transparent 100%);filter:contrast(1.25) brightness(.92)}
+.hero > .tv{-webkit-mask-image:linear-gradient(90deg,transparent,#000 2.5%,#000 90%,transparent),linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 2.5%,#000 90%,transparent),linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent);mask-composite:intersect;filter:contrast(1.25) brightness(.92)}
 .hero h1.tc{font-size:clamp(38px,5.6vw,92px)}
 #bdbg::before,#bdbg::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2}
 #bdbg::before{background:conic-gradient(from 118deg at 4% -8%,transparent 0deg,rgba(255,236,190,.10) 10deg,rgba(255,240,205,.20) 22deg,rgba(255,236,190,.10) 34deg,transparent 46deg);mix-blend-mode:screen;filter:blur(6px);animation:bdproj 7s steps(60) infinite}
@@ -514,3 +514,4 @@ body.menu-open{overflow:hidden}
 @keyframes bdproj{0%,100%{opacity:.85}47%{opacity:1}50%{opacity:.72}53%{opacity:.95}}
 @keyframes bdflick{0%{opacity:.92}100%{opacity:1}}
 @media (prefers-reduced-motion:reduce){#bdbg::before,#bdbg::after{animation:none}}
+body:has(#h1.tv-on) .t3d-canvas{visibility:hidden!important}
