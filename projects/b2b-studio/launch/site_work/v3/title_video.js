@@ -8,12 +8,12 @@
 (function () {
   'use strict';
   var W = window, D = document, H = D.documentElement;
-  var BASE = 'v3/media/title/', V = '?v=20261206t';
+  var BASE = 'v3/media/title/', V = '?v=20261206u';
   // box = the title's bounding box in the 1280 x 546 frame (measured on the poster): it lines the clip up with the real h1
-  // 6 Dec evening: 139 more clips in all 8 languages (QC: first + last frame match the title keyframe; ghost-title and doubled-text clips rejected)
+  // 6 Dec evening: 139 clips in all 8 languages (owner: the 4 older MK/EN clips removed; QC: first + last frame match the title keyframe; ghost-title and doubled-text clips rejected)
   var SETS = {
-    mk: { box: [24, 115, 839, 473], clips: ['melt', 'shatter', 'storm', 'chrome', 'film', 'fire', 'galaxy', 'gears', 'hologram', 'sand', 'smoke', 'water'] },
-    en: { box: [30, 96, 858, 475], clips: ['fire', 'chrome', 'circuit', 'film', 'glitch', 'ice', 'lava', 'melt', 'origami', 'prism', 'rust', 'sand', 'shatter', 'smoke', 'vines', 'water'] },
+    mk: { box: [30, 117, 837, 472], clips: ['chrome', 'film', 'fire', 'galaxy', 'gears', 'hologram', 'sand', 'smoke', 'water'] },
+    en: { box: [36, 98, 855, 474], clips: ['chrome', 'circuit', 'film', 'glitch', 'ice', 'lava', 'melt', 'origami', 'prism', 'rust', 'sand', 'shatter', 'smoke', 'vines', 'water'] },
     bg: { box: [31, 110, 825, 452], clips: ['chrome', 'crystal', 'film', 'fire', 'galaxy', 'gears', 'hologram', 'ice', 'lava', 'origami', 'prism', 'rust', 'sand', 'shatter', 'smoke', 'water'] },
     hr: { box: [35, 80, 832, 499], clips: ['chrome', 'circuit', 'coins', 'crystal', 'film', 'fire', 'gears', 'glitch', 'hologram', 'ice', 'lava', 'magnet', 'melt', 'neon', 'origami', 'prism', 'rust', 'shatter', 'smoke', 'water'] },
     sl: { box: [42, 87, 830, 490], clips: ['chrome', 'circuit', 'crystal', 'film', 'fire', 'gears', 'glitch', 'hologram', 'ice', 'lava', 'magnet', 'melt', 'neon', 'origami', 'prism', 'sand', 'shatter', 'smoke', 'vines', 'water'] },
