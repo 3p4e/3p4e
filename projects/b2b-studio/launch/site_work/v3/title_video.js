@@ -8,11 +8,18 @@
 (function () {
   'use strict';
   var W = window, D = document, H = D.documentElement;
-  var BASE = 'v3/media/title/', V = '?v=20261205e';
+  var BASE = 'v3/media/title/', V = '?v=20261206t';
   // box = the title's bounding box in the 1280 x 546 frame (measured on the poster): it lines the clip up with the real h1
+  // 6 Dec evening: 139 more clips in all 8 languages (QC: first + last frame match the title keyframe; ghost-title and doubled-text clips rejected)
   var SETS = {
-    mk: { box: [24, 115, 839, 473], clips: ['melt', 'shatter', 'storm'] },
-    en: { box: [30, 96, 858, 475], clips: ['fire'] }
+    mk: { box: [24, 115, 839, 473], clips: ['melt', 'shatter', 'storm', 'chrome', 'film', 'fire', 'galaxy', 'gears', 'hologram', 'sand', 'smoke', 'water'] },
+    en: { box: [30, 96, 858, 475], clips: ['fire', 'chrome', 'circuit', 'film', 'glitch', 'ice', 'lava', 'melt', 'origami', 'prism', 'rust', 'sand', 'shatter', 'smoke', 'vines', 'water'] },
+    bg: { box: [31, 110, 825, 452], clips: ['chrome', 'crystal', 'film', 'fire', 'galaxy', 'gears', 'hologram', 'ice', 'lava', 'origami', 'prism', 'rust', 'sand', 'shatter', 'smoke', 'water'] },
+    hr: { box: [35, 80, 832, 499], clips: ['chrome', 'circuit', 'coins', 'crystal', 'film', 'fire', 'gears', 'glitch', 'hologram', 'ice', 'lava', 'magnet', 'melt', 'neon', 'origami', 'prism', 'rust', 'shatter', 'smoke', 'water'] },
+    sl: { box: [42, 87, 830, 490], clips: ['chrome', 'circuit', 'crystal', 'film', 'fire', 'gears', 'glitch', 'hologram', 'ice', 'lava', 'magnet', 'melt', 'neon', 'origami', 'prism', 'sand', 'shatter', 'smoke', 'vines', 'water'] },
+    sq: { box: [34, 86, 826, 486], clips: ['chrome', 'circuit', 'crystal', 'film', 'fire', 'galaxy', 'gears', 'glitch', 'hologram', 'ice', 'ink', 'lava', 'magnet', 'melt', 'neon', 'origami', 'prism', 'rust', 'sand', 'shatter', 'smoke', 'storm', 'water'] },
+    sr: { box: [52, 69, 841, 509], clips: ['chrome', 'circuit', 'crystal', 'film', 'fire', 'gears', 'glitch', 'hologram', 'ice', 'lava', 'magnet', 'melt', 'neon', 'origami', 'prism', 'rust', 'shatter', 'smoke', 'storm', 'water'] },
+    zh: { box: [34, 114, 862, 451], clips: ['chrome', 'film', 'fire', 'glitch', 'hologram', 'ice', 'ink', 'magnet', 'melt', 'neon', 'origami', 'rust', 'shatter', 'smoke', 'storm', 'water'] }
   };
   // pause button label per language: [pause, play]
   var LBL = {
