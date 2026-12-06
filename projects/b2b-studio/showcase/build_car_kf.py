@@ -52,7 +52,7 @@ FOTON_FIX = [("(on the road, not on the pedestrian Stone Bridge)", "(on the rive
              ("(no statue in frame, no text anywhere on buildings or monuments)", "(plain facades, open paving in front)")]
 FOTON_STYLE = (" Photorealistic premium automotive commercial still, cinematic colour grade, the pickup composed near the centre of the "
                "frame, the only vehicle in the scene, clean plain surroundings with smooth unmarked surfaces. The pickup matches the reference "
-               "photos exactly: same body, wheels and FOTON badges, the roof carrying only its slim stock roof rails, the black sports bar behind the "
+               "photos exactly: same body, wheels and FOTON badges, a clean low roofline with two slim flush roof rails, the black sports bar behind the "
                "cab, the whole body painted in one uniform colour.")
 # 09:25 review of fv01: from a red and a white V9 photo O1 painted one pickup half red, half white, and it added a roof rack / a
 # lettered roof light bar. Each keyframe now gets the photo of the paint its brief names ("painted Fire Red ..."), sent twice; a paint
@@ -61,8 +61,13 @@ def foton_refs(model, prompt):
     t = prompt.lower()
     if model == "V9" and "painted fire red" in t: return ["v9_fire-red.png"] * 2
     if model == "V9" and "painted flare white" in t: return ["v9_flare-white.png"] * 2
+    # 09:45: a paint with no official photo came out in a photo's colour (Phantom Black -> white); paint_refs.py makes one per paint
+    for name, slug in V9_PAINTS.items():
+        if model == "V9" and f"painted {name}" in t: return [f"v9_{slug}.png"] * 2
     if model == "V7" and re.search(r"\bteal\b", t): return ["v7_aurora-green.png"] * 2
     return FOTON_REFS[model]
+V9_PAINTS = {"phantom black": "black", "aurora green": "green", "titanium grey": "grey", "diamond blue": "blue",
+             "lightning purple": "purple", "galaxy silver": "silver"}
 FOTON_REFS = {"V9": ["v9_fire-red.png", "v9_flare-white.png"], "V7": ["v7_aurora-green.png", "v7_fire-red.png"],
               "G7": ["g7_blue-studio.png", "g7_blue-mountain.png"]}
 
