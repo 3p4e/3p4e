@@ -9,8 +9,9 @@
   var box = D.querySelector('.brand .lfx'); if (!box) return;
   if (W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   if (navigator.connection && navigator.connection.saveData) return;
-  var S = ['real', 'aurora', 'circuit', 'cosmic', 'emerald', 'hellfire', 'ice', 'lava', 'neon', 'plasma', 'thunder'];
-  var BASE = (D.querySelector('meta[name="bd-logo-base"]') || { content: 'media/logo/' }).content;
+  // clips that passed QC (6 Dec): style -> styles it can morph into. Missing pairs were rejected (shape drift) or not rendered.
+  var E = {"real":["aurora","circuit","cosmic","emerald","hellfire","ice","neon","plasma","thunder"],"aurora":["real","circuit","cosmic","emerald","hellfire","ice","lava","neon","plasma","thunder"],"circuit":["real","aurora","cosmic","emerald","hellfire","ice","lava","neon","plasma","thunder"],"cosmic":["real","aurora","circuit","ice","lava","neon","plasma","thunder"],"emerald":["real","aurora","circuit","hellfire","ice","lava","neon","plasma","thunder"],"hellfire":["real","aurora","circuit","cosmic","emerald","ice","lava","neon","plasma","thunder"],"ice":["real","aurora","circuit","cosmic","emerald","hellfire","lava","neon","plasma","thunder"],"lava":["real","aurora","circuit","cosmic","emerald","hellfire","ice","neon","plasma","thunder"],"neon":["real","aurora","circuit","cosmic","emerald","hellfire","ice","lava","plasma","thunder"],"plasma":["real","aurora","circuit","cosmic","emerald","hellfire","ice","lava","neon","thunder"],"thunder":["real","aurora","circuit","cosmic","emerald","hellfire","ice"]};
+  var BASE = (D.querySelector('meta[name="bd-logo-base"]') || { content: '/v3/media/logo/' }).content;
   var V = (D.querySelector('meta[name="bd3-v"]') || { content: '1' }).content;
   var host = box;
   var vids = [0, 1].map(function () {
@@ -21,9 +22,10 @@
   var cur = 0, at = 'real', prev = null, sinceReal = 0, failed = 0, started = false;
   function pick() {
     var to;
-    if (at !== 'real' && sinceReal >= 4 + Math.floor(Math.random() * 3)) to = 'real';        // back to the real mark every 5-7 clips
+    if (at !== 'real' && sinceReal >= 4 + Math.floor(Math.random() * 3) && E[at].indexOf('real') > -1) to = 'real';        // back to the real mark every 5-7 clips
     else {
-      var c = S.filter(function (s) { return s !== at && s !== prev && (at === 'real' || s !== 'real' || sinceReal >= 3); });
+      var c = E[at].filter(function (s) { return s !== prev && (s !== 'real' || sinceReal >= 3); });
+      if (!c.length) c = E[at];
       to = c[Math.floor(Math.random() * c.length)];
     }
     return to;

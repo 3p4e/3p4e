@@ -190,7 +190,7 @@
   function late() {
     var V = meta('bd3-v', '1');
     // header mark: chain of Ming-style morph clips (owner 6 Dec), replaces the old canvas sheen
-    load('logo_vid.js?v=' + V).then(function () { if (D.body.hasAttribute('data-chat')) return load('chat.js?v=' + V); });
+    load('/v3/logo_vid.js?v=' + V).then(function () { if (D.body.hasAttribute('data-chat')) return load('chat.js?v=' + V); });
   }
 
   // Cloudflare rewrites e-mail addresses in HTML it serves; pages that read content from another page decode them with this
