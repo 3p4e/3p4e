@@ -6,19 +6,21 @@
    "file": "sec_evcharge_s1_h.png",
    "w": 1536,
    "h": 864,
-   "prompt": "A modern EV charging station at night under a minimalist canopy with a plain smooth white fascia and glowing white light strips, a pristine silver concept show car, a compact electric crossover with an upright rounded body, a smooth seamless front bumper, a completely plain front panel with a thin light bar and clean unmarked bodywork, parked under it, dry matte asphalt with soft even reflections, a deserted, quiet station. Clean plain surfaces throughout: smooth, unmarked materials. Wide 16:9 composition. Photorealistic, high detail.",
-   "mode": "t2i",
-   "ref": null,
-   "seed": 29
+   "prompt": "Keep the whole scene exactly as it is: the canopy and its light strips, the silver car, the trees, the asphalt and the light. Make the face of each charging pillar a plain, smooth white panel with a blank, softly glowing green screen; clean unmarked surfaces throughout, photorealistic",
+   "mode": "edit",
+   "ref": "ev_s1_h",
+   "seed": 29,
+   "base_prompt": "A modern EV charging station at night under a minimalist canopy with a plain smooth white fascia and glowing white light strips, a pristine silver concept show car, a compact electric crossover with an upright rounded body, a smooth seamless front bumper, a completely plain front panel with a thin light bar and clean unmarked bodywork, parked under it, dry matte asphalt with soft even reflections, a deserted, quiet station. Clean plain surfaces throughout: smooth, unmarked materials. Wide 16:9 composition. Photorealistic, high detail."
   },
   {
    "file": "sec_evcharge_s1_v.png",
    "w": 864,
    "h": 1536,
-   "prompt": "A modern EV charging station at night under a minimalist canopy with a plain smooth white fascia and glowing white light strips, a pristine silver concept show car, a compact electric crossover with an upright rounded body, a smooth seamless front bumper, a completely plain front panel with a thin light bar and clean unmarked bodywork, parked under it, dry matte asphalt with soft even reflections, a deserted, quiet station. Clean plain surfaces throughout: smooth, unmarked materials. Vertical 9:16 composition, subject centred. Photorealistic, high detail.",
-   "mode": "t2i",
-   "ref": null,
-   "seed": 23
+   "prompt": "Keep the whole scene exactly as it is: the canopy and its light strips, the silver car, the trees, the asphalt and the light. Make the face of each charging pillar a plain, smooth white panel with a blank, softly glowing green screen; clean unmarked surfaces throughout, photorealistic",
+   "mode": "edit",
+   "ref": "ev_s1_v",
+   "seed": 29,
+   "base_prompt": "A modern EV charging station at night under a minimalist canopy with a plain smooth white fascia and glowing white light strips, a pristine silver concept show car, a compact electric crossover with an upright rounded body, a smooth seamless front bumper, a completely plain front panel with a thin light bar and clean unmarked bodywork, parked under it, dry matte asphalt with soft even reflections, a deserted, quiet station. Clean plain surfaces throughout: smooth, unmarked materials. Vertical 9:16 composition, subject centred. Photorealistic, high detail."
   },
   {
    "file": "sec_evcharge_s2_h.png",
