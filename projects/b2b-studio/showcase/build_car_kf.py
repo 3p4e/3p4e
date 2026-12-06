@@ -28,7 +28,11 @@ def dongfeng():
             e = dict(film=d["film"], file=k["file"], w=w, h=h, prompt=positive_df(k["prompt"]), seed=k.get("seed", 7))
             if k["mode"] == "edit":
                 e["refs"] = [f"{BOX}/refs/dongfeng/{d['film']}_{k['ref']}.png"]; e["ref_key"] = k["ref"]
-                e["prompt"] += DF_MATCH + ("" if INTERIOR.search(e["prompt"]) else PLATE)
+                if NOPLATE.search(e["prompt"]):   # side view / from above: the plate is out of sight, so no plate wording at all
+                    e["prompt"] = e["prompt"].replace(", blank number plate", "").replace(" blank number plate,", "")
+                    if e["h"] > e["w"] and "side view" in e["prompt"]: e["prompt"] = e["prompt"].replace("side view", "side view, the whole car visible in the frame,", 1)
+                    e["prompt"] += DF_MATCH
+                else: e["prompt"] += DF_MATCH + ("" if INTERIOR.search(e["prompt"]) else PLATE)
             kfs.append(e)
     return kfs
 
@@ -36,6 +40,9 @@ def dongfeng():
 # out with stray characters and the pickups gained roof racks, hence the plate and exact-match wording below
 PLATE = " The licence plates are smooth, clean blank white plates."
 DF_MATCH = " The car matches the reference photo exactly: same paint colour, body shape, wheels and badges."
+# 08:30: with plate wording, side views (the official photo of e007/e008/Shine is a side profile) got a plate stuck on the door or a
+# giant blank plate on the ground, and a tall full side view cut the car in half
+NOPLATE = re.compile(r"side view|from (high )?above", re.I)
 INTERIOR = re.compile(r"\b(interior|cabin|dashboard|steering|seat|screen|console)\b", re.I)
 FOTON_FIX = [("(on the road, not on the pedestrian Stone Bridge)", "(on the riverside road)"),
              ("Interior macro only, no exterior visible:", "Interior macro, entirely inside the cabin:"),
@@ -56,7 +63,7 @@ def foton():
         for i, d in enumerate(f["shot_defs"]):
             p = d["kf"]
             for a, b in FOTON_FIX: p = p.replace(a, b)
-            p += FOTON_STYLE + ("" if INTERIOR.search(p) else PLATE)
+            p += FOTON_STYLE + ("" if INTERIOR.search(p) or NOPLATE.search(p) else PLATE)
             kfs.append(dict(film=f["id"], file=f"{d['id']}.png", w=1536, h=864, prompt=p, seed=101 + i,
                             refs=[f"{BOX}/refs/foton/{r}" for r in FOTON_REFS[f["model"]]], ref_key=f["model"]))
     return kfs
