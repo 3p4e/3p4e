@@ -37,7 +37,10 @@ def graph(j):
      "11": {"class_type": "LTXVDualCFGGuider", "inputs": {"model": M, "positive": ["7", 0], "negative": ["7", 1], "video_cfg": j.get("cfg", cfg["cfg"]), "audio_cfg": 1.0}},
      "12": {"class_type": "LTXVBaseSampler", "inputs": {"model": M, "vae": ["3", 0], "width": j["w"], "height": j["h"], "num_frames": j["frames"],
             "guider": ["11", 0], "sampler": ["9", 0], "sigmas": ["8", 0], "noise": ["10", 0],
-            **({"optional_cond_images": ["1c" if j.get("end") else "1", 0], "optional_cond_indices": f"0,{(j['frames'] - 1) // 2},{j['frames'] - 1}"} if j.get("start") else {}), "strength": j.get("strength", cfg["strength"])}},
+            # "i2v": true = condition on the first frame only, so the model animates freely (no frozen mid/end frames = no slideshow look)
+            **({"optional_cond_images": ["1", 0], "optional_cond_indices": "0"} if j.get("i2v") else
+               {"optional_cond_images": ["1c" if j.get("end") else "1", 0], "optional_cond_indices": f"0,{(j['frames'] - 1) // 2},{j['frames'] - 1}"} if j.get("start") else {}),
+            "strength": j.get("strength", cfg["strength"])}},
      "13": {"class_type": "LTXVSpatioTemporalTiledVAEDecode", "inputs": {"vae": ["3", 0], "latents": ["12", 0], "spatial_tiles": 4, "spatial_overlap": 1,
             "temporal_tile_length": 16, "temporal_overlap": 1, "last_frame_fix": False, "working_device": "auto", "working_dtype": "auto"}},
      "14": {"class_type": "CreateVideo", "inputs": {"images": ["13", 0], "fps": cfg["fps"]}},
