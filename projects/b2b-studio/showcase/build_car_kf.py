@@ -1,0 +1,58 @@
+#!/usr/bin/env python3
+"""Car-maker keyframes with HiDream-O1 (owner 6 Dec 2026: "regenerate the car manufacturers keyframes with O1").
+Builds the keyframe specs for kf_o1ref.py from the existing film definitions, in positive wording only (house rule):
+  dongfeng  11 films (showcase/films/dongfeng_a..k), 110 keyframes, 1536x864 + 864x1536; real-car shots use the official photo of
+            the model (dongfeng.mk / dongfeng-pv.com, saved on Mumbai in /opt/bd_masters/showcase_20261204/*/showcase/refs/)
+  foton     15 Tunland films (foton_v2/films.py), 79 keyframes, 1536x864; official photos from foton.mk (two per model)
+usage: build_car_kf.py <out dir>      -> <out>/spec_dongfeng.json, <out>/spec_foton.json (paths are the render box's)"""
+import json, os, re, sys
+HERE = os.path.dirname(os.path.abspath(__file__)); OUT = sys.argv[1]; os.makedirs(OUT, exist_ok=True)
+BOX = "/workspace/carkf"
+SZ = {True: (1536, 864), False: (864, 1536)}
+
+def positive_df(p):
+    p = p.replace("from image 1", "from the reference image").replace("image 1", "the reference image")
+    p = re.sub(r",? ?no other cars, no people", ", the only car in a deserted scene", p)
+    p = re.sub(r",? ?no other cars", ", the only car in the scene", p)
+    p = re.sub(r",? ?no people", ", a deserted scene", p)
+    p = p.replace(" Plain surfaces with no signs, no lettering, no logos, no text anywhere.", ". Clean plain surroundings: smooth, unmarked walls and surfaces.")
+    p = re.sub(r",? ?no text\b", ", clean unmarked surfaces", p)
+    return p
+
+def dongfeng():
+    kfs = []
+    for f in "abcdefghijk":
+        d = json.load(open(f"{HERE}/films/dongfeng_{f}/keyframes/kf_prompts.json"))
+        for k in d["keyframes"]:
+            w, h = SZ[k["w"] > k["h"]]
+            e = dict(film=d["film"], file=k["file"], w=w, h=h, prompt=positive_df(k["prompt"]), seed=k.get("seed", 7))
+            if k["mode"] == "edit": e["refs"] = [f"{BOX}/refs/dongfeng/{d['film']}_{k['ref']}.png"]; e["ref_key"] = k["ref"]
+            kfs.append(e)
+    return kfs
+
+FOTON_FIX = [("(on the road, not on the pedestrian Stone Bridge)", "(on the riverside road)"),
+             ("Interior macro only, no exterior visible:", "Interior macro, entirely inside the cabin:"),
+             ("no readable screen text", "a dark, softly glowing blank screen"), ("no readable text", "smooth unmarked surfaces"),
+             ("no hands", "an empty cabin"), ("no other car visible", "the only vehicle in sight"),
+             ("signs without readable text", "plain, unlit shopfronts"),
+             ("(no statue in frame, no text anywhere on buildings or monuments)", "(plain facades, open paving in front)")]
+FOTON_STYLE = (" Photorealistic premium automotive commercial still, cinematic colour grade, the pickup composed near the centre of the "
+               "frame, the only vehicle in the scene, clean plain surroundings with smooth unmarked surfaces.")
+FOTON_REFS = {"V9": ["v9_fire-red.png", "v9_flare-white.png"], "V7": ["v7_aurora-green.png", "v7_fire-red.png"],
+              "G7": ["g7_blue-studio.png", "g7_blue-mountain.png"]}
+
+def foton():
+    sys.path.insert(0, os.path.join(HERE, "..", "foton_v2")); import films as F
+    kfs = []
+    for f in F.FILMS:
+        for i, d in enumerate(f["shot_defs"]):
+            p = d["kf"]
+            for a, b in FOTON_FIX: p = p.replace(a, b)
+            kfs.append(dict(film=f["id"], file=f"{d['id']}.png", w=1536, h=864, prompt=p + FOTON_STYLE, seed=101 + i,
+                            refs=[f"{BOX}/refs/foton/{r}" for r in FOTON_REFS[f["model"]]], ref_key=f["model"]))
+    return kfs
+
+for name, kfs in (("dongfeng", dongfeng()), ("foton", foton())):
+    bad = [k["file"] for k in kfs if re.search(r"\b(no|not|without|never)\b", k["prompt"], re.I)]
+    json.dump({"set": name, "keyframes": kfs}, open(f"{OUT}/spec_{name}.json", "w"), indent=1, ensure_ascii=False)
+    print(name, len(kfs), "keyframes,", sum(1 for k in kfs if k.get("refs")), "with official reference photos; negations left:", bad)
