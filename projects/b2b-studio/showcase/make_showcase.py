@@ -1335,7 +1335,7 @@ def build(fid):
         rs, re_ = (None, ref[4:]) if ref and ref.startswith("end:") else (ref, None)
         for asp in f.get("asps", ("h", "v")):
             w, h = SIZE[asp]; sid = f"{fid}_s{i}_{asp}"
-            vert = " Vertical 9:16 composition, subject centred." if asp == "v" else " Wide 16:9 composition."
+            vert = (" Tall portrait framing, subject centred." if asp == "v" else " Wide landscape framing.") if fid in ORDER11 else (" Vertical 9:16 composition, subject centred." if asp == "v" else " Wide 16:9 composition.")   # v11: O1 drew the "16:9" words as signs
             if kf == "=prev_end": start = f"{fid}_s{i - 1}_{asp}_e.png"          # continuous take: this shot starts where the last one ended
             else:
                 start = f"{sid}.png"
