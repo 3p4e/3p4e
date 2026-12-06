@@ -1,0 +1,14 @@
+{
+ "kf": [
+  {"id": "k1", "task": "text-to-image", "prompt": "Cinematic wide shot in deep space: a slowly swirling violet and teal nebula, one tiny distant golden spark of light glowing at the exact center, dark and vast, 35mm anamorphic film look, subtle film grain, no text, no letters, no planets in front."},
+  {"id": "k2", "task": "text-to-image", "prompt": "Cinematic wide shot inside an immense dark forge hall carved from black basalt, like a cathedral nave, rivers of molten gold flowing in straight channels along the floor toward the far end, sparks drifting upward, volumetric light shafts through smoke, symmetrical one-point perspective down the centre aisle, no people, no text."},
+  {"id": "k3", "task": "text-to-image", "prompt": "Cinematic close-up from above: thin glowing streams of molten gold pouring into deep grooves cut into a flat black basalt slab, the grooves are loose overlapping hand-drawn sketch strokes forming triangles, sparks and thin smoke, shallow depth of field, no text."},
+  {"id": "k4", "task": "image-edit", "input": "/workspace/logo_src.png", "prompt": "Keep the mark exactly: same strokes, same shape, same position. Turn the mark into glowing molten gold inlaid in a slab of dark black basalt stone; the stone surface fills the whole background, rough and dark, faint embers and a few sparks rising from the hot gold strokes. Cinematic lighting, no text."}
+ ],
+ "seg": [
+  {"a": "k1", "b": "k2", "prompt": "One continuous camera move: the camera flies fast toward the tiny golden spark at the centre of the nebula, the spark grows into a glowing opening and the camera passes through it into a vast dark basalt forge hall with rivers of molten gold, sparks drifting. Smooth, cinematic, no cuts."},
+  {"a": "k2", "b": "k3", "prompt": "One continuous camera move: the camera glides forward down the centre aisle of the dark forge hall over the rivers of molten gold, then tilts down and descends close over a black basalt slab where molten gold streams pour into hand-drawn grooves. Sparks, smoke, smooth, no cuts."},
+  {"a": "k3", "b": "k4", "prompt": "The camera rises slowly straight above the basalt slab while the molten gold fills the hand-drawn grooves completely, the glowing strokes settle into the shape of the mark, embers float, smooth continuous motion, no cuts."},
+  {"a": "k4", "b": "real", "prompt": "Locked camera, slow push-in: the stone around the glowing golden mark darkens and dissolves into pure black, leaving only the hand-drawn golden strokes of the mark shimmering on black. Smooth, elegant, no cuts."}
+ ]
+}
