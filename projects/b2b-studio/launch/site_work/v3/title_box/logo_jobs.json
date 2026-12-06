@@ -3,7 +3,7 @@
  "steps": 8,
  "cfg": 1.0,
  "strength": 1.0,
- "negative": "background scene, environment, text, letters, watermark, camera move, zoom, mark changing shape, mark moving, mark disappearing, cut, scene change, flicker, jitter, frozen frame",
+ "negative": "static, frozen, still image, background scene, environment, text, letters, watermark, camera move, zoom, mark changing shape, mark moving, mark disappearing, clean geometric triangle, play button icon, cut, scene change, jitter",
  "jobs": [
   {
    "id": "lg_gold__lava",
@@ -11,13 +11,13 @@
    "mid": "lg_gold.png",
    "end": "lg_lava.png",
    "fl": true,
-   "seed": 7701,
+   "seed": 7801,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from solid polished molten 24k gold, liquid-metal sheen, warm specular highlights into glowing cracked volcanic lava rock, orange magma flowing inside the strokes, embers, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as solid polished molten 24k gold, liquid-metal sheen rippling, then the material transforms smoothly into glowing cracked lava rock with magma flowing inside, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_gold__hellfire",
@@ -25,13 +25,13 @@
    "mid": "lg_gold.png",
    "end": "lg_hellfire.png",
    "fl": true,
-   "seed": 7702,
+   "seed": 7802,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from solid polished molten 24k gold, liquid-metal sheen, warm specular highlights into demonic dark-red hellfire, black charred strokes with burning crimson flames licking along them, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as solid polished molten 24k gold, liquid-metal sheen rippling, then the material transforms smoothly into black charred strokes with crimson flames licking along them, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_gold__steel",
@@ -39,13 +39,13 @@
    "mid": "lg_gold.png",
    "end": "lg_steel.png",
    "fl": true,
-   "seed": 7703,
+   "seed": 7803,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from solid polished molten 24k gold, liquid-metal sheen, warm specular highlights into forged razor-sharp steel blades, brushed metal with cold blue edge highlights and sparks, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as solid polished molten 24k gold, liquid-metal sheen rippling, then the material transforms smoothly into forged steel blades with cold blue sparks running along the edges, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_gold__cosmic",
@@ -53,13 +53,13 @@
    "mid": "lg_gold.png",
    "end": "lg_cosmic.png",
    "fl": true,
-   "seed": 7704,
+   "seed": 7804,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from solid polished molten 24k gold, liquid-metal sheen, warm specular highlights into a supernova nebula, strokes made of swirling violet and cyan star gas with bright stars inside, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as solid polished molten 24k gold, liquid-metal sheen rippling, then the material transforms smoothly into swirling violet and cyan nebula gas with twinkling stars inside, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_gold__thunder",
@@ -67,13 +67,13 @@
    "mid": "lg_gold.png",
    "end": "lg_thunder.png",
    "fl": true,
-   "seed": 7705,
+   "seed": 7805,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from solid polished molten 24k gold, liquid-metal sheen, warm specular highlights into crackling white-blue electric lightning, plasma arcs running along every stroke, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as solid polished molten 24k gold, liquid-metal sheen rippling, then the material transforms smoothly into crackling white-blue lightning arcs racing along every stroke, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_gold__neon",
@@ -81,13 +81,13 @@
    "mid": "lg_gold.png",
    "end": "lg_neon.png",
    "fl": true,
-   "seed": 7706,
+   "seed": 7806,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from solid polished molten 24k gold, liquid-metal sheen, warm specular highlights into bent glass neon tubes glowing hot pink and electric cyan, soft neon bloom, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as solid polished molten 24k gold, liquid-metal sheen rippling, then the material transforms smoothly into pink and cyan neon tubes buzzing and flickering, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_gold__ice",
@@ -95,13 +95,13 @@
    "mid": "lg_gold.png",
    "end": "lg_ice.png",
    "fl": true,
-   "seed": 7707,
+   "seed": 7807,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from solid polished molten 24k gold, liquid-metal sheen, warm specular highlights into clear faceted ice crystal, frosty blue refractions, tiny ice shards and cold mist, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as solid polished molten 24k gold, liquid-metal sheen rippling, then the material transforms smoothly into faceted ice crystal with cold mist drifting and frost spreading, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_gold__emerald",
@@ -109,13 +109,13 @@
    "mid": "lg_gold.png",
    "end": "lg_emerald.png",
    "fl": true,
-   "seed": 7708,
+   "seed": 7808,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from solid polished molten 24k gold, liquid-metal sheen, warm specular highlights into arcane emerald magic, green glowing runic energy and floating sparkles along the strokes, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as solid polished molten 24k gold, liquid-metal sheen rippling, then the material transforms smoothly into emerald arcane magic with glowing runes pulsing and sparkles floating, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_gold__chrome",
@@ -123,13 +123,27 @@
    "mid": "lg_gold.png",
    "end": "lg_chrome.png",
    "fl": true,
-   "seed": 7709,
+   "seed": 7809,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from solid polished molten 24k gold, liquid-metal sheen, warm specular highlights into mirror chrome, liquid reflective silver like a car badge, sharp studio reflections, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as solid polished molten 24k gold, liquid-metal sheen rippling, then the material transforms smoothly into mirror chrome with bright reflections sliding across, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
+  },
+  {
+   "id": "lg_gold__real",
+   "start": "lg_gold.png",
+   "mid": "lg_gold.png",
+   "end": "lg_real.png",
+   "fl": true,
+   "seed": 7810,
+   "w": 768,
+   "h": 480,
+   "frames": 73,
+   "model": "distilled",
+   "steps": 8,
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as solid polished molten 24k gold, liquid-metal sheen rippling, then the material transforms smoothly into the original hand-painted golden tattoo strokes on black, with a soft warm shimmer travelling along the brush strokes, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_lava__gold",
@@ -137,13 +151,13 @@
    "mid": "lg_lava.png",
    "end": "lg_gold.png",
    "fl": true,
-   "seed": 7710,
+   "seed": 7811,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from glowing cracked volcanic lava rock, orange magma flowing inside the strokes, embers into solid polished molten 24k gold, liquid-metal sheen, warm specular highlights, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as glowing cracked lava rock with magma flowing inside, then the material transforms smoothly into solid polished molten 24k gold, liquid-metal sheen rippling, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_lava__hellfire",
@@ -151,13 +165,13 @@
    "mid": "lg_lava.png",
    "end": "lg_hellfire.png",
    "fl": true,
-   "seed": 7711,
+   "seed": 7812,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from glowing cracked volcanic lava rock, orange magma flowing inside the strokes, embers into demonic dark-red hellfire, black charred strokes with burning crimson flames licking along them, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as glowing cracked lava rock with magma flowing inside, then the material transforms smoothly into black charred strokes with crimson flames licking along them, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_lava__steel",
@@ -165,13 +179,13 @@
    "mid": "lg_lava.png",
    "end": "lg_steel.png",
    "fl": true,
-   "seed": 7712,
+   "seed": 7813,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from glowing cracked volcanic lava rock, orange magma flowing inside the strokes, embers into forged razor-sharp steel blades, brushed metal with cold blue edge highlights and sparks, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as glowing cracked lava rock with magma flowing inside, then the material transforms smoothly into forged steel blades with cold blue sparks running along the edges, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_lava__cosmic",
@@ -179,13 +193,13 @@
    "mid": "lg_lava.png",
    "end": "lg_cosmic.png",
    "fl": true,
-   "seed": 7713,
+   "seed": 7814,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from glowing cracked volcanic lava rock, orange magma flowing inside the strokes, embers into a supernova nebula, strokes made of swirling violet and cyan star gas with bright stars inside, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as glowing cracked lava rock with magma flowing inside, then the material transforms smoothly into swirling violet and cyan nebula gas with twinkling stars inside, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_lava__thunder",
@@ -193,13 +207,13 @@
    "mid": "lg_lava.png",
    "end": "lg_thunder.png",
    "fl": true,
-   "seed": 7714,
+   "seed": 7815,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from glowing cracked volcanic lava rock, orange magma flowing inside the strokes, embers into crackling white-blue electric lightning, plasma arcs running along every stroke, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as glowing cracked lava rock with magma flowing inside, then the material transforms smoothly into crackling white-blue lightning arcs racing along every stroke, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_lava__neon",
@@ -207,13 +221,13 @@
    "mid": "lg_lava.png",
    "end": "lg_neon.png",
    "fl": true,
-   "seed": 7715,
+   "seed": 7816,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from glowing cracked volcanic lava rock, orange magma flowing inside the strokes, embers into bent glass neon tubes glowing hot pink and electric cyan, soft neon bloom, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as glowing cracked lava rock with magma flowing inside, then the material transforms smoothly into pink and cyan neon tubes buzzing and flickering, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_lava__ice",
@@ -221,13 +235,13 @@
    "mid": "lg_lava.png",
    "end": "lg_ice.png",
    "fl": true,
-   "seed": 7716,
+   "seed": 7817,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from glowing cracked volcanic lava rock, orange magma flowing inside the strokes, embers into clear faceted ice crystal, frosty blue refractions, tiny ice shards and cold mist, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as glowing cracked lava rock with magma flowing inside, then the material transforms smoothly into faceted ice crystal with cold mist drifting and frost spreading, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_lava__emerald",
@@ -235,13 +249,13 @@
    "mid": "lg_lava.png",
    "end": "lg_emerald.png",
    "fl": true,
-   "seed": 7717,
+   "seed": 7818,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from glowing cracked volcanic lava rock, orange magma flowing inside the strokes, embers into arcane emerald magic, green glowing runic energy and floating sparkles along the strokes, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as glowing cracked lava rock with magma flowing inside, then the material transforms smoothly into emerald arcane magic with glowing runes pulsing and sparkles floating, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_lava__chrome",
@@ -249,13 +263,27 @@
    "mid": "lg_lava.png",
    "end": "lg_chrome.png",
    "fl": true,
-   "seed": 7718,
+   "seed": 7819,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from glowing cracked volcanic lava rock, orange magma flowing inside the strokes, embers into mirror chrome, liquid reflective silver like a car badge, sharp studio reflections, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as glowing cracked lava rock with magma flowing inside, then the material transforms smoothly into mirror chrome with bright reflections sliding across, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
+  },
+  {
+   "id": "lg_lava__real",
+   "start": "lg_lava.png",
+   "mid": "lg_lava.png",
+   "end": "lg_real.png",
+   "fl": true,
+   "seed": 7820,
+   "w": 768,
+   "h": 480,
+   "frames": 73,
+   "model": "distilled",
+   "steps": 8,
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as glowing cracked lava rock with magma flowing inside, then the material transforms smoothly into the original hand-painted golden tattoo strokes on black, with a soft warm shimmer travelling along the brush strokes, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_hellfire__gold",
@@ -263,13 +291,13 @@
    "mid": "lg_hellfire.png",
    "end": "lg_gold.png",
    "fl": true,
-   "seed": 7719,
+   "seed": 7821,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from demonic dark-red hellfire, black charred strokes with burning crimson flames licking along them into solid polished molten 24k gold, liquid-metal sheen, warm specular highlights, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as black charred strokes with crimson flames licking along them, then the material transforms smoothly into solid polished molten 24k gold, liquid-metal sheen rippling, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_hellfire__lava",
@@ -277,13 +305,13 @@
    "mid": "lg_hellfire.png",
    "end": "lg_lava.png",
    "fl": true,
-   "seed": 7720,
+   "seed": 7822,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from demonic dark-red hellfire, black charred strokes with burning crimson flames licking along them into glowing cracked volcanic lava rock, orange magma flowing inside the strokes, embers, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as black charred strokes with crimson flames licking along them, then the material transforms smoothly into glowing cracked lava rock with magma flowing inside, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_hellfire__steel",
@@ -291,13 +319,13 @@
    "mid": "lg_hellfire.png",
    "end": "lg_steel.png",
    "fl": true,
-   "seed": 7721,
+   "seed": 7823,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from demonic dark-red hellfire, black charred strokes with burning crimson flames licking along them into forged razor-sharp steel blades, brushed metal with cold blue edge highlights and sparks, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as black charred strokes with crimson flames licking along them, then the material transforms smoothly into forged steel blades with cold blue sparks running along the edges, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_hellfire__cosmic",
@@ -305,13 +333,13 @@
    "mid": "lg_hellfire.png",
    "end": "lg_cosmic.png",
    "fl": true,
-   "seed": 7722,
+   "seed": 7824,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from demonic dark-red hellfire, black charred strokes with burning crimson flames licking along them into a supernova nebula, strokes made of swirling violet and cyan star gas with bright stars inside, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as black charred strokes with crimson flames licking along them, then the material transforms smoothly into swirling violet and cyan nebula gas with twinkling stars inside, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_hellfire__thunder",
@@ -319,13 +347,13 @@
    "mid": "lg_hellfire.png",
    "end": "lg_thunder.png",
    "fl": true,
-   "seed": 7723,
+   "seed": 7825,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from demonic dark-red hellfire, black charred strokes with burning crimson flames licking along them into crackling white-blue electric lightning, plasma arcs running along every stroke, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as black charred strokes with crimson flames licking along them, then the material transforms smoothly into crackling white-blue lightning arcs racing along every stroke, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_hellfire__neon",
@@ -333,13 +361,13 @@
    "mid": "lg_hellfire.png",
    "end": "lg_neon.png",
    "fl": true,
-   "seed": 7724,
+   "seed": 7826,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from demonic dark-red hellfire, black charred strokes with burning crimson flames licking along them into bent glass neon tubes glowing hot pink and electric cyan, soft neon bloom, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as black charred strokes with crimson flames licking along them, then the material transforms smoothly into pink and cyan neon tubes buzzing and flickering, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_hellfire__ice",
@@ -347,13 +375,13 @@
    "mid": "lg_hellfire.png",
    "end": "lg_ice.png",
    "fl": true,
-   "seed": 7725,
+   "seed": 7827,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from demonic dark-red hellfire, black charred strokes with burning crimson flames licking along them into clear faceted ice crystal, frosty blue refractions, tiny ice shards and cold mist, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as black charred strokes with crimson flames licking along them, then the material transforms smoothly into faceted ice crystal with cold mist drifting and frost spreading, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_hellfire__emerald",
@@ -361,13 +389,13 @@
    "mid": "lg_hellfire.png",
    "end": "lg_emerald.png",
    "fl": true,
-   "seed": 7726,
+   "seed": 7828,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from demonic dark-red hellfire, black charred strokes with burning crimson flames licking along them into arcane emerald magic, green glowing runic energy and floating sparkles along the strokes, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as black charred strokes with crimson flames licking along them, then the material transforms smoothly into emerald arcane magic with glowing runes pulsing and sparkles floating, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_hellfire__chrome",
@@ -375,13 +403,27 @@
    "mid": "lg_hellfire.png",
    "end": "lg_chrome.png",
    "fl": true,
-   "seed": 7727,
+   "seed": 7829,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from demonic dark-red hellfire, black charred strokes with burning crimson flames licking along them into mirror chrome, liquid reflective silver like a car badge, sharp studio reflections, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as black charred strokes with crimson flames licking along them, then the material transforms smoothly into mirror chrome with bright reflections sliding across, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
+  },
+  {
+   "id": "lg_hellfire__real",
+   "start": "lg_hellfire.png",
+   "mid": "lg_hellfire.png",
+   "end": "lg_real.png",
+   "fl": true,
+   "seed": 7830,
+   "w": 768,
+   "h": 480,
+   "frames": 73,
+   "model": "distilled",
+   "steps": 8,
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as black charred strokes with crimson flames licking along them, then the material transforms smoothly into the original hand-painted golden tattoo strokes on black, with a soft warm shimmer travelling along the brush strokes, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_steel__gold",
@@ -389,13 +431,13 @@
    "mid": "lg_steel.png",
    "end": "lg_gold.png",
    "fl": true,
-   "seed": 7728,
+   "seed": 7831,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from forged razor-sharp steel blades, brushed metal with cold blue edge highlights and sparks into solid polished molten 24k gold, liquid-metal sheen, warm specular highlights, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as forged steel blades with cold blue sparks running along the edges, then the material transforms smoothly into solid polished molten 24k gold, liquid-metal sheen rippling, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_steel__lava",
@@ -403,13 +445,13 @@
    "mid": "lg_steel.png",
    "end": "lg_lava.png",
    "fl": true,
-   "seed": 7729,
+   "seed": 7832,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from forged razor-sharp steel blades, brushed metal with cold blue edge highlights and sparks into glowing cracked volcanic lava rock, orange magma flowing inside the strokes, embers, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as forged steel blades with cold blue sparks running along the edges, then the material transforms smoothly into glowing cracked lava rock with magma flowing inside, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_steel__hellfire",
@@ -417,13 +459,13 @@
    "mid": "lg_steel.png",
    "end": "lg_hellfire.png",
    "fl": true,
-   "seed": 7730,
+   "seed": 7833,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from forged razor-sharp steel blades, brushed metal with cold blue edge highlights and sparks into demonic dark-red hellfire, black charred strokes with burning crimson flames licking along them, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as forged steel blades with cold blue sparks running along the edges, then the material transforms smoothly into black charred strokes with crimson flames licking along them, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_steel__cosmic",
@@ -431,13 +473,13 @@
    "mid": "lg_steel.png",
    "end": "lg_cosmic.png",
    "fl": true,
-   "seed": 7731,
+   "seed": 7834,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from forged razor-sharp steel blades, brushed metal with cold blue edge highlights and sparks into a supernova nebula, strokes made of swirling violet and cyan star gas with bright stars inside, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as forged steel blades with cold blue sparks running along the edges, then the material transforms smoothly into swirling violet and cyan nebula gas with twinkling stars inside, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_steel__thunder",
@@ -445,13 +487,13 @@
    "mid": "lg_steel.png",
    "end": "lg_thunder.png",
    "fl": true,
-   "seed": 7732,
+   "seed": 7835,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from forged razor-sharp steel blades, brushed metal with cold blue edge highlights and sparks into crackling white-blue electric lightning, plasma arcs running along every stroke, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as forged steel blades with cold blue sparks running along the edges, then the material transforms smoothly into crackling white-blue lightning arcs racing along every stroke, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_steel__neon",
@@ -459,13 +501,13 @@
    "mid": "lg_steel.png",
    "end": "lg_neon.png",
    "fl": true,
-   "seed": 7733,
+   "seed": 7836,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from forged razor-sharp steel blades, brushed metal with cold blue edge highlights and sparks into bent glass neon tubes glowing hot pink and electric cyan, soft neon bloom, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as forged steel blades with cold blue sparks running along the edges, then the material transforms smoothly into pink and cyan neon tubes buzzing and flickering, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_steel__ice",
@@ -473,13 +515,13 @@
    "mid": "lg_steel.png",
    "end": "lg_ice.png",
    "fl": true,
-   "seed": 7734,
+   "seed": 7837,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from forged razor-sharp steel blades, brushed metal with cold blue edge highlights and sparks into clear faceted ice crystal, frosty blue refractions, tiny ice shards and cold mist, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as forged steel blades with cold blue sparks running along the edges, then the material transforms smoothly into faceted ice crystal with cold mist drifting and frost spreading, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_steel__emerald",
@@ -487,13 +529,13 @@
    "mid": "lg_steel.png",
    "end": "lg_emerald.png",
    "fl": true,
-   "seed": 7735,
+   "seed": 7838,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from forged razor-sharp steel blades, brushed metal with cold blue edge highlights and sparks into arcane emerald magic, green glowing runic energy and floating sparkles along the strokes, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as forged steel blades with cold blue sparks running along the edges, then the material transforms smoothly into emerald arcane magic with glowing runes pulsing and sparkles floating, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_steel__chrome",
@@ -501,13 +543,27 @@
    "mid": "lg_steel.png",
    "end": "lg_chrome.png",
    "fl": true,
-   "seed": 7736,
+   "seed": 7839,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from forged razor-sharp steel blades, brushed metal with cold blue edge highlights and sparks into mirror chrome, liquid reflective silver like a car badge, sharp studio reflections, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as forged steel blades with cold blue sparks running along the edges, then the material transforms smoothly into mirror chrome with bright reflections sliding across, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
+  },
+  {
+   "id": "lg_steel__real",
+   "start": "lg_steel.png",
+   "mid": "lg_steel.png",
+   "end": "lg_real.png",
+   "fl": true,
+   "seed": 7840,
+   "w": 768,
+   "h": 480,
+   "frames": 73,
+   "model": "distilled",
+   "steps": 8,
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as forged steel blades with cold blue sparks running along the edges, then the material transforms smoothly into the original hand-painted golden tattoo strokes on black, with a soft warm shimmer travelling along the brush strokes, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_cosmic__gold",
@@ -515,13 +571,13 @@
    "mid": "lg_cosmic.png",
    "end": "lg_gold.png",
    "fl": true,
-   "seed": 7737,
+   "seed": 7841,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from a supernova nebula, strokes made of swirling violet and cyan star gas with bright stars inside into solid polished molten 24k gold, liquid-metal sheen, warm specular highlights, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as swirling violet and cyan nebula gas with twinkling stars inside, then the material transforms smoothly into solid polished molten 24k gold, liquid-metal sheen rippling, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_cosmic__lava",
@@ -529,13 +585,13 @@
    "mid": "lg_cosmic.png",
    "end": "lg_lava.png",
    "fl": true,
-   "seed": 7738,
+   "seed": 7842,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from a supernova nebula, strokes made of swirling violet and cyan star gas with bright stars inside into glowing cracked volcanic lava rock, orange magma flowing inside the strokes, embers, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as swirling violet and cyan nebula gas with twinkling stars inside, then the material transforms smoothly into glowing cracked lava rock with magma flowing inside, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_cosmic__hellfire",
@@ -543,13 +599,13 @@
    "mid": "lg_cosmic.png",
    "end": "lg_hellfire.png",
    "fl": true,
-   "seed": 7739,
+   "seed": 7843,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from a supernova nebula, strokes made of swirling violet and cyan star gas with bright stars inside into demonic dark-red hellfire, black charred strokes with burning crimson flames licking along them, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as swirling violet and cyan nebula gas with twinkling stars inside, then the material transforms smoothly into black charred strokes with crimson flames licking along them, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_cosmic__steel",
@@ -557,13 +613,13 @@
    "mid": "lg_cosmic.png",
    "end": "lg_steel.png",
    "fl": true,
-   "seed": 7740,
+   "seed": 7844,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from a supernova nebula, strokes made of swirling violet and cyan star gas with bright stars inside into forged razor-sharp steel blades, brushed metal with cold blue edge highlights and sparks, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as swirling violet and cyan nebula gas with twinkling stars inside, then the material transforms smoothly into forged steel blades with cold blue sparks running along the edges, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_cosmic__thunder",
@@ -571,13 +627,13 @@
    "mid": "lg_cosmic.png",
    "end": "lg_thunder.png",
    "fl": true,
-   "seed": 7741,
+   "seed": 7845,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from a supernova nebula, strokes made of swirling violet and cyan star gas with bright stars inside into crackling white-blue electric lightning, plasma arcs running along every stroke, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as swirling violet and cyan nebula gas with twinkling stars inside, then the material transforms smoothly into crackling white-blue lightning arcs racing along every stroke, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_cosmic__neon",
@@ -585,13 +641,13 @@
    "mid": "lg_cosmic.png",
    "end": "lg_neon.png",
    "fl": true,
-   "seed": 7742,
+   "seed": 7846,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from a supernova nebula, strokes made of swirling violet and cyan star gas with bright stars inside into bent glass neon tubes glowing hot pink and electric cyan, soft neon bloom, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as swirling violet and cyan nebula gas with twinkling stars inside, then the material transforms smoothly into pink and cyan neon tubes buzzing and flickering, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_cosmic__ice",
@@ -599,13 +655,13 @@
    "mid": "lg_cosmic.png",
    "end": "lg_ice.png",
    "fl": true,
-   "seed": 7743,
+   "seed": 7847,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from a supernova nebula, strokes made of swirling violet and cyan star gas with bright stars inside into clear faceted ice crystal, frosty blue refractions, tiny ice shards and cold mist, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as swirling violet and cyan nebula gas with twinkling stars inside, then the material transforms smoothly into faceted ice crystal with cold mist drifting and frost spreading, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_cosmic__emerald",
@@ -613,13 +669,13 @@
    "mid": "lg_cosmic.png",
    "end": "lg_emerald.png",
    "fl": true,
-   "seed": 7744,
+   "seed": 7848,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from a supernova nebula, strokes made of swirling violet and cyan star gas with bright stars inside into arcane emerald magic, green glowing runic energy and floating sparkles along the strokes, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as swirling violet and cyan nebula gas with twinkling stars inside, then the material transforms smoothly into emerald arcane magic with glowing runes pulsing and sparkles floating, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_cosmic__chrome",
@@ -627,13 +683,27 @@
    "mid": "lg_cosmic.png",
    "end": "lg_chrome.png",
    "fl": true,
-   "seed": 7745,
+   "seed": 7849,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from a supernova nebula, strokes made of swirling violet and cyan star gas with bright stars inside into mirror chrome, liquid reflective silver like a car badge, sharp studio reflections, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as swirling violet and cyan nebula gas with twinkling stars inside, then the material transforms smoothly into mirror chrome with bright reflections sliding across, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
+  },
+  {
+   "id": "lg_cosmic__real",
+   "start": "lg_cosmic.png",
+   "mid": "lg_cosmic.png",
+   "end": "lg_real.png",
+   "fl": true,
+   "seed": 7850,
+   "w": 768,
+   "h": 480,
+   "frames": 73,
+   "model": "distilled",
+   "steps": 8,
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as swirling violet and cyan nebula gas with twinkling stars inside, then the material transforms smoothly into the original hand-painted golden tattoo strokes on black, with a soft warm shimmer travelling along the brush strokes, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_thunder__gold",
@@ -641,13 +711,13 @@
    "mid": "lg_thunder.png",
    "end": "lg_gold.png",
    "fl": true,
-   "seed": 7746,
+   "seed": 7851,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from crackling white-blue electric lightning, plasma arcs running along every stroke into solid polished molten 24k gold, liquid-metal sheen, warm specular highlights, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as crackling white-blue lightning arcs racing along every stroke, then the material transforms smoothly into solid polished molten 24k gold, liquid-metal sheen rippling, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_thunder__lava",
@@ -655,13 +725,13 @@
    "mid": "lg_thunder.png",
    "end": "lg_lava.png",
    "fl": true,
-   "seed": 7747,
+   "seed": 7852,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from crackling white-blue electric lightning, plasma arcs running along every stroke into glowing cracked volcanic lava rock, orange magma flowing inside the strokes, embers, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as crackling white-blue lightning arcs racing along every stroke, then the material transforms smoothly into glowing cracked lava rock with magma flowing inside, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_thunder__hellfire",
@@ -669,13 +739,13 @@
    "mid": "lg_thunder.png",
    "end": "lg_hellfire.png",
    "fl": true,
-   "seed": 7748,
+   "seed": 7853,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from crackling white-blue electric lightning, plasma arcs running along every stroke into demonic dark-red hellfire, black charred strokes with burning crimson flames licking along them, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as crackling white-blue lightning arcs racing along every stroke, then the material transforms smoothly into black charred strokes with crimson flames licking along them, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_thunder__steel",
@@ -683,13 +753,13 @@
    "mid": "lg_thunder.png",
    "end": "lg_steel.png",
    "fl": true,
-   "seed": 7749,
+   "seed": 7854,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from crackling white-blue electric lightning, plasma arcs running along every stroke into forged razor-sharp steel blades, brushed metal with cold blue edge highlights and sparks, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as crackling white-blue lightning arcs racing along every stroke, then the material transforms smoothly into forged steel blades with cold blue sparks running along the edges, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_thunder__cosmic",
@@ -697,13 +767,13 @@
    "mid": "lg_thunder.png",
    "end": "lg_cosmic.png",
    "fl": true,
-   "seed": 7750,
+   "seed": 7855,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from crackling white-blue electric lightning, plasma arcs running along every stroke into a supernova nebula, strokes made of swirling violet and cyan star gas with bright stars inside, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as crackling white-blue lightning arcs racing along every stroke, then the material transforms smoothly into swirling violet and cyan nebula gas with twinkling stars inside, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_thunder__neon",
@@ -711,13 +781,13 @@
    "mid": "lg_thunder.png",
    "end": "lg_neon.png",
    "fl": true,
-   "seed": 7751,
+   "seed": 7856,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from crackling white-blue electric lightning, plasma arcs running along every stroke into bent glass neon tubes glowing hot pink and electric cyan, soft neon bloom, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as crackling white-blue lightning arcs racing along every stroke, then the material transforms smoothly into pink and cyan neon tubes buzzing and flickering, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_thunder__ice",
@@ -725,13 +795,13 @@
    "mid": "lg_thunder.png",
    "end": "lg_ice.png",
    "fl": true,
-   "seed": 7752,
+   "seed": 7857,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from crackling white-blue electric lightning, plasma arcs running along every stroke into clear faceted ice crystal, frosty blue refractions, tiny ice shards and cold mist, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as crackling white-blue lightning arcs racing along every stroke, then the material transforms smoothly into faceted ice crystal with cold mist drifting and frost spreading, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_thunder__emerald",
@@ -739,13 +809,13 @@
    "mid": "lg_thunder.png",
    "end": "lg_emerald.png",
    "fl": true,
-   "seed": 7753,
+   "seed": 7858,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from crackling white-blue electric lightning, plasma arcs running along every stroke into arcane emerald magic, green glowing runic energy and floating sparkles along the strokes, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as crackling white-blue lightning arcs racing along every stroke, then the material transforms smoothly into emerald arcane magic with glowing runes pulsing and sparkles floating, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_thunder__chrome",
@@ -753,13 +823,27 @@
    "mid": "lg_thunder.png",
    "end": "lg_chrome.png",
    "fl": true,
-   "seed": 7754,
+   "seed": 7859,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from crackling white-blue electric lightning, plasma arcs running along every stroke into mirror chrome, liquid reflective silver like a car badge, sharp studio reflections, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as crackling white-blue lightning arcs racing along every stroke, then the material transforms smoothly into mirror chrome with bright reflections sliding across, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
+  },
+  {
+   "id": "lg_thunder__real",
+   "start": "lg_thunder.png",
+   "mid": "lg_thunder.png",
+   "end": "lg_real.png",
+   "fl": true,
+   "seed": 7860,
+   "w": 768,
+   "h": 480,
+   "frames": 73,
+   "model": "distilled",
+   "steps": 8,
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as crackling white-blue lightning arcs racing along every stroke, then the material transforms smoothly into the original hand-painted golden tattoo strokes on black, with a soft warm shimmer travelling along the brush strokes, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_neon__gold",
@@ -767,13 +851,13 @@
    "mid": "lg_neon.png",
    "end": "lg_gold.png",
    "fl": true,
-   "seed": 7755,
+   "seed": 7861,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from bent glass neon tubes glowing hot pink and electric cyan, soft neon bloom into solid polished molten 24k gold, liquid-metal sheen, warm specular highlights, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as pink and cyan neon tubes buzzing and flickering, then the material transforms smoothly into solid polished molten 24k gold, liquid-metal sheen rippling, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_neon__lava",
@@ -781,13 +865,13 @@
    "mid": "lg_neon.png",
    "end": "lg_lava.png",
    "fl": true,
-   "seed": 7756,
+   "seed": 7862,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from bent glass neon tubes glowing hot pink and electric cyan, soft neon bloom into glowing cracked volcanic lava rock, orange magma flowing inside the strokes, embers, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as pink and cyan neon tubes buzzing and flickering, then the material transforms smoothly into glowing cracked lava rock with magma flowing inside, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_neon__hellfire",
@@ -795,13 +879,13 @@
    "mid": "lg_neon.png",
    "end": "lg_hellfire.png",
    "fl": true,
-   "seed": 7757,
+   "seed": 7863,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from bent glass neon tubes glowing hot pink and electric cyan, soft neon bloom into demonic dark-red hellfire, black charred strokes with burning crimson flames licking along them, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as pink and cyan neon tubes buzzing and flickering, then the material transforms smoothly into black charred strokes with crimson flames licking along them, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_neon__steel",
@@ -809,13 +893,13 @@
    "mid": "lg_neon.png",
    "end": "lg_steel.png",
    "fl": true,
-   "seed": 7758,
+   "seed": 7864,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from bent glass neon tubes glowing hot pink and electric cyan, soft neon bloom into forged razor-sharp steel blades, brushed metal with cold blue edge highlights and sparks, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as pink and cyan neon tubes buzzing and flickering, then the material transforms smoothly into forged steel blades with cold blue sparks running along the edges, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_neon__cosmic",
@@ -823,13 +907,13 @@
    "mid": "lg_neon.png",
    "end": "lg_cosmic.png",
    "fl": true,
-   "seed": 7759,
+   "seed": 7865,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from bent glass neon tubes glowing hot pink and electric cyan, soft neon bloom into a supernova nebula, strokes made of swirling violet and cyan star gas with bright stars inside, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as pink and cyan neon tubes buzzing and flickering, then the material transforms smoothly into swirling violet and cyan nebula gas with twinkling stars inside, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_neon__thunder",
@@ -837,13 +921,13 @@
    "mid": "lg_neon.png",
    "end": "lg_thunder.png",
    "fl": true,
-   "seed": 7760,
+   "seed": 7866,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from bent glass neon tubes glowing hot pink and electric cyan, soft neon bloom into crackling white-blue electric lightning, plasma arcs running along every stroke, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as pink and cyan neon tubes buzzing and flickering, then the material transforms smoothly into crackling white-blue lightning arcs racing along every stroke, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_neon__ice",
@@ -851,13 +935,13 @@
    "mid": "lg_neon.png",
    "end": "lg_ice.png",
    "fl": true,
-   "seed": 7761,
+   "seed": 7867,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from bent glass neon tubes glowing hot pink and electric cyan, soft neon bloom into clear faceted ice crystal, frosty blue refractions, tiny ice shards and cold mist, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as pink and cyan neon tubes buzzing and flickering, then the material transforms smoothly into faceted ice crystal with cold mist drifting and frost spreading, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_neon__emerald",
@@ -865,13 +949,13 @@
    "mid": "lg_neon.png",
    "end": "lg_emerald.png",
    "fl": true,
-   "seed": 7762,
+   "seed": 7868,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from bent glass neon tubes glowing hot pink and electric cyan, soft neon bloom into arcane emerald magic, green glowing runic energy and floating sparkles along the strokes, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as pink and cyan neon tubes buzzing and flickering, then the material transforms smoothly into emerald arcane magic with glowing runes pulsing and sparkles floating, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_neon__chrome",
@@ -879,13 +963,27 @@
    "mid": "lg_neon.png",
    "end": "lg_chrome.png",
    "fl": true,
-   "seed": 7763,
+   "seed": 7869,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from bent glass neon tubes glowing hot pink and electric cyan, soft neon bloom into mirror chrome, liquid reflective silver like a car badge, sharp studio reflections, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as pink and cyan neon tubes buzzing and flickering, then the material transforms smoothly into mirror chrome with bright reflections sliding across, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
+  },
+  {
+   "id": "lg_neon__real",
+   "start": "lg_neon.png",
+   "mid": "lg_neon.png",
+   "end": "lg_real.png",
+   "fl": true,
+   "seed": 7870,
+   "w": 768,
+   "h": 480,
+   "frames": 73,
+   "model": "distilled",
+   "steps": 8,
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as pink and cyan neon tubes buzzing and flickering, then the material transforms smoothly into the original hand-painted golden tattoo strokes on black, with a soft warm shimmer travelling along the brush strokes, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_ice__gold",
@@ -893,13 +991,13 @@
    "mid": "lg_ice.png",
    "end": "lg_gold.png",
    "fl": true,
-   "seed": 7764,
+   "seed": 7871,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from clear faceted ice crystal, frosty blue refractions, tiny ice shards and cold mist into solid polished molten 24k gold, liquid-metal sheen, warm specular highlights, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as faceted ice crystal with cold mist drifting and frost spreading, then the material transforms smoothly into solid polished molten 24k gold, liquid-metal sheen rippling, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_ice__lava",
@@ -907,13 +1005,13 @@
    "mid": "lg_ice.png",
    "end": "lg_lava.png",
    "fl": true,
-   "seed": 7765,
+   "seed": 7872,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from clear faceted ice crystal, frosty blue refractions, tiny ice shards and cold mist into glowing cracked volcanic lava rock, orange magma flowing inside the strokes, embers, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as faceted ice crystal with cold mist drifting and frost spreading, then the material transforms smoothly into glowing cracked lava rock with magma flowing inside, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_ice__hellfire",
@@ -921,13 +1019,13 @@
    "mid": "lg_ice.png",
    "end": "lg_hellfire.png",
    "fl": true,
-   "seed": 7766,
+   "seed": 7873,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from clear faceted ice crystal, frosty blue refractions, tiny ice shards and cold mist into demonic dark-red hellfire, black charred strokes with burning crimson flames licking along them, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as faceted ice crystal with cold mist drifting and frost spreading, then the material transforms smoothly into black charred strokes with crimson flames licking along them, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_ice__steel",
@@ -935,13 +1033,13 @@
    "mid": "lg_ice.png",
    "end": "lg_steel.png",
    "fl": true,
-   "seed": 7767,
+   "seed": 7874,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from clear faceted ice crystal, frosty blue refractions, tiny ice shards and cold mist into forged razor-sharp steel blades, brushed metal with cold blue edge highlights and sparks, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as faceted ice crystal with cold mist drifting and frost spreading, then the material transforms smoothly into forged steel blades with cold blue sparks running along the edges, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_ice__cosmic",
@@ -949,13 +1047,13 @@
    "mid": "lg_ice.png",
    "end": "lg_cosmic.png",
    "fl": true,
-   "seed": 7768,
+   "seed": 7875,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from clear faceted ice crystal, frosty blue refractions, tiny ice shards and cold mist into a supernova nebula, strokes made of swirling violet and cyan star gas with bright stars inside, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as faceted ice crystal with cold mist drifting and frost spreading, then the material transforms smoothly into swirling violet and cyan nebula gas with twinkling stars inside, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_ice__thunder",
@@ -963,13 +1061,13 @@
    "mid": "lg_ice.png",
    "end": "lg_thunder.png",
    "fl": true,
-   "seed": 7769,
+   "seed": 7876,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from clear faceted ice crystal, frosty blue refractions, tiny ice shards and cold mist into crackling white-blue electric lightning, plasma arcs running along every stroke, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as faceted ice crystal with cold mist drifting and frost spreading, then the material transforms smoothly into crackling white-blue lightning arcs racing along every stroke, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_ice__neon",
@@ -977,13 +1075,13 @@
    "mid": "lg_ice.png",
    "end": "lg_neon.png",
    "fl": true,
-   "seed": 7770,
+   "seed": 7877,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from clear faceted ice crystal, frosty blue refractions, tiny ice shards and cold mist into bent glass neon tubes glowing hot pink and electric cyan, soft neon bloom, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as faceted ice crystal with cold mist drifting and frost spreading, then the material transforms smoothly into pink and cyan neon tubes buzzing and flickering, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_ice__emerald",
@@ -991,13 +1089,13 @@
    "mid": "lg_ice.png",
    "end": "lg_emerald.png",
    "fl": true,
-   "seed": 7771,
+   "seed": 7878,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from clear faceted ice crystal, frosty blue refractions, tiny ice shards and cold mist into arcane emerald magic, green glowing runic energy and floating sparkles along the strokes, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as faceted ice crystal with cold mist drifting and frost spreading, then the material transforms smoothly into emerald arcane magic with glowing runes pulsing and sparkles floating, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_ice__chrome",
@@ -1005,13 +1103,27 @@
    "mid": "lg_ice.png",
    "end": "lg_chrome.png",
    "fl": true,
-   "seed": 7772,
+   "seed": 7879,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from clear faceted ice crystal, frosty blue refractions, tiny ice shards and cold mist into mirror chrome, liquid reflective silver like a car badge, sharp studio reflections, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as faceted ice crystal with cold mist drifting and frost spreading, then the material transforms smoothly into mirror chrome with bright reflections sliding across, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
+  },
+  {
+   "id": "lg_ice__real",
+   "start": "lg_ice.png",
+   "mid": "lg_ice.png",
+   "end": "lg_real.png",
+   "fl": true,
+   "seed": 7880,
+   "w": 768,
+   "h": 480,
+   "frames": 73,
+   "model": "distilled",
+   "steps": 8,
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as faceted ice crystal with cold mist drifting and frost spreading, then the material transforms smoothly into the original hand-painted golden tattoo strokes on black, with a soft warm shimmer travelling along the brush strokes, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_emerald__gold",
@@ -1019,13 +1131,13 @@
    "mid": "lg_emerald.png",
    "end": "lg_gold.png",
    "fl": true,
-   "seed": 7773,
+   "seed": 7881,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from arcane emerald magic, green glowing runic energy and floating sparkles along the strokes into solid polished molten 24k gold, liquid-metal sheen, warm specular highlights, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as emerald arcane magic with glowing runes pulsing and sparkles floating, then the material transforms smoothly into solid polished molten 24k gold, liquid-metal sheen rippling, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_emerald__lava",
@@ -1033,13 +1145,13 @@
    "mid": "lg_emerald.png",
    "end": "lg_lava.png",
    "fl": true,
-   "seed": 7774,
+   "seed": 7882,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from arcane emerald magic, green glowing runic energy and floating sparkles along the strokes into glowing cracked volcanic lava rock, orange magma flowing inside the strokes, embers, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as emerald arcane magic with glowing runes pulsing and sparkles floating, then the material transforms smoothly into glowing cracked lava rock with magma flowing inside, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_emerald__hellfire",
@@ -1047,13 +1159,13 @@
    "mid": "lg_emerald.png",
    "end": "lg_hellfire.png",
    "fl": true,
-   "seed": 7775,
+   "seed": 7883,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from arcane emerald magic, green glowing runic energy and floating sparkles along the strokes into demonic dark-red hellfire, black charred strokes with burning crimson flames licking along them, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as emerald arcane magic with glowing runes pulsing and sparkles floating, then the material transforms smoothly into black charred strokes with crimson flames licking along them, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_emerald__steel",
@@ -1061,13 +1173,13 @@
    "mid": "lg_emerald.png",
    "end": "lg_steel.png",
    "fl": true,
-   "seed": 7776,
+   "seed": 7884,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from arcane emerald magic, green glowing runic energy and floating sparkles along the strokes into forged razor-sharp steel blades, brushed metal with cold blue edge highlights and sparks, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as emerald arcane magic with glowing runes pulsing and sparkles floating, then the material transforms smoothly into forged steel blades with cold blue sparks running along the edges, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_emerald__cosmic",
@@ -1075,13 +1187,13 @@
    "mid": "lg_emerald.png",
    "end": "lg_cosmic.png",
    "fl": true,
-   "seed": 7777,
+   "seed": 7885,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from arcane emerald magic, green glowing runic energy and floating sparkles along the strokes into a supernova nebula, strokes made of swirling violet and cyan star gas with bright stars inside, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as emerald arcane magic with glowing runes pulsing and sparkles floating, then the material transforms smoothly into swirling violet and cyan nebula gas with twinkling stars inside, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_emerald__thunder",
@@ -1089,13 +1201,13 @@
    "mid": "lg_emerald.png",
    "end": "lg_thunder.png",
    "fl": true,
-   "seed": 7778,
+   "seed": 7886,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from arcane emerald magic, green glowing runic energy and floating sparkles along the strokes into crackling white-blue electric lightning, plasma arcs running along every stroke, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as emerald arcane magic with glowing runes pulsing and sparkles floating, then the material transforms smoothly into crackling white-blue lightning arcs racing along every stroke, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_emerald__neon",
@@ -1103,13 +1215,13 @@
    "mid": "lg_emerald.png",
    "end": "lg_neon.png",
    "fl": true,
-   "seed": 7779,
+   "seed": 7887,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from arcane emerald magic, green glowing runic energy and floating sparkles along the strokes into bent glass neon tubes glowing hot pink and electric cyan, soft neon bloom, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as emerald arcane magic with glowing runes pulsing and sparkles floating, then the material transforms smoothly into pink and cyan neon tubes buzzing and flickering, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_emerald__ice",
@@ -1117,13 +1229,13 @@
    "mid": "lg_emerald.png",
    "end": "lg_ice.png",
    "fl": true,
-   "seed": 7780,
+   "seed": 7888,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from arcane emerald magic, green glowing runic energy and floating sparkles along the strokes into clear faceted ice crystal, frosty blue refractions, tiny ice shards and cold mist, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as emerald arcane magic with glowing runes pulsing and sparkles floating, then the material transforms smoothly into faceted ice crystal with cold mist drifting and frost spreading, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_emerald__chrome",
@@ -1131,13 +1243,27 @@
    "mid": "lg_emerald.png",
    "end": "lg_chrome.png",
    "fl": true,
-   "seed": 7781,
+   "seed": 7889,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from arcane emerald magic, green glowing runic energy and floating sparkles along the strokes into mirror chrome, liquid reflective silver like a car badge, sharp studio reflections, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as emerald arcane magic with glowing runes pulsing and sparkles floating, then the material transforms smoothly into mirror chrome with bright reflections sliding across, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
+  },
+  {
+   "id": "lg_emerald__real",
+   "start": "lg_emerald.png",
+   "mid": "lg_emerald.png",
+   "end": "lg_real.png",
+   "fl": true,
+   "seed": 7890,
+   "w": 768,
+   "h": 480,
+   "frames": 73,
+   "model": "distilled",
+   "steps": 8,
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as emerald arcane magic with glowing runes pulsing and sparkles floating, then the material transforms smoothly into the original hand-painted golden tattoo strokes on black, with a soft warm shimmer travelling along the brush strokes, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_chrome__gold",
@@ -1145,13 +1271,13 @@
    "mid": "lg_chrome.png",
    "end": "lg_gold.png",
    "fl": true,
-   "seed": 7782,
+   "seed": 7891,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from mirror chrome, liquid reflective silver like a car badge, sharp studio reflections into solid polished molten 24k gold, liquid-metal sheen, warm specular highlights, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as mirror chrome with bright reflections sliding across, then the material transforms smoothly into solid polished molten 24k gold, liquid-metal sheen rippling, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_chrome__lava",
@@ -1159,13 +1285,13 @@
    "mid": "lg_chrome.png",
    "end": "lg_lava.png",
    "fl": true,
-   "seed": 7783,
+   "seed": 7892,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from mirror chrome, liquid reflective silver like a car badge, sharp studio reflections into glowing cracked volcanic lava rock, orange magma flowing inside the strokes, embers, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as mirror chrome with bright reflections sliding across, then the material transforms smoothly into glowing cracked lava rock with magma flowing inside, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_chrome__hellfire",
@@ -1173,13 +1299,13 @@
    "mid": "lg_chrome.png",
    "end": "lg_hellfire.png",
    "fl": true,
-   "seed": 7784,
+   "seed": 7893,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from mirror chrome, liquid reflective silver like a car badge, sharp studio reflections into demonic dark-red hellfire, black charred strokes with burning crimson flames licking along them, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as mirror chrome with bright reflections sliding across, then the material transforms smoothly into black charred strokes with crimson flames licking along them, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_chrome__steel",
@@ -1187,13 +1313,13 @@
    "mid": "lg_chrome.png",
    "end": "lg_steel.png",
    "fl": true,
-   "seed": 7785,
+   "seed": 7894,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from mirror chrome, liquid reflective silver like a car badge, sharp studio reflections into forged razor-sharp steel blades, brushed metal with cold blue edge highlights and sparks, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as mirror chrome with bright reflections sliding across, then the material transforms smoothly into forged steel blades with cold blue sparks running along the edges, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_chrome__cosmic",
@@ -1201,13 +1327,13 @@
    "mid": "lg_chrome.png",
    "end": "lg_cosmic.png",
    "fl": true,
-   "seed": 7786,
+   "seed": 7895,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from mirror chrome, liquid reflective silver like a car badge, sharp studio reflections into a supernova nebula, strokes made of swirling violet and cyan star gas with bright stars inside, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as mirror chrome with bright reflections sliding across, then the material transforms smoothly into swirling violet and cyan nebula gas with twinkling stars inside, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_chrome__thunder",
@@ -1215,13 +1341,13 @@
    "mid": "lg_chrome.png",
    "end": "lg_thunder.png",
    "fl": true,
-   "seed": 7787,
+   "seed": 7896,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from mirror chrome, liquid reflective silver like a car badge, sharp studio reflections into crackling white-blue electric lightning, plasma arcs running along every stroke, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as mirror chrome with bright reflections sliding across, then the material transforms smoothly into crackling white-blue lightning arcs racing along every stroke, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_chrome__neon",
@@ -1229,13 +1355,13 @@
    "mid": "lg_chrome.png",
    "end": "lg_neon.png",
    "fl": true,
-   "seed": 7788,
+   "seed": 7897,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from mirror chrome, liquid reflective silver like a car badge, sharp studio reflections into bent glass neon tubes glowing hot pink and electric cyan, soft neon bloom, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as mirror chrome with bright reflections sliding across, then the material transforms smoothly into pink and cyan neon tubes buzzing and flickering, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_chrome__ice",
@@ -1243,13 +1369,13 @@
    "mid": "lg_chrome.png",
    "end": "lg_ice.png",
    "fl": true,
-   "seed": 7789,
+   "seed": 7898,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from mirror chrome, liquid reflective silver like a car badge, sharp studio reflections into clear faceted ice crystal, frosty blue refractions, tiny ice shards and cold mist, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as mirror chrome with bright reflections sliding across, then the material transforms smoothly into faceted ice crystal with cold mist drifting and frost spreading, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   },
   {
    "id": "lg_chrome__emerald",
@@ -1257,13 +1383,167 @@
    "mid": "lg_chrome.png",
    "end": "lg_emerald.png",
    "fl": true,
-   "seed": 7790,
+   "seed": 7899,
    "w": 768,
    "h": 480,
    "frames": 73,
    "model": "distilled",
    "steps": 8,
-   "prompt": "Product logo animation on a pure black background, locked-off camera. The BD mark stays in exactly the same place and shape the whole time while its material transforms smoothly and continuously from mirror chrome, liquid reflective silver like a car badge, sharp studio reflections into arcane emerald magic, green glowing runic energy and floating sparkles along the strokes, the change sweeping across the strokes from left to right with living light and motion. Background stays pure black."
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as mirror chrome with bright reflections sliding across, then the material transforms smoothly into emerald arcane magic with glowing runes pulsing and sparkles floating, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
+  },
+  {
+   "id": "lg_chrome__real",
+   "start": "lg_chrome.png",
+   "mid": "lg_chrome.png",
+   "end": "lg_real.png",
+   "fl": true,
+   "seed": 7900,
+   "w": 768,
+   "h": 480,
+   "frames": 73,
+   "model": "distilled",
+   "steps": 8,
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as mirror chrome with bright reflections sliding across, then the material transforms smoothly into the original hand-painted golden tattoo strokes on black, with a soft warm shimmer travelling along the brush strokes, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
+  },
+  {
+   "id": "lg_real__gold",
+   "start": "lg_real.png",
+   "mid": "lg_real.png",
+   "end": "lg_gold.png",
+   "fl": true,
+   "seed": 7901,
+   "w": 768,
+   "h": 480,
+   "frames": 73,
+   "model": "distilled",
+   "steps": 8,
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as the original hand-painted golden tattoo strokes on black, with a soft warm shimmer travelling along the brush strokes, then the material transforms smoothly into solid polished molten 24k gold, liquid-metal sheen rippling, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
+  },
+  {
+   "id": "lg_real__lava",
+   "start": "lg_real.png",
+   "mid": "lg_real.png",
+   "end": "lg_lava.png",
+   "fl": true,
+   "seed": 7902,
+   "w": 768,
+   "h": 480,
+   "frames": 73,
+   "model": "distilled",
+   "steps": 8,
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as the original hand-painted golden tattoo strokes on black, with a soft warm shimmer travelling along the brush strokes, then the material transforms smoothly into glowing cracked lava rock with magma flowing inside, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
+  },
+  {
+   "id": "lg_real__hellfire",
+   "start": "lg_real.png",
+   "mid": "lg_real.png",
+   "end": "lg_hellfire.png",
+   "fl": true,
+   "seed": 7903,
+   "w": 768,
+   "h": 480,
+   "frames": 73,
+   "model": "distilled",
+   "steps": 8,
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as the original hand-painted golden tattoo strokes on black, with a soft warm shimmer travelling along the brush strokes, then the material transforms smoothly into black charred strokes with crimson flames licking along them, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
+  },
+  {
+   "id": "lg_real__steel",
+   "start": "lg_real.png",
+   "mid": "lg_real.png",
+   "end": "lg_steel.png",
+   "fl": true,
+   "seed": 7904,
+   "w": 768,
+   "h": 480,
+   "frames": 73,
+   "model": "distilled",
+   "steps": 8,
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as the original hand-painted golden tattoo strokes on black, with a soft warm shimmer travelling along the brush strokes, then the material transforms smoothly into forged steel blades with cold blue sparks running along the edges, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
+  },
+  {
+   "id": "lg_real__cosmic",
+   "start": "lg_real.png",
+   "mid": "lg_real.png",
+   "end": "lg_cosmic.png",
+   "fl": true,
+   "seed": 7905,
+   "w": 768,
+   "h": 480,
+   "frames": 73,
+   "model": "distilled",
+   "steps": 8,
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as the original hand-painted golden tattoo strokes on black, with a soft warm shimmer travelling along the brush strokes, then the material transforms smoothly into swirling violet and cyan nebula gas with twinkling stars inside, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
+  },
+  {
+   "id": "lg_real__thunder",
+   "start": "lg_real.png",
+   "mid": "lg_real.png",
+   "end": "lg_thunder.png",
+   "fl": true,
+   "seed": 7906,
+   "w": 768,
+   "h": 480,
+   "frames": 73,
+   "model": "distilled",
+   "steps": 8,
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as the original hand-painted golden tattoo strokes on black, with a soft warm shimmer travelling along the brush strokes, then the material transforms smoothly into crackling white-blue lightning arcs racing along every stroke, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
+  },
+  {
+   "id": "lg_real__neon",
+   "start": "lg_real.png",
+   "mid": "lg_real.png",
+   "end": "lg_neon.png",
+   "fl": true,
+   "seed": 7907,
+   "w": 768,
+   "h": 480,
+   "frames": 73,
+   "model": "distilled",
+   "steps": 8,
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as the original hand-painted golden tattoo strokes on black, with a soft warm shimmer travelling along the brush strokes, then the material transforms smoothly into pink and cyan neon tubes buzzing and flickering, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
+  },
+  {
+   "id": "lg_real__ice",
+   "start": "lg_real.png",
+   "mid": "lg_real.png",
+   "end": "lg_ice.png",
+   "fl": true,
+   "seed": 7908,
+   "w": 768,
+   "h": 480,
+   "frames": 73,
+   "model": "distilled",
+   "steps": 8,
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as the original hand-painted golden tattoo strokes on black, with a soft warm shimmer travelling along the brush strokes, then the material transforms smoothly into faceted ice crystal with cold mist drifting and frost spreading, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
+  },
+  {
+   "id": "lg_real__emerald",
+   "start": "lg_real.png",
+   "mid": "lg_real.png",
+   "end": "lg_emerald.png",
+   "fl": true,
+   "seed": 7909,
+   "w": 768,
+   "h": 480,
+   "frames": 73,
+   "model": "distilled",
+   "steps": 8,
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as the original hand-painted golden tattoo strokes on black, with a soft warm shimmer travelling along the brush strokes, then the material transforms smoothly into emerald arcane magic with glowing runes pulsing and sparkles floating, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
+  },
+  {
+   "id": "lg_real__chrome",
+   "start": "lg_real.png",
+   "mid": "lg_real.png",
+   "end": "lg_chrome.png",
+   "fl": true,
+   "seed": 7910,
+   "w": 768,
+   "h": 480,
+   "frames": 73,
+   "model": "distilled",
+   "steps": 8,
+   "prompt": "Product logo animation on a pure black background, locked-off camera. The hand-drawn BD mark (loose overlapping sketch strokes) stays in exactly the same place and shape the whole time. Its material is ALIVE in every frame, never still: it starts as the original hand-painted golden tattoo strokes on black, with a soft warm shimmer travelling along the brush strokes, then the material transforms smoothly into mirror chrome with bright reflections sliding across, the change sweeping across the strokes from left to right; before, during and after the change the material keeps moving (flowing, flickering, sparkling). Background stays pure black."
   }
  ]
 }
