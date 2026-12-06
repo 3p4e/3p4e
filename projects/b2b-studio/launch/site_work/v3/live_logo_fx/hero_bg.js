@@ -51,7 +51,7 @@
   // 6 Dec 2026 (owner: "include all videos that you created for the BD background rotation"): the 36 new BD films rotate at random behind
   // the whole page again, using the prefetch/crossfade player above. 720p on desktop, 480p on phones and slow links. Any failure falls back
   // to the calm projector loop.
-  var BD6 = ["apprentice", "arcane", "aurora2", "blades2", "bloom", "circuit", "comic", "crop", "demonic", "domino", "elven2", "emerald", "felmagic", "fleet_bio_v2", "fleet_crystal_v2", "fleet_forge", "fleet_forge_v2", "gold", "holo", "iceage", "lava2", "mud", "nazca", "neon", "origami", "roots", "sand", "starship2", "supernova2", "thorns", "thunder", "underwater", "vines", "vitraj", "wand1", "wand2"], BASE = (document.currentScript && document.currentScript.src || '').replace(/logo_fx\/[^\/]*$/, '') + 'media/bdbg/';
+  var BD6 = ["apprentice", "arcane", "aurora2", "blades2", "bloom", "circuit", "comic", "crop", "demonic", "domino", "elven2", "emerald", "felmagic", "fleet_forge", "fleet_forge_v2", "gold", "holo", "iceage", "lava2", "mud", "nazca", "neon", "origami", "roots", "sand", "supernova2", "thorns", "thunder", "underwater", "vines", "vitraj", "wand1", "wand2"], BASE = (document.currentScript && document.currentScript.src || '').replace(/logo_fx\/[^\/]*$/, '') + 'media/bdbg/';
   var vOld = variant; variant = function (src) { return src.indexOf('/bdbg/') > -1 ? (LOW ? src.replace('/bdbg/720/', '/bdbg/480/') : src) : vOld(src); };
   function start6() {
     if (start6.done) return; start6.done = true; if (!BASE || !BD6.length || !document.querySelector('meta[name="bd3-v"]')) return start();   // v3 pages only until the owner moves v3 live
