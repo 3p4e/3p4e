@@ -2,8 +2,8 @@
 
 Visual language: warm botanical-to-science cinematography, soft natural light. Concept: `leads_research/SHOWCASE_CONCEPTS_2026-12-01.md`.
 
-Clips: 11 (11 dev, 0 distilled) = 5 shots × 16:9 + 9:16; dev hero shots have 2 candidates in 16:9, every 9:16 clip is distilled.
-Keyframes: 10 (`keyframes/kf_prompts.json`; `edit` = Qwen-Image-Edit on the official product photo, `t2i` = Qwen-Image).
+Clips: 6 (6 dev, 0 distilled) = 5 shots × 16:9; dev hero shots have 2 candidates in 16:9, every 9:16 clip is distilled.
+Keyframes: 5 (`keyframes/kf_prompts.json`; `edit` = Qwen-Image-Edit on the official product photo, `t2i` = Qwen-Image).
 
 | Shot | Model (16:9) | Camera | Motion |
 |---|---|---|---|

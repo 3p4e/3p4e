@@ -1144,13 +1144,13 @@ ORDER9 += ["dongfeng_d", "dongfeng_e", "dongfeng_f", "dongfeng_g", "dongfeng_h",
 # retirement ("a major deviation: generate keyframes and at least 2 videos for them, sector content, usable on the studio site too"). Two non-branded
 # films per sector, HiDream-O1 keyframes + full-quality LTX dev (v2 settings). Lessons from the QA: calm spaces and objects carry the films; people only
 # as small distant figures; vehicles and machines in plain single-colour paint with blank plates; screens show soft abstract colour only; liquids stay still.
-_PL = ", plain smooth single-colour bodywork, plain blank number plate"
-_Q = ", calm and quiet, clean surfaces"
+_PL = ", plain smooth single-colour bodywork, a clean smooth front bumper and a smooth closed front panel in body colour"
+_Q = ", an unoccupied space, calm and quiet, clean bare walls and surfaces"
 F["sec_furniture_a"] = _f(201, None, "Grain", "warm natural-light interior cinematography, solid wood close-ups", {},
  "warm modern acoustic, soft piano, felt guitar, brushed percussion, 80 bpm, D major, craft and home", [
   ("A sunlit dining room with a long solid oak table and six oak chairs, linen curtains, a ceramic vase with olive branches, soft morning light" + _Q, "Morning sunlight slides slowly across the oak grain as the camera glides along the table", "slow lateral dolly", True, None, None),
-  ("Extreme close-up of walnut wood grain with a fresh satin oil finish, warm side light, rich deep brown tones", "Warm light slides slowly along the grain", "macro glide", False, None, None),
-  ("A quiet carpenter's workshop with stacked oak planks, a heavy wooden workbench and curled wood shavings, golden dust floating in sunbeams from a high window", "Golden dust drifts through the sunbeams as the camera dollies slowly past the planks", "slow dolly", False, None, None),
+  ("Extreme close-up of the flat polished surface of a walnut wood tabletop, flowing grain lines with a satin oil finish, warm side light, rich deep brown tones", "Warm light slides slowly along the grain", "macro glide", False, None, None),
+  ("A quiet carpenter's workshop with stacked oak planks, a heavy wooden workbench and curled wood shavings, golden dust floating in sunbeams from a high window" + _Q, "Golden dust drifts through the sunbeams as the camera dollies slowly past the planks", "slow dolly", False, None, None),
   ("Close view of a precise hand-cut dovetail joint on the corner of a solid oak drawer, soft daylight, fine wood texture", "The camera arcs slowly around the joint as the light catches the end grain", "slow macro arc", False, None, None),
   ("A wooden lounge chair with a grey wool throw beside a tall window at golden hour, a pine forest outside", "Golden light warms the wood as the camera pushes in slowly", "slow push-in", False, None, None)],
  "BIG DOGMA · AI STUDIO | MK", "the oak table framed tall", "shot 1 (the dining room)", "the walnut grain")
@@ -1174,7 +1174,7 @@ F["sec_autodealer_b"] = _f(204, None, "First Drive", "night-to-dawn automotive c
  "dark modern cinematic, deep pulse, analog synths, rising drums, 104 bpm, E minor, night drive into sunrise", [
   ("A new pearl white SUV on a slowly turning platform in a dark studio, soft rim lights tracing its silhouette, glossy black floor" + _PL, "The platform turns slowly and the rim light slides along the bodywork", "locked", True, None, None),
   ("The interior of a modern car at night, cream leather seats, a wide dashboard display glowing with soft abstract blue gradients, city lights outside", "City lights slide slowly across the leather as the camera drifts forward", "slow drift", False, None, None),
-  ("A graphite grey sedan driving along a wet city street at night, neon reflections on the asphalt" + _PL, "The sedan glides past as the reflections ripple on the wet asphalt", "low tracking", False, None, None),
+  ("A graphite grey electric sedan driving along a wet tree-lined boulevard at night, soft blurred warm city lights in the background, reflections on the asphalt" + _PL + _Q, "The sedan glides past as the reflections ripple on the wet asphalt", "low tracking", False, None, None),
   ("A pearl white SUV driving along an empty coastal road at sunrise, the sea glittering beside it" + _PL, "The camera follows the SUV along the coast as the sun rises", "drone follow", False, None, None),
   ("A pearl white SUV parked at a lake viewpoint at dusk, mountains beyond, warm light on the paint" + _PL, "The sky slowly deepens as the camera pushes in", "slow push-in", False, None, None)],
  "BIG DOGMA · AI STUDIO | MK", "the turning SUV framed tall", "shot 1 (the studio turn)", "the coastal sunrise")
@@ -1312,7 +1312,7 @@ F["sec_alpine_a"] = _f(221, None, "Altitude", "crisp alpine winter cinematograph
   ("A red cable car gondola gliding over snowy pine forest with high peaks behind, clear blue sky", "The gondola glides smoothly along the cable as the camera follows", "tracking", False, None, None),
   ("A luxury chalet living room with a stone fireplace, a crackling fire, wool throws and a large window onto snowy peaks" + _Q, "The fire flickers as the camera pushes in slowly toward the window", "slow push-in", False, None, None),
   ("A heated outdoor spa pool with soft steam rising, snowy mountains around it at dusk, warm lights" + _Q, "Soft steam drifts over the warm water as the camera glides slowly", "slow glide", False, None, None),
-  ("Freshly groomed ski slopes at golden hour, long blue shadows across the corduroy snow, a chairlift beyond" + _Q, "The camera glides low over the snow toward the light", "low drone glide", False, None, None)],
+  ("Freshly groomed ski slopes at golden hour, long blue shadows across the corduroy snow, a chairlift beyond, an empty quiet slope" + _Q, "The camera glides low over the snow toward the light", "low drone glide", False, None, None)],
  "BIG DOGMA · AI STUDIO | MK", "the village and peaks framed tall", "shot 1 (the village at sunrise)", "the spa pool")
 F["sec_alpine_b"] = _f(222, None, "Summer Peaks", "bright alpine summer cinematography, lakes, meadows and passes", {},
  "uplifting cinematic folk, acoustic guitar, strings, light drums, 96 bpm, A major, alpine summer", [
@@ -1322,6 +1322,8 @@ F["sec_alpine_b"] = _f(222, None, "Summer Peaks", "bright alpine summer cinemato
   ("Wildflowers in an alpine meadow with a wooden hut and peaks behind, soft afternoon light", "The flowers sway gently in the breeze as the camera drifts low", "low drift", False, None, None),
   ("An alpine village with chalets and warm lit windows at blue hour in summer, peaks fading into the night sky" + _Q, "The windows glow as the camera pulls back slowly", "slow pull back", False, None, None)],
  "BIG DOGMA · AI STUDIO | MK", "the lake and peaks framed tall", "shot 1 (the alpine lake)", "the mountain train")
+for _k in ("furniture", "autodealer", "hospital", "university", "pharma", "food", "industry", "construction", "realestate", "retail", "alpine"):
+    F[f"sec_{_k}_b"]["asps"] = ("h",)   # owner 6 Dec, lean plan: 9:16 only for the first film of each sector
 ORDER11 = ["sec_furniture_a", "sec_furniture_b", "sec_autodealer_a", "sec_autodealer_b", "sec_hospital_a", "sec_hospital_b", "sec_university_a",
            "sec_university_b", "sec_pharma_a", "sec_pharma_b", "sec_food_a", "sec_food_b", "sec_industry_a", "sec_industry_b", "sec_construction_a",
            "sec_construction_b", "sec_realestate_a", "sec_realestate_b", "sec_retail_a", "sec_retail_b", "sec_alpine_a", "sec_alpine_b"]
@@ -1331,9 +1333,9 @@ def build(fid):
     jobs, kfs = [], []
     for i, (kf, mo, cam, dev, endkf, ref) in enumerate(f["shots"], 1):
         rs, re_ = (None, ref[4:]) if ref and ref.startswith("end:") else (ref, None)
-        for asp in ("h", "v"):
+        for asp in f.get("asps", ("h", "v")):
             w, h = SIZE[asp]; sid = f"{fid}_s{i}_{asp}"
-            vert = " Vertical 9:16 composition, subject centred." if asp == "v" else " Wide 16:9 composition."
+            vert = "" if fid in ORDER11 else (" Vertical 9:16 composition, subject centred." if asp == "v" else " Wide 16:9 composition.")   # v11: O1 drew the "16:9" words as signs
             if kf == "=prev_end": start = f"{fid}_s{i - 1}_{asp}_e.png"          # continuous take: this shot starts where the last one ended
             else:
                 start = f"{sid}.png"
@@ -1352,7 +1354,7 @@ def build(fid):
     nd = sum(1 for j in jobs if j["model"] == "dev"); ns = len(jobs) - nd
     t = [f"# {f['title']}" + (f" · {f['brand']}" if f["brand"] else " · non-branded showcase"), "",
          f"Visual language: {f['look']}. Concept: `leads_research/SHOWCASE_CONCEPTS_2026-12-01.md`.", "",
-         f"Clips: {len(jobs)} ({nd} dev, {ns} distilled) = 5 shots × 16:9 + 9:16; dev hero shots have 2 candidates in 16:9, every 9:16 clip is distilled.",
+         f"Clips: {len(jobs)} ({nd} dev, {ns} distilled) = 5 shots × " + (" + ".join({"h": "16:9", "v": "9:16"}[x] for x in f.get("asps", ("h", "v")))) + "; dev hero shots have 2 candidates in 16:9, every 9:16 clip is distilled.",
          f"Keyframes: {len(kfs)} (`keyframes/kf_prompts.json`; `edit` = Qwen-Image-Edit on the official product photo, `t2i` = Qwen-Image).", "",
          "| Shot | Model (16:9) | Camera | Motion |", "|---|---|---|---|"]
     for i, (kf, mo, cam, dev, endkf, ref) in enumerate(f["shots"], 1):
