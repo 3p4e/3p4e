@@ -1,0 +1,24 @@
+{
+ "fps": 24,
+ "steps": 8,
+ "cfg": 1.0,
+ "strength": 1.0,
+ "negative": "static image, still photo, slideshow, frozen frame, ken burns, only zooming, logo changing shape, morphing, melting mark, flicker, jitter, cut, scene change, text, letters, watermark, cartoon, CGI look, mark fading away, mark disappearing, mark changing shape, mark breaking apart, camera moving away from the mark",
+ "jobs": [
+  {
+   "id": "bd_origami4",
+   "start": "v_origami4a.png",
+   "mid": "v_origami4a.png",
+   "end": "v_origami4a.png",
+   "fl": true,
+   "prompt": "Live-action film shot, photoreal, large-format cinema camera, slowly gliding camera, real physics, lots of natural motion in the scene, the BD mark keeps its exact shape and stays clearly readable from the first to the last frame. The sheet with the gold-ink BD mark lies flat and still on the wooden table while folded paper cranes flutter, rock and take off on a breeze from the open window, curtain shadows move, dust floats in the warm light, the gold ink glints.",
+   "seed": 9522,
+   "w": 1536,
+   "h": 864,
+   "frames": 193,
+   "model": "distilled",
+   "steps": 8,
+   "cfg": 1.0
+  }
+ ]
+}
