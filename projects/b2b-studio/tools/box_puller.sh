@@ -7,7 +7,7 @@ DIRS="/workspace/tb/kfq /workspace/ice /workspace/icev/out /workspace/icevout /w
 while true; do
   for box in fvt fvn; do
     [ -x ./$box.sh ] || continue
-    H=/opt/bd_pull/$box.have; touch $H
+    H=/opt/bd_pull/$box.have; [ -s $H ] || echo "__none__" > $H
     list=$(timeout 60 ./$box.sh "for d in $DIRS; do [ -d \$d ] && find \$d -maxdepth 1 -type f \( -name \"*.png\" -o -name \"*.mp4\" -o -name \"*.jpg\" \) -mmin +1 -printf \"%p %s\n\"; done" 2>/dev/null)
     new=$(echo "$list" | grep -vxF -f $H | awk 'NF==2{print $1}')
     [ -z "$new" ] && continue
