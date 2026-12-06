@@ -70,18 +70,18 @@
    "file": "sec_perfume_s5_h.png",
    "w": 1536,
    "h": 864,
-   "prompt": "The same perfume bottle, a round, faceted clear crystal perfume bottle filled with pale pink perfume, with a smooth, round, matte black cylindrical cap, smooth blank glass, on wet black stone, small water droplets on the glass, a soft beam of light Wide 16:9 composition. Photorealistic, high detail.",
-   "mode": "t2i",
-   "ref": null,
+   "prompt": "Keep this exact perfume bottle unchanged: the same round, faceted crystal body with pale pink perfume and the same smooth, round, matte black cylindrical cap. Place it on a slab of wet black stone, small water droplets on the glass, a soft beam of light from the side, a dark, softly blurred background of plain dark stone, smooth blank glass, photorealistic, high detail",
+   "mode": "edit",
+   "ref": "bottle_h",
    "seed": 41
   },
   {
    "file": "sec_perfume_s5_v.png",
    "w": 864,
    "h": 1536,
-   "prompt": "The same perfume bottle, a round, faceted clear crystal perfume bottle filled with pale pink perfume, with a smooth, round, matte black cylindrical cap, smooth blank glass, on wet black stone, small water droplets on the glass, a soft beam of light Vertical 9:16 composition, subject centred. Photorealistic, high detail.",
-   "mode": "t2i",
-   "ref": null,
+   "prompt": "Keep this exact perfume bottle unchanged: the same round, faceted crystal body with pale pink perfume and the same smooth, round, matte black cylindrical cap. Place it on a slab of wet black stone, small water droplets on the glass, a soft beam of light from the side, a dark, softly blurred background of plain dark stone, smooth blank glass, photorealistic, high detail",
+   "mode": "edit",
+   "ref": "bottle_v",
    "seed": 41
   }
  ]
