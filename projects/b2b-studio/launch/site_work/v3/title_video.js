@@ -14,6 +14,13 @@
     mk: { box: [24, 115, 839, 473], clips: ['melt', 'shatter', 'storm'] },
     en: { box: [30, 96, 858, 475], clips: ['fire'] }
   };
+  // pause button label per language: [pause, play]
+  var LBL = {
+    mk: ['Паузирај ја анимацијата', 'Пушти ја анимацијата'], en: ['Pause the animation', 'Play the animation'],
+    bg: ['Спри анимацията', 'Пусни анимацията'], hr: ['Pauziraj animaciju', 'Pokreni animaciju'],
+    sl: ['Ustavi animacijo', 'Predvajaj animacijo'], sq: ['Ndalo animacionin', 'Luaj animacionin'],
+    sr: ['Pauziraj animaciju', 'Pokreni animaciju'], zh: ['暂停动画', '播放动画']
+  };
   var FW = 1280, FH = 546, FADE = 250;
   var RM = W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var SAVE = navigator.connection && navigator.connection.saveData;
@@ -62,7 +69,8 @@
   function setPaused(p) {
     paused = p;
     btn.setAttribute('aria-pressed', p ? 'true' : 'false');
-    btn.setAttribute('aria-label', p ? (lang === 'mk' ? 'Пушти ја анимацијата' : 'Play the animation') : (lang === 'mk' ? 'Паузирај ја анимацијата' : 'Pause the animation'));
+    var L = LBL[lang] || LBL.en;
+    btn.setAttribute('aria-label', p ? L[1] : L[0]);
     btn.textContent = p ? '▶' : '❚❚';
     if (p) vids.forEach(function (v) { v.pause(); }); else { var g = vids[cur].play(); if (g && g.catch) g.catch(function () {}); }
     try { localStorage.setItem('bd_tv_paused', p ? '1' : ''); } catch (e) {}
