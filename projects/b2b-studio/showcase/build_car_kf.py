@@ -28,7 +28,11 @@ def dongfeng():
             e = dict(film=d["film"], file=k["file"], w=w, h=h, prompt=positive_df(k["prompt"]), seed=k.get("seed", 7))
             if k["mode"] == "edit":
                 e["refs"] = [f"{BOX}/refs/dongfeng/{d['film']}_{k['ref']}.png"]; e["ref_key"] = k["ref"]
-                e["prompt"] += DF_MATCH + ("" if INTERIOR.search(e["prompt"]) else PLATE)
+                if NOPLATE.search(e["prompt"]):   # side view / from above: the plate is out of sight, so no plate wording at all
+                    e["prompt"] = e["prompt"].replace(", blank number plate", "").replace(" blank number plate,", "")
+                    if e["h"] > e["w"] and "side view" in e["prompt"]: e["prompt"] = e["prompt"].replace("side view", "side view, the whole car visible in the frame,", 1)
+                    e["prompt"] += DF_MATCH
+                else: e["prompt"] += DF_MATCH + ("" if INTERIOR.search(e["prompt"]) else PLATE)
             kfs.append(e)
     return kfs
 
@@ -36,6 +40,9 @@ def dongfeng():
 # out with stray characters and the pickups gained roof racks, hence the plate and exact-match wording below
 PLATE = " The licence plates are smooth, clean blank white plates."
 DF_MATCH = " The car matches the reference photo exactly: same paint colour, body shape, wheels and badges."
+# 08:30: with plate wording, side views (the official photo of e007/e008/Shine is a side profile) got a plate stuck on the door or a
+# giant blank plate on the ground, and a tall full side view cut the car in half
+NOPLATE = re.compile(r"side view|from (high )?above", re.I)
 INTERIOR = re.compile(r"\b(interior|cabin|dashboard|steering|seat|screen|console)\b", re.I)
 FOTON_FIX = [("(on the road, not on the pedestrian Stone Bridge)", "(on the riverside road)"),
              ("Interior macro only, no exterior visible:", "Interior macro, entirely inside the cabin:"),
@@ -45,7 +52,22 @@ FOTON_FIX = [("(on the road, not on the pedestrian Stone Bridge)", "(on the rive
              ("(no statue in frame, no text anywhere on buildings or monuments)", "(plain facades, open paving in front)")]
 FOTON_STYLE = (" Photorealistic premium automotive commercial still, cinematic colour grade, the pickup composed near the centre of the "
                "frame, the only vehicle in the scene, clean plain surroundings with smooth unmarked surfaces. The pickup matches the reference "
-               "photos exactly: same paint colour, body, smooth bare roof, wheels and FOTON badges.")
+               "photos exactly: same body, wheels and FOTON badges, the roof clean and empty apart from two thin silver rails along its edges, the black sports bar behind the "
+               "cab, the whole body painted in one uniform colour.")
+# 09:25 review of fv01: from a red and a white V9 photo O1 painted one pickup half red, half white, and it added a roof rack / a
+# lettered roof light bar. Each keyframe now gets the photo of the paint its brief names ("painted Fire Red ..."), sent twice; a paint
+# with no photo (Aurora Green, Titanium Grey, ...) keeps both photos, so the colour reads as free, with the uniform-colour wording.
+def foton_refs(model, prompt):
+    t = prompt.lower()
+    if model == "V9" and "painted fire red" in t: return ["v9_fire-red.png"] * 2
+    if model == "V9" and "painted flare white" in t: return ["v9_flare-white.png"] * 2
+    # 09:45: a paint with no official photo came out in a photo's colour (Phantom Black -> white); paint_refs.py makes one per paint
+    for name, slug in V9_PAINTS.items():
+        if model == "V9" and f"painted {name}" in t: return [f"v9_{slug}.png"] * 2
+    if model == "V7" and re.search(r"\bteal\b", t): return ["v7_aurora-green.png"] * 2
+    return FOTON_REFS[model]
+V9_PAINTS = {"phantom black": "black", "aurora green": "green", "titanium grey": "grey", "diamond blue": "blue",
+             "lightning purple": "purple", "galaxy silver": "silver"}
 FOTON_REFS = {"V9": ["v9_fire-red.png", "v9_flare-white.png"], "V7": ["v7_aurora-green.png", "v7_fire-red.png"],
               "G7": ["g7_blue-studio.png", "g7_blue-mountain.png"]}
 
@@ -54,11 +76,12 @@ def foton():
     kfs = []
     for f in F.FILMS:
         for i, d in enumerate(f["shot_defs"]):
+            refs = foton_refs(f["model"], d["kf"])
             p = d["kf"]
             for a, b in FOTON_FIX: p = p.replace(a, b)
-            p += FOTON_STYLE + ("" if INTERIOR.search(p) else PLATE)
+            p += FOTON_STYLE + ("" if INTERIOR.search(p) or NOPLATE.search(p) else PLATE)
             kfs.append(dict(film=f["id"], file=f"{d['id']}.png", w=1536, h=864, prompt=p, seed=101 + i,
-                            refs=[f"{BOX}/refs/foton/{r}" for r in FOTON_REFS[f["model"]]], ref_key=f["model"]))
+                            refs=[f"{BOX}/refs/foton/{r}" for r in refs], ref_key=f["model"]))
     return kfs
 
 for name, kfs in (("dongfeng", dongfeng()), ("foton", foton())):

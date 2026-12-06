@@ -96,10 +96,261 @@
   "why": "reference plate lettering (refs cleaned 07:15)"
  },
  {
-  "film": "dongfeng_c",
-  "file": "dongfeng_c_s5_h.png",
-  "seed": 7,
-  "prompt": "The white SUV from the reference image parked at a viewpoint at dusk above a wide valley, the lights of a small town glowing below, blank number plate, the only car in a deserted scene Wide 16:9 composition. Photorealistic, high detail. The car matches the reference photo exactly: same paint colour, body shape, wheels and badges. The licence plates are smooth, clean blank white plates.",
-  "why": "reference plate lettering (refs cleaned 07:15)"
+  "film": "dongfeng_d",
+  "file": "dongfeng_d_s4_h.png",
+  "seed": 31,
+  "prompt": "A small tent and a folding chair beside a lake at golden hour, a thin wisp of steam from a camping cup, nobody present Wide 16:9 composition. Photorealistic, high detail. The folding camping chair is plain dark green fabric, smooth and unmarked.",
+  "why": "garbled lettering on the chair back"
+ },
+ {
+  "film": "dongfeng_e",
+  "file": "dongfeng_e_s1_h.png",
+  "seed": 31,
+  "prompt": "A colourful pastel city street at morning with clean facades, trees and empty cafés, soft sunlight, nobody present. The cafés have plain solid-colour awnings and smooth, unmarked facades and windows. Wide 16:9 composition. Photorealistic, high detail.",
+  "why": "garbled café sign lettering"
+ },
+ {
+  "film": "dongfeng_e",
+  "file": "dongfeng_e_s1_v.png",
+  "seed": 31,
+  "prompt": "A colourful pastel city street at morning with clean facades, trees and empty cafés, soft sunlight, nobody present. The cafés have plain solid-colour awnings and smooth, unmarked facades and windows. Vertical 9:16 composition, subject centred. Photorealistic, high detail.",
+  "why": "garbled café sign lettering"
+ },
+ {
+  "film": "dongfeng_e",
+  "file": "dongfeng_e_s4_h.png",
+  "seed": 23,
+  "prompt": "Close-up of a plain white charging connector with smooth unmarked surfaces plugged into the side charging port of the lime-green hatchback from the reference image, a soft green light glowing at the port, city street softly blurred behind, shallow depth of field. Clean plain surroundings: smooth, unmarked walls and surfaces. Wide 16:9 composition. Photorealistic, high detail. The car matches the reference photo exactly: same paint colour, body shape and wheels. The licence plates are smooth, clean blank white plates.",
+  "why": "lettering on the charging connector"
+ },
+ {
+  "film": "dongfeng_f",
+  "file": "dongfeng_f_s4_v.png",
+  "seed": 31,
+  "prompt": "A high mountain pass road disappearing into soft clouds at midday, bright light, nobody present Vertical 9:16 composition, subject centred. Photorealistic, high detail. The winding road is completely empty, clean asphalt with white lines, plain guardrails.",
+  "why": "a stray car on the empty road"
+ },
+ {
+  "film": "dongfeng_h",
+  "file": "dongfeng_h_s4_h.png",
+  "seed": 53,
+  "prompt": "A calm, completely empty modern office lobby with stone floors and morning light through tall glass, empty leather armchairs, potted olive trees, walls of bare natural stone and clear glass Wide 16:9 composition. Photorealistic, high detail.",
+  "why": "people in an empty lobby, garbled wall lettering; try 2: lettering on the stone wall again"
+ },
+ {
+  "film": "dongfeng_h",
+  "file": "dongfeng_h_s4_v.png",
+  "seed": 53,
+  "prompt": "A calm, completely empty modern office lobby with stone floors and morning light through tall glass, empty leather armchairs, potted olive trees, walls of bare natural stone and clear glass Vertical 9:16 composition, subject centred. Photorealistic, high detail.",
+  "why": "people in an empty lobby, garbled wall lettering; try 2: lettering on the stone wall again"
+ },
+ {
+  "film": "dongfeng_i",
+  "file": "dongfeng_i_s2_h.png",
+  "seed": 31,
+  "prompt": "The silver fastback from the reference image seen in full side view on the mirror-like salt flat at dawn, perfect reflection beneath, the only car in a deserted scene Wide 16:9 composition. Photorealistic, high detail. The car matches the reference photo exactly: same paint colour, body shape, wheels and badges.",
+  "why": "plate stuck on the door (plate wording in a side view)"
+ },
+ {
+  "film": "dongfeng_i",
+  "file": "dongfeng_i_s2_v.png",
+  "seed": 31,
+  "prompt": "The silver fastback from the reference image seen in full side view, the whole car visible in the frame, on the mirror-like salt flat at dawn, perfect reflection beneath, the only car in a deserted scene Vertical 9:16 composition, subject centred. Photorealistic, high detail. The car matches the reference photo exactly: same paint colour, body shape, wheels and badges.",
+  "why": "plate in the reflection (plate wording in a side view)"
+ },
+ {
+  "film": "dongfeng_i",
+  "file": "dongfeng_i_s3_h.png",
+  "seed": 31,
+  "prompt": "The silver fastback from the reference image driving across the salt flat, seen whole from high above, a thin line of spray behind, the only car in a deserted scene Wide 16:9 composition. Photorealistic, high detail. The car matches the reference photo exactly: same paint colour, body shape, wheels and badges.",
+  "why": "giant blank plate on the ground (plate wording)"
+ },
+ {
+  "film": "dongfeng_i",
+  "file": "dongfeng_i_s5_v.png",
+  "seed": 53,
+  "prompt": "The silver fastback from the reference image seen from a front three-quarter angle, the whole car small and centred in the frame, in a dark studio, a single line of light sweeping across its body, the only car in a deserted scene Vertical 9:16 composition, subject centred. Photorealistic, high detail. The car matches the reference photo exactly: same paint colour, body shape, wheels and badges.",
+  "why": "car cut in half in the tall frame; try 2: front three-quarter"
+ },
+ {
+  "film": "dongfeng_j",
+  "file": "dongfeng_j_s2_h.png",
+  "seed": 31,
+  "prompt": "The silver SUV from the reference image seen in full side view parked by a field of tall grass at golden hour, a picnic blanket beside it, the only car in a deserted scene Wide 16:9 composition. Photorealistic, high detail. The car matches the reference photo exactly: same paint colour, body shape, wheels and badges.",
+  "why": "rendered before the side-view plate wording fix"
+ },
+ {
+  "film": "dongfeng_j",
+  "file": "dongfeng_j_s3_h.png",
+  "seed": 31,
+  "prompt": "The silver SUV from the reference image driving along a winding country road through the hills, seen whole from a high drone view above and behind, the road curving ahead through the hills, the only car in a deserted scene Wide 16:9 composition. Photorealistic, high detail. The car matches the reference photo exactly: same paint colour, body shape, wheels and badges.",
+  "why": "flat pasted-looking side view instead of a view from above"
+ },
+ {
+  "film": "dongfeng_j",
+  "file": "dongfeng_j_s5_v.png",
+  "seed": 31,
+  "prompt": "The silver SUV from the reference image seen from a front three-quarter angle, the whole car small and centred in the frame, parked at dusk under a sky full of stars, warm cabin light glowing, the only car in a deserted scene Vertical 9:16 composition, subject centred. Photorealistic, high detail. The car matches the reference photo exactly: same paint colour, body shape, wheels and badges.",
+  "why": "car cut off at the frame edge"
+ },
+ {
+  "film": "fv01_probij",
+  "file": "fv01_probij_s1.png",
+  "seed": 301,
+  "prompt": "A thick wall of grey dust hanging in a huge grey limestone quarry at golden hour, the glowing LED headlights and the red bonnet of the Foton Tunland V9 double-cab pickup from the reference photo (same wide hexagon-mesh grille with FOTON lettering above it, slim LED headlights, colour-coded front bumper, black wheel-arch flares, black side steps, roof rails, sports bar, black multi-spoke wheels), painted Fire Red, a deep glossy metallic red; keep everything except the paint identical to the reference just emerging from the dust toward the camera, low angle. Photorealistic premium automotive commercial still, cinematic colour grade, the pickup composed near the centre of the frame, the only vehicle in the scene, clean plain surroundings with smooth unmarked surfaces. The pickup matches the reference photos exactly: same body, wheels and FOTON badges, the roof clean and empty apart from two thin silver rails along its edges, the black sports bar behind the cab, the whole body painted in one uniform colour. The licence plates are smooth, clean blank white plates.",
+  "why": "two-tone paint / invented roof rack and lettered light bar (now red photo x2); try 2: roof racks again, explicit clean roof"
+ },
+ {
+  "film": "fv01_probij",
+  "file": "fv01_probij_s3.png",
+  "seed": 303,
+  "prompt": "High drone shot looking down on the Foton Tunland V9 double-cab pickup from the reference photo (same wide hexagon-mesh grille with FOTON lettering above it, slim LED headlights, colour-coded front bumper, black wheel-arch flares, black side steps, roof rails, sports bar, black multi-spoke wheels), painted Fire Red, a deep glossy metallic red; keep everything except the paint identical to the reference driving along a winding dirt road cut into the terraces of a vast grey quarry, a long trail of dust behind it, late afternoon light. Photorealistic premium automotive commercial still, cinematic colour grade, the pickup composed near the centre of the frame, the only vehicle in the scene, clean plain surroundings with smooth unmarked surfaces. The pickup matches the reference photos exactly: same body, wheels and FOTON badges, the roof clean and empty apart from two thin silver rails along its edges, the black sports bar behind the cab, the whole body painted in one uniform colour. The licence plates are smooth, clean blank white plates.",
+  "why": "two-tone paint / invented roof rack and lettered light bar (now red photo x2); try 2: roof racks again, explicit clean roof"
+ },
+ {
+  "film": "fv01_probij",
+  "file": "fv01_probij_s4.png",
+  "seed": 204,
+  "prompt": "Extreme low close-up of the front wheel of the Foton Tunland V9 double-cab pickup from the reference photo (same wide hexagon-mesh grille with FOTON lettering above it, slim LED headlights, colour-coded front bumper, black wheel-arch flares, black side steps, roof rails, sports bar, black multi-spoke wheels), painted Fire Red, a deep glossy metallic red; keep everything except the paint identical to the reference climbing over loose rock on a steep quarry ramp, dust and small stones spilling, the black wheel arch and red paint in frame. Photorealistic premium automotive commercial still, cinematic colour grade, the pickup composed near the centre of the frame, the only vehicle in the scene, clean plain surroundings with smooth unmarked surfaces. The pickup matches the reference photos exactly: same body, wheels and FOTON badges, the roof carrying only its slim stock roof rails, the black sports bar behind the cab, the whole body painted in one uniform colour. The licence plates are smooth, clean blank white plates.",
+  "why": "two-tone paint / invented roof rack and lettered light bar (now red photo x2)"
+ },
+ {
+  "film": "fv01_probij",
+  "file": "fv01_probij_s5.png",
+  "seed": 305,
+  "prompt": "Wide low hero shot of the Foton Tunland V9 double-cab pickup from the reference photo (same wide hexagon-mesh grille with FOTON lettering above it, slim LED headlights, colour-coded front bumper, black wheel-arch flares, black side steps, roof rails, sports bar, black multi-spoke wheels), painted Fire Red, a deep glossy metallic red; keep everything except the paint identical to the reference standing on the rim of a grey quarry at sunset, sun flare behind it, a thin veil of golden dust drifting past, headlights on. Photorealistic premium automotive commercial still, cinematic colour grade, the pickup composed near the centre of the frame, the only vehicle in the scene, clean plain surroundings with smooth unmarked surfaces. The pickup matches the reference photos exactly: same body, wheels and FOTON badges, the roof clean and empty apart from two thin silver rails along its edges, the black sports bar behind the cab, the whole body painted in one uniform colour. The licence plates are smooth, clean blank white plates.",
+  "why": "two-tone paint / invented roof rack and lettered light bar (now red photo x2); try 2: roof racks again, explicit clean roof"
+ },
+ {
+  "film": "fv02_nokjen_grad",
+  "file": "fv02_nokjen_grad_s4.png",
+  "seed": 204,
+  "prompt": "Top-down drone shot of the Foton Tunland V9 double-cab pickup from the reference photo (same wide hexagon-mesh grille with FOTON lettering above it, slim LED headlights, colour-coded front bumper, black wheel-arch flares, black side steps, roof rails, sports bar, black multi-spoke wheels), painted Phantom Black, a deep glossy metallic black; keep everything except the paint identical to the reference driving across the empty wet Macedonia Square in Skopje at night, glowing paving patterns and reflections, the large equestrian statue on its fountain at the edge of frame, its stone plinth plain and smooth. Photorealistic premium automotive commercial still, cinematic colour grade, the pickup composed near the centre of the frame, the only vehicle in the scene, clean plain surroundings with smooth unmarked surfaces. The pickup matches the reference photos exactly: same body, wheels and FOTON badges, a clean low roofline with two slim flush roof rails, the black sports bar behind the cab, the whole body painted in one uniform colour. The licence plates are smooth, clean blank white plates.",
+  "why": "brand sign on the monument plinth"
+ },
+ {
+  "film": "fv03_reka",
+  "file": "fv03_reka_s2.png",
+  "seed": 302,
+  "prompt": "Front three-quarter low angle of the Foton Tunland V9 double-cab pickup from the reference photo (same wide hexagon-mesh grille with FOTON lettering above it, slim LED headlights, colour-coded front bumper, black wheel-arch flares, black side steps, roof rails, sports bar, black multi-spoke wheels), painted Aurora Green, a rich dark metallic green; keep everything except the paint identical to the reference charging through a shallow stretch of the Treska river below the limestone walls of Matka Canyon near Skopje, a big wave of water bursting from the front bumper, droplets glittering in the sun. Photorealistic premium automotive commercial still, cinematic colour grade, the pickup composed near the centre of the frame, the only vehicle in the scene, clean plain surroundings with smooth unmarked surfaces. The pickup matches the reference photos exactly: same body, wheels and FOTON badges, the roof clean and empty apart from two thin silver rails along its edges, the black sports bar behind the cab, the whole body painted in one uniform colour. The licence plates are smooth, clean blank white plates.",
+  "why": "roof rack"
+ },
+ {
+  "film": "fv03_reka",
+  "file": "fv03_reka_s4.png",
+  "seed": 304,
+  "prompt": "Top-down drone shot of the Foton Tunland V9 double-cab pickup from the reference photo (same wide hexagon-mesh grille with FOTON lettering above it, slim LED headlights, colour-coded front bumper, black wheel-arch flares, black side steps, roof rails, sports bar, black multi-spoke wheels), painted Aurora Green, a rich dark metallic green; keep everything except the paint identical to the reference crossing the turquoise Treska river in Matka Canyon near Skopje, white water trailing behind it, steep green canyon walls on both banks. The pickup drives on the natural dirt track of the canyon floor. Photorealistic premium automotive commercial still, cinematic colour grade, the pickup composed near the centre of the frame, the only vehicle in the scene, clean plain surroundings with smooth unmarked surfaces. The pickup matches the reference photos exactly: same body, wheels and FOTON badges, the roof clean and empty apart from two thin silver rails along its edges, the black sports bar behind the cab, the whole body painted in one uniform colour. The licence plates are smooth, clean blank white plates.",
+  "why": "pickup on a white slab floating over the canyon"
+ },
+ {
+  "film": "fv03_reka",
+  "file": "fv03_reka_s5.png",
+  "seed": 305,
+  "prompt": "Wide hero shot of the Foton Tunland V9 double-cab pickup from the reference photo (same wide hexagon-mesh grille with FOTON lettering above it, slim LED headlights, colour-coded front bumper, black wheel-arch flares, black side steps, roof rails, sports bar, black multi-spoke wheels), painted Aurora Green, a rich dark metallic green; keep everything except the paint identical to the reference standing on river rocks in Matka Canyon near Skopje with water dripping from its body, the canyon walls and morning mist behind, sun rays. Photorealistic premium automotive commercial still, cinematic colour grade, the pickup composed near the centre of the frame, the only vehicle in the scene, clean plain surroundings with smooth unmarked surfaces. The pickup matches the reference photos exactly: same body, wheels and FOTON badges, the roof clean and empty apart from two thin silver rails along its edges, the black sports bar behind the cab, the whole body painted in one uniform colour. The licence plates are smooth, clean blank white plates.",
+  "why": "lettered roof light bar"
+ },
+ {
+  "film": "fv04_nevreme",
+  "file": "fv04_nevreme_s2.png",
+  "seed": 302,
+  "prompt": "Inside the cabin of the Foton Tunland V9 double-cab pickup from the reference photo (same wide hexagon-mesh grille with FOTON lettering above it, slim LED headlights, colour-coded front bumper, black wheel-arch flares, black side steps, roof rails, sports bar, black multi-spoke wheels), painted Titanium Grey, a dark metallic gunmetal grey; keep everything except the paint identical to the reference at night, left-hand drive (steering wheel on the left side): calm, warm ambient lighting, leather seats, a dark dashboard with soft glow, rain streaming down the windscreen, the lights of Skopje blurred beyond the glass during a storm, an empty cabin, a dark, softly glowing blank screen. Photorealistic premium automotive commercial still, cinematic colour grade, the pickup composed near the centre of the frame, the only vehicle in the scene, clean plain surroundings with smooth unmarked surfaces. The pickup matches the reference photos exactly: same body, wheels and FOTON badges, the roof clean and empty apart from two thin silver rails along its edges, the black sports bar behind the cab, the whole body painted in one uniform colour.",
+  "why": "lettered roof light bar"
+ },
+ {
+  "film": "fv05_zima",
+  "file": "fv05_zima_s2.png",
+  "seed": 302,
+  "prompt": "Low front three-quarter shot of the Foton Tunland V9 double-cab pickup from the reference photo (same wide hexagon-mesh grille with FOTON lettering above it, slim LED headlights, colour-coded front bumper, black wheel-arch flares, black side steps, roof rails, sports bar, black multi-spoke wheels), painted Flare White, a bright solid white; keep everything except the paint identical to the reference ploughing through fresh deep snow on a mountain track, a big plume of powder snow exploding from the front bumper and wheels. Photorealistic premium automotive commercial still, cinematic colour grade, the pickup composed near the centre of the frame, the only vehicle in the scene, clean plain surroundings with smooth unmarked surfaces. The pickup matches the reference photos exactly: same body, wheels and FOTON badges, the roof clean and empty apart from two thin silver rails along its edges, the black sports bar behind the cab, the whole body painted in one uniform colour. The licence plates are smooth, clean blank white plates.",
+  "why": "garbled lettering on an invented roof light bar"
+ },
+ {
+  "film": "fv05_zima",
+  "file": "fv05_zima_s3.png",
+  "seed": 303,
+  "prompt": "Low tracking shot alongside the Foton Tunland V9 double-cab pickup from the reference photo (same wide hexagon-mesh grille with FOTON lettering above it, slim LED headlights, colour-coded front bumper, black wheel-arch flares, black side steps, roof rails, sports bar, black multi-spoke wheels), painted Flare White, a bright solid white; keep everything except the paint identical to the reference driving along a snowy forest road, snow spraying from the tyres, white pine forest blurring past. Photorealistic premium automotive commercial still, cinematic colour grade, the pickup composed near the centre of the frame, the only vehicle in the scene, clean plain surroundings with smooth unmarked surfaces. The pickup matches the reference photos exactly: same body, wheels and FOTON badges, the roof clean and empty apart from two thin silver rails along its edges, the black sports bar behind the cab, the whole body painted in one uniform colour. The licence plates are smooth, clean blank white plates.",
+  "why": "garbled lettering on an invented roof light bar"
+ },
+ {
+  "film": "fv05_zima",
+  "file": "fv05_zima_s5.png",
+  "seed": 305,
+  "prompt": "Hero shot of the Foton Tunland V9 double-cab pickup from the reference photo (same wide hexagon-mesh grille with FOTON lettering above it, slim LED headlights, colour-coded front bumper, black wheel-arch flares, black side steps, roof rails, sports bar, black multi-spoke wheels), painted Flare White, a bright solid white; keep everything except the paint identical to the reference on the snowy summit of Vodno at sunrise next to the large white Millennium Cross, warm golden light on the white paint, snow crystals glittering, Skopje far below. Photorealistic premium automotive commercial still, cinematic colour grade, the pickup composed near the centre of the frame, the only vehicle in the scene, clean plain surroundings with smooth unmarked surfaces. The pickup matches the reference photos exactly: same body, wheels and FOTON badges, the roof clean and empty apart from two thin silver rails along its edges, the black sports bar behind the cab, the whole body painted in one uniform colour. The licence plates are smooth, clean blank white plates.",
+  "why": "garbled lettering on an invented roof light bar"
+ },
+ {
+  "film": "fv06_detali",
+  "file": "fv06_detali_s1.png",
+  "seed": 401,
+  "prompt": "Dark studio, tight close-up framing as in the reference detail photo, extreme close-up of the slim LED headlight and the edge of the hexagon-mesh grille of the Foton Tunland V9 double-cab pickup from the reference photo (same wide hexagon-mesh grille with FOTON lettering above it, slim LED headlights, colour-coded front bumper, black wheel-arch flares, black side steps, roof rails, sports bar, black multi-spoke wheels), painted Diamond Blue, a vivid metallic blue; keep everything except the paint identical to the reference, a thin line of light grazing the blue paint. Photorealistic premium automotive commercial still, cinematic colour grade, the pickup composed near the centre of the frame, the only vehicle in the scene, clean plain surroundings with smooth unmarked surfaces. The pickup matches the reference photos exactly: same body, wheels and FOTON badges, the roof clean and empty apart from two thin silver rails along its edges, the black sports bar behind the cab, the whole body painted in one uniform colour. The licence plates are smooth, clean blank white plates.",
+  "why": "full-vehicle pose copied instead of the detail / rear framing",
+  "refs": [
+   "/workspace/carkf/refs/foton/v9_blue_headlight.png",
+   "/workspace/carkf/refs/foton/v9_blue_headlight.png"
+  ]
+ },
+ {
+  "film": "fv07_molnja",
+  "file": "fv07_molnja_s3.png",
+  "seed": 303,
+  "prompt": "Low side tracking shot of the Foton Tunland V9 double-cab pickup from the reference photo (same wide hexagon-mesh grille with FOTON lettering above it, slim LED headlights, colour-coded front bumper, black wheel-arch flares, black side steps, roof rails, sports bar, black multi-spoke wheels), painted Lightning Purple, a deep metallic violet; keep everything except the paint identical to the reference driving along a wet street in central Skopje at night, illuminated neoclassical facades and the Vardar quay lights behind, purple and blue reflections on the road, light rain, plain, unlit shopfronts. Photorealistic premium automotive commercial still, cinematic colour grade, the pickup composed near the centre of the frame, the only vehicle in the scene, clean plain surroundings with smooth unmarked surfaces. The pickup matches the reference photos exactly: same body, wheels and FOTON badges, the roof clean and empty apart from two thin silver rails along its edges, the black sports bar behind the cab, the whole body painted in one uniform colour. The licence plates are smooth, clean blank white plates.",
+  "why": "garbled lettering on an invented roof bar"
+ },
+ {
+  "film": "fv11_pelisterski_oci",
+  "file": "fv11_pelisterski_oci_s5.png",
+  "seed": 305,
+  "prompt": "Golden hour hero shot from behind and above the dark teal-blue Foton Tunland V7 double-cab pickup from the reference photo (same large grille, vertical LED headlights, black lower bumper, black wheel-arch flares, six-spoke black wheels, roof rails); keep it identical to the reference parked at a rocky mountain viewpoint on Pelister, looking down at the two small glacial lakes, Pelister Eyes (the Big Lake and the Small Lake), dark blue water in a granite cirque far below, peaks around. Photorealistic premium automotive commercial still, cinematic colour grade, the pickup composed near the centre of the frame, the only vehicle in the scene, clean plain surroundings with smooth unmarked surfaces. The pickup matches the reference photos exactly: same body, wheels and FOTON badges, the roof clean and empty apart from two thin silver rails along its edges, the black sports bar behind the cab, the whole body painted in one uniform colour. The licence plates are smooth, clean blank white plates.",
+  "why": "lettering on the roof rack"
+ },
+ {
+  "film": "fv13_sumrak",
+  "file": "fv13_sumrak_s4.png",
+  "seed": 304,
+  "prompt": "the Foton Tunland V9 double-cab pickup from the reference photo (same wide hexagon-mesh grille with FOTON lettering above it, slim LED headlights, colour-coded front bumper, black wheel-arch flares, black side steps, roof rails, sports bar, black multi-spoke wheels), painted Phantom Black, a deep glossy metallic black; keep everything except the paint identical to the reference with the night skyline behind. Photorealistic premium automotive commercial still, cinematic colour grade, the pickup composed near the centre of the frame, the only vehicle in the scene, clean plain surroundings with smooth unmarked surfaces. The pickup matches the reference photos exactly: same body, wheels and FOTON badges, the roof clean and empty apart from two thin silver rails along its edges, the black sports bar behind the cab, the whole body painted in one uniform colour. The licence plates are smooth, clean blank white plates.",
+  "why": "reference's studio background copied instead of the dusk street"
+ },
+ {
+  "film": "fv15_nosivost",
+  "file": "fv15_nosivost_s1.png",
+  "seed": 601,
+  "prompt": "the blue Foton Tunland G7 double-cab pickup from the reference photo (same chrome-framed grille with FOTON lettering, headlights, bumper, body and wheels); keep it identical to the reference with its cargo bed loaded with neatly strapped crates, parked outdoors in the open yard of a sunny industrial warehouse, loading docks and a blue sky behind it. Photorealistic premium automotive commercial still, cinematic colour grade, the pickup composed near the centre of the frame, the only vehicle in the scene, clean plain surroundings with smooth unmarked surfaces. The pickup matches the reference photos exactly: same body, wheels and FOTON badges, the roof clean and empty apart from two thin silver rails along its edges, the black sports bar behind the cab, the whole body painted in one uniform colour. The licence plates are smooth, clean blank white plates.",
+  "refs": [
+   "/workspace/carkf/refs/foton/g7_blue-mountain.png",
+   "/workspace/carkf/refs/foton/g7_blue-mountain.png"
+  ],
+  "why": "try 2: explicit outdoor scene"
+ },
+ {
+  "film": "fv15_nosivost",
+  "file": "fv15_nosivost_s2.png",
+  "seed": 602,
+  "prompt": "the blue Foton Tunland G7 double-cab pickup from the reference photo (same chrome-framed grille with FOTON lettering, headlights, bumper, body and wheels); keep it identical to the reference driving along an open motorway through green hills in daylight, crates strapped in the cargo bed, the road and landscape stretching behind. Photorealistic premium automotive commercial still, cinematic colour grade, the pickup composed near the centre of the frame, the only vehicle in the scene, clean plain surroundings with smooth unmarked surfaces. The pickup matches the reference photos exactly: same body, wheels and FOTON badges, the roof clean and empty apart from two thin silver rails along its edges, the black sports bar behind the cab, the whole body painted in one uniform colour. The licence plates are smooth, clean blank white plates.",
+  "refs": [
+   "/workspace/carkf/refs/foton/g7_blue-mountain.png",
+   "/workspace/carkf/refs/foton/g7_blue-mountain.png"
+  ],
+  "why": "try 2: explicit outdoor scene"
+ },
+ {
+  "film": "fv15_nosivost",
+  "file": "fv15_nosivost_s4.png",
+  "seed": 604,
+  "prompt": "the blue Foton Tunland G7 double-cab pickup from the reference photo (same chrome-framed grille with FOTON lettering, headlights, bumper, body and wheels); keep it identical to the reference parked outdoors on a gravel lot at dusk, long warm shadows across the ground, an orange sky over distant hills, cargo strapped in the bed. Photorealistic premium automotive commercial still, cinematic colour grade, the pickup composed near the centre of the frame, the only vehicle in the scene, clean plain surroundings with smooth unmarked surfaces. The pickup matches the reference photos exactly: same body, wheels and FOTON badges, the roof clean and empty apart from two thin silver rails along its edges, the black sports bar behind the cab, the whole body painted in one uniform colour. The licence plates are smooth, clean blank white plates.",
+  "refs": [
+   "/workspace/carkf/refs/foton/g7_blue-mountain.png",
+   "/workspace/carkf/refs/foton/g7_blue-mountain.png"
+  ],
+  "why": "try 2: explicit outdoor scene"
+ },
+ {
+  "film": "fv15_nosivost",
+  "file": "fv15_nosivost_s5.png",
+  "seed": 605,
+  "prompt": "Hero shot of the blue Foton Tunland G7 double-cab pickup from the reference photo (same chrome-framed grille with FOTON lettering, headlights, bumper, body and wheels); keep it identical to the reference parked outdoors on the quay of a busy container port under tall blue gantry cranes, stacked containers and the sea behind. Photorealistic premium automotive commercial still, cinematic colour grade, the pickup composed near the centre of the frame, the only vehicle in the scene, clean plain surroundings with smooth unmarked surfaces. The pickup matches the reference photos exactly: same body, wheels and FOTON badges, the roof clean and empty apart from two thin silver rails along its edges, the black sports bar behind the cab, the whole body painted in one uniform colour. The licence plates are smooth, clean blank white plates.",
+  "refs": [
+   "/workspace/carkf/refs/foton/g7_blue-mountain.png",
+   "/workspace/carkf/refs/foton/g7_blue-mountain.png"
+  ],
+  "why": "try 2: explicit outdoor scene"
  }
 ]
