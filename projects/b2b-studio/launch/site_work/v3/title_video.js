@@ -12,7 +12,7 @@
   // box = the title's bounding box in the 1280 x 546 frame (measured on the poster): it lines the clip up with the real h1
   var SETS = {
     mk: { box: [24, 115, 839, 473], clips: ['melt', 'shatter', 'storm'] },
-    en: { box: [30, 96, 858, 475], clips: ['gears', 'fire'] }
+    en: { box: [30, 96, 858, 475], clips: ['fire'] }
   };
   var FW = 1280, FH = 546, FADE = 250;
   var RM = W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches;
