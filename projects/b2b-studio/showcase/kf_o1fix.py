@@ -4,7 +4,8 @@ HiDream-O1 with the same official reference photo(s) (one photo sent twice, as i
 at the detail found (garbled shop signs, invented badges, stray characters). Positive wording only (house rule).
 O1's instruction editing (the keyframe as the only reference) was tried first on two frames: it over-sharpened the whole image into
 a heavy HDR look and kept the defect, so it is not used.
-  fixes.json: [{"film", "file", "seed", "prompt": "<full new prompt>"}]   (refs and size come from the spec)
+  fixes.json: [{"film", "file", "seed", "prompt": "<full new prompt>", ["refs": [...]]}]   (size from the spec; refs too unless given,
+  e.g. a close-up crop of the reference for a detail shot, or [] for text only)
 The fix is written to <kf>/<film>/_fix/<file>; it replaces the keyframe only after review (--apply; the original goes to _orig/).
   kf_o1fix.py <fixes.json> <kf dir> [--apply file ...]"""
 import json, os, shutil, subprocess, sys, time
@@ -28,7 +29,7 @@ for x in json.load(open(FX)):
     if os.path.exists(out): continue
     os.makedirs(f"{d}/_fix/_raw", exist_ok=True)
     gw, gh = (2048, 1152) if k["w"] > k["h"] else (1152, 2048); raw = f"{d}/_fix/_raw/{x['file']}"
-    refs = list(k.get("refs") or []); refs = refs * 2 if len(refs) == 1 else refs
+    refs = list(x["refs"] if "refs" in x else (k.get("refs") or [])); refs = refs * 2 if len(refs) == 1 else refs   # a fix may set its own refs
     cmd = [PY, "inference.py", "--model_path", HD, "--prompt", x["prompt"], "--output_image", raw, "--height", str(gh), "--width", str(gw),
            "--model_type", "full", "--seed", str(x["seed"])] + (["--ref_images"] + refs + ["--shift", "1"] if refs else [])
     t0 = time.time(); r = subprocess.run(cmd, cwd=REPO, capture_output=True, text=True)
