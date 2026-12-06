@@ -515,3 +515,7 @@ body.menu-open{overflow:hidden}
 @keyframes bdflick{0%{opacity:.92}100%{opacity:1}}
 @media (prefers-reduced-motion:reduce){#bdbg::before,#bdbg::after{animation:none}}
 body:has(#h1.tv-on) .t3d-canvas{visibility:hidden!important}
+/* 6 Dec: the BD background films show through every section, not only the hero (body and strips were opaque) */
+html.v3 body{background-color:rgba(15,17,19,.42)}
+html.v3 .strip{background-color:rgba(24,27,30,.6);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+html.v3 #bdbg{position:fixed;inset:0;z-index:-1}html.v3 .hero{background-color:transparent}
