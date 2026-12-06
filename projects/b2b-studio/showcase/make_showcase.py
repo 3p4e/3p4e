@@ -1144,13 +1144,13 @@ ORDER9 += ["dongfeng_d", "dongfeng_e", "dongfeng_f", "dongfeng_g", "dongfeng_h",
 # retirement ("a major deviation: generate keyframes and at least 2 videos for them, sector content, usable on the studio site too"). Two non-branded
 # films per sector, HiDream-O1 keyframes + full-quality LTX dev (v2 settings). Lessons from the QA: calm spaces and objects carry the films; people only
 # as small distant figures; vehicles and machines in plain single-colour paint with blank plates; screens show soft abstract colour only; liquids stay still.
-_PL = ", plain smooth single-colour bodywork, plain blank number plate"
-_Q = ", calm and quiet, clean surfaces"
+_PL = ", plain smooth single-colour bodywork, a clean smooth front bumper and a smooth closed front panel in body colour"
+_Q = ", an unoccupied space, calm and quiet, clean surfaces, plain unmarked signage"
 F["sec_furniture_a"] = _f(201, None, "Grain", "warm natural-light interior cinematography, solid wood close-ups", {},
  "warm modern acoustic, soft piano, felt guitar, brushed percussion, 80 bpm, D major, craft and home", [
   ("A sunlit dining room with a long solid oak table and six oak chairs, linen curtains, a ceramic vase with olive branches, soft morning light" + _Q, "Morning sunlight slides slowly across the oak grain as the camera glides along the table", "slow lateral dolly", True, None, None),
-  ("Extreme close-up of walnut wood grain with a fresh satin oil finish, warm side light, rich deep brown tones", "Warm light slides slowly along the grain", "macro glide", False, None, None),
-  ("A quiet carpenter's workshop with stacked oak planks, a heavy wooden workbench and curled wood shavings, golden dust floating in sunbeams from a high window", "Golden dust drifts through the sunbeams as the camera dollies slowly past the planks", "slow dolly", False, None, None),
+  ("Extreme close-up of the flat polished surface of a walnut wood tabletop, flowing grain lines with a satin oil finish, warm side light, rich deep brown tones", "Warm light slides slowly along the grain", "macro glide", False, None, None),
+  ("A quiet carpenter's workshop with stacked oak planks, a heavy wooden workbench and curled wood shavings, golden dust floating in sunbeams from a high window" + _Q, "Golden dust drifts through the sunbeams as the camera dollies slowly past the planks", "slow dolly", False, None, None),
   ("Close view of a precise hand-cut dovetail joint on the corner of a solid oak drawer, soft daylight, fine wood texture", "The camera arcs slowly around the joint as the light catches the end grain", "slow macro arc", False, None, None),
   ("A wooden lounge chair with a grey wool throw beside a tall window at golden hour, a pine forest outside", "Golden light warms the wood as the camera pushes in slowly", "slow push-in", False, None, None)],
  "BIG DOGMA · AI STUDIO | MK", "the oak table framed tall", "shot 1 (the dining room)", "the walnut grain")
@@ -1174,7 +1174,7 @@ F["sec_autodealer_b"] = _f(204, None, "First Drive", "night-to-dawn automotive c
  "dark modern cinematic, deep pulse, analog synths, rising drums, 104 bpm, E minor, night drive into sunrise", [
   ("A new pearl white SUV on a slowly turning platform in a dark studio, soft rim lights tracing its silhouette, glossy black floor" + _PL, "The platform turns slowly and the rim light slides along the bodywork", "locked", True, None, None),
   ("The interior of a modern car at night, cream leather seats, a wide dashboard display glowing with soft abstract blue gradients, city lights outside", "City lights slide slowly across the leather as the camera drifts forward", "slow drift", False, None, None),
-  ("A graphite grey sedan driving along a wet city street at night, neon reflections on the asphalt" + _PL, "The sedan glides past as the reflections ripple on the wet asphalt", "low tracking", False, None, None),
+  ("A graphite grey electric sedan driving along a wet tree-lined boulevard at night, soft blurred warm city lights in the background, reflections on the asphalt" + _PL + _Q, "The sedan glides past as the reflections ripple on the wet asphalt", "low tracking", False, None, None),
   ("A pearl white SUV driving along an empty coastal road at sunrise, the sea glittering beside it" + _PL, "The camera follows the SUV along the coast as the sun rises", "drone follow", False, None, None),
   ("A pearl white SUV parked at a lake viewpoint at dusk, mountains beyond, warm light on the paint" + _PL, "The sky slowly deepens as the camera pushes in", "slow push-in", False, None, None)],
  "BIG DOGMA · AI STUDIO | MK", "the turning SUV framed tall", "shot 1 (the studio turn)", "the coastal sunrise")
