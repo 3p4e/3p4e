@@ -1322,6 +1322,8 @@ F["sec_alpine_b"] = _f(222, None, "Summer Peaks", "bright alpine summer cinemato
   ("Wildflowers in an alpine meadow with a wooden hut and peaks behind, soft afternoon light", "The flowers sway gently in the breeze as the camera drifts low", "low drift", False, None, None),
   ("An alpine village with chalets and warm lit windows at blue hour in summer, peaks fading into the night sky" + _Q, "The windows glow as the camera pulls back slowly", "slow pull back", False, None, None)],
  "BIG DOGMA · AI STUDIO | MK", "the lake and peaks framed tall", "shot 1 (the alpine lake)", "the mountain train")
+for _k in ("furniture", "autodealer", "hospital", "university", "pharma", "food", "industry", "construction", "realestate", "retail", "alpine"):
+    F[f"sec_{_k}_b"]["asps"] = ("h",)   # owner 6 Dec, lean plan: 9:16 only for the first film of each sector
 ORDER11 = ["sec_furniture_a", "sec_furniture_b", "sec_autodealer_a", "sec_autodealer_b", "sec_hospital_a", "sec_hospital_b", "sec_university_a",
            "sec_university_b", "sec_pharma_a", "sec_pharma_b", "sec_food_a", "sec_food_b", "sec_industry_a", "sec_industry_b", "sec_construction_a",
            "sec_construction_b", "sec_realestate_a", "sec_realestate_b", "sec_retail_a", "sec_retail_b", "sec_alpine_a", "sec_alpine_b"]
@@ -1331,7 +1333,7 @@ def build(fid):
     jobs, kfs = [], []
     for i, (kf, mo, cam, dev, endkf, ref) in enumerate(f["shots"], 1):
         rs, re_ = (None, ref[4:]) if ref and ref.startswith("end:") else (ref, None)
-        for asp in ("h", "v"):
+        for asp in f.get("asps", ("h", "v")):
             w, h = SIZE[asp]; sid = f"{fid}_s{i}_{asp}"
             vert = " Vertical 9:16 composition, subject centred." if asp == "v" else " Wide 16:9 composition."
             if kf == "=prev_end": start = f"{fid}_s{i - 1}_{asp}_e.png"          # continuous take: this shot starts where the last one ended
@@ -1352,7 +1354,7 @@ def build(fid):
     nd = sum(1 for j in jobs if j["model"] == "dev"); ns = len(jobs) - nd
     t = [f"# {f['title']}" + (f" · {f['brand']}" if f["brand"] else " · non-branded showcase"), "",
          f"Visual language: {f['look']}. Concept: `leads_research/SHOWCASE_CONCEPTS_2026-12-01.md`.", "",
-         f"Clips: {len(jobs)} ({nd} dev, {ns} distilled) = 5 shots × 16:9 + 9:16; dev hero shots have 2 candidates in 16:9, every 9:16 clip is distilled.",
+         f"Clips: {len(jobs)} ({nd} dev, {ns} distilled) = 5 shots × " + (" + ".join({"h": "16:9", "v": "9:16"}[x] for x in f.get("asps", ("h", "v")))) + "; dev hero shots have 2 candidates in 16:9, every 9:16 clip is distilled.",
          f"Keyframes: {len(kfs)} (`keyframes/kf_prompts.json`; `edit` = Qwen-Image-Edit on the official product photo, `t2i` = Qwen-Image).", "",
          "| Shot | Model (16:9) | Camera | Motion |", "|---|---|---|---|"]
     for i, (kf, mo, cam, dev, endkf, ref) in enumerate(f["shots"], 1):
