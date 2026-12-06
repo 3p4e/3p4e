@@ -1140,6 +1140,191 @@ F["dongfeng_k"] = _f(161, "Dongfeng", "Voyah Courage · Bold Terrain", "dramatic
  "Voyah / Dongfeng logo + Courage from official files", "the SUV and the volcanic hill framed tall", "shot 2 (storm-light orbit)", "wind in the grass")
 ORDER9 += ["dongfeng_d", "dongfeng_e", "dongfeng_f", "dongfeng_g", "dongfeng_h", "dongfeng_i", "dongfeng_j", "dongfeng_k"]
 
+# ------------------------------------------------------------------ v11 (owner 6 Dec): 40 pitch pages that were already emailed lost every film in the video QA
+# retirement ("a major deviation: generate keyframes and at least 2 videos for them, sector content, usable on the studio site too"). Two non-branded
+# films per sector, HiDream-O1 keyframes + full-quality LTX dev (v2 settings). Lessons from the QA: calm spaces and objects carry the films; people only
+# as small distant figures; vehicles and machines in plain single-colour paint with blank plates; screens show soft abstract colour only; liquids stay still.
+_PL = ", plain smooth single-colour bodywork, plain blank number plate"
+_Q = ", calm and quiet, clean surfaces"
+F["sec_furniture_a"] = _f(201, None, "Grain", "warm natural-light interior cinematography, solid wood close-ups", {},
+ "warm modern acoustic, soft piano, felt guitar, brushed percussion, 80 bpm, D major, craft and home", [
+  ("A sunlit dining room with a long solid oak table and six oak chairs, linen curtains, a ceramic vase with olive branches, soft morning light" + _Q, "Morning sunlight slides slowly across the oak grain as the camera glides along the table", "slow lateral dolly", True, None, None),
+  ("Extreme close-up of walnut wood grain with a fresh satin oil finish, warm side light, rich deep brown tones", "Warm light slides slowly along the grain", "macro glide", False, None, None),
+  ("A quiet carpenter's workshop with stacked oak planks, a heavy wooden workbench and curled wood shavings, golden dust floating in sunbeams from a high window", "Golden dust drifts through the sunbeams as the camera dollies slowly past the planks", "slow dolly", False, None, None),
+  ("Close view of a precise hand-cut dovetail joint on the corner of a solid oak drawer, soft daylight, fine wood texture", "The camera arcs slowly around the joint as the light catches the end grain", "slow macro arc", False, None, None),
+  ("A wooden lounge chair with a grey wool throw beside a tall window at golden hour, a pine forest outside", "Golden light warms the wood as the camera pushes in slowly", "slow push-in", False, None, None)],
+ "BIG DOGMA · AI STUDIO | MK", "the oak table framed tall", "shot 1 (the dining room)", "the walnut grain")
+F["sec_furniture_b"] = _f(202, None, "Soft Light", "architectural living-space cinematography, dawn to night", {},
+ "modern lounge, warm Rhodes piano, soft pads, gentle beat, 86 bpm, F major, a calm day at home", [
+  ("A spacious modern living room with a large low modular sofa in warm grey boucle fabric, a light oak floor and tall windows over a city at dawn" + _Q, "Dawn light slowly fills the room as the camera glides toward the sofa", "slow dolly-in", True, None, None),
+  ("Extreme close-up of warm grey boucle upholstery meeting smooth cognac leather along a precise seam, soft daylight", "Soft light sweeps slowly across the fabric texture", "macro glide", False, None, None),
+  ("A bright home office with a white height-adjustable desk, a black ergonomic office chair, a green plant and a wide window with trees outside" + _Q, "Leaf shadows move gently across the desk as the camera slides slowly past", "lateral dolly", False, None, None),
+  ("Outdoor lounge sofas and armchairs in white and sand tones on a stone terrace beside a turquoise pool, the sea beyond, afternoon sun" + _Q, "The camera rises slowly above the terrace toward the sea", "drone rise", False, None, None),
+  ("The same modern living room with the grey sofa at night, warm floor lamps glowing, city lights twinkling through the tall windows", "The city lights twinkle as the camera pulls back slowly", "slow pull back", False, None, None)],
+ "BIG DOGMA · AI STUDIO | MK", "the sofa and the windows framed tall", "shot 1 (dawn living room)", "the terrace by the pool")
+F["sec_autodealer_a"] = _f(203, None, "The Showroom", "premium automotive retail cinematography, glass, reflections, blue hour", {},
+ "modern cinematic electronic, warm synth bass, steady pulse, confident, 100 bpm, A minor, new car day", [
+  ("A modern glass car showroom at blue hour with a polished white floor and three new SUVs in silver, pearl white and deep blue" + _PL + _Q, "The camera glides slowly between the cars as their reflections shimmer on the polished floor", "slow glide", True, None, None),
+  ("Close view of the slim LED headlight of a new silver SUV in a dark showroom, glossy paint, soft rim light", "The LED headlight glows on and light slides along the glossy paint", "macro push-in", False, None, None),
+  ("A bright clean car service workshop with a silver car raised on a lift, tidy tool walls and a grey epoxy floor" + _Q, "The camera dollies slowly along the service bay", "slow dolly", False, None, None),
+  ("Aerial view of a car dealership at sunset, a glowing glass showroom and neat rows of new cars on the forecourt" + _PL, "The camera pulls back and rises slowly over the forecourt", "drone pull back", False, None, None),
+  ("A new deep blue SUV driving on an open mountain road at golden hour" + _PL, "The camera tracks alongside the SUV as the golden light flickers through the trees", "tracking", False, None, None)],
+ "BIG DOGMA · AI STUDIO | MK", "the showroom and one SUV framed tall", "shot 1 (the showroom)", "the headlight")
+F["sec_autodealer_b"] = _f(204, None, "First Drive", "night-to-dawn automotive cinematography, wet reflections, open roads", {},
+ "dark modern cinematic, deep pulse, analog synths, rising drums, 104 bpm, E minor, night drive into sunrise", [
+  ("A new pearl white SUV on a slowly turning platform in a dark studio, soft rim lights tracing its silhouette, glossy black floor" + _PL, "The platform turns slowly and the rim light slides along the bodywork", "locked", True, None, None),
+  ("The interior of a modern car at night, cream leather seats, a wide dashboard display glowing with soft abstract blue gradients, city lights outside", "City lights slide slowly across the leather as the camera drifts forward", "slow drift", False, None, None),
+  ("A graphite grey sedan driving along a wet city street at night, neon reflections on the asphalt" + _PL, "The sedan glides past as the reflections ripple on the wet asphalt", "low tracking", False, None, None),
+  ("A pearl white SUV driving along an empty coastal road at sunrise, the sea glittering beside it" + _PL, "The camera follows the SUV along the coast as the sun rises", "drone follow", False, None, None),
+  ("A pearl white SUV parked at a lake viewpoint at dusk, mountains beyond, warm light on the paint" + _PL, "The sky slowly deepens as the camera pushes in", "slow push-in", False, None, None)],
+ "BIG DOGMA · AI STUDIO | MK", "the turning SUV framed tall", "shot 1 (the studio turn)", "the coastal sunrise")
+F["sec_hospital_a"] = _f(205, None, "Care", "calm bright healthcare architecture cinematography, daylight", {},
+ "hopeful ambient, soft piano, warm strings, gentle and steady, 76 bpm, C major, calm and trust", [
+  ("A bright modern hospital atrium with a white curved reception desk, light wood panels, tall green plants and daylight from a glass roof" + _Q, "Daylight shifts softly as the camera glides slowly through the atrium", "slow glide", True, None, None),
+  ("A private patient room with a made white bed, soft blue blanket, a reading lamp and a large window with a garden view, morning light" + _Q, "Morning light grows slowly across the room as the camera pushes in", "slow push-in", False, None, None),
+  ("A modern operating theatre with large round surgical lights, a padded operating table and clean steel equipment, cool white light" + _Q, "The surgical lights glow softly as the camera arcs slowly around the table", "slow arc", False, None, None),
+  ("A modern MRI scanner in a calm room with light wood walls and a soft sky-light ceiling panel" + _Q, "The camera dollies slowly toward the scanner opening", "slow dolly", False, None, None),
+  ("Exterior of a modern hospital with glass and white facades at dusk, warm lit windows, trees along the entrance" + _Q, "The windows glow as the camera rises slowly in front of the building", "drone rise", False, None, None)],
+ "BIG DOGMA · AI STUDIO | MK", "the atrium framed tall", "shot 1 (the atrium)", "the patient room")
+F["sec_hospital_b"] = _f(206, None, "Precision", "cool precise medical technology cinematography", {},
+ "minimal modern electronic, clean pulses, airy pads, precise, 92 bpm, D minor, science and care", [
+  ("A modern clinical laboratory with white benches, rows of sample tubes in racks and a large window, cool daylight" + _Q, "The camera glides slowly along the bench past the sample racks", "slow lateral dolly", True, None, None),
+  ("Close view of a white robotic surgical arm in a bright operating suite, smooth curves, soft blue accent light" + _Q, "The camera arcs slowly around the robotic arm", "slow macro arc", False, None, None),
+  ("Close view of a modern laboratory microscope on a white bench, a glass slide on the stage, soft cool light", "Light glints on the lenses as the camera pushes in slowly", "slow push-in", False, None, None),
+  ("A calm recovery room with two made beds, pale green curtains and morning sun through tall windows" + _Q, "Sunlight moves slowly across the floor", "locked", False, None, None),
+  ("Aerial view of a modern hospital campus with a rooftop helipad at sunrise, trees and gardens around it" + _Q, "The camera glides slowly over the helipad toward the sunrise", "drone glide", False, None, None)],
+ "BIG DOGMA · AI STUDIO | MK", "the laboratory framed tall", "shot 1 (the laboratory)", "the robotic arm")
+F["sec_university_a"] = _f(207, None, "Campus", "warm campus cinematography, natural light through the day", {},
+ "uplifting modern cinematic, piano, light strings, soft drums, 96 bpm, G major, a new academic year", [
+  ("Aerial view of a modern university campus at morning, glass and brick buildings around a green lawn, a few students as small distant figures walking on the paths", "The camera glides slowly over the campus lawn toward the main building", "drone glide", True, None, None),
+  ("A grand university library with long wooden reading tables, green reading lamps and tall shelves of books, soft daylight" + _Q, "The camera dollies slowly down the central aisle between the tables", "slow dolly", False, None, None),
+  ("A modern tiered lecture hall with wooden seats and a large window wall, morning sunlight streaming in" + _Q, "Sunbeams move slowly across the rows as the camera rises", "slow crane up", False, None, None),
+  ("A bright campus cafe and study lounge with colourful armchairs, plants and big windows onto a courtyard" + _Q, "The camera slides slowly past the armchairs toward the courtyard", "lateral dolly", False, None, None),
+  ("A university building with a glass facade at golden hour, warm lit windows and trees in autumn colours" + _Q, "The camera pushes in slowly as the windows glow", "slow push-in", False, None, None)],
+ "BIG DOGMA · AI STUDIO | MK", "the library framed tall", "shot 1 (the campus)", "the library")
+F["sec_university_b"] = _f(208, None, "Lab to Life", "cool modern science and engineering cinematography", {},
+ "modern electronic, clean arpeggios, soft beat, curious, 108 bpm, A major, discovery", [
+  ("A university robotics lab with a white industrial robot arm on a bench, circuit boards and tools neatly arranged, cool blue light" + _Q, "The robot arm turns slowly as the camera arcs around it", "slow arc", True, None, None),
+  ("Close view of a 3D printer building an intricate white lattice model layer by layer, soft studio light", "The print head glides smoothly as the model grows layer by layer", "macro locked", False, None, None),
+  ("A chemistry teaching lab with clean glassware, flasks of clear blue liquid on white benches and a large window" + _Q, "Light glints on the still glassware as the camera dollies slowly", "slow dolly", False, None, None),
+  ("A computer lab at night with rows of monitors glowing with soft abstract colour gradients, city lights outside" + _Q, "The camera glides slowly between the rows", "slow glide", False, None, None),
+  ("A white observatory dome on a university roof at dusk with a telescope pointing at the first stars" + _Q, "The stars brighten slowly as the camera rises", "slow crane up", False, None, None)],
+ "BIG DOGMA · AI STUDIO | MK", "the robot arm framed tall", "shot 1 (the robotics lab)", "the observatory")
+F["sec_pharma_a"] = _f(209, None, "Formula", "clean precise pharmaceutical production cinematography, cool white light", {},
+ "minimal modern ambient, soft pulses, glassy pads, precise, 90 bpm, C minor, purity", [
+  ("A modern pharmaceutical clean room with polished stainless steel tanks and white walls, bright even light" + _Q, "The camera glides slowly past the gleaming tanks", "slow glide", True, None, None),
+  ("Close view of white round tablets moving in neat rows on a stainless steel conveyor, soft cool light", "The tablets move smoothly along the conveyor", "macro tracking", False, None, None),
+  ("Macro of glossy two-tone capsules in white and blue resting in a clear glass dish on a white surface, soft light", "The camera arcs slowly around the dish as light glints on the capsules", "slow macro arc", False, None, None),
+  ("A quality-control lab with rows of small clear glass vials in white racks beside a modern analyser, cool light" + _Q, "The camera slides slowly along the racks", "lateral dolly", False, None, None),
+  ("Aerial view of a modern white pharmaceutical plant among green fields at sunrise" + _Q, "The camera glides slowly toward the plant as the sun rises", "drone glide", False, None, None)],
+ "BIG DOGMA · AI STUDIO | MK", "the steel tanks framed tall", "shot 1 (the clean room)", "the capsules")
+F["sec_pharma_b"] = _f(210, None, "From Nature", "warm botanical-to-science cinematography, soft natural light", {},
+ "warm organic ambient, acoustic guitar, soft piano, airy, 82 bpm, D major, nature and care", [
+  ("A field of white chamomile flowers at sunrise, dew on the petals, soft mist over the hills", "The flowers sway gently as the camera drifts low over the field", "low drift", True, None, None),
+  ("Bundles of dried sage, lavender and thyme hanging from wooden beams in a sunlit drying barn", "Sunbeams move slowly across the hanging herbs", "slow dolly", False, None, None),
+  ("Amber glass bottles and dark glass jars on a white lab bench beside a glass dish of dried herbs, soft daylight" + _Q, "The camera pushes in slowly as light glints on the glass", "slow push-in", False, None, None),
+  ("A modern pharmacy with white shelves of neat plain boxes and a light wood counter, warm daylight" + _Q, "The camera glides slowly along the shelves", "lateral dolly", False, None, None),
+  ("Close view of fresh green sage leaves with dew drops, soft morning light, shallow depth of field", "The dew drops glisten as the leaves tremble slightly", "macro locked", False, None, None)],
+ "BIG DOGMA · AI STUDIO | MK", "the chamomile field framed tall", "shot 1 (the chamomile field)", "the drying barn")
+F["sec_food_a"] = _f(211, None, "The Harvest", "epic wide agricultural cinematography, golden light", {},
+ "warm cinematic folk, acoustic guitar, strings, steady drums, 94 bpm, G major, harvest season", [
+  ("Aerial view of golden wheat fields at sunset with a green combine harvester working in a long straight line" + _PL + ", soft dust in the golden light", "The camera follows the harvester slowly from above as dust glows in the sunlight", "drone follow", True, None, None),
+  ("A field of tall sunflowers facing the morning sun, blue sky, wide low angle", "The sunflowers sway gently as the camera drifts slowly through them", "slow drift", False, None, None),
+  ("Tall silver grain silos at a farm complex at golden hour, long shadows on the fields", "The camera rises slowly along the silos", "drone rise", False, None, None),
+  ("Close view of ripe golden wheat ears in the evening sun, a soft breeze, shallow depth of field", "The wheat ears sway gently in the breeze", "macro locked", False, None, None),
+  ("Aerial view of a patchwork of green, yellow and brown fields along a river valley at dawn, soft mist", "The camera glides slowly over the fields as the mist lifts", "drone glide", False, None, None)],
+ "BIG DOGMA · AI STUDIO | MK", "the harvester framed tall", "shot 1 (the harvest)", "the sunflowers")
+F["sec_food_b"] = _f(212, None, "Fresh", "clean warm food production cinematography", {},
+ "bright modern acoustic, light percussion, ukulele and piano, cheerful, 100 bpm, C major, fresh food", [
+  ("A modern food production hall with gleaming stainless steel lines and neat rows of sealed packs on a conveyor, bright clean light" + _Q, "The packs move smoothly along the conveyor as the camera glides past", "slow glide", True, None, None),
+  ("Fresh loaves of golden crusty bread on wooden racks in a warm bakery, steam rising softly from the loaves", "Soft steam rises from the bread as the camera dollies slowly", "slow dolly", False, None, None),
+  ("Cured hams hanging in neat rows in a wooden drying room, warm amber light" + _Q, "The camera slides slowly along the rows", "lateral dolly", False, None, None),
+  ("Sliced cured meats, aged cheese, olives and grapes arranged on a dark wooden board, warm side light", "Warm light moves slowly across the board as the camera arcs", "slow macro arc", False, None, None),
+  ("A large modern cold storage warehouse with tall shelves of plain boxed goods, cool blue light" + _Q, "The camera glides slowly down the aisle", "slow glide", False, None, None)],
+ "BIG DOGMA · AI STUDIO | MK", "the production line framed tall", "shot 1 (the production hall)", "the bakery")
+F["sec_industry_a"] = _f(213, None, "Process", "night industrial cinematography, steel, light and scale", {},
+ "dark cinematic electronic, deep pulse, metallic textures, building, 100 bpm, D minor, industry at night", [
+  ("A large chemical plant at night with illuminated distillation columns, pipe racks and steel walkways, soft white steam rising into a dark blue sky" + _Q, "Soft steam drifts upward as the camera glides slowly past the lit columns", "slow glide", True, None, None),
+  ("Close view of polished steel pipes and valves with bright reflections, soft blue night light", "The camera slides slowly along the pipes", "macro lateral dolly", False, None, None),
+  ("A modern plant control room with curved desks and large wall displays glowing with soft abstract colour gradients" + _Q, "The camera pushes in slowly toward the glowing displays", "slow push-in", False, None, None),
+  ("White fertilizer granules streaming steadily from a chute onto a moving conveyor belt in a large warehouse, soft light beams", "The granules stream steadily onto the moving belt", "locked", False, None, None),
+  ("Aerial view of an industrial port terminal at dusk with storage domes, tanks and a bulk cargo ship at the quay" + _Q, "The camera pulls back slowly to reveal the whole terminal", "drone pull back", False, None, None)],
+ "BIG DOGMA · AI STUDIO | MK", "the distillation columns framed tall", "shot 1 (the plant at night)", "the control room")
+F["sec_industry_b"] = _f(214, None, "Scale", "daylight industrial cinematography, clean modern factories", {},
+ "modern cinematic, pulsing strings, steady drums, confident, 104 bpm, E minor, progress", [
+  ("A vast clean factory hall with orange robotic arms along a production line, bright daylight from roof windows" + _Q, "The robotic arms move smoothly as the camera glides along the line", "slow glide", True, None, None),
+  ("Close view of a precision steel part being milled on a CNC machine, bright cool light, fine metal texture", "The cutting head glides smoothly along the part", "macro locked", False, None, None),
+  ("A modern warehouse with tall racks of neatly wrapped pallets and an automated guided vehicle moving along a marked lane" + _Q, "The vehicle glides smoothly along the lane as the camera follows", "tracking", False, None, None),
+  ("A row of large white storage tanks at a modern plant under a clear blue sky, morning sun" + _Q, "The camera rises slowly along the tanks", "drone rise", False, None, None),
+  ("Aerial view of a modern industrial park with solar panels on the roofs at sunset" + _Q, "The camera glides slowly over the rooftops toward the sunset", "drone glide", False, None, None)],
+ "BIG DOGMA · AI STUDIO | MK", "the robotic line framed tall", "shot 1 (the factory hall)", "the CNC detail")
+F["sec_construction_a"] = _f(215, None, "The Road", "epic infrastructure cinematography, aerial, golden light", {},
+ "epic modern cinematic, deep drums, strings, steady build, 98 bpm, D minor, building the road ahead", [
+  ("Aerial view at sunrise of a new highway under construction through green hills, a yellow asphalt paver laying fresh black asphalt" + _PL, "The camera follows the paver slowly from above as the fresh asphalt shines", "drone follow", True, None, None),
+  ("A concrete highway bridge under construction across a valley, two tall cranes and steel formwork, golden morning light" + _Q, "The camera glides slowly past the bridge piers", "drone glide", False, None, None),
+  ("A new road tunnel portal in a mountainside at dusk, the tunnel lights glowing in two long lines" + _Q, "The camera pushes in slowly toward the glowing tunnel", "slow push-in", False, None, None),
+  ("Close view of freshly laid black asphalt with a crisp white road marking, low warm sun, soft steam rising", "Soft steam rises slowly from the fresh asphalt", "macro low glide", False, None, None),
+  ("A finished multi-lane highway winding through mountains at night with long red and white light trails" + _Q, "The light trails stream along the highway as the camera rises", "drone rise", False, None, None)],
+ "BIG DOGMA · AI STUDIO | MK", "the bridge and cranes framed tall", "shot 1 (the paver at sunrise)", "the tunnel lights")
+F["sec_construction_b"] = _f(216, None, "Skyline", "architectural construction cinematography, dawn to night", {},
+ "modern cinematic electronic, warm pads, rising pulse, ambitious, 102 bpm, A minor, a city rising", [
+  ("Two tall tower cranes over a residential tower under construction at dawn, the city beyond, soft orange sky" + _Q, "The camera rises slowly past the crane tops toward the dawn", "drone rise", True, None, None),
+  ("Close view of a steel and concrete building frame with rebar and formwork, warm morning light, strong geometric lines" + _Q, "Warm light slides slowly across the structure as the camera glides", "slow glide", False, None, None),
+  ("Aerial view of a new residential complex with modern white buildings, green courtyards and trees at golden hour" + _Q, "The camera glides slowly over the courtyards", "drone glide", False, None, None),
+  ("A finished modern apartment building with balconies and warm lit windows at blue hour" + _Q, "The windows glow as the camera pushes in slowly", "slow push-in", False, None, None),
+  ("A city skyline at night with new towers lit, one tower crane silhouetted against the deep blue sky" + _Q, "The camera pulls back slowly over the city lights", "drone pull back", False, None, None)],
+ "BIG DOGMA · AI STUDIO | MK", "the tower cranes framed tall", "shot 1 (the cranes at dawn)", "the residential complex")
+F["sec_realestate_a"] = _f(217, None, "Home", "warm bright real estate interior cinematography", {},
+ "warm modern acoustic, soft piano, light guitar, hopeful, 88 bpm, F major, a new home", [
+  ("A bright modern apartment living room with a light sofa, oak floor, plants and a large balcony door onto a city view, morning light" + _Q, "Morning light fills the room as the camera glides slowly toward the balcony", "slow dolly-in", True, None, None),
+  ("A modern kitchen with a white stone island, oak cabinets, pendant lights and a bowl of lemons, soft daylight" + _Q, "The camera slides slowly along the island", "lateral dolly", False, None, None),
+  ("A calm bedroom with a made white bed, linen curtains and a window onto green treetops, soft morning light" + _Q, "The curtains move gently as the camera pushes in", "slow push-in", False, None, None),
+  ("A balcony with two wooden chairs and potted plants overlooking city rooftops at sunset" + _Q, "The camera moves slowly out over the balcony toward the sunset", "slow push-out", False, None, None),
+  ("Aerial view of a city at golden hour with residential buildings, parks and a river" + _Q, "The camera glides slowly over the rooftops", "drone glide", False, None, None)],
+ "BIG DOGMA · AI STUDIO | MK", "the living room framed tall", "shot 1 (the living room)", "the balcony at sunset")
+F["sec_realestate_b"] = _f(218, None, "City Living", "modern residential architecture cinematography, day to night", {},
+ "modern lounge electronic, soft beat, warm keys, smooth, 96 bpm, D major, city life", [
+  ("A new modern residential building with balconies and planted terraces on a tree-lined street, bright afternoon sun" + _Q, "The camera rises slowly up the facade", "drone rise", True, None, None),
+  ("A residential rooftop terrace with lounge chairs, planters and a city view at golden hour" + _Q, "The camera glides slowly across the terrace toward the view", "slow glide", False, None, None),
+  ("An elegant apartment building lobby with marble walls, brass details and warm lights" + _Q, "The camera dollies slowly into the lobby", "slow dolly", False, None, None),
+  ("Aerial view of a green neighbourhood with modern apartment blocks, a park and a playground at morning" + _Q, "The camera glides slowly over the park", "drone glide", False, None, None),
+  ("The same modern residential building at night with warm lit windows and a calm street below" + _Q, "The windows glow as the camera pulls back slowly", "slow pull back", False, None, None)],
+ "BIG DOGMA · AI STUDIO | MK", "the facade framed tall", "shot 1 (the facade)", "the rooftop terrace")
+F["sec_retail_a"] = _f(219, None, "Open Early", "bright modern retail cinematography, fresh colours", {},
+ "bright modern pop instrumental, light beat, plucked synths, cheerful, 112 bpm, C major, a fresh morning store", [
+  ("A large modern supermarket at opening time with a wide fresh produce section of colourful fruit and vegetables on wooden stands, bright clean light" + _Q, "The camera glides slowly through the produce section", "slow glide", True, None, None),
+  ("Close view of red apples, oranges and green pears stacked neatly on a wooden stand, fine water droplets on the fruit", "The camera slides slowly along the stand as light glints on the fruit", "macro lateral dolly", False, None, None),
+  ("A store bakery corner with rows of fresh golden bread and pastries on wooden shelves, warm light" + _Q, "The camera pushes in slowly on the bread", "slow push-in", False, None, None),
+  ("Long bright supermarket aisles with neat shelves of colourful plain packages, polished floor" + _Q, "The camera dollies slowly down the aisle", "slow dolly", False, None, None),
+  ("Exterior of a modern supermarket at dusk with a glowing glass entrance and a tidy car park" + _Q, "The entrance glows as the camera rises slowly", "drone rise", False, None, None)],
+ "BIG DOGMA · AI STUDIO | MK", "the produce section framed tall", "shot 1 (the produce section)", "the fruit")
+F["sec_retail_b"] = _f(220, None, "Fresh Every Day", "warm market-fresh food cinematography", {},
+ "warm acoustic, guitar and light percussion, friendly, 98 bpm, G major, fresh market", [
+  ("A modern fresh food market hall with stalls of vegetables, cheese and flowers, high windows and warm morning light" + _Q, "The camera glides slowly between the stalls", "slow glide", True, None, None),
+  ("Close view of fresh green vegetables, lettuce, broccoli and herbs on crushed ice, cool light", "The camera arcs slowly around the display", "slow macro arc", False, None, None),
+  ("A cheese counter with whole wheels and wedges of aged cheese on wooden boards, warm light" + _Q, "Warm light moves slowly as the camera slides past", "lateral dolly", False, None, None),
+  ("Bunches of colourful tulips and sunflowers in buckets at a flower stand, soft daylight", "The flowers sway slightly as the camera pushes in", "slow push-in", False, None, None),
+  ("Aerial view of a large modern logistics centre with rows of white delivery trucks at sunrise" + _PL, "The camera glides slowly over the depot as the sun rises", "drone glide", False, None, None)],
+ "BIG DOGMA · AI STUDIO | MK", "the market hall framed tall", "shot 1 (the market hall)", "the vegetables")
+F["sec_alpine_a"] = _f(221, None, "Altitude", "crisp alpine winter cinematography, snow light, warm interiors", {},
+ "airy modern cinematic, soft piano, chimes, warm strings, 84 bpm, D major, mountain winter", [
+  ("Aerial view of a snowy alpine village at sunrise with chalets, a church tower and smoke rising from chimneys, high peaks glowing pink" + _Q, "The camera glides slowly over the village toward the glowing peaks", "drone glide", True, None, None),
+  ("A red cable car gondola gliding over snowy pine forest with high peaks behind, clear blue sky", "The gondola glides smoothly along the cable as the camera follows", "tracking", False, None, None),
+  ("A luxury chalet living room with a stone fireplace, a crackling fire, wool throws and a large window onto snowy peaks" + _Q, "The fire flickers as the camera pushes in slowly toward the window", "slow push-in", False, None, None),
+  ("A heated outdoor spa pool with soft steam rising, snowy mountains around it at dusk, warm lights" + _Q, "Soft steam drifts over the warm water as the camera glides slowly", "slow glide", False, None, None),
+  ("Freshly groomed ski slopes at golden hour, long blue shadows across the corduroy snow, a chairlift beyond" + _Q, "The camera glides low over the snow toward the light", "low drone glide", False, None, None)],
+ "BIG DOGMA · AI STUDIO | MK", "the village and peaks framed tall", "shot 1 (the village at sunrise)", "the spa pool")
+F["sec_alpine_b"] = _f(222, None, "Summer Peaks", "bright alpine summer cinematography, lakes, meadows and passes", {},
+ "uplifting cinematic folk, acoustic guitar, strings, light drums, 96 bpm, A major, alpine summer", [
+  ("A turquoise alpine lake surrounded by green meadows and high rocky peaks on a clear summer morning" + _Q, "The camera glides slowly over the still lake toward the peaks", "drone glide", True, None, None),
+  ("A red mountain train crossing a stone viaduct on a high alpine pass, green slopes and peaks behind" + _PL, "The train glides smoothly across the viaduct as the camera follows", "drone follow", False, None, None),
+  ("A golf course in a wide green mountain valley with a winding river, peaks beyond, morning light" + _Q, "The camera glides slowly over the fairways", "drone glide", False, None, None),
+  ("Wildflowers in an alpine meadow with a wooden hut and peaks behind, soft afternoon light", "The flowers sway gently in the breeze as the camera drifts low", "low drift", False, None, None),
+  ("An alpine village with chalets and warm lit windows at blue hour in summer, peaks fading into the night sky" + _Q, "The windows glow as the camera pulls back slowly", "slow pull back", False, None, None)],
+ "BIG DOGMA · AI STUDIO | MK", "the lake and peaks framed tall", "shot 1 (the alpine lake)", "the mountain train")
+ORDER11 = ["sec_furniture_a", "sec_furniture_b", "sec_autodealer_a", "sec_autodealer_b", "sec_hospital_a", "sec_hospital_b", "sec_university_a",
+           "sec_university_b", "sec_pharma_a", "sec_pharma_b", "sec_food_a", "sec_food_b", "sec_industry_a", "sec_industry_b", "sec_construction_a",
+           "sec_construction_b", "sec_realestate_a", "sec_realestate_b", "sec_retail_a", "sec_retail_b", "sec_alpine_a", "sec_alpine_b"]
 ORDER = ["riviera", "smokva", "dyness", "clonakilty", "eldrive", "swissarabian", "shipbottle", "quick"]
 def build(fid):
     f = F[fid]; D = os.path.join(HERE, "films", fid); os.makedirs(os.path.join(D, "keyframes"), exist_ok=True)
