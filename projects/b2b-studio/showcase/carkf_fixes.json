@@ -1,6 +1,105 @@
 [
- {"film": "dongfeng_a", "file": "dongfeng_a_s2_v.png", "seed": 7,
-  "fix": "Keep this exact photograph: the same black car, street, wet reflections, framing and night light. Turn every shop sign and neon sign along the street into a plain softly glowing coloured light panel with smooth unmarked surfaces."},
- {"film": "dongfeng_a", "file": "dongfeng_a_s3_v.png", "seed": 7,
-  "fix": "Keep this exact photograph: the same black car close-up, raindrops, headlight and framing. The corner of the bumper below the headlight is smooth glossy black paint covered in raindrops, a clean continuous surface."}
+ {
+  "film": "dongfeng_a",
+  "file": "dongfeng_a_s2_v.png",
+  "seed": 91,
+  "prompt": "The black SUV from the reference image parked on a wet empty city street at night, its orange accent lines and LED headlights glowing, dark glass facades behind with soft blue and magenta light reflected on the wet asphalt, the only car in a deserted scene. Clean plain surroundings: smooth, unmarked walls and surfaces. Vertical 9:16 composition, subject centred. Photorealistic, high detail. The car matches the reference photo exactly: same paint colour, body shape and wheels. The licence plates are smooth, clean blank white plates."
+ },
+ {
+  "film": "dongfeng_a",
+  "file": "dongfeng_a_s3_v.png",
+  "seed": 23,
+  "prompt": "Close-up of the front LED headlight and the orange accent line of the black SUV from the reference image in the dark, rain drops on the paint. The headlight is a clean clear lens with smooth black and chrome trim, the bumper below it smooth glossy black paint. Vertical 9:16 composition, subject centred. Photorealistic, high detail. The car matches the reference photo exactly: same paint colour and body shape."
+ },
+ {
+  "film": "dongfeng_b",
+  "file": "dongfeng_b_s2_h.png",
+  "seed": 7,
+  "prompt": "The white SUV from the reference image standing on the reflective wet plaza of a minimalist white pavilion by the sea at sunrise, perfect mirror reflection beneath it, blank number plate, the only car in a deserted scene Wide 16:9 composition. Photorealistic, high detail. The car matches the reference photo exactly: same paint colour, body shape, wheels and badges. The licence plates are smooth, clean blank white plates.",
+  "why": "reference plate lettering (refs cleaned 07:15)"
+ },
+ {
+  "film": "dongfeng_b",
+  "file": "dongfeng_b_s2_v.png",
+  "seed": 7,
+  "prompt": "The white SUV from the reference image standing on the reflective wet plaza of a minimalist white pavilion by the sea at sunrise, perfect mirror reflection beneath it, blank number plate, the only car in a deserted scene Vertical 9:16 composition, subject centred. Photorealistic, high detail. The car matches the reference photo exactly: same paint colour, body shape, wheels and badges. The licence plates are smooth, clean blank white plates.",
+  "why": "reference plate lettering (refs cleaned 07:15)"
+ },
+ {
+  "film": "dongfeng_b",
+  "file": "dongfeng_b_s4_h.png",
+  "seed": 7,
+  "prompt": "The white SUV from the reference image driving along an empty coastal road at golden hour, the sea glittering beside it, blank number plate, the only car in a deserted scene Wide 16:9 composition. Photorealistic, high detail. The car matches the reference photo exactly: same paint colour, body shape, wheels and badges. The licence plates are smooth, clean blank white plates.",
+  "why": "reference plate lettering (refs cleaned 07:15)"
+ },
+ {
+  "film": "dongfeng_b",
+  "file": "dongfeng_b_s4_v.png",
+  "seed": 7,
+  "prompt": "The white SUV from the reference image driving along an empty coastal road at golden hour, the sea glittering beside it, blank number plate, the only car in a deserted scene Vertical 9:16 composition, subject centred. Photorealistic, high detail. The car matches the reference photo exactly: same paint colour, body shape, wheels and badges. The licence plates are smooth, clean blank white plates.",
+  "why": "reference plate lettering (refs cleaned 07:15)"
+ },
+ {
+  "film": "dongfeng_b",
+  "file": "dongfeng_b_s5_h.png",
+  "seed": 7,
+  "prompt": "The white SUV from the reference image parked beside the white pavilion at blue hour, its LED lights on, the sea dark blue behind, blank number plate, the only car in a deserted scene Wide 16:9 composition. Photorealistic, high detail. The car matches the reference photo exactly: same paint colour, body shape, wheels and badges. The licence plates are smooth, clean blank white plates.",
+  "why": "reference plate lettering (refs cleaned 07:15)"
+ },
+ {
+  "film": "dongfeng_b",
+  "file": "dongfeng_b_s5_v.png",
+  "seed": 7,
+  "prompt": "The white SUV from the reference image parked beside the white pavilion at blue hour, its LED lights on, the sea dark blue behind, blank number plate, the only car in a deserted scene Vertical 9:16 composition, subject centred. Photorealistic, high detail. The car matches the reference photo exactly: same paint colour, body shape, wheels and badges. The licence plates are smooth, clean blank white plates.",
+  "why": "reference plate lettering (refs cleaned 07:15)"
+ },
+ {
+  "film": "dongfeng_c",
+  "file": "dongfeng_c_s2_h.png",
+  "seed": 7,
+  "prompt": "The white SUV from the reference image on a lakeside road at sunrise, the calm lake and mountains behind, soft golden light, blank number plate, the only car in a deserted scene Wide 16:9 composition. Photorealistic, high detail. The car matches the reference photo exactly: same paint colour, body shape, wheels and badges. The licence plates are smooth, clean blank white plates.",
+  "why": "reference plate lettering (refs cleaned 07:15)"
+ },
+ {
+  "film": "dongfeng_c",
+  "file": "dongfeng_c_s2_v.png",
+  "seed": 7,
+  "prompt": "The white SUV from the reference image on a lakeside road at sunrise, the calm lake and mountains behind, soft golden light, blank number plate, the only car in a deserted scene Vertical 9:16 composition, subject centred. Photorealistic, high detail. The car matches the reference photo exactly: same paint colour, body shape, wheels and badges. The licence plates are smooth, clean blank white plates.",
+  "why": "reference plate lettering (refs cleaned 07:15)"
+ },
+ {
+  "film": "dongfeng_c",
+  "file": "dongfeng_c_s3_h.png",
+  "seed": 7,
+  "prompt": "The white SUV from the reference image driving along a narrow road through a deep green canyon beside a turquoise river, steep rock walls, blank number plate, the only car in a deserted scene Wide 16:9 composition. Photorealistic, high detail. The car matches the reference photo exactly: same paint colour, body shape, wheels and badges. The licence plates are smooth, clean blank white plates.",
+  "why": "reference plate lettering (refs cleaned 07:15)"
+ },
+ {
+  "film": "dongfeng_c",
+  "file": "dongfeng_c_s3_v.png",
+  "seed": 7,
+  "prompt": "The white SUV from the reference image driving along a narrow road through a deep green canyon beside a turquoise river, steep rock walls, blank number plate, the only car in a deserted scene Vertical 9:16 composition, subject centred. Photorealistic, high detail. The car matches the reference photo exactly: same paint colour, body shape, wheels and badges. The licence plates are smooth, clean blank white plates.",
+  "why": "reference plate lettering (refs cleaned 07:15)"
+ },
+ {
+  "film": "dongfeng_c",
+  "file": "dongfeng_c_s4_h.png",
+  "seed": 7,
+  "prompt": "The white SUV from the reference image on a mountain pass road through golden autumn beech forest, peaks beyond, blank number plate, the only car in a deserted scene Wide 16:9 composition. Photorealistic, high detail. The car matches the reference photo exactly: same paint colour, body shape, wheels and badges. The licence plates are smooth, clean blank white plates.",
+  "why": "reference plate lettering (refs cleaned 07:15)"
+ },
+ {
+  "film": "dongfeng_c",
+  "file": "dongfeng_c_s4_v.png",
+  "seed": 91,
+  "prompt": "The bright white SUV from the reference image, same pure white paint as in the reference image, on a mountain pass road through golden autumn beech forest, peaks beyond, blank number plate, the only car in a deserted scene Vertical 9:16 composition, subject centred. Photorealistic, high detail. The car matches the reference photo exactly: same paint colour, body shape, wheels and badges. The licence plates are smooth, clean blank white plates.",
+  "why": "reference plate lettering (refs cleaned 07:15)"
+ },
+ {
+  "film": "dongfeng_c",
+  "file": "dongfeng_c_s5_h.png",
+  "seed": 7,
+  "prompt": "The white SUV from the reference image parked at a viewpoint at dusk above a wide valley, the lights of a small town glowing below, blank number plate, the only car in a deserted scene Wide 16:9 composition. Photorealistic, high detail. The car matches the reference photo exactly: same paint colour, body shape, wheels and badges. The licence plates are smooth, clean blank white plates.",
+  "why": "reference plate lettering (refs cleaned 07:15)"
+ }
 ]
