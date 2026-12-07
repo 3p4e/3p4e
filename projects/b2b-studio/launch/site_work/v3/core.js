@@ -64,7 +64,7 @@
       '<div class="tools">' +
       '<div class="lamp" role="group" aria-label="Шема на бои" data-ia="aria-label:v3.lamp"><button type="button" data-l="tungsten" aria-pressed="true">TUNGSTEN</button><button type="button" data-l="xenon" aria-pressed="false">XENON</button></div>' +
       '<select class="langsel" aria-label="Јазик" data-ia="aria-label:nav.lang">' + LANGS.map(function (l) { return '<option value="' + l + '">' + l.toUpperCase() + '</option>'; }).join('') + '</select>' +
-      '<a class="pilot" href="' + P + 'account.html"><i aria-hidden="true"></i><span class="lb" data-i="v3.a.log">Најава</span><span class="cr" hidden></span></a>' +
+      '<a class="pilot" href="' + P + 'account.html" aria-label="Најава" data-ia="aria-label:v3.a.log"><i aria-hidden="true"></i><span class="lb" data-i="v3.a.log">Најава</span><span class="cr" hidden></span></a>' +
       '<a class="btn a sm cta" href="' + hp + '#pricing" data-i="nav.cta">Побарајте понуда</a>' +
       '<button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Мени" data-ia="aria-label:nav.menu"><i></i><i></i><i></i></button>' +
       '</div></div>';
@@ -109,7 +109,7 @@
       var lb = p.querySelector('.lb'), cr = p.querySelector('.cr');
       p.classList.toggle('in', !!ME);
       if (ME) { lb.removeAttribute('data-i'); lb.textContent = ME.email.split('@')[0].slice(0, 16); p.setAttribute('aria-label', t('v3.a.title') + ': ' + ME.email); }
-      else { lb.setAttribute('data-i', 'v3.a.log'); lb.textContent = t('v3.a.log') || lb.textContent; p.removeAttribute('aria-label'); }
+      else { lb.setAttribute('data-i', 'v3.a.log'); lb.textContent = t('v3.a.log') || lb.textContent; p.setAttribute('aria-label', lb.textContent); }
       var pct = ME && ME.credit_pct ? ME.credit_pct : 0;
       cr.hidden = !pct; cr.textContent = pct ? '−' + pct + ' %' : '';
     });
