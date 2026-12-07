@@ -192,7 +192,8 @@ function frame(now) {
   // pointer tilt target (or scroll on touch screens)
   const tx = COARSE ? 0 : (pmx - .5), ty = COARSE ? clamp(sx, -1, 1) * .5 : (pmy - .5);
   heads.forEach((st, el) => {
-    if (!st.ok || !st.group || !st.vis) { if (st.group) st.group.visible = false; return; }
+    // the video title (title_video.js, class tv-on) covers the h1: never draw the 3D copy under it (6 Dec: double title)
+    if (!st.ok || !st.group || !st.vis || el.classList.contains('tv-on')) { if (st.group) st.group.visible = false; return; }
     const r = el.getBoundingClientRect();
     if (r.bottom < -50 || r.top > vh + 50) { st.group.visible = false; return; }
     any = true;

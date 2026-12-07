@@ -8,11 +8,25 @@
 (function () {
   'use strict';
   var W = window, D = document, H = D.documentElement;
-  var BASE = 'v3/media/title/', V = '?v=20261205e';
+  var BASE = 'v3/media/title/', V = '?v=20261206u';
   // box = the title's bounding box in the 1280 x 546 frame (measured on the poster): it lines the clip up with the real h1
+  // 6 Dec evening: 139 clips in all 8 languages (owner: the 4 older MK/EN clips removed; QC: first + last frame match the title keyframe; ghost-title and doubled-text clips rejected)
   var SETS = {
-    mk: { box: [24, 115, 839, 473], clips: ['melt', 'shatter', 'storm'] },
-    en: { box: [30, 96, 858, 475], clips: ['gears', 'fire'] }
+    mk: { box: [30, 117, 837, 472], clips: ['chrome', 'film', 'fire', 'galaxy', 'gears', 'hologram', 'sand', 'smoke', 'water'] },
+    en: { box: [36, 98, 855, 474], clips: ['chrome', 'circuit', 'film', 'glitch', 'ice', 'lava', 'melt', 'origami', 'prism', 'rust', 'sand', 'shatter', 'smoke', 'vines', 'water'] },
+    bg: { box: [31, 110, 825, 452], clips: ['chrome', 'crystal', 'film', 'fire', 'galaxy', 'gears', 'hologram', 'ice', 'lava', 'origami', 'prism', 'rust', 'sand', 'shatter', 'smoke', 'water'] },
+    hr: { box: [35, 80, 832, 499], clips: ['chrome', 'circuit', 'coins', 'crystal', 'film', 'fire', 'gears', 'glitch', 'hologram', 'ice', 'lava', 'magnet', 'melt', 'neon', 'origami', 'prism', 'rust', 'shatter', 'smoke', 'water'] },
+    sl: { box: [42, 87, 830, 490], clips: ['chrome', 'circuit', 'crystal', 'film', 'fire', 'gears', 'glitch', 'hologram', 'ice', 'lava', 'magnet', 'melt', 'neon', 'origami', 'prism', 'sand', 'shatter', 'smoke', 'vines', 'water'] },
+    sq: { box: [34, 86, 826, 486], clips: ['chrome', 'circuit', 'crystal', 'film', 'fire', 'galaxy', 'gears', 'glitch', 'hologram', 'ice', 'ink', 'lava', 'magnet', 'melt', 'neon', 'origami', 'prism', 'rust', 'sand', 'shatter', 'smoke', 'storm', 'water'] },
+    sr: { box: [52, 69, 841, 509], clips: ['chrome', 'circuit', 'crystal', 'film', 'fire', 'gears', 'glitch', 'hologram', 'ice', 'lava', 'magnet', 'melt', 'neon', 'origami', 'prism', 'rust', 'shatter', 'smoke', 'storm', 'water'] },
+    zh: { box: [34, 114, 862, 451], clips: ['chrome', 'film', 'fire', 'glitch', 'hologram', 'ice', 'ink', 'magnet', 'melt', 'neon', 'origami', 'rust', 'shatter', 'smoke', 'storm', 'water'] }
+  };
+  // pause button label per language: [pause, play]
+  var LBL = {
+    mk: ['Паузирај ја анимацијата', 'Пушти ја анимацијата'], en: ['Pause the animation', 'Play the animation'],
+    bg: ['Спри анимацията', 'Пусни анимацията'], hr: ['Pauziraj animaciju', 'Pokreni animaciju'],
+    sl: ['Ustavi animacijo', 'Predvajaj animacijo'], sq: ['Ndalo animacionin', 'Luaj animacionin'],
+    sr: ['Pauziraj animaciju', 'Pokreni animaciju'], zh: ['暂停动画', '播放动画']
   };
   var FW = 1280, FH = 546, FADE = 250;
   var RM = W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -50,7 +64,7 @@
     if (paused || !onScreen || D.hidden) return;
     var a = vids[cur], b = vids[1 - cur];
     var go = b.play(); if (go && go.catch) go.catch(function () {});
-    b.classList.add('on'); a.classList.remove('on');
+    place(); b.classList.add('on'); a.classList.remove('on');
     cur = 1 - cur;
     setTimeout(function () { if (vids[1 - cur] === a) { a.pause(); queue(a); } }, FADE + 60);
   }
@@ -62,7 +76,8 @@
   function setPaused(p) {
     paused = p;
     btn.setAttribute('aria-pressed', p ? 'true' : 'false');
-    btn.setAttribute('aria-label', p ? (lang === 'mk' ? 'Пушти ја анимацијата' : 'Play the animation') : (lang === 'mk' ? 'Паузирај ја анимацијата' : 'Pause the animation'));
+    var L = LBL[lang] || LBL.en;
+    btn.setAttribute('aria-label', p ? L[1] : L[0]);
     btn.textContent = p ? '▶' : '❚❚';
     if (p) vids.forEach(function (v) { v.pause(); }); else { var g = vids[cur].play(); if (g && g.catch) g.catch(function () {}); }
     try { localStorage.setItem('bd_tv_paused', p ? '1' : ''); } catch (e) {}
@@ -115,6 +130,8 @@
     if (hero) new IntersectionObserver(function (e) { onScreen = e[0].isIntersecting; vis(); }, { threshold: .1 }).observe(hero);
     start();
     if (D.fonts && D.fonts.ready) D.fonts.ready.then(place);
+    // re-fit whenever the title box changes size (late CSS, font swap, language change)
+    var t = D.getElementById('h1'); if (t && 'ResizeObserver' in W) new ResizeObserver(function () { place(); }).observe(t);
   }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', init); else init();
 })();

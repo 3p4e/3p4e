@@ -1,0 +1,24 @@
+{
+ "fps": 24,
+ "steps": 8,
+ "cfg": 1.0,
+ "strength": 1.0,
+ "negative": "static image, still photo, slideshow, frozen frame, ken burns, only zooming, logo changing shape, morphing, melting mark, flicker, jitter, cut, scene change, text, letters, watermark, cartoon, CGI look, mark fading away, mark disappearing, mark changing shape, mark breaking apart, camera moving away from the mark",
+ "jobs": [
+  {
+   "id": "bd_mud4",
+   "start": "v_mud3b.png",
+   "mid": "v_mud3b.png",
+   "end": "v_mud3b.png",
+   "fl": true,
+   "prompt": "Live-action film shot, photoreal, aerial drone view, large-format cinema camera, slowly gliding and slowly descending camera, real physics, lots of natural motion in the scene, the BD mark keeps its exact shape and stays clearly readable from the first to the last frame. Looking down on a vast muddy field where every stroke of the BD mark is a deep tyre track; a small unbranded green off-road vehicle drives along the last track, mud spraying from its wheels, water ripples and glints in the flooded ruts, cloud shadows sweep across the field, light rain.",
+   "seed": 9521,
+   "w": 1536,
+   "h": 864,
+   "frames": 193,
+   "model": "distilled",
+   "steps": 8,
+   "cfg": 1.0
+  }
+ ]
+}

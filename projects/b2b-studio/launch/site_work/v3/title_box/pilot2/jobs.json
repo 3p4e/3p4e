@@ -1,0 +1,37 @@
+{
+ "fps": 24,
+ "steps": 8,
+ "cfg": 1.0,
+ "strength": 0.9,
+ "negative": "camera movement, zoom, pan, blurry, low detail, flicker, jitter, misspelled text, wrong letters, extra text, warped letters, watermark, logo, cartoonish low quality, oversaturated, camera shake, handheld, cut, scene change, morphing letters, low frame rate, stutter, plastic CGI, video game look, cheap particles",
+ "jobs": [
+  {
+   "id": "mk_fire_fast",
+   "start": "mk_title.png",
+   "mid": "mk_fire_mid.png",
+   "end": "mk_title.png",
+   "prompt": "Cinematic VFX shot, locked-off static camera, anamorphic 2.39:1 framing, pure black void background, shallow depth of field, high dynamic range, filmic grain, slow-motion physics at 120 fps feel, photoreal materials. Beat 1: the crisp title sits in darkness, a single ember drifts past. Beat 2: a heat shimmer ripples across the letters, then fire erupts from inside them, real volumetric flames curling upward, embers and ash swirling in turbulent air, the letter edges glowing white-hot like a forge. Beat 3: the flames pull back into the letters and die to smoke, the metal cools from orange to the original clean title. The text stays perfectly readable throughout.",
+   "seed": 7000,
+   "w": 1504,
+   "h": 640,
+   "frames": 193,
+   "model": "distilled",
+   "steps": 8,
+   "cfg": 1.0
+  },
+  {
+   "id": "mk_shatter_fast",
+   "start": "mk_title.png",
+   "mid": "mk_shatter_mid.png",
+   "end": "mk_title.png",
+   "prompt": "Cinematic VFX shot, locked-off static camera, anamorphic 2.39:1 framing, pure black void background, shallow depth of field, high dynamic range, filmic grain, slow-motion physics at 120 fps feel, photoreal materials. Beat 1: the crisp title hangs still. Beat 2: an invisible impact hits the centre, the letters crack and burst into thousands of glass and gold shards in extreme slow motion, each shard catching a rim light and refracting, the fragments tumble and spin through the air. Beat 3: time reverses, every shard flies back and fuses seamlessly into the same crisp letters with a final glint of light sweeping across.",
+   "seed": 7001,
+   "w": 1504,
+   "h": 640,
+   "frames": 193,
+   "model": "distilled",
+   "steps": 8,
+   "cfg": 1.0
+  }
+ ]
+}
