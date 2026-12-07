@@ -1,0 +1,92 @@
+{
+ "film": "sec_evcharge",
+ "references": {},
+ "keyframes": [
+  {
+   "file": "sec_evcharge_s1_h.png",
+   "w": 1536,
+   "h": 864,
+   "prompt": "Keep the whole scene exactly as it is: the canopy and its light strips, the silver car, the trees, the asphalt and the light. Make the face of each charging pillar a plain, smooth white panel with a blank, softly glowing green screen; clean unmarked surfaces throughout, photorealistic",
+   "mode": "edit",
+   "ref": "ev_s1_h",
+   "seed": 29,
+   "base_prompt": "A modern EV charging station at night under a minimalist canopy with a plain smooth white fascia and glowing white light strips, a pristine silver concept show car, a compact electric crossover with an upright rounded body, a smooth seamless front bumper, a completely plain front panel with a thin light bar and clean unmarked bodywork, parked under it, dry matte asphalt with soft even reflections, a deserted, quiet station. Clean plain surfaces throughout: smooth, unmarked materials. Wide 16:9 composition. Photorealistic, high detail."
+  },
+  {
+   "file": "sec_evcharge_s1_v.png",
+   "w": 864,
+   "h": 1536,
+   "prompt": "Keep the whole scene exactly as it is: the canopy and its light strips, the silver car, the trees, the asphalt and the light. Make the face of each charging pillar a plain, smooth white panel with a blank, softly glowing green screen; clean unmarked surfaces throughout, photorealistic",
+   "mode": "edit",
+   "ref": "ev_s1_v",
+   "seed": 29,
+   "base_prompt": "A modern EV charging station at night under a minimalist canopy with a plain smooth white fascia and glowing white light strips, a pristine silver concept show car, a compact electric crossover with an upright rounded body, a smooth seamless front bumper, a completely plain front panel with a thin light bar and clean unmarked bodywork, parked under it, dry matte asphalt with soft even reflections, a deserted, quiet station. Clean plain surfaces throughout: smooth, unmarked materials. Vertical 9:16 composition, subject centred. Photorealistic, high detail."
+  },
+  {
+   "file": "sec_evcharge_s2_h.png",
+   "w": 1536,
+   "h": 864,
+   "prompt": "A pristine silver concept show car, a compact electric crossover with an upright rounded body, a smooth seamless front bumper, a completely plain front panel with a thin light bar and clean unmarked bodywork, driving on an empty coastal road at dusk, side tracking view, sea on the left, a deserted road. Clean plain surfaces throughout: smooth, unmarked materials. Wide 16:9 composition. Photorealistic, high detail.",
+   "mode": "t2i",
+   "ref": null,
+   "seed": 23
+  },
+  {
+   "file": "sec_evcharge_s2_v.png",
+   "w": 864,
+   "h": 1536,
+   "prompt": "A pristine silver concept show car, a compact electric crossover with an upright rounded body, a smooth seamless front bumper, a completely plain front panel with a thin light bar and clean unmarked bodywork, driving on an empty coastal road at dusk, side tracking view, sea on the left, a deserted road. Clean plain surfaces throughout: smooth, unmarked materials. Vertical 9:16 composition, subject centred. Photorealistic, high detail.",
+   "mode": "t2i",
+   "ref": null,
+   "seed": 23
+  },
+  {
+   "file": "sec_evcharge_s3_h.png",
+   "w": 1536,
+   "h": 864,
+   "prompt": "Close view of a charging cable plugged into the side port of a silver car, a small green light glowing, night Wide 16:9 composition. Photorealistic, high detail.",
+   "mode": "t2i",
+   "ref": null
+  },
+  {
+   "file": "sec_evcharge_s3_v.png",
+   "w": 864,
+   "h": 1536,
+   "prompt": "Close view of a charging cable plugged into the side port of a silver car, a small green light glowing, night Vertical 9:16 composition, subject centred. Photorealistic, high detail.",
+   "mode": "t2i",
+   "ref": null
+  },
+  {
+   "file": "sec_evcharge_s4_h.png",
+   "w": 1536,
+   "h": 864,
+   "prompt": "Aerial view of a highway service area with a row of charging pillars lit at night, a few parked cars, plain unmarked rooftops and surfaces Wide 16:9 composition. Photorealistic, high detail.",
+   "mode": "t2i",
+   "ref": null
+  },
+  {
+   "file": "sec_evcharge_s4_v.png",
+   "w": 864,
+   "h": 1536,
+   "prompt": "Aerial view of a highway service area with a row of charging pillars lit at night, a few parked cars, plain unmarked rooftops and surfaces Vertical 9:16 composition, subject centred. Photorealistic, high detail.",
+   "mode": "t2i",
+   "ref": null
+  },
+  {
+   "file": "sec_evcharge_s5_h.png",
+   "w": 1536,
+   "h": 864,
+   "prompt": "A row of solar panels on a charging hub roof at sunrise, warm light, wide view, a quiet deserted rooftop Wide 16:9 composition. Photorealistic, high detail.",
+   "mode": "t2i",
+   "ref": null
+  },
+  {
+   "file": "sec_evcharge_s5_v.png",
+   "w": 864,
+   "h": 1536,
+   "prompt": "A row of solar panels on a charging hub roof at sunrise, warm light, wide view, a quiet deserted rooftop Vertical 9:16 composition, subject centred. Photorealistic, high detail.",
+   "mode": "t2i",
+   "ref": null
+  }
+ ]
+}

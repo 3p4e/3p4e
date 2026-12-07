@@ -1,0 +1,42 @@
+{
+ "model": "ltx-2.5-22b-dev-transformer-bf16",
+ "width": 1536,
+ "height": 864,
+ "frames": 121,
+ "fps": 24,
+ "steps": 30,
+ "cfg": 1.0,
+ "negative": "watermark, text, logo",
+ "jobs": [
+  {
+   "id": "s30",
+   "start_image": "kf/s30_start.png",
+   "strength": 0.5,
+   "prompt": "The camera cranes up as the horizon re-settles. The eagle beats its broad wings and rises, lifting the prince higher into the dusk sky; cloak and feathers stream with the climb. The ascent completes in a single phase and settles, holding the final framing to the last frame. Style: Ligne Claire European cartoon, clear uniform ink lines, flat colors, warm dusk palette. Negative (artifacts only): watermark, text, logo."
+  },
+  {
+   "id": "s31",
+   "start_image": "kf/s31_start.png",
+   "strength": 0.5,
+   "prompt": "The camera tracks alongside in level flight as fields and forests roll beneath. The eagle's wings beat in slow powerful strokes, the prince's cloak ripples in the wind, clouds drift past. The flight continues in a single phase and settles, holding the final framing to the last frame. Style: Ligne Claire European cartoon, clear uniform ink lines, flat colors, warm dusk palette. Negative (artifacts only): watermark, text, logo."
+  },
+  {
+   "id": "s32",
+   "start_image": "kf/s32_start.png",
+   "strength": 0.5,
+   "prompt": "The camera pans left as the landscape streams past in parallax layers. A large calm lake slides into view at the left of the frame while the eagle glides steadily with the prince on its back. The pan completes in a single phase and settles, holding the final framing to the last frame. Style: Ligne Claire European cartoon, clear uniform ink lines, flat colors, warm dusk palette. Negative (artifacts only): watermark, text, logo."
+  },
+  {
+   "id": "s33",
+   "start_image": "kf/s33_start.png",
+   "strength": 0.5,
+   "prompt": "The camera cranes down toward the lakeshore as the horizon re-settles. The golden-apple tree grows larger below, its fruit glowing softly, while the eagle descends toward the water with the prince. The descent completes in a single phase and settles, holding the final framing to the last frame. Style: Ligne Claire European cartoon, clear uniform ink lines, flat colors, warm dusk palette. Negative (artifacts only): watermark, text, logo."
+  },
+  {
+   "id": "s34",
+   "start_image": "kf/s34_start.png",
+   "strength": 0.5,
+   "prompt": "The camera cranes down as the landing settles. The eagle's wings flare and fold as it touches down on the grass, gently releasing the prince onto his feet; soft ripples spread across the still water. The landing completes in a single phase and settles, holding the final framing to the last frame. Style: Ligne Claire European cartoon, clear uniform ink lines, flat colors, warm dusk palette. Negative (artifacts only): watermark, text, logo."
+  }
+ ]
+}

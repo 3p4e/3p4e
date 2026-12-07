@@ -1,0 +1,88 @@
+{
+ "fps": 24,
+ "steps": 8,
+ "cfg": 1.0,
+ "strength": 0.85,
+ "negative": "blurry, low detail, flicker, jitter, warped geometry, morphing objects, melting shapes, extra limbs, deformed hands, faces in objects, letters, words, subtitles, watermark, logo, cartoonish low quality, oversaturated",
+ "film": "sec_food_b",
+ "jobs": [
+  {
+   "id": "sec_food_b_s1_h_c1",
+   "w": 1536,
+   "h": 864,
+   "frames": 121,
+   "seed": 13341,
+   "start": "sec_food_b_s1_h.png",
+   "prompt": "The packs move smoothly along the conveyor as the camera glides past. Camera: slow glide. Smooth continuous motion, stable shapes, premium cinematic lighting, crisp detail.",
+   "strength": 0.85,
+   "model": "dev",
+   "steps": 30,
+   "cfg": 3.5
+  },
+  {
+   "id": "sec_food_b_s1_h_c2",
+   "w": 1536,
+   "h": 864,
+   "frames": 121,
+   "seed": 13351,
+   "start": "sec_food_b_s1_h.png",
+   "prompt": "The packs move smoothly along the conveyor as the camera glides past. Camera: slow glide. Smooth continuous motion, stable shapes, premium cinematic lighting, crisp detail.",
+   "strength": 0.85,
+   "model": "dev",
+   "steps": 30,
+   "cfg": 3.5
+  },
+  {
+   "id": "sec_food_b_s2_h",
+   "w": 1536,
+   "h": 864,
+   "frames": 121,
+   "seed": 13342,
+   "start": "sec_food_b_s2_h.png",
+   "prompt": "Soft steam rises from the bread as the camera dollies slowly. Camera: slow dolly. Smooth continuous motion, stable shapes, premium cinematic lighting, crisp detail.",
+   "strength": 0.85,
+   "model": "dev",
+   "steps": 30,
+   "cfg": 3.5
+  },
+  {
+   "id": "sec_food_b_s3_h",
+   "w": 1536,
+   "h": 864,
+   "frames": 121,
+   "seed": 13343,
+   "start": "sec_food_b_s3_h.png",
+   "prompt": "The camera slides slowly along the rows. Camera: lateral dolly. Smooth continuous motion, stable shapes, premium cinematic lighting, crisp detail.",
+   "strength": 0.85,
+   "model": "dev",
+   "steps": 30,
+   "cfg": 3.5
+  },
+  {
+   "id": "sec_food_b_s4_h",
+   "w": 1536,
+   "h": 864,
+   "frames": 121,
+   "seed": 13344,
+   "start": "sec_food_b_s4_h.png",
+   "prompt": "Warm light moves slowly across the board as the camera arcs. Camera: slow macro arc. Smooth continuous motion, stable shapes, premium cinematic lighting, crisp detail.",
+   "strength": 0.85,
+   "model": "dev",
+   "steps": 30,
+   "cfg": 3.5
+  },
+  {
+   "id": "sec_food_b_s5_h",
+   "w": 1536,
+   "h": 864,
+   "frames": 121,
+   "seed": 13345,
+   "start": "sec_food_b_s5_h.png",
+   "prompt": "The camera glides slowly down the aisle. Camera: slow glide. Smooth continuous motion, stable shapes, premium cinematic lighting, crisp detail.",
+   "strength": 0.85,
+   "model": "dev",
+   "steps": 30,
+   "cfg": 3.5
+  }
+ ]
+}

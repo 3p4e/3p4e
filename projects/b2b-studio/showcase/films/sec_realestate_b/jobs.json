@@ -1,0 +1,88 @@
+{
+ "fps": 24,
+ "steps": 8,
+ "cfg": 1.0,
+ "strength": 0.85,
+ "negative": "blurry, low detail, flicker, jitter, warped geometry, morphing objects, melting shapes, extra limbs, deformed hands, faces in objects, letters, words, subtitles, watermark, logo, cartoonish low quality, oversaturated",
+ "film": "sec_realestate_b",
+ "jobs": [
+  {
+   "id": "sec_realestate_b_s1_h_c1",
+   "w": 1536,
+   "h": 864,
+   "frames": 121,
+   "seed": 13461,
+   "start": "sec_realestate_b_s1_h.png",
+   "prompt": "The camera rises slowly up the facade. Camera: drone rise. Smooth continuous motion, stable shapes, premium cinematic lighting, crisp detail.",
+   "strength": 0.85,
+   "model": "dev",
+   "steps": 30,
+   "cfg": 3.5
+  },
+  {
+   "id": "sec_realestate_b_s1_h_c2",
+   "w": 1536,
+   "h": 864,
+   "frames": 121,
+   "seed": 13471,
+   "start": "sec_realestate_b_s1_h.png",
+   "prompt": "The camera rises slowly up the facade. Camera: drone rise. Smooth continuous motion, stable shapes, premium cinematic lighting, crisp detail.",
+   "strength": 0.85,
+   "model": "dev",
+   "steps": 30,
+   "cfg": 3.5
+  },
+  {
+   "id": "sec_realestate_b_s2_h",
+   "w": 1536,
+   "h": 864,
+   "frames": 121,
+   "seed": 13462,
+   "start": "sec_realestate_b_s2_h.png",
+   "prompt": "The camera glides slowly across the terrace toward the view. Camera: slow glide. Smooth continuous motion, stable shapes, premium cinematic lighting, crisp detail.",
+   "strength": 0.85,
+   "model": "dev",
+   "steps": 30,
+   "cfg": 3.5
+  },
+  {
+   "id": "sec_realestate_b_s3_h",
+   "w": 1536,
+   "h": 864,
+   "frames": 121,
+   "seed": 13463,
+   "start": "sec_realestate_b_s3_h.png",
+   "prompt": "The camera dollies slowly into the lobby. Camera: slow dolly. Smooth continuous motion, stable shapes, premium cinematic lighting, crisp detail.",
+   "strength": 0.85,
+   "model": "dev",
+   "steps": 30,
+   "cfg": 3.5
+  },
+  {
+   "id": "sec_realestate_b_s4_h",
+   "w": 1536,
+   "h": 864,
+   "frames": 121,
+   "seed": 13464,
+   "start": "sec_realestate_b_s4_h.png",
+   "prompt": "The camera glides slowly over the park. Camera: drone glide. Smooth continuous motion, stable shapes, premium cinematic lighting, crisp detail.",
+   "strength": 0.85,
+   "model": "dev",
+   "steps": 30,
+   "cfg": 3.5
+  },
+  {
+   "id": "sec_realestate_b_s5_h",
+   "w": 1536,
+   "h": 864,
+   "frames": 121,
+   "seed": 13465,
+   "start": "sec_realestate_b_s5_h.png",
+   "prompt": "The windows glow as the camera pulls back slowly. Camera: slow pull back. Smooth continuous motion, stable shapes, premium cinematic lighting, crisp detail.",
+   "strength": 0.85,
+   "model": "dev",
+   "steps": 30,
+   "cfg": 3.5
+  }
+ ]
+}

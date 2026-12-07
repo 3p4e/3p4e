@@ -14,3 +14,18 @@ Sources: docs.vast.ai/instances/sshscp, /guides/instances/connect/overview, /gui
    -o ConnectTimeout=20 -o ServerAliveInterval=15 root@<ip>`; new box = new known_hosts file.
 5. Long jobs: start with `setsid nohup ... < /dev/null & disown` in its own ssh call; upload with a separate `cat > file` call
    (`cat > f && nohup ...` in one ssh call hangs or arrives empty). Watchdog in onstart self-destroys on /workspace/DRAINED or at the time limit.
+
+## Lessons of 5-6 Dec 2026 (O1 re-render)
+6. **Interruptible (bid) boxes are paused by any on-demand renter**, whatever the bid: box 64308667 (bid $0.70, minimum $0.47-0.51)
+   stopped twice in 3 h ("resources_unavailable, state change queued") and came back only when the GPU freed. Use them only for work
+   that can wait; for a deadline rent on-demand. `vast_box.py create <offer> <onstart> <disk> <bid>` rents interruptible.
+7. **Pull outputs as they finish**, not only at the end (ASSETS_PACKED): a paused box holds its disk hostage. Same rule as "pull all
+   assets before destroying".
+8. **`PUT /commands/copy_direct/` between two Docker instances on the same machine hung** ("Receiving copy..." for 15+ min, nothing
+   arrived). Stream the work data through the relay instead (`fvA.sh "tar cf - ..." | fvB.sh "tar xf -"`, ~300 MB in a minute) and let
+   the new box download the models itself (~20 min). Never copy the whole /workspace: it carries the old box's `.vk` (container id and
+   key), and the new box's watchdog would then destroy the old instance instead of itself.
+9. Never `pkill -f <path>` inside an ssh command line that contains the same path: it kills its own shell, and the rest never runs.
+   Put the commands in a launcher script and run it by name.
+10. Interruptible scan: server-side filters (inet_down, disk_space, cpu_ram, cuda_max_good, direct_port_count) silently hid every RTX
+   PRO 6000 offer; ask the API with only gpu_ram/num_gpus/rentable/type and filter on the client side.

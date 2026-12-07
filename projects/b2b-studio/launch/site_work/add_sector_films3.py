@@ -3,7 +3,11 @@
 to the live bigdogma.tech films grid, after their QA. Same method as add_sector_films2.py: the films join the "Sectors" chip (data-f="sec"),
 one card per film, BD_FILMS entries for the player and strings in all 8 languages; titles stay in English.
 Films: films/sec_<key>.mp4 (720p web copy of the final 16:9 cut with music) + .jpg poster (+ HLS films/hls/sec_<key>/ built on the server).
-  add_sector_films3.py <index.html> <i18n.js> <films dir with sec_<key>.mp4/.jpg> <out dir> [keys to add]"""
+  add_sector_films3.py <content page> <i18n.js> <films dir with sec_<key>.mp4/.jpg> <out dir> [keys to add ...]   (keys space-separated)
+Since the v3 go-live (5 Dec, launch/site_work/v3/golive.sh) the home page is the v3 design and reads its films from classic.html:
+pass classic.html as <content page> and install <out dir>/index.html AS classic.html. Then point the i18n.js?v= tag of the live
+index.html (v3) at the new hash too: the v3 cards take their titles only from i18n.js, so a stale cached file shows untitled cards.
+Deployed 5 Dec 22:58 UTC: yacht, whisky, hotel, insurance (QA grade C); evcharge and perfume failed QA (F) and wait for the O1 re-render."""
 import sys, os, re, json, hashlib
 IDX, I18N, FD, OUT = sys.argv[1:5]
 FILMS = [("yacht", "Open Water"), ("whisky", "Patience"), ("evcharge", "Charged"), ("hotel", "Stay"), ("perfume", "Essence"), ("insurance", "Covered")]
