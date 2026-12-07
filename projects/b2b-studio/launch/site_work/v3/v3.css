@@ -182,7 +182,7 @@ html.boot body{overflow:hidden}
 .hero h1 .tfx-sp i{position:absolute;display:block}
 /* video title (v3/title_video.js): two clips take turns and cross-fade; black clip background removed by screen blending */
 .hero > .tv{position:absolute;pointer-events:none;mix-blend-mode:screen;z-index:4}
-.hero > .tv video{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .25s linear;background:transparent}
+.hero > .tv video{position:absolute;inset:0;width:100%;height:100%;opacity:0;background:transparent}
 .hero > .tv video.on{opacity:1}
 .hero h1.tv-on{isolation:auto}
 .hero h1.tv-on .ln{opacity:0!important;animation:none!important}

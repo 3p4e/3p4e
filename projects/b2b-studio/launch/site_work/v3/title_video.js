@@ -78,14 +78,10 @@
     if (paused || !onScreen || D.hidden) return;
     var a = vids[cur], b = vids[1 - cur];
     if (!b._ready) return;   // next clip not seeked to its first frame yet: keep playing the current one
-    // dip, not crossfade: the old clip freezes on its last styled frame and fades out, then the next fades in. Two titles are never on screen at once
-    a.pause(); a.classList.remove('on'); cur = 1 - cur;
-    setTimeout(function () {
-      if (vids[cur] !== b) return;
-      place(); b.classList.add('on');
-      if (!paused) { b.playbackRate = RATE; var go = b.play(); if (go && go.catch) go.catch(function () {}); }
-      setTimeout(function () { if (vids[1 - cur] === a) queue(a); }, FADE + 80);
-    }, FADE);
+    // owner 7 Dec: no transition at all, a hard cut to the next clip (already seeked to its first frame)
+    place(); b.classList.add('on'); a.classList.remove('on'); a.pause(); cur = 1 - cur;
+    if (!paused) { b.playbackRate = RATE; var go = b.play(); if (go && go.catch) go.catch(function () {}); }
+    setTimeout(function () { if (vids[1 - cur] === a) queue(a); }, 80);
   }
   function tick() {
     // swap a fade-length before the current clip's animated part ends (its out point), never into the still title
