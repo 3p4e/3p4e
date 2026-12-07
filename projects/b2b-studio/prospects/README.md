@@ -18,7 +18,9 @@ prospects/
     <REGION>-<sector>-<slug>.md   <- company dossier
 ```
 
-Region codes in the file names: `BAL` (Western Balkans: MK, RS, AL, XK, BA, ME), `CEE` (BG, RO, HR, SI, GR, CY, HU, PL, CZ, SK, TR, Caucasus), `WEU` (DACH, Benelux, UK, IE, FR, IT, ES, PT, Nordics), `MEA` (Gulf, Egypt, wider MENA), `APA` (China, Asia-Pacific, Americas exporters).
+Region codes in the file names: `BAL` (Western Balkans: MK, RS, AL, XK, BA, ME), `CEE` (BG, RO, HR, SI, GR, CY, HU, PL, CZ, SK, TR, Caucasus), `WEU` (DACH, Benelux, UK, IE, FR, IT, ES, PT, Nordics), `MEA` (Gulf, Egypt, wider MENA), `APA` (China, Asia-Pacific, Americas exporters), `BE` (Belgium pilot, see `METHODOLOGY.md`).
+
+Start with `METHODOLOGY.md` (how to research) and `INVENTORY_PITCHED_2026-12-07.md` (who was already pitched).
 
 ## 2. The research team (agent roles)
 
