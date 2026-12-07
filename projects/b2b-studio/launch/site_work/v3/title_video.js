@@ -33,7 +33,10 @@
   };
   var FW = 1280, FH = 546, FADE = 250, RATE = 0.8;   // owner 7 Dec: too fast, never finished: clips play at 80 % speed and run to the end of their motion
   var TRIM = /*TRIM*/{"bg_chrome":[0.58,4.33],"bg_crystal":[1.17,3.42],"bg_film":[0.75,4.17],"bg_fire":[0.58,3.5],"bg_hologram":[0.75,3.42],"bg_ice":[0.5,3.5],"bg_lava":[0.58,3.0],"bg_origami":[0.5,3.5],"bg_prism":[0.5,3.17],"bg_rust":[0.92,3.5],"bg_sand":[0.67,4.33],"bg_shatter":[0.42,4.17],"bg_smoke":[0.67,4.67],"bg_water":[0.83,3.83],"en_circuit":[1.08,3.5],"en_film":[0.75,4.25],"en_ice":[0.58,3.5],"en_lava":[0.75,2.83],"en_melt":[0.92,3.67],"en_origami":[0.58,4.25],"en_prism":[0.83,3.17],"en_rust":[0.83,3.58],"en_sand":[0.5,4.33],"en_shatter":[0.33,4.42],"en_smoke":[0.67,4.33],"en_vines":[0.58,3.08],"en_water":[0.67,3.92],"hr_chrome":[0.58,3.75],"hr_circuit":[1.0,3.42],"hr_coins":[0.67,3.75],"hr_crystal":[0.75,3.25],"hr_film":[1.0,4.17],"hr_fire":[0.42,3.58],"hr_gears":[0.75,3.67],"hr_glitch":[0.58,3.83],"hr_hologram":[0.67,3.58],"hr_ice":[0.67,3.42],"hr_lava":[0.75,2.92],"hr_magnet":[1.08,2.92],"hr_melt":[0.67,3.92],"hr_neon":[1.75,3.42],"hr_origami":[0.75,4.25],"hr_prism":[0.67,3.33],"hr_rust":[0.92,3.83],"hr_shatter":[0.33,4.33],"hr_smoke":[0.5,4.5],"hr_water":[0.5,3.67],"mk_chrome":[0.5,4.0],"mk_film":[1.0,3.92],"mk_fire":[0.58,3.58],"mk_gears":[0.92,3.67],"mk_hologram":[0.67,3.42],"mk_sand":[0.75,4.25],"mk_smoke":[0.75,4.75],"mk_water":[0.58,3.83],"sl_chrome":[0.58,3.75],"sl_crystal":[0.83,3.33],"sl_film":[0.75,4.33],"sl_fire":[0.5,3.5],"sl_gears":[1.0,3.67],"sl_hologram":[0.67,3.5],"sl_ice":[1.0,3.42],"sl_lava":[0.67,2.92],"sl_melt":[0.83,3.67],"sl_origami":[0.33,4.17],"sl_prism":[0.67,3.08],"sl_sand":[0.5,4.5],"sl_shatter":[0.33,4.5],"sl_smoke":[0.92,4.5],"sl_vines":[0.5,4.25],"sl_water":[0.92,3.92],"sq_chrome":[0.5,4.25],"sq_circuit":[0.67,3.17],"sq_film":[0.67,4.33],"sq_fire":[0.33,3.5],"sq_gears":[0.67,4.08],"sq_glitch":[0.67,2.75],"sq_hologram":[0.75,3.83],"sq_ice":[0.58,3.75],"sq_ink":[0.58,4.0],"sq_lava":[0.42,3.08],"sq_magnet":[0.67,3.17],"sq_melt":[0.83,3.58],"sq_origami":[0.5,4.33],"sq_prism":[0.5,3.17],"sq_rust":[0.58,4.17],"sq_sand":[0.25,4.58],"sq_shatter":[0.42,4.33],"sq_smoke":[0.42,4.5],"sq_storm":[0.67,3.75],"sq_water":[0.42,3.67],"sr_chrome":[0.58,4.33],"sr_circuit":[1.0,3.25],"sr_crystal":[0.83,3.42],"sr_film":[0.83,4.17],"sr_fire":[0.67,3.58],"sr_gears":[0.67,3.92],"sr_glitch":[0.92,3.33],"sr_hologram":[0.58,3.58],"sr_ice":[0.83,3.75],"sr_lava":[0.75,3.25],"sr_magnet":[1.08,3.08],"sr_melt":[0.83,3.75],"sr_neon":[1.5,3.17],"sr_origami":[0.67,4.17],"sr_prism":[0.75,3.25],"sr_rust":[0.83,3.92],"sr_shatter":[0.67,4.33],"sr_smoke":[0.5,4.5],"sr_storm":[0.67,3.92],"sr_water":[0.42,3.67],"zh_chrome":[0.58,3.75],"zh_film":[1.0,4.08],"zh_fire":[0.67,3.67],"zh_ice":[0.92,3.58],"zh_ink":[0.92,4.08],"zh_magnet":[0.83,3.33],"zh_melt":[1.0,3.58],"zh_shatter":[0.67,3.75],"zh_water":[0.83,3.42]}/*/TRIM*/;   // key lang_style -> [in s, out s]: only the part of each clip where the title is clearly styled (30 % of peak motion). The flat still title and the half-morphed ghost at the clip edges are never shown; clips fade out, then the next fades in
-  function trim(k, d) { var t = TRIM[k]; return t ? t : [1.0, Math.max(2.4, (d || 5) - 1.2)]; }
+  // standalone clips (7 Dec, owner: no start/end linking): they start and end on black, so they play in full at normal speed
+  var SOLO = /*SOLO*/[]/*/SOLO*/;
+  function isSolo(k) { return SOLO.indexOf(k) >= 0; }
+  function trim(k, d) { if (isSolo(k)) return [0, Math.max(1, (d || 5) - 0.04)]; var t = TRIM[k]; return t ? t : [1.0, Math.max(2.4, (d || 5) - 1.2)]; }
   var RM = W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var SAVE = navigator.connection && navigator.connection.saveData;
   var fbT, h1, wrap, vids = [], cur = 0, set = null, lang = null, last = '', paused = false, onScreen = true, btn, timer;
@@ -69,7 +72,7 @@
     return v;
   }
   function queue(v) {
-    var k = lang + '_' + pick(); v._k = k; v._ready = false; v.defaultPlaybackRate = RATE; v.playbackRate = RATE;
+    var k = lang + '_' + pick(); v._k = k; v._ready = false; v._r = isSolo(k) ? 1 : RATE; v.defaultPlaybackRate = v._r; v.playbackRate = v._r;
     v.src = BASE + k + '.mp4' + V; v.load();
     v.addEventListener('loadedmetadata', function lm() { v.removeEventListener('loadedmetadata', lm); v._t = trim(k, v.duration); try { v.currentTime = v._t[0]; } catch (e) {} });
     v.addEventListener('seeked', function sk() { v.removeEventListener('seeked', sk); v._ready = true; });
@@ -80,7 +83,7 @@
     if (!b._ready) return;   // next clip not seeked to its first frame yet: keep playing the current one
     // owner 7 Dec: no transition at all, a hard cut to the next clip (already seeked to its first frame)
     place(); b.classList.add('on'); a.classList.remove('on'); a.pause(); cur = 1 - cur;
-    if (!paused) { b.playbackRate = RATE; var go = b.play(); if (go && go.catch) go.catch(function () {}); }
+    if (!paused) { b.playbackRate = b._r || RATE; var go = b.play(); if (go && go.catch) go.catch(function () {}); }
     setTimeout(function () { if (vids[1 - cur] === a) queue(a); }, 80);
   }
   function tick() {
