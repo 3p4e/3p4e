@@ -1,4 +1,4 @@
-/* bigdogma v3: the hero title as AI-generated video (MK and EN).
+/* bigdogma v3: the hero title as AI-generated video (all 8 languages: bg, en, hr, mk, sl, sq, sr, zh).
    Each clip starts and ends on the same still title frame, so any clip can follow any other. Two <video> elements take turns:
    the next clip is loaded while the current one plays and fades in over its last 0.25 s, which hides the small difference
    between a clip's last frame and the next clip's first. Clips are shuffled; no clip plays twice in a row.
@@ -8,11 +8,17 @@
 (function () {
   'use strict';
   var W = window, D = document, H = D.documentElement;
-  var BASE = 'v3/media/title/', V = '?v=20261205e';
+  var BASE = 'v3/media/title/', V = '?v=20261207a';
   // box = the title's bounding box in the 1280 x 546 frame (measured on the poster): it lines the clip up with the real h1
   var SETS = {
-    mk: { box: [24, 115, 839, 473], clips: ['melt', 'shatter', 'storm'] },
-    en: { box: [30, 96, 858, 475], clips: ['gears', 'fire'] }
+    bg: { box: [165, 76, 1117, 466], clips: ['aurora', 'blueprint', 'circuit', 'embers', 'glitch', 'ink', 'marble', 'melt', 'plasma', 'vhs', 'vines'] },
+    en: { box: [17, 92, 860, 474], clips: ['aurora', 'blueprint', 'clockwork', 'crystal', 'embers', 'fire', 'galaxy', 'gears', 'hologram', 'ink', 'magnet', 'marble', 'oilslick', 'plasma', 'storm', 'vhs'] },
+    hr: { box: [9, 64, 839, 503], clips: ['aurora', 'embers', 'galaxy', 'ink', 'marble', 'plasma', 'sand', 'storm', 'vhs'] },
+    mk: { box: [24, 115, 839, 473], clips: ['aurora', 'circuit', 'clockwork', 'coins', 'crystal', 'embers', 'glitch', 'ice', 'ink', 'lava', 'magnet', 'marble', 'oilslick', 'origami', 'plasma', 'prism', 'rust', 'shatter', 'storm'] },
+    sl: { box: [9, 66, 843, 499], clips: ['aurora', 'embers', 'galaxy', 'ink', 'plasma', 'rust', 'storm'] },
+    sq: { box: [73, 76, 832, 477], clips: ['aurora', 'coins', 'embers', 'marble', 'plasma'] },
+    sr: { box: [23, 53, 853, 520], clips: ['aurora', 'embers', 'galaxy', 'ink', 'marble', 'plasma', 'sand'] },
+    zh: { box: [11, 104, 871, 451], clips: ['aurora', 'circuit', 'crystal'] },
   };
   var FW = 1280, FH = 546, FADE = 250;
   var RM = W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches;
