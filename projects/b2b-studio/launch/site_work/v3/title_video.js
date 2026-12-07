@@ -16,13 +16,13 @@
   // 6 Dec evening: 139 clips in all 8 languages (owner: the 4 older MK/EN clips removed; QC: first + last frame match the title keyframe; ghost-title and doubled-text clips rejected)
   var SETS = {
     mk: { box: [30, 117, 837, 472], clips: ['chrome', 'film', 'fire', 'gears', 'hologram', 'sand', 'smoke', 'water'] },
-    en: { box: [36, 98, 855, 474], clips: ['chrome', 'circuit', 'film', 'glitch', 'ice', 'lava', 'melt', 'origami', 'prism', 'rust', 'sand', 'shatter', 'smoke', 'vines', 'water'] },
+    en: { box: [36, 98, 855, 474], clips: ['circuit', 'film', 'ice', 'lava', 'melt', 'origami', 'prism', 'rust', 'sand', 'shatter', 'smoke', 'vines', 'water'] },
     bg: { box: [31, 110, 825, 452], clips: ['chrome', 'crystal', 'film', 'fire', 'hologram', 'ice', 'lava', 'origami', 'prism', 'rust', 'sand', 'shatter', 'smoke', 'water'] },
     hr: { box: [35, 80, 832, 499], clips: ['chrome', 'circuit', 'coins', 'crystal', 'film', 'fire', 'gears', 'glitch', 'hologram', 'ice', 'lava', 'magnet', 'melt', 'neon', 'origami', 'prism', 'rust', 'shatter', 'smoke', 'water'] },
     sl: { box: [42, 87, 830, 490], clips: ['chrome', 'crystal', 'film', 'fire', 'gears', 'hologram', 'ice', 'lava', 'melt', 'origami', 'prism', 'sand', 'shatter', 'smoke', 'vines', 'water'] },
-    sq: { box: [34, 86, 826, 486], clips: ['chrome', 'circuit', 'crystal', 'film', 'fire', 'gears', 'glitch', 'hologram', 'ice', 'ink', 'lava', 'magnet', 'melt', 'origami', 'prism', 'rust', 'sand', 'shatter', 'smoke', 'storm', 'water'] },
+    sq: { box: [34, 86, 826, 486], clips: ['chrome', 'circuit', 'film', 'fire', 'gears', 'glitch', 'hologram', 'ice', 'ink', 'lava', 'magnet', 'melt', 'origami', 'prism', 'rust', 'sand', 'shatter', 'smoke', 'storm', 'water'] },
     sr: { box: [52, 69, 841, 509], clips: ['chrome', 'circuit', 'crystal', 'film', 'fire', 'gears', 'glitch', 'hologram', 'ice', 'lava', 'magnet', 'melt', 'neon', 'origami', 'prism', 'rust', 'shatter', 'smoke', 'storm', 'water'] },
-    zh: { box: [34, 114, 862, 451], clips: ['chrome', 'film', 'fire', 'ice', 'ink', 'magnet', 'melt', 'neon', 'origami', 'rust', 'shatter', 'smoke', 'storm', 'water'] }
+    zh: { box: [34, 114, 862, 451], clips: ['chrome', 'film', 'fire', 'ice', 'ink', 'magnet', 'melt', 'shatter', 'water'] }
   };
   // pause button label per language: [pause, play]
   var LBL = {
@@ -32,8 +32,8 @@
     sr: ['Pauziraj animaciju', 'Pokreni animaciju'], zh: ['暂停动画', '播放动画']
   };
   var FW = 1280, FH = 546, FADE = 250, RATE = 0.8;   // owner 7 Dec: too fast, never finished: clips play at 80 % speed and run to the end of their motion
-  var TRIM = /*TRIM*/{"bg_chrome":[0.26,4.42,0.5],"bg_crystal":[0.76,3.5,1.0],"bg_film":[0.43,4.25,0.67],"bg_fire":[0.26,3.67,0.5],"bg_hologram":[0.43,3.5,0.67],"bg_ice":[0.09,3.67,0.33],"bg_lava":[0.26,3.08,0.5],"bg_origami":[0.18,3.75,0.42],"bg_prism":[0.18,3.25,0.42],"bg_rust":[0.59,3.58,0.83],"bg_sand":[0.34,4.42,0.58],"bg_shatter":[0.09,4.33,0.33],"bg_smoke":[0.34,4.75,0.58],"bg_water":[0.51,4.0,0.75],"en_chrome":[0.34,3.67,0.58],"en_circuit":[0.68,3.58,0.92],"en_film":[0.43,4.42,0.67],"en_glitch":[0.34,3.0,0.58],"en_ice":[0.18,3.67,0.42],"en_lava":[0.43,2.92,0.67],"en_melt":[0.51,3.75,0.75],"en_origami":[0.26,4.33,0.5],"en_prism":[0.51,3.25,0.75],"en_rust":[0.43,3.75,0.67],"en_sand":[0.26,4.42,0.5],"en_shatter":[0.01,4.5,0.25],"en_smoke":[0.34,4.5,0.58],"en_vines":[0.26,3.17,0.5],"en_water":[0.26,4.08,0.5],"hr_chrome":[0.26,3.92,0.5],"hr_circuit":[0.59,3.5,0.83],"hr_coins":[0.34,3.92,0.58],"hr_crystal":[0.43,3.33,0.67],"hr_film":[0.59,4.33,0.83],"hr_fire":[0.09,3.67,0.33],"hr_gears":[0.43,3.75,0.67],"hr_glitch":[0.26,3.92,0.5],"hr_hologram":[0.26,3.67,0.5],"hr_ice":[0.34,3.5,0.58],"hr_lava":[0.43,3.0,0.67],"hr_magnet":[0.59,3.0,0.83],"hr_melt":[0.34,4.0,0.58],"hr_neon":[1.34,3.5,1.58],"hr_origami":[0.34,4.33,0.58],"hr_prism":[0.26,3.42,0.5],"hr_rust":[0.51,4.0,0.75],"hr_shatter":[0.01,4.42,0.25],"hr_smoke":[0.09,4.58,0.33],"hr_water":[0.18,3.75,0.42],"mk_chrome":[0.26,4.08,0.5],"mk_film":[0.51,4.17,0.75],"mk_fire":[0.18,3.75,0.42],"mk_gears":[0.59,3.75,0.83],"mk_hologram":[0.34,3.5,0.58],"mk_sand":[0.43,4.33,0.67],"mk_smoke":[0.34,4.83,0.58],"mk_water":[0.18,4.0,0.42],"sl_chrome":[0.26,3.83,0.5],"sl_crystal":[0.43,3.42,0.67],"sl_film":[0.43,4.42,0.67],"sl_fire":[0.18,3.58,0.42],"sl_gears":[0.59,3.83,0.83],"sl_hologram":[0.34,3.67,0.58],"sl_ice":[0.59,3.58,0.83],"sl_lava":[0.43,3.0,0.67],"sl_melt":[0.51,3.75,0.75],"sl_origami":[0.09,4.25,0.33],"sl_prism":[0.34,3.17,0.58],"sl_sand":[0.18,4.58,0.42],"sl_shatter":[0.09,4.5,0.33],"sl_smoke":[0.51,4.58,0.75],"sl_vines":[0.09,4.42,0.33],"sl_water":[0.59,4.0,0.83],"sq_chrome":[0.18,4.33,0.42],"sq_circuit":[0.26,3.33,0.5],"sq_crystal":[0.51,3.25,0.75],"sq_film":[0.26,4.42,0.5],"sq_fire":[0.01,3.58,0.25],"sq_gears":[0.34,4.17,0.58],"sq_glitch":[0.43,2.92,0.67],"sq_hologram":[0.43,3.92,0.67],"sq_ice":[0.09,3.92,0.33],"sq_ink":[0.18,4.08,0.42],"sq_lava":[0.09,3.17,0.33],"sq_magnet":[0.34,3.25,0.58],"sq_melt":[0.51,3.75,0.75],"sq_origami":[0.09,4.42,0.33],"sq_prism":[0.09,3.33,0.33],"sq_rust":[0.26,4.33,0.5],"sq_sand":[0.01,4.67,0.25],"sq_shatter":[0.09,4.42,0.33],"sq_smoke":[0.09,4.67,0.33],"sq_storm":[0.26,3.92,0.5],"sq_water":[0.09,3.75,0.33],"sr_chrome":[0.26,4.42,0.5],"sr_circuit":[0.51,3.33,0.75],"sr_crystal":[0.51,3.58,0.75],"sr_film":[0.51,4.25,0.75],"sr_fire":[0.26,3.75,0.5],"sr_gears":[0.34,4.0,0.58],"sr_glitch":[0.68,3.33,0.92],"sr_hologram":[0.26,3.67,0.5],"sr_ice":[0.43,3.83,0.67],"sr_lava":[0.43,3.33,0.67],"sr_magnet":[0.68,3.17,0.92],"sr_melt":[0.51,3.83,0.75],"sr_neon":[1.09,3.25,1.33],"sr_origami":[0.34,4.33,0.58],"sr_prism":[0.34,3.33,0.58],"sr_rust":[0.51,4.0,0.75],"sr_shatter":[0.26,4.42,0.5],"sr_smoke":[0.09,4.67,0.33],"sr_storm":[0.26,4.08,0.5],"sr_water":[0.01,3.75,0.25],"zh_chrome":[0.26,3.75,0.5],"zh_film":[0.68,4.25,0.92],"zh_fire":[0.26,3.75,0.5],"zh_ice":[0.51,3.75,0.75],"zh_ink":[0.51,4.25,0.75],"zh_magnet":[0.34,3.42,0.58],"zh_melt":[0.59,3.75,0.83],"zh_neon":[0.34,3.33,0.58],"zh_origami":[0.43,3.08,0.67],"zh_rust":[0.59,3.42,0.83],"zh_shatter":[0.34,3.92,0.58],"zh_smoke":[0.43,4.42,0.67],"zh_storm":[0.18,4.08,0.42],"zh_water":[0.43,3.58,0.67]}/*/TRIM*/;   // key lang_style -> [lead-in start s, motion end s, motion start s]: a clip fades out only once its motion has finished and the next fades in before its motion starts, so two titles are never seen at once
-  function trim(k, d) { var t = TRIM[k]; return t ? t : [0.4, Math.max(1.6, (d || 5) - 1.2), 0.8]; }
+  var TRIM = /*TRIM*/{"bg_chrome":[0.58,4.33],"bg_crystal":[1.17,3.42],"bg_film":[0.75,4.17],"bg_fire":[0.58,3.5],"bg_hologram":[0.75,3.42],"bg_ice":[0.5,3.5],"bg_lava":[0.58,3.0],"bg_origami":[0.5,3.5],"bg_prism":[0.5,3.17],"bg_rust":[0.92,3.5],"bg_sand":[0.67,4.33],"bg_shatter":[0.42,4.17],"bg_smoke":[0.67,4.67],"bg_water":[0.83,3.83],"en_circuit":[1.08,3.5],"en_film":[0.75,4.25],"en_ice":[0.58,3.5],"en_lava":[0.75,2.83],"en_melt":[0.92,3.67],"en_origami":[0.58,4.25],"en_prism":[0.83,3.17],"en_rust":[0.83,3.58],"en_sand":[0.5,4.33],"en_shatter":[0.33,4.42],"en_smoke":[0.67,4.33],"en_vines":[0.58,3.08],"en_water":[0.67,3.92],"hr_chrome":[0.58,3.75],"hr_circuit":[1.0,3.42],"hr_coins":[0.67,3.75],"hr_crystal":[0.75,3.25],"hr_film":[1.0,4.17],"hr_fire":[0.42,3.58],"hr_gears":[0.75,3.67],"hr_glitch":[0.58,3.83],"hr_hologram":[0.67,3.58],"hr_ice":[0.67,3.42],"hr_lava":[0.75,2.92],"hr_magnet":[1.08,2.92],"hr_melt":[0.67,3.92],"hr_neon":[1.75,3.42],"hr_origami":[0.75,4.25],"hr_prism":[0.67,3.33],"hr_rust":[0.92,3.83],"hr_shatter":[0.33,4.33],"hr_smoke":[0.5,4.5],"hr_water":[0.5,3.67],"mk_chrome":[0.5,4.0],"mk_film":[1.0,3.92],"mk_fire":[0.58,3.58],"mk_gears":[0.92,3.67],"mk_hologram":[0.67,3.42],"mk_sand":[0.75,4.25],"mk_smoke":[0.75,4.75],"mk_water":[0.58,3.83],"sl_chrome":[0.58,3.75],"sl_crystal":[0.83,3.33],"sl_film":[0.75,4.33],"sl_fire":[0.5,3.5],"sl_gears":[1.0,3.67],"sl_hologram":[0.67,3.5],"sl_ice":[1.0,3.42],"sl_lava":[0.67,2.92],"sl_melt":[0.83,3.67],"sl_origami":[0.33,4.17],"sl_prism":[0.67,3.08],"sl_sand":[0.5,4.5],"sl_shatter":[0.33,4.5],"sl_smoke":[0.92,4.5],"sl_vines":[0.5,4.25],"sl_water":[0.92,3.92],"sq_chrome":[0.5,4.25],"sq_circuit":[0.67,3.17],"sq_film":[0.67,4.33],"sq_fire":[0.33,3.5],"sq_gears":[0.67,4.08],"sq_glitch":[0.67,2.75],"sq_hologram":[0.75,3.83],"sq_ice":[0.58,3.75],"sq_ink":[0.58,4.0],"sq_lava":[0.42,3.08],"sq_magnet":[0.67,3.17],"sq_melt":[0.83,3.58],"sq_origami":[0.5,4.33],"sq_prism":[0.5,3.17],"sq_rust":[0.58,4.17],"sq_sand":[0.25,4.58],"sq_shatter":[0.42,4.33],"sq_smoke":[0.42,4.5],"sq_storm":[0.67,3.75],"sq_water":[0.42,3.67],"sr_chrome":[0.58,4.33],"sr_circuit":[1.0,3.25],"sr_crystal":[0.83,3.42],"sr_film":[0.83,4.17],"sr_fire":[0.67,3.58],"sr_gears":[0.67,3.92],"sr_glitch":[0.92,3.33],"sr_hologram":[0.58,3.58],"sr_ice":[0.83,3.75],"sr_lava":[0.75,3.25],"sr_magnet":[1.08,3.08],"sr_melt":[0.83,3.75],"sr_neon":[1.5,3.17],"sr_origami":[0.67,4.17],"sr_prism":[0.75,3.25],"sr_rust":[0.83,3.92],"sr_shatter":[0.67,4.33],"sr_smoke":[0.5,4.5],"sr_storm":[0.67,3.92],"sr_water":[0.42,3.67],"zh_chrome":[0.58,3.75],"zh_film":[1.0,4.08],"zh_fire":[0.67,3.67],"zh_ice":[0.92,3.58],"zh_ink":[0.92,4.08],"zh_magnet":[0.83,3.33],"zh_melt":[1.0,3.58],"zh_shatter":[0.67,3.75],"zh_water":[0.83,3.42]}/*/TRIM*/;   // key lang_style -> [in s, out s]: only the part of each clip where the title is clearly styled (30 % of peak motion). The flat still title and the half-morphed ghost at the clip edges are never shown; clips fade out, then the next fades in
+  function trim(k, d) { var t = TRIM[k]; return t ? t : [1.0, Math.max(2.4, (d || 5) - 1.2)]; }
   var RM = W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var SAVE = navigator.connection && navigator.connection.saveData;
   var fbT, h1, wrap, vids = [], cur = 0, set = null, lang = null, last = '', paused = false, onScreen = true, btn, timer;
@@ -71,24 +71,28 @@
   function queue(v) {
     var k = lang + '_' + pick(); v._k = k; v._ready = false; v.defaultPlaybackRate = RATE; v.playbackRate = RATE;
     v.src = BASE + k + '.mp4' + V; v.load();
-    v.addEventListener('loadedmetadata', function lm() { v.removeEventListener('loadedmetadata', lm); v._t = trim(k, v.duration); try { v.currentTime = v._first ? Math.max(0, v._t[2] - 0.05) : v._t[0]; } catch (e) {} });
+    v.addEventListener('loadedmetadata', function lm() { v.removeEventListener('loadedmetadata', lm); v._t = trim(k, v.duration); try { v.currentTime = v._t[0]; } catch (e) {} });
     v.addEventListener('seeked', function sk() { v.removeEventListener('seeked', sk); v._ready = true; });
   }
   function swap() {
     if (paused || !onScreen || D.hidden) return;
     var a = vids[cur], b = vids[1 - cur];
-    if (!b._ready) return;   // next clip not seeked to its first animated frame yet: keep playing the current one
-    b.playbackRate = RATE; var go = b.play(); if (go && go.catch) go.catch(function () {});
-    place(); b.classList.add('on'); a.classList.remove('on');
-    cur = 1 - cur;
-    setTimeout(function () { if (vids[1 - cur] === a) { a.pause(); queue(a); } }, FADE + 80);
+    if (!b._ready) return;   // next clip not seeked to its first frame yet: keep playing the current one
+    // dip, not crossfade: the old clip freezes on its last styled frame and fades out, then the next fades in. Two titles are never on screen at once
+    a.pause(); a.classList.remove('on'); cur = 1 - cur;
+    setTimeout(function () {
+      if (vids[cur] !== b) return;
+      place(); b.classList.add('on');
+      if (!paused) { b.playbackRate = RATE; var go = b.play(); if (go && go.catch) go.catch(function () {}); }
+      setTimeout(function () { if (vids[1 - cur] === a) queue(a); }, FADE + 80);
+    }, FADE);
   }
   function tick() {
     // swap a fade-length before the current clip's animated part ends (its out point), never into the still title
     var a = vids[cur], out = a._t ? a._t[1] : a.duration;
     if (a.duration && !paused && onScreen && !D.hidden && out - a.currentTime <= .02) swap();
     // a clip that reached its out point while the next was still loading: loop its animated part instead of holding the still title
-    if (a._t && a.currentTime >= a._t[1] + .05) { try { a.currentTime = Math.max(0, a._t[2] - 0.05); } catch (e) {} }
+    if (a._t && a.currentTime >= a._t[1] + .05) { try { a.currentTime = a._t[0]; } catch (e) {} }
   }
   function setPaused(p) {
     paused = p;
@@ -119,7 +123,7 @@
     btn.addEventListener('click', function () { setPaused(!paused); });
     h1.parentNode.insertBefore(btn, h1.nextSibling);
     place();
-    cur = 0; vids[0]._first = true; queue(vids[0]); queue(vids[1]);
+    cur = 0; queue(vids[0]); queue(vids[1]);
     vids[0].classList.add('on');
     // owner 7 Dec: the plain text title is not shown while clips are used. It is hidden at once; if no clip is ready within 6 s
     // (slow or failed network) the text comes back, so the hero is never left without a title
