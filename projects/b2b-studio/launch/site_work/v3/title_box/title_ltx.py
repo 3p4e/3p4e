@@ -21,10 +21,11 @@ def graph(j):
      **({"1": {"class_type": "LoadImage", "inputs": {"image": j["start"]}}} if j.get("start") else {}),
      # three keyframes: start (title), mid (styled title), end (title again): any clip can follow any other
      "1m": {"class_type": "LoadImage", "inputs": {"image": j["mid"]}},
+     **({} if j.get("solo") else {
      "1b": {"class_type": "LoadImage", "inputs": {"image": j["end"]}},
      "1d": {"class_type": "ImageBatch", "inputs": {"image1": ["1", 0], "image2": ["1m", 0]}},
      "1fl": {"class_type": "ImageBatch", "inputs": {"image1": ["1", 0], "image2": ["1b", 0]}},
-     "1c": {"class_type": "ImageBatch", "inputs": {"image1": ["1d", 0], "image2": ["1b", 0]}},
+     "1c": {"class_type": "ImageBatch", "inputs": {"image1": ["1d", 0], "image2": ["1b", 0]}}}),
      "2": {"class_type": "UNETLoader", "inputs": {"unet_name": UNETS[j.get("model", "distilled")], "weight_dtype": "default"}},
      **({"2l": {"class_type": "LoraLoaderModelOnly", "inputs": {"model": ["2", 0], "lora_name": L["name"], "strength_model": L.get("strength", 0.95)}}} if L else {}),
      "3": {"class_type": "VAELoader", "inputs": {"vae_name": VVAE}},
@@ -40,7 +41,8 @@ def graph(j):
             "guider": ["11", 0], "sampler": ["9", 0], "sigmas": ["8", 0], "noise": ["10", 0],
             # "i2v": true = condition on the first frame only, so the model animates freely (no frozen mid/end frames = no slideshow look)
             # "fl": true = anchor first + last frame only: the mark returns at the end (no vanishing) while the middle moves freely; also loops
-            **({"optional_cond_images": ["1fl", 0], "optional_cond_indices": f"0,{j['frames'] - 1}"} if j.get("fl") else
+            **({"optional_cond_images": ["1m", 0], "optional_cond_indices": str((j['frames'] - 1) // 2)} if j.get("solo") else
+               {"optional_cond_images": ["1fl", 0], "optional_cond_indices": f"0,{j['frames'] - 1}"} if j.get("fl") else
                {"optional_cond_images": ["1", 0], "optional_cond_indices": "0"} if j.get("i2v") else
                {"optional_cond_images": ["1c" if j.get("end") else "1", 0], "optional_cond_indices": f"0,{(j['frames'] - 1) // 2},{j['frames'] - 1}"} if j.get("start") else {}),
             "strength": j.get("strength", cfg["strength"])}},
@@ -50,7 +52,7 @@ def graph(j):
      "15": {"class_type": "SaveVideo", "inputs": {"video": ["14", 0], "filename_prefix": "sc_" + j["id"], "format": "auto"}}}
 first = True
 LOOP = "--loop" in sys.argv   # keep rendering jobs as their keyframes arrive, until <kf dir>/KF_DONE exists
-def ready(j): return all(os.path.exists(f"{KFD}/{j[k]}") for k in ("start", "mid", "end"))
+def ready(j): return all(os.path.exists(f"{KFD}/{j[k]}") for k in ("start", "mid", "end") if j.get(k))
 def pending(): return [j for j in jobs if not (os.path.exists(f"{OUT}/{j['id']}.mp4") and os.path.getsize(f"{OUT}/{j['id']}.mp4") > 100000) and j["id"] not in failed]
 failed = set()
 def next_jobs():
