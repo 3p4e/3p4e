@@ -1,6 +1,6 @@
 {
  "generated_from": "prospects/*/*.md YAML headers",
- "count": 39,
+ "count": 43,
  "prospects": [
   {
    "id": "BE-consumer-cowboy",
@@ -88,6 +88,53 @@
    "researched_by": "orchestrator (Agent Zero) — BE pilot wave",
    "film_status": "research_done",
    "path": "furniture/BE-furniture-ethnicraft.md"
+  },
+  {
+   "id": "FR-hotels-plaza-athenee",
+   "company": "HOTEL PLAZA ATHENEE",
+   "brand_for_film": "Hôtel Plaza Athénée — festive creations",
+   "country": "FR",
+   "markets": [
+    "FR"
+   ],
+   "region_pricing": "west",
+   "sector": "hotels",
+   "bd_film_category": "hotel",
+   "growth_tier": "B",
+   "fit_score": 8,
+   "priority": "P1",
+   "website": "https://www.dorchestercollection.com/paris/hotel-plaza-athenee",
+   "lang_pitch": "fr",
+   "recommended_package": "squire",
+   "already_pitched_check": "repo grep clean 2026-12-09; private server-list check pending",
+   "research_date": "2026-12-09",
+   "researched_by": "France research agent",
+   "film_status": "research_done",
+   "path": "hotels/FR-hotels-plaza-athenee.md"
+  },
+  {
+   "id": "FR-jewellery-cartier",
+   "company": "CARTIER JOAILLERIE INTERNATIONAL SAS",
+   "brand_for_film": "Cartier — Le Chœur des Pierres, Chapter Two",
+   "country": "FR",
+   "markets": [
+    "FR",
+    "JP"
+   ],
+   "region_pricing": "west",
+   "sector": "jewellery",
+   "bd_film_category": "jewellery",
+   "growth_tier": "B",
+   "fit_score": 8,
+   "priority": "P1",
+   "website": "https://www.cartier.com/",
+   "lang_pitch": "fr",
+   "recommended_package": "squire",
+   "already_pitched_check": "repo grep clean 2026-12-09; private server-list check pending",
+   "research_date": "2026-12-09",
+   "researched_by": "France research agent",
+   "film_status": "research_done",
+   "path": "jewellery/FR-jewellery-cartier.md"
   },
   {
    "id": "GB-automotive-lookers",
@@ -455,6 +502,53 @@
    "researched_by": "orchestrator (Agent Zero) — BE pilot wave 2",
    "film_status": "research_done",
    "path": "real_estate/BE-real_estate-xior.md"
+  },
+  {
+   "id": "FR-automotive-bugatti",
+   "company": "BUGATTI AUTOMOBILES S.A.S.",
+   "brand_for_film": "Bugatti Tourbillon",
+   "country": "FR",
+   "markets": [
+    "FR",
+    "US"
+   ],
+   "region_pricing": "west",
+   "sector": "automotive",
+   "bd_film_category": "automotive",
+   "growth_tier": "A",
+   "fit_score": 7,
+   "priority": "P2",
+   "website": "https://www.bugatti.com/",
+   "lang_pitch": "fr",
+   "recommended_package": "squire",
+   "already_pitched_check": "repo grep clean 2026-12-09; private server-list check pending",
+   "research_date": "2026-12-09",
+   "researched_by": "France research agent",
+   "film_status": "research_done",
+   "path": "automotive/FR-automotive-bugatti.md"
+  },
+  {
+   "id": "FR-hotels-cheval-blanc-paris",
+   "company": "SEH CBP Société d’Exploitation Hôtelière Cheval Blanc Paris",
+   "brand_for_film": "Cheval Blanc Paris — La Table Ruinart",
+   "country": "FR",
+   "markets": [
+    "FR"
+   ],
+   "region_pricing": "west",
+   "sector": "hotels",
+   "bd_film_category": "hotel",
+   "growth_tier": "B",
+   "fit_score": 7,
+   "priority": "P2",
+   "website": "https://www.chevalblanc.com/en/maison/paris/",
+   "lang_pitch": "fr",
+   "recommended_package": "squire",
+   "already_pitched_check": "repo grep clean 2026-12-09; private server-list check pending",
+   "research_date": "2026-12-09",
+   "researched_by": "France research agent",
+   "film_status": "research_done",
+   "path": "hotels/FR-hotels-cheval-blanc-paris.md"
   },
   {
    "id": "GB-automotive-sytner",
