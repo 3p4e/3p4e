@@ -10,13 +10,13 @@
   var me = document.getElementById("bd-offer-js") || document.currentScript;
   var API = ((me && me.getAttribute("data-api")) || "/api/offer").replace(/\/$/, "");
   var SITE = !!(me && me.getAttribute("data-site"));
-  var LANGS = ["mk", "sr", "sq", "sl", "en", "zh", "hr", "bg"], MAPL = { bs: "sr", me: "sr" };
+  var LANGS = ["mk", "sr", "sq", "sl", "en", "zh", "hr", "bg", "fr"], MAPL = { bs: "sr", me: "sr" };
   function pageLang() { var l = (document.documentElement.getAttribute("lang") || "en").slice(0, 2).toLowerCase(); l = MAPL[l] || l; return LANGS.indexOf(l) < 0 ? "en" : l; }
   var lang = pageLang();
   var MAIL = "inf.unit@bigdogma.tech";
   var C = null, R = null, T = null, U = null, region = null, st = null, dlg = null, lastFocus = null;
 
-  function money(n) { var neg = n < 0, s = Math.abs(Math.round(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, (lang === "en" || lang === "zh") ? "," : "."); return (neg ? "−" : "") + "€" + s; }
+  function money(n) { var neg = n < 0, fr = lang === "fr", s = Math.abs(Math.round(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, fr ? "\u202f" : (lang === "en" || lang === "zh") ? "," : "."); return (neg ? "−" : "") + (fr ? s + " €" : "€" + s); }
   function r10(x) { return Math.round(x / 10) * 10; }
   function el(tag, attrs, kids) {
     var e = document.createElement(tag);
@@ -264,7 +264,7 @@
       if (card.closest("#bdcust")) return;
       var pid = card.getAttribute("data-pkg");
       var b = card.querySelector(".btn.want") || card.querySelector(".btn");
-      if (!b) { var h = card.querySelector("h3"); if (!h) return; b = el("a", { "class": "btn a want", href: "mailto:" + MAIL + "?subject=" + encodeURIComponent(h.textContent.trim()), text: lang === "zh" ? "我要！" : "I WANT IT!" }); card.appendChild(b); }
+      if (!b) { var h = card.querySelector("h3"); if (!h) return; b = el("a", { "class": "btn a want", href: "mailto:" + MAIL + "?subject=" + encodeURIComponent(h.textContent.trim()), text: lang === "zh" ? "我要！" : lang === "fr" ? "JE LE VEUX !" : "I WANT IT!" }); card.appendChild(b); }
       b.setAttribute("aria-haspopup", "dialog");
       b.addEventListener("click", function (e) { if (open(pid)) e.preventDefault(); });
     });
@@ -315,7 +315,8 @@
     sl: ["Vaš popust iz Lova na napake ({p} %) je upoštevan v tej ponudbi.", "Ste v Lovu na napake našli napako AI? Prijavite se in popust se upošteva tukaj.", "Prijava", "Igraj Lov na napake"],
     sq: ["Zbritja juaj nga Gjuetia e gabimeve ({p} %) është përfshirë në këtë ofertë.", "Gjetët një gabim të AI në Gjuetinë e gabimeve? Hyni dhe zbritja llogaritet këtu.", "Hyr", "Luaj Gjuetinë e gabimeve"],
     bg: ["Вашата отстъпка от Лов на грешки ({p} %) е включена в тази оферта.", "Открихте грешка на ИИ в Лов на грешки? Влезте и отстъпката се прилага тук.", "Вход", "Играй Лов на грешки"],
-    zh: ["您的找瑕疵优惠（{p} %）已计入本报价。", "在找瑕疵中发现了 AI 瑕疵？登录后优惠将在此自动计入。", "登录", "玩找瑕疵"] };
+    zh: ["您的找瑕疵优惠（{p} %）已计入本报价。", "在找瑕疵中发现了 AI 瑕疵？登录后优惠将在此自动计入。", "登录", "玩找瑕疵"],
+    fr: ["Votre remise Chasse aux défauts ({p} %) est appliquée à cette offre.", "Vous avez repéré un défaut de l’IA dans la Chasse aux défauts ? Connectez-vous pour appliquer la remise ici.", "Se connecter", "Jouer à la Chasse aux défauts"] };
   function slopNote() {
     var t = SN[lang] || SN.en, base = (SITE ? "" : "https://bigdogma.tech/"), lq = "?lang=" + lang;
     if (SLOPC) return el("p", { "class": "bdo-slop on" }, [t[0].replace("{p}", SLOPC)]);
