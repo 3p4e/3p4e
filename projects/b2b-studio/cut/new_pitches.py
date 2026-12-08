@@ -24,6 +24,11 @@ OFFER_TXT["en"] = dict(eb="Offer", pil="Pilot", pild="1 film 20–30 s, 16:9 + 9
             head="Packages for your sector", terms="Delivery: 7–10 days after key-frame approval · 2 rounds of revisions · rights: web, social media, screens, showrooms and trade fairs (TV and paid campaigns by agreement) · every video is labelled as made with AI. Prices in euros excluding VAT.",
             pk=dict(b4=("Project timelapse", "per project", "Your project step by step, from start to finish, with your logo: product lines, installations, cities."),
                     b5=("Seasonal campaign", "per campaign", "A brand commercial, a factory or product film and short spots for trade fairs and launches.")))
+OFFER_TXT["fr"] = dict(eb="Offre", pil="Pilote", pild="1 film de 20–30 s, 16:9 + 9:16, musique, logo, appel à l’action", hot="Le plus choisi", lan="Lancement",
+            land="Film principal de 45–60 s + 3 spots + 10 clips courts pour les réseaux sociaux", mon="Contenu mensuel", mond="6–8 nouveaux clips par mois, engagement minimum de 3 mois", mo="mois",
+            head="Packs pour votre secteur", terms="Livraison : 7–10 jours après validation des images clés · 2 séries de retouches · droits : web, réseaux sociaux, écrans, showrooms et salons (TV et campagnes payantes sur accord) · chaque vidéo est identifiée comme créée avec l’IA. Prix en euros hors TVA.", per="par campagne",
+            pk=dict(b4=("Accéléré de projet", "par projet", "Votre projet étape par étape, du début à la fin, avec votre logo : lignes de produits, installations, lieux."),
+                    b5=("Campagne saisonnière", "par campagne", "Un film de marque, un film sur votre production ou votre produit et des spots courts pour les salons et les lancements.")))
 _LED = dict(lang="en", accent="#3da9fc", cats=["it", "product_launch"], tags="#LED #TransparentLED #FlexibleLED #AIcontent", site=None, pk=["b4", "b5"], cc=[], dur={"cn_showreel": 29, "cn_maker": 31}, films=[
      ("led_showreel", "cn_showreel", "Content for transparent and flexible LED", "Facade, window, column, curved wall and 3D corner: original loops built for each shape."),
      ("led_maker", "cn_maker", "Light, made to order", "A commercial about your screens: from the factory floor to the skyline.")],
