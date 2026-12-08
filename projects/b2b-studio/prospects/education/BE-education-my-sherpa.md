@@ -10,7 +10,7 @@ bd_film_category: "education"
 growth_tier: "C"
 fit_score: 6
 priority: "P3"
-website: "https://www.my-sherpa.be"
+website: "https://www.mysherpa.be"
 lang_pitch: "nl"
 recommended_package: "herald"
 already_pitched_check: "repo grep clean 2026-12-08 (dupcheck.py); server-list check pending before send"
@@ -85,3 +85,7 @@ film_status: research_done
 ## 9. Sources
 1. My Sherpa official site, https://www.my-sherpa.be, accessed 2026-12-08
 2. Belgian filings, CBSO consult.cbso.nbb.be — pull before send
+
+## Verification 2026-12-08 (live search)
+
+- **Domain corrected:** the dossier listed `my-sherpa.be` (DNS does not resolve). Live fetch of `mysherpa.be` returns "My Sherpa | Private tutoring and academic support in Belgium" — that is the official site. Website field updated.

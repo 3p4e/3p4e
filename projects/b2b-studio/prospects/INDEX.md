@@ -6,26 +6,26 @@
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | P1 | 9 | A | Cowboy | BE | consumer | baron | research_done | [BE-consumer-cowboy](consumer/BE-consumer-cowboy.md) |
 | 2 | P1 | 9 | A | Baunat | BE | jewellery | baron | research_done | [BE-jewellery-baunat](jewellery/BE-jewellery-baunat.md) |
-| 3 | P1 | 8 | B | Autopolis | BE | automotive | knight | research_done | [BE-automotive-autopolis](automotive/BE-automotive-autopolis.md) |
-| 4 | P1 | 8 | A | Ethnicraft | BE | furniture | markets | research_done | [BE-furniture-ethnicraft](furniture/BE-furniture-ethnicraft.md) |
-| 5 | P2 | 7 | B | Ginion Group | BE | automotive | knight | research_done | [BE-automotive-ginion](automotive/BE-automotive-ginion.md) |
-| 6 | P2 | 7 | B | Renson | BE | consumer | knight | research_done | [BE-consumer-renson](consumer/BE-consumer-renson.md) |
-| 7 | P2 | 7 | B | Extremis | BE | furniture | knight | research_done | [BE-furniture-extremis](furniture/BE-furniture-extremis.md) |
-| 8 | P2 | 7 | B | Martin's Hotels | BE | hotels | knight | research_done | [BE-hotels-martins](hotels/BE-hotels-martins.md) |
-| 9 | P2 | 7 | A | Ethias | BE | insurance | knight | research_done | [BE-insurance-ethias](insurance/BE-insurance-ethias.md) |
-| 10 | P2 | 7 | B | Plopsa Group | BE | leisure | launch | research_done | [BE-leisure-plopsa](leisure/BE-leisure-plopsa.md) |
-| 11 | P2 | 7 | B | Home Invest Belgium | BE | real_estate | knight | research_done | [BE-real_estate-home-invest](real_estate/BE-real_estate-home-invest.md) |
-| 12 | P2 | 7 | B | Xior Student Housing | BE | real_estate | knight | research_done | [BE-real_estate-xior](real_estate/BE-real_estate-xior.md) |
-| 13 | P2 | 6 | A | Duvel Moortgat | BE | food_drink | markets | research_done | [BE-food_drink-duvel-moortgat](food_drink/BE-food_drink-duvel-moortgat.md) |
-| 14 | P3 | 6 | C | CÎME | BE | consumer | herald | research_done | [BE-consumer-cime](consumer/BE-consumer-cime.md) |
-| 15 | P3 | 6 | C | RainPharma | BE | consumer | herald | research_done | [BE-consumer-rainpharma](consumer/BE-consumer-rainpharma.md) |
-| 16 | P3 | 6 | C | My Sherpa | BE | education | herald | research_done | [BE-education-my-sherpa](education/BE-education-my-sherpa.md) |
-| 17 | P3 | 6 | C | Neuhaus | BE | food_drink | herald | research_done | [BE-food_drink-neuhaus](food_drink/BE-food_drink-neuhaus.md) |
-| 18 | P3 | 6 | C | La Butte aux Bois | BE | hotels | herald | research_done | [BE-hotels-la-butte-aux-bois](hotels/BE-hotels-la-butte-aux-bois.md) |
-| 19 | P3 | 6 | C | Thermae Palace Hotel | BE | hotels | herald | research_done | [BE-hotels-thermae-palace](hotels/BE-hotels-thermae-palace.md) |
-| 20 | P3 | 6 | B | DVV (KBC Group) | BE | insurance | herald | research_done | [BE-insurance-dvv](insurance/BE-insurance-dvv.md) |
-| 21 | P3 | 5 | B | Eli (energy network) | BE | consumer | herald | research_done | [BE-consumer-eli](consumer/BE-consumer-eli.md) |
-| 22 | P3 | 5 | C | Filliers Distillery | BE | food_drink | herald | research_done | [BE-food_drink-filliers](food_drink/BE-food_drink-filliers.md) |
+| 3 | P1 | 8 | A | Ethnicraft | BE | furniture | markets | research_done | [BE-furniture-ethnicraft](furniture/BE-furniture-ethnicraft.md) |
+| 4 | P2 | 7 | B | Renson | BE | consumer | knight | research_done | [BE-consumer-renson](consumer/BE-consumer-renson.md) |
+| 5 | P2 | 7 | B | Extremis | BE | furniture | knight | research_done | [BE-furniture-extremis](furniture/BE-furniture-extremis.md) |
+| 6 | P2 | 7 | B | Martin's Hotels | BE | hotels | knight | research_done | [BE-hotels-martins](hotels/BE-hotels-martins.md) |
+| 7 | P2 | 7 | A | Ethias | BE | insurance | knight | research_done | [BE-insurance-ethias](insurance/BE-insurance-ethias.md) |
+| 8 | P2 | 7 | B | Plopsa Group | BE | leisure | launch | research_done | [BE-leisure-plopsa](leisure/BE-leisure-plopsa.md) |
+| 9 | P2 | 7 | B | Home Invest Belgium | BE | real_estate | knight | research_done | [BE-real_estate-home-invest](real_estate/BE-real_estate-home-invest.md) |
+| 10 | P2 | 7 | B | Xior Student Housing | BE | real_estate | knight | research_done | [BE-real_estate-xior](real_estate/BE-real_estate-xior.md) |
+| 11 | P2 | 6 | A | Duvel Moortgat | BE | food_drink | markets | research_done | [BE-food_drink-duvel-moortgat](food_drink/BE-food_drink-duvel-moortgat.md) |
+| 12 | P3 | 6 | C | CÎME | BE | consumer | herald | research_done | [BE-consumer-cime](consumer/BE-consumer-cime.md) |
+| 13 | P3 | 6 | C | RainPharma | BE | consumer | herald | research_done | [BE-consumer-rainpharma](consumer/BE-consumer-rainpharma.md) |
+| 14 | P3 | 6 | C | My Sherpa | BE | education | herald | research_done | [BE-education-my-sherpa](education/BE-education-my-sherpa.md) |
+| 15 | P3 | 6 | C | Neuhaus | BE | food_drink | herald | research_done | [BE-food_drink-neuhaus](food_drink/BE-food_drink-neuhaus.md) |
+| 16 | P3 | 6 | C | La Butte aux Bois | BE | hotels | herald | research_done | [BE-hotels-la-butte-aux-bois](hotels/BE-hotels-la-butte-aux-bois.md) |
+| 17 | P3 | 6 | C | Thermae Palace Hotel | BE | hotels | herald | research_done | [BE-hotels-thermae-palace](hotels/BE-hotels-thermae-palace.md) |
+| 18 | P3 | 6 | B | DVV (KBC Group) | BE | insurance | herald | research_done | [BE-insurance-dvv](insurance/BE-insurance-dvv.md) |
+| 19 | P3 | 5 | C | Filliers Distillery | BE | food_drink | herald | research_done | [BE-food_drink-filliers](food_drink/BE-food_drink-filliers.md) |
+| 20 | HOLD | 8 | B | Autopolis | BE | automotive | knight | research_done | [BE-automotive-autopolis](automotive/BE-automotive-autopolis.md) |
+| 21 | HOLD | 7 | B | Ginion Group | BE | automotive | knight | research_done | [BE-automotive-ginion](automotive/BE-automotive-ginion.md) |
+| 22 | HOLD | 5 | B | Eli (energy network) | BE | consumer | herald | research_done | [BE-consumer-eli](consumer/BE-consumer-eli.md) |
 
 ## By sector
 

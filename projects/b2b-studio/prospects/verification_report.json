@@ -1,0 +1,178 @@
+[
+  {
+    "id": "BE-consumer-cowboy",
+    "company": "Cowboy",
+    "website": "https://www.cowboy.com",
+    "status": 200,
+    "title": "Cowboy - The Ultimate Connected E-Bikes",
+    "verdict": "OK"
+  },
+  {
+    "id": "BE-jewellery-baunat",
+    "company": "Baunat",
+    "website": "https://www.baunat.com",
+    "status": 403,
+    "title": "HTTP Error 403: Forbidden",
+    "verdict": "HTTP_403"
+  },
+  {
+    "id": "BE-automotive-autopolis",
+    "company": "Autopolis",
+    "website": "https://www.autopolis.be",
+    "status": 200,
+    "title": "Officiële Ford-verdeler Van Mossel",
+    "verdict": "OK_TITLE_DIFF"
+  },
+  {
+    "id": "BE-furniture-ethnicraft",
+    "company": "Ethnicraft",
+    "website": "https://www.ethnicraft.com",
+    "status": 200,
+    "title": "Ethnicraft",
+    "verdict": "OK"
+  },
+  {
+    "id": "BE-automotive-ginion",
+    "company": "Ginion Group",
+    "website": "https://www.ginion.be",
+    "status": "ERR",
+    "title": "Remote end closed connection without response",
+    "verdict": "HTTP_ERR"
+  },
+  {
+    "id": "BE-consumer-renson",
+    "company": "Renson",
+    "website": "https://www.renson.eu",
+    "status": 200,
+    "title": "Healthy indoor and outdoor living | Ventilation, solar shading & outdoor living | Renson U",
+    "verdict": "OK"
+  },
+  {
+    "id": "BE-furniture-extremis",
+    "company": "Extremis",
+    "website": "https://www.extremis.com",
+    "status": 200,
+    "title": "Extremis | Belgian design furniture for indoors and outdoors",
+    "verdict": "OK"
+  },
+  {
+    "id": "BE-hotels-martins",
+    "company": "Martin's Hotels",
+    "website": "https://www.martins-hotels.com",
+    "status": "ERR",
+    "title": "<urlopen error timed out>",
+    "verdict": "HTTP_ERR"
+  },
+  {
+    "id": "BE-insurance-ethias",
+    "company": "Ethias",
+    "website": "https://www.ethias.be",
+    "status": 200,
+    "title": "Ethias | We zijn er voor je. | Nous sommes là pour vous.",
+    "verdict": "OK"
+  },
+  {
+    "id": "BE-leisure-plopsa",
+    "company": "Plopsa Group",
+    "website": "https://www.plopsa.be",
+    "status": 200,
+    "title": "Plopsa",
+    "verdict": "OK"
+  },
+  {
+    "id": "BE-real_estate-home-invest",
+    "company": "Home Invest Belgium",
+    "website": "https://www.homeinvestbelgium.be",
+    "status": 200,
+    "title": "Home Invest Belgium | Home Invest Belgium",
+    "verdict": "OK"
+  },
+  {
+    "id": "BE-real_estate-xior",
+    "company": "Xior Student Housing",
+    "website": "https://www.xior.be",
+    "status": 403,
+    "title": "HTTP Error 403: Forbidden",
+    "verdict": "HTTP_403"
+  },
+  {
+    "id": "BE-food_drink-duvel-moortgat",
+    "company": "Duvel Moortgat",
+    "website": "https://www.duvelmoortgat.com",
+    "status": 200,
+    "title": "Duvel Moortgat",
+    "verdict": "OK"
+  },
+  {
+    "id": "BE-consumer-cime",
+    "company": "CÎME",
+    "website": "https://www.cime-skincare.com",
+    "status": 200,
+    "title": "CÎME | Natural & organic skincare – CÎME Skincare",
+    "verdict": "OK"
+  },
+  {
+    "id": "BE-consumer-rainpharma",
+    "company": "RainPharma",
+    "website": "https://www.rainpharma.be",
+    "status": 200,
+    "title": "The complete care story – RainPharma",
+    "verdict": "OK"
+  },
+  {
+    "id": "BE-education-my-sherpa",
+    "company": "My Sherpa",
+    "website": "https://www.my-sherpa.be",
+    "status": "ERR",
+    "title": "<urlopen error [Errno -2] Name or service not known>",
+    "verdict": "HTTP_ERR"
+  },
+  {
+    "id": "BE-food_drink-neuhaus",
+    "company": "Neuhaus",
+    "website": "https://www.neuhaus.be",
+    "status": "ERR",
+    "title": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostn",
+    "verdict": "HTTP_ERR"
+  },
+  {
+    "id": "BE-hotels-la-butte-aux-bois",
+    "company": "La Butte aux Bois",
+    "website": "https://www.labutteauxbois.be",
+    "status": 200,
+    "title": "Home - La Butte Aux Bois - Heerlijk wegdromen in de natuur",
+    "verdict": "OK"
+  },
+  {
+    "id": "BE-hotels-thermae-palace",
+    "company": "Thermae Palace Hotel",
+    "website": "https://www.thermaepalace.be",
+    "status": 200,
+    "title": "Home - Thermae Palace Hotel",
+    "verdict": "OK"
+  },
+  {
+    "id": "BE-insurance-dvv",
+    "company": "DVV (KBC Group)",
+    "website": "https://www.dvv.be",
+    "status": 200,
+    "title": "DVV verzekeringen, gewoon goeie service",
+    "verdict": "OK_TITLE_DIFF"
+  },
+  {
+    "id": "BE-consumer-eli",
+    "company": "Eli (energy network)",
+    "website": "https://www.eli.be",
+    "status": "ERR",
+    "title": "<urlopen error [Errno -3] Temporary failure in name resolution>",
+    "verdict": "HTTP_ERR"
+  },
+  {
+    "id": "BE-food_drink-filliers",
+    "company": "Filliers Distillery",
+    "website": "https://www.filliers.be",
+    "status": 200,
+    "title": "Filliers Distillery - Zes generaties puur vakmanschap",
+    "verdict": "OK"
+  }
+]

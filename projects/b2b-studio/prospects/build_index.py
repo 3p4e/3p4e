@@ -11,7 +11,7 @@ import json, re, sys, pathlib, yaml
 ROOT = pathlib.Path(__file__).resolve().parent
 REQUIRED = ["id", "company", "country", "sector", "growth_tier", "fit_score", "priority", "website",
             "recommended_package", "already_pitched_check", "film_status"]
-TIERS, PRIOS = {"A", "B", "C"}, {"P1", "P2", "P3"}
+TIERS, PRIOS = {"A", "B", "C"}, {"P1", "P2", "P3", "HOLD"}  # HOLD = disqualified pending re-verification (sorts last)
 STATUSES = ["research_done", "brief_approved", "kf_in_progress", "kf_approved", "video_in_progress", "film_qc", "pitch_sent"]
 # personal-data guard: e-mail addresses (other than generic role boxes) and phone-like numbers must not be in the repo
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+")
@@ -55,7 +55,7 @@ def main():
             rows.append(dict(meta, path=str(path.relative_to(ROOT))))
         if errs:
             problems[str(path.relative_to(ROOT))] = errs
-    rows.sort(key=lambda r: (str(r.get("priority", "P9")), -int(r.get("fit_score") or 0), str(r.get("id"))))
+    rows.sort(key=lambda r: ("Z" if str(r.get("priority")) == "HOLD" else str(r.get("priority", "P9")), -int(r.get("fit_score") or 0), str(r.get("id"))))
     ids = [r.get("id") for r in rows]
     for d in {i for i in ids if ids.count(i) > 1}:
         problems.setdefault("(duplicates)", []).append(f"id {d} used twice")

@@ -86,3 +86,7 @@ film_status: research_done
 ## 9. Sources
 1. Martin's Hotels official site, https://www.martins-hotels.com, accessed 2026-12-08
 2. Belgian filings, CBSO consult.cbso.nbb.be — pull before send
+
+## Verification 2026-12-08 (live search)
+
+- **Site unreachable this session:** `martins-hotels.com` timed out / returned no title on two attempts. Chain is well documented; re-check manually before send.

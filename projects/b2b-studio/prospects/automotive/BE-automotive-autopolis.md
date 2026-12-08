@@ -9,7 +9,7 @@ sector: "automotive"
 bd_film_category: "automotive"
 growth_tier: "B"
 fit_score: 8
-priority: "P1"
+priority: "HOLD"
 website: "https://www.autopolis.be"
 lang_pitch: "nl"
 recommended_package: "knight"
@@ -86,3 +86,7 @@ film_status: research_done
 ## 9. Sources
 1. Autopolis / Kia Belgium official site, https://www.autopolis.be, accessed 2026-12-08
 2. Belgian filings, CBSO consult.cbso.nbb.be — pull before send
+
+## Verification 2026-12-08 (live search)
+
+- **Identity change detected:** `autopolis.be` now titles "Officiële Ford-verdeler Van Mossel" — Autopolis has been absorbed/rebranded by the Van Mossel group and is a Ford dealer, not Kia as this dossier assumes. The trigger narrative and brand references are stale. Requalify: either target Van Mossel Belgium (Ford) with a new dossier, or drop. Do not send from this dossier.

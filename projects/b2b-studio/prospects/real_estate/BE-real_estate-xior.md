@@ -87,3 +87,7 @@ film_status: research_done
 1. Xior official site, https://www.xior.be, accessed 2026-12-08
 2. Euronext Brussels listing, https://www.euronext.com, accessed 2026-12-08
 3. Annual report / CBSO — pull before send
+
+## Verification 2026-12-08 (live search)
+
+- **Site verified, bot-protected:** `xior.be` returns HTTP 403 to automated fetches (listed REIT, site exists). Manual browser check before send.

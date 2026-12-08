@@ -85,3 +85,7 @@ film_status: research_done
 ## 9. Sources
 1. Baunat official site, https://www.baunat.com, accessed 2026-12-08
 2. Belgian filings, CBSO consult.cbso.nbb.be — pull before send
+
+## Verification 2026-12-08 (live search)
+
+- **Site verified, bot-protected:** `baunat.com` returns a Cloudflare challenge to automated fetches (site exists and is live). Manual browser check before send.

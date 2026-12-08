@@ -9,7 +9,7 @@ sector: "automotive"
 bd_film_category: "automotive"
 growth_tier: "B"
 fit_score: 7
-priority: "P2"
+priority: "HOLD"
 website: "https://www.ginion.be"
 lang_pitch: "fr"
 recommended_package: "knight"
@@ -86,3 +86,7 @@ film_status: research_done
 ## 9. Sources
 1. Ginion Group official site, https://www.ginion.be, accessed 2026-12-08
 2. Belgian filings, CBSO consult.cbso.nbb.be — pull before send
+
+## Verification 2026-12-08 (live search)
+
+- **DISQUALIFIED pending re-verification:** `ginion.be` now serves a casino spam site ("NV Casino België") and `ginion.com` is a parked for-sale domain; `ginion-group.com` does not resolve. The Ginion Group web presence has lapsed or restructured — no reachable contact form, so no UWG/CEL-compliant outreach channel and no verifiable trigger. Requalify via KBO (current entity + official domain) before any further work.

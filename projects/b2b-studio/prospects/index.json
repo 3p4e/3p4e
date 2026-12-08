@@ -61,30 +61,6 @@
    "path": "jewellery/BE-jewellery-baunat.md"
   },
   {
-   "id": "BE-automotive-autopolis",
-   "company": "Autopolis",
-   "brand_for_film": "Kia Belgium",
-   "country": "BE",
-   "markets": [
-    "BE",
-    "LU"
-   ],
-   "region_pricing": "west",
-   "sector": "automotive",
-   "bd_film_category": "automotive",
-   "growth_tier": "B",
-   "fit_score": 8,
-   "priority": "P1",
-   "website": "https://www.autopolis.be",
-   "lang_pitch": "nl",
-   "recommended_package": "knight",
-   "already_pitched_check": "repo grep clean 2026-12-08; server-list check pending before send",
-   "research_date": "2026-12-08",
-   "researched_by": "orchestrator (Agent Zero) — BE pilot wave",
-   "film_status": "research_done",
-   "path": "automotive/BE-automotive-autopolis.md"
-  },
-  {
    "id": "BE-furniture-ethnicraft",
    "company": "Ethnicraft",
    "brand_for_film": "Ethnicraft",
@@ -112,30 +88,6 @@
    "researched_by": "orchestrator (Agent Zero) — BE pilot wave",
    "film_status": "research_done",
    "path": "furniture/BE-furniture-ethnicraft.md"
-  },
-  {
-   "id": "BE-automotive-ginion",
-   "company": "Ginion Group",
-   "brand_for_film": "Ginion (Toyota/Lexus Belgium)",
-   "country": "BE",
-   "markets": [
-    "BE",
-    "LU"
-   ],
-   "region_pricing": "west",
-   "sector": "automotive",
-   "bd_film_category": "automotive",
-   "growth_tier": "B",
-   "fit_score": 7,
-   "priority": "P2",
-   "website": "https://www.ginion.be",
-   "lang_pitch": "fr",
-   "recommended_package": "knight",
-   "already_pitched_check": "repo grep clean 2026-12-08 (dupcheck.py); server-list check pending before send",
-   "research_date": "2026-12-08",
-   "researched_by": "orchestrator (Agent Zero) — BE pilot wave 2",
-   "film_status": "research_done",
-   "path": "automotive/BE-automotive-ginion.md"
   },
   {
    "id": "BE-consumer-renson",
@@ -418,7 +370,7 @@
    "growth_tier": "C",
    "fit_score": 6,
    "priority": "P3",
-   "website": "https://www.my-sherpa.be",
+   "website": "https://www.mysherpa.be",
    "lang_pitch": "nl",
    "recommended_package": "herald",
    "already_pitched_check": "repo grep clean 2026-12-08 (dupcheck.py); server-list check pending before send",
@@ -531,29 +483,6 @@
    "path": "insurance/BE-insurance-dvv.md"
   },
   {
-   "id": "BE-consumer-eli",
-   "company": "Eli (energy network)",
-   "brand_for_film": "Eli",
-   "country": "BE",
-   "markets": [
-    "BE"
-   ],
-   "region_pricing": "west",
-   "sector": "consumer",
-   "bd_film_category": "consumer-service",
-   "growth_tier": "B",
-   "fit_score": 5,
-   "priority": "P3",
-   "website": "https://www.eli.be",
-   "lang_pitch": "nl",
-   "recommended_package": "herald",
-   "already_pitched_check": "repo grep clean 2026-12-08 (dupcheck.py); server-list check pending before send",
-   "research_date": "2026-12-08",
-   "researched_by": "orchestrator (Agent Zero) — BE pilot wave 2",
-   "film_status": "research_done",
-   "path": "consumer/BE-consumer-eli.md"
-  },
-  {
    "id": "BE-food_drink-filliers",
    "company": "Filliers Distillery",
    "brand_for_film": "Filliers",
@@ -579,6 +508,77 @@
    "researched_by": "orchestrator (Agent Zero) — BE pilot wave",
    "film_status": "research_done",
    "path": "food_drink/BE-food_drink-filliers.md"
+  },
+  {
+   "id": "BE-automotive-autopolis",
+   "company": "Autopolis",
+   "brand_for_film": "Kia Belgium",
+   "country": "BE",
+   "markets": [
+    "BE",
+    "LU"
+   ],
+   "region_pricing": "west",
+   "sector": "automotive",
+   "bd_film_category": "automotive",
+   "growth_tier": "B",
+   "fit_score": 8,
+   "priority": "HOLD",
+   "website": "https://www.autopolis.be",
+   "lang_pitch": "nl",
+   "recommended_package": "knight",
+   "already_pitched_check": "repo grep clean 2026-12-08; server-list check pending before send",
+   "research_date": "2026-12-08",
+   "researched_by": "orchestrator (Agent Zero) — BE pilot wave",
+   "film_status": "research_done",
+   "path": "automotive/BE-automotive-autopolis.md"
+  },
+  {
+   "id": "BE-automotive-ginion",
+   "company": "Ginion Group",
+   "brand_for_film": "Ginion (Toyota/Lexus Belgium)",
+   "country": "BE",
+   "markets": [
+    "BE",
+    "LU"
+   ],
+   "region_pricing": "west",
+   "sector": "automotive",
+   "bd_film_category": "automotive",
+   "growth_tier": "B",
+   "fit_score": 7,
+   "priority": "HOLD",
+   "website": "https://www.ginion.be",
+   "lang_pitch": "fr",
+   "recommended_package": "knight",
+   "already_pitched_check": "repo grep clean 2026-12-08 (dupcheck.py); server-list check pending before send",
+   "research_date": "2026-12-08",
+   "researched_by": "orchestrator (Agent Zero) — BE pilot wave 2",
+   "film_status": "research_done",
+   "path": "automotive/BE-automotive-ginion.md"
+  },
+  {
+   "id": "BE-consumer-eli",
+   "company": "Eli (energy network)",
+   "brand_for_film": "Eli",
+   "country": "BE",
+   "markets": [
+    "BE"
+   ],
+   "region_pricing": "west",
+   "sector": "consumer",
+   "bd_film_category": "consumer-service",
+   "growth_tier": "B",
+   "fit_score": 5,
+   "priority": "HOLD",
+   "website": "https://www.eli.be",
+   "lang_pitch": "nl",
+   "recommended_package": "herald",
+   "already_pitched_check": "repo grep clean 2026-12-08 (dupcheck.py); server-list check pending before send",
+   "research_date": "2026-12-08",
+   "researched_by": "orchestrator (Agent Zero) — BE pilot wave 2",
+   "film_status": "research_done",
+   "path": "consumer/BE-consumer-eli.md"
   }
  ]
 }

@@ -9,7 +9,7 @@ sector: "consumer"
 bd_film_category: "consumer-service"
 growth_tier: "B"
 fit_score: 5
-priority: "P3"
+priority: "HOLD"
 website: "https://www.eli.be"
 lang_pitch: "nl"
 recommended_package: "herald"
@@ -86,3 +86,7 @@ film_status: research_done
 ## 9. Sources
 1. Eli official site, https://www.eli.be, accessed 2026-12-08
 2. Belgian filings, CBSO consult.cbso.nbb.be — pull before send
+
+## Verification 2026-12-08 (live search)
+
+- **Domain unverified:** `eli.be` fails DNS resolution; candidate domains `eli.energy` and `eli-solar.be` also fail. The official web presence could not be confirmed this session. Requalify via KBO before any further work.
