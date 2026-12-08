@@ -186,6 +186,7 @@ html.boot body{overflow:hidden}
 .hero > .tv video.on{opacity:1}
 .hero h1.tv-on{isolation:auto}
 .hero h1.tv-on .ln{opacity:0!important;animation:none!important}
+.hero:has(> .tv) h1 .ln{opacity:0!important;animation:none!important}
 .tv-pause{position:relative;z-index:2;margin:6px 0 0;width:34px;height:26px;border:1px solid rgba(237,230,214,.28);background:rgba(10,10,10,.55);color:var(--bone);font:600 11px/1 var(--disp);letter-spacing:.08em;cursor:pointer;opacity:.6}
 .tv-pause:hover,.tv-pause:focus-visible{opacity:1}
 .tv-pause:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
