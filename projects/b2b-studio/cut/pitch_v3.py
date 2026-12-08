@@ -36,13 +36,15 @@ T = {"mk": dict(
   close="Затвори", subj="{c} - Закажи 15 минути", dl_e="Преземање", dl_h="Понуда за преземање",
   dl_p="Деталната понуда во PDF. Филмовите ги гледате на оваа страница.", dl_pdf="Понуда (PDF)", dl_zip="Сите филмови (ZIP, {s} MB)", b_f1="Лого филм", b_x1="Лого ефект", days=["Пон", "Вто", "Сре", "Чет", "Пет", "Саб", "Нед"], more="Повеќе на",
   ind_types={"social": "9:16", "explainer": "Објаснувачки", "story": "Приказна", "transform": "Пред / потоа", "commercial": "Реклама"}, ai_film="AI филм")}
-for _l in ("sr", "sq", "sl", "en"): T[_l] = json.load(open(f"{HERE}/pitch_v3_data/strings_{_l}.json", encoding="utf-8"))   # written by hand 2026-11-26
+for _l in ("sr", "sq", "sl", "en", "fr"): T[_l] = json.load(open(f"{HERE}/pitch_v3_data/strings_{_l}.json", encoding="utf-8"))   # written by hand; French added 2026-12-09
 # H3 section strings (geo-gated, see cut/h3_geo)
 H3S = {"mk": {"h3_e": "Made with MiniMax H3", "h3_h": "Уште филмови за {c}", "h3_p": "Дополнителни AI филмови направени со моделот MiniMax H3, хоризонтално и вертикално. Се прикажуваат само во региони каде што лиценцата на моделот го дозволува тоа.", "h3_ad": "Реклама", "h3_film": "Филм", "h3_lbl": "AI · Made with MiniMax H3"}, "sr": {"h3_e": "Made with MiniMax H3", "h3_h": "Još filmova za {c}", "h3_p": "Dodatni AI filmovi napravljeni modelom MiniMax H3, horizontalno i vertikalno. Prikazuju se samo u regionima u kojima licenca modela to dozvoljava.", "h3_ad": "Reklama", "h3_film": "Film", "h3_lbl": "AI · Made with MiniMax H3"}, "en": {"h3_e": "Made with MiniMax H3", "h3_h": "More films for {c}", "h3_p": "", "h3_ad": "Commercial", "h3_film": "Film", "h3_lbl": "AI · Made with MiniMax H3"}, "sl": {"h3_e": "Made with MiniMax H3", "h3_h": "Še filmi za {c}", "h3_p": "", "h3_ad": "Oglas", "h3_film": "Film", "h3_lbl": "AI · Made with MiniMax H3"}, "sq": {"h3_e": "Made with MiniMax H3", "h3_h": "Më shumë filma për {c}", "h3_p": "Filma shtesë AI të krijuar me modelin MiniMax H3, horizontalisht dhe vertikalisht. Shfaqen vetëm në rajonet ku licenca e modelit e lejon.", "h3_ad": "Reklamë", "h3_film": "Film", "h3_lbl": "AI · Made with MiniMax H3"}}
+H3S["fr"] = {"h3_e": "Réalisé avec MiniMax H3", "h3_h": "D’autres films pour {c}", "h3_p": "Films IA supplémentaires réalisés avec le modèle MiniMax H3, en formats horizontal et vertical. Ils sont présentés uniquement dans les régions où la licence du modèle l’autorise.", "h3_ad": "Publicité", "h3_film": "Film", "h3_lbl": "IA · Réalisé avec MiniMax H3"}
 T["zh"] = json.load(open(f"{HERE}/pitch_v3_data/strings_zh.json", encoding="utf-8"))   # Foton Motor (manufacturer) page, 2026-11-28
 H3S["zh"] = json.load(open(f"{HERE}/pitch_v3_data/strings_zh_extra.json", encoding="utf-8"))["H3S"]
 for _l in H3S: T[_l].update(H3S[_l])
 XL = json.load(open(f"{P}/launch/site_work/i18n_extra.json", encoding="utf-8"))   # site translations (BD and industry film titles)
+XL["fr"] = json.load(open(f"{HERE}/pitch_v3_data/gallery_fr.json", encoding="utf-8"))   # scoped sector-pitch gallery translations
 
 # ------------------------------------------------------------------ companies
 def foton():
@@ -272,8 +274,8 @@ section{{padding:84px 0}}section.alt{{background:var(--sf)}}.eyebrow{{text-trans
 .chips{{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px}}.chips button{{background:transparent;color:var(--fg);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:8px 15px;font:600 14px M,sans-serif;cursor:pointer}}.chips button[aria-pressed=true]{{background:var(--ac);color:#111;border-color:var(--ac)}}
 .end{{text-align:center;background:radial-gradient(ellipse at center,rgba(242,193,78,.12),transparent 70%)}}.end .btns{{justify-content:center}}
 footer{{padding:30px 0 50px;color:var(--mu);font-size:13px;border-top:1px solid var(--line);background:rgba(11,11,13,.82)}}
-dialog{{border:0;padding:0;background:transparent;max-width:min(1100px,94vw);width:100%}}dialog::backdrop{{background:rgba(0,0,0,.9)}}dialog video{{width:100%;max-height:84vh;border-radius:12px;background:#000}}
-dialog .x{{position:absolute;right:0;top:-44px;background:none;border:0;color:#fff;font-size:34px;cursor:pointer}}dialog p{{margin:10px 2px;font-weight:700}}
+dialog{{border:0;padding:0;background:transparent;max-width:min(1100px,94vw);width:100%;overflow:visible}}dialog::backdrop{{background:rgba(0,0,0,.9)}}dialog video{{width:100%;max-height:84vh;border-radius:12px;background:#000}}
+dialog .x{{position:absolute;right:0;top:-44px;z-index:2;background:none;border:0;color:#fff;font-size:34px;cursor:pointer}}dialog p{{margin:10px 2px;font-weight:700}}
 .rv{{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}}.rv.in{{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){{.rv{{opacity:1;transform:none}}.btn.a{{animation:none}}}}
 </style></head><body class="lock"><div id="bdbg" aria-hidden="true"><video muted playsinline preload="none"></video></div>
@@ -301,13 +303,13 @@ dialog .x{{position:absolute;right:0;top:-44px;background:none;border:0;color:#f
 <section class="alt"><div class="wrap"><div class="eyebrow rv">{E(s["i_e"])}</div><h2 class="sh rv">{E(s["i_h"])}</h2><p class="sp rv">{E(s["i_p"])}</p><ul class="grid">{indc}</ul></div></section>
 <section id="bd"><div class="wrap"><div class="eyebrow rv">{E(s["b_e"])}</div><h2 class="sh rv">{E(s["b_h"])}</h2><p class="sp rv">{E(s["b_p"].format(n=len(bd)))}</p>
 <div class="chips" role="group"><button type="button" data-k="all" aria-pressed="true">{E(s["b_all"])} {len(bd)}</button><button type="button" data-k="f" aria-pressed="false">{E(s["b_f"])} {sum(1 for x in bd if x[2] == "f")}</button><button type="button" data-k="x" aria-pressed="false">{E(s["b_x"])} {len(BDT.FX)}</button></div>
-<ul class="grid" id="bdg">{bdc}</ul><div class="more-wrap"><button type="button" class="btn b bdmore" hidden>{ {"mk": "Покажи уште", "sr": "Prikaži još", "sq": "Shfaq më shumë", "zh": "显示更多"}.get(c["lang"], "Show more") } <b></b></button></div></div></section>
+<ul class="grid" id="bdg">{bdc}</ul><div class="more-wrap"><button type="button" class="btn b bdmore" hidden>{ {"mk": "Покажи уште", "sr": "Prikaži još", "sq": "Shfaq më shumë", "zh": "显示更多", "fr": "Afficher plus"}.get(c["lang"], "Show more") } <b></b></button></div></div></section>
 <section class="end"><div class="wrap"><h2 class="sh rv">{E(s["end_h"])}</h2><p class="sp rv" style="margin:0 auto 26px">{E(s["end_p"])}</p><div class="btns"><a class="btn a want" href="{mailto}">{E(s["cta"])}</a><a class="btn b" href="mailto:{MAIL}">{E(s["mail"])}: {MAIL}</a></div></div></section>
 </main>
 <footer><div class="wrap">{E(s["legal"])}<br>© 2026 BIG DOGMA · AI STUDIO | MK · <a href="{SITE}">bigdogma.tech</a></div></footer>
 <dialog id="lb"><button class="x" type="button" aria-label="{E(s["close"])}">×</button><video controls playsinline controlslist="nodownload noplaybackrate" disablepictureinpicture></video><p></p></dialog>
 <script>window.H3V=false;{"window.NOH3=true;window.H3T={};" if c.get("no_h3") else "window.H3T=" + json.dumps({"ad": s["h3_ad"], "film": s["h3_film"], "ai": s["ai_film"], "mark": SITE + "/media/h3_mark.png"}, ensure_ascii=False) + ";"}</script>
-<script src="{SITE}/vplay.js"></script><script>window.DOGMA_HDR_BASE="{SITE}/logo_fx/hdr/";window.DOGMA_INTRO={json.dumps(intro)};(function(){{var c=navigator.connection||{{}};if(innerWidth<760||/(^|-)2g|3g/.test(c.effectiveType||""))window.DOGMA_INTRO=window.DOGMA_INTRO.map(function(u){{return u.replace("/lite/intro/","/lite480/intro/")}})}})();window.DOGMA_HERO={{intro:{json.dumps(bg_clips)}}};window.BDBG_WAIT=true;window.BD_CHAT={{company:{json.dumps(name)}}};</script><script src="{SITE}/logo_fx/hero_bg.js?v=202611281933"></script><script src="{SITE}/chat.js" defer></script>
+<script src="{SITE}/vplay.js"></script><script>window.DOGMA_HDR_BASE="{SITE}/logo_fx/hdr/";window.DOGMA_INTRO={json.dumps(intro)};(function(){{var c=navigator.connection||{{}};if(innerWidth<760||/(^|-)2g|3g/.test(c.effectiveType||""))window.DOGMA_INTRO=window.DOGMA_INTRO.map(function(u){{return u.replace("/lite/intro/","/lite480/intro/")}}}})();window.DOGMA_HERO={{intro:{json.dumps(bg_clips)}}};window.BDBG_WAIT=true;window.BD_CHAT={{company:{json.dumps(name)}}};</script><script src="{SITE}/logo_fx/hero_bg.js?v=202611281933"></script><script src="{SITE}/chat.js" defer></script>
 <script src="{SITE}/logo_fx/mark_data.js"></script><script src="{SITE}/logo_fx/logo_fx.js"></script><script src="{SITE}/logo_fx/hdr/list.js"></script><script src="{SITE}/logo_fx/hdr.js?v=202611281933"></script>
 <script>
 (function(){{
@@ -328,8 +330,8 @@ document.addEventListener('contextmenu',function(e){{if(e.target.closest&&e.targ
 document.addEventListener('dragstart',function(e){{if(e.target.tagName==='VIDEO'||e.target.tagName==='IMG')e.preventDefault()}});
 /* H3 versions sit next to the same film (grid + 9:16 row); the server only answers h3/ outside the EU, UK, USA and South Korea */
 if(!window.NOH3)fetch('h3/',{{cache:'no-store'}}).then(function(r){{return r.ok?r.json():[]}}).then(function(d){{var N={{}},T=window.H3T,fg=$('#fg'),vr=$('.vrow');
- (d||[]).forEach(function(f){{var m=/^(.+?)(_9x16)?\\.mp4$/.exec(f.name);if(m){{N[m[1]]=N[m[1]]||{{}};if(!m[2]||window.H3V)N[m[1]][m[2]?'v':'h']=1}}}});
- var nice=function(k){{return k.replace(/^[a-z0-9]+_/,'').replace(/_/g,' ').replace(/\\b\\w/g,function(c){{return c.toUpperCase()}})}};
+ (d||[]).forEach(function(f){{var m=/^(.+?)(_9x16)?\.mp4$/.exec(f.name);if(m){{N[m[1]]=N[m[1]]||{{}};if(!m[2]||window.H3V)N[m[1]][m[2]?'v':'h']=1}}}});
+ var nice=function(k){{return k.replace(/^[a-z0-9]+_/,'').replace(/_/g,' ').replace(/\b\w/g,function(c){{return c.toUpperCase()}})}};
  Object.keys(N).sort().forEach(function(k){{var h='h3/'+k,x=N[k],tw=fg&&fg.querySelector('a[data-play="'+k+'.mp4"]'),t=tw?tw.dataset.t:nice(k),ln=(tw&&tw.querySelector('.tx span'))?tw.querySelector('.tx span').textContent:'',li;
   if(x.h&&fg){{li=document.createElement('li');li.className='fc h3';
    li.innerHTML='<a href="'+h+'.mp4" data-play="'+h+'.mp4" data-t="'+t+'" data-p="'+h+'.jpg"'+(x.v?' data-v="'+h+'_9x16.mp4" data-vp="'+h+'_9x16.jpg"':'')+'><span class="im"><img src="'+(fmt==='v'&&x.v?h+'_9x16.jpg':h+'.jpg')+'" alt="" loading="lazy"><span class="ct">'+T.ai+'</span><span class="pl"></span><img class="h3m" src="'+T.mark+'" alt="MiniMax H3"></span><span class="tx"><b>'+t+'</b><span>'+ln+'</span></span></a>';
@@ -369,7 +371,7 @@ var ro=new IntersectionObserver(function(es){{es.forEach(function(e){{if(e.isInt
     if c.get("lsw"):   # one page, two languages (owner 2026-11-28: Foton Motor, English by default): EN | 中文 switch in the nav
         cur, other, href = c["lsw"]
         sw = (f'<span class="lsw" style="display:inline-flex;gap:8px;align-items:center;white-space:nowrap;flex:none;margin-right:12px;font:600 13px/1 Inter,system-ui,sans-serif">'
-              f'<b style="color:var(--ac)">{cur}</b><span style="opacity:.4">|</span><a href="{href}" lang="{"zh" if other == "中文" else "en"}" style="color:var(--fg);text-decoration:none">{other}</a></span>')
+              f'<b style="color:var(--ac)">{cur}</b><span style="opacity:.4">|</span><a href="{href}" lang={"zh" if other == "中文" else "en"} style="color:var(--fg);text-decoration:none">{other}</a></span>')
         page = page.replace('<a class="btn a want"', sw + '<a class="btn a want"', 1)
         if c["lang"] == "en":   # ?lang=zh (the Chinese email's link) opens the Chinese version of the same page
             page = page.replace("</head>", "<script>if(/[?&]lang=zh/.test(location.search))location.replace('zh.html'+location.hash)</script></head>", 1)
