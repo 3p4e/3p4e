@@ -6,9 +6,29 @@
 
 ## Purpose
 
-Adult male/male video production on the VAST stack: explicit keyframes first, then
-image-to-video. Separate branch because the register, the model set (uncensored) and
-the gates differ from the B2B/film work on `main`.
+Adult male/male video production: explicit keyframes first, then image-to-video.
+Separate branch because the register, the model set and the gates differ from
+the B2B/film work on `main`.
+
+## Research update — 2026-12-09
+
+See [RESEARCH_LTX25_AND_PAID_ROUTES.md](RESEARCH_LTX25_AND_PAID_ROUTES.md).
+
+**LTX-2.5 is no longer a candidate for this project's explicit-video route.**
+Its Community License incorporates an Acceptable Use Policy that expressly
+prohibits sexually explicit content, including sex acts and fetish content, and
+applies to outputs and on-premises use. Self-hosting does not change that.
+
+The replacement research candidate is **Wan 2.2 I2V on owned or expressly
+cleared infrastructure**. No hosted route is currently cleared for commercial
+explicit production:
+
+- RunPod's terms prohibit pornography/graphic adult content.
+- Vast.ai's “obscene” content clause needs written clarification for the intended use.
+- Venice's Wan 2.2 Enhanced docs say “Uncensored,” but its ToS has personal,
+  non-commercial and User Content restrictions that require written clarification.
+
+No paid generation or model download has been authorized by this research.
 
 ## Evidence base as inherited (2026-12-06)
 
@@ -25,35 +45,59 @@ the gates differ from the B2B/film work on `main`.
 1. **The look is wrong.** Painterly, not photoreal. Decide: prompt wording vs LoRA bias vs
    model choice — diagnose before re-rendering (the memory's own instruction).
 2. **Subject defects.** An extra man appeared; count must be anchored on weak-conditioning
-   models (prompt law: count anchor + "no other people in frame"), and the frame visually checked.
+   models, and the frame visually checked.
 3. **Hands.** Mangled hand = plate defect, not a prompt-clause problem (anti-slop rule 14).
-4. **No video pass exists.** Wan i2v is the proposed next step, gated on 1–3.
-5. **Venue terms unconfirmed** for publication (adult content, age verification, likeness).
+4. **Rights/provenance.** The real-photo-derived DD reference is held out of explicit tests
+   until consent, releases and publication rights are documented. Initial motion tests use
+   fully synthetic adult characters.
+5. **Route permission.** No commercial explicit hosted route is verified; obtain written
+   provider clearance or use owned infrastructure.
+6. **No video pass exists.** Wan 2.2 I2V is the research candidate, gated on 1–5.
+7. **Venue terms unconfirmed** for publication (adult content, age verification, likeness).
+8. **Disk headroom.** No large model download or media pull while root is nearly full;
+   restore at least 20GB free and use an external/model volume.
 
 ## Identity rules that apply here
 
-- Real photographs for identity references — **the DD card is real-photo derived** (`faces/dd_cards_final/`, SFace-verified, threshold 0.50 via `tools/gate_proof.py`).
-- The **partner is deliberately AI-generated** (director call, 2026-12-08): acceptable because he is a *new* character with no real-person claim, not a substituted real identity. State this in the provenance whenever his frames ship.
-- **DD is the feminised persona** — beard must be excluded in the negative; SFace is run against the DD centroid, not the raw face.
+- All depicted subjects must be unambiguously adults.
+- No real, identifiable person's explicit likeness without explicit documented consent
+  and the required releases. Fully synthetic adults are the initial test route.
+- The **partner is deliberately AI-generated** (director call, 2026-12-08): acceptable
+  because he is a new character with no real-person claim, not a substituted real identity.
+  State this in the provenance whenever his frames ship.
+- **DD is the feminised persona** and the existing card is real-photo-derived. Keep it
+  out of explicit tests until the rights gate is satisfied. If a cleared reference is
+  later used, SFace is run against the DD centroid, not the raw face.
 
 ## Route under test
 
-`DD card (image1) + generated male (image2) → explicit keyframe → Wan/LTX i2v`.
-LTX-2.5 distilled needs `optional_cond_indices: "0"` and is identity-weak at 0.7 (count anchor
-required); Wan-FLF 14B is strong-conditioning but `length` is pinned to 81. Pick per the clip
-once keyframes pass.
+`fully synthetic adult references → approved explicit keyframe → Wan 2.2 I2V on cleared infrastructure`.
+
+Start with Wan2.2-TI2V-5B for the operational smoke; consider Wan2.2-I2V-A14B
+only if the basic pipeline passes but quality does not. Model capability is not
+yet proven for this project, and no explicit-output success is claimed.
 
 ## Gates before any video
 
-- Face ≥200 px in the keyframe, SFace ≥0.50 vs the DD centroid
-- Exactly two men (count anchor + visual count on the strip)
-- Hands checked at full resolution, not thumbnail
-- Register: photoreal, not painterly — compare against the ~37 studio baseline, not against the
-  1.5–2.2 API proofs
+- All subjects clearly adult; consent/provenance and provider permission documented
+- Photoreal, not painterly — compare against the ~37 studio baseline
+- Exactly the intended number of subjects; visual count on the strip
+- Hands and anatomy checked at full resolution, not thumbnail
+- If a cleared DD reference is used: face ≥200 px and SFace ≥0.50 vs the DD centroid
+- Root disk headroom restored; model/output storage placed off the nearly full root volume
+
+## Gates after each video
+
+- Valid codec/dimensions/fps/duration; successful decode and ffprobe
+- Start-frame correlation ≥0.90; consecutive-frame correlation >0.8; mean motion >0.6
+- Five-frame contact strip plus full-resolution beginning/middle/end review
+- Subject count, identity, anatomy, scene and intended motion hold through the clip
+- Record cost per accepted clip, including setup, failed takes, retrieval and storage
 
 ## Canonical paths
 
+- `projects/gay-porn-videos/RESEARCH_LTX25_AND_PAID_ROUTES.md` — sourced route decision
 - `media/gay_porn_test/` — probes, un-ignored on this branch
 - `media/gay_porn_test/hosted/` — hosted-route keyframes
-- `tools/gate_proof.py` — SFace identity gate
+- `tools/gate_proof.py` — SFace identity gate for rights-cleared references
 - `tools/analyze_clip.py` — spec/motion/luma/strip once video exists
