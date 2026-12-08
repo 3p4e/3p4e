@@ -7,9 +7,9 @@
 #   python3 pitch_v3.py <company key> <out dir>     (reads the company config below, writes <out dir>/index.html)
 import os, sys, json, html, glob, urllib.parse
 E = html.escape
-HERE = os.path.dirname(os.path.abspath(__file__)); P = "/home/user/3p4e/projects/b2b-studio"
+HERE = os.path.dirname(os.path.abspath(__file__)); P = "/a0/usr/projects/vast/projects/b2b-studio"
 sys.path.insert(0, f"{P}/logo_ai"); import bd_titles as BDT
-SCR = "/tmp/claude-0/-home-user-3p4e/50442171-da10-52d9-9948-b5cc07f6bc8a/scratchpad"   # built site (which industry films are live)
+SCR = "/a0/usr/projects/vast/.scratch"   # built site (which industry films are live)
 SITE = "https://bigdogma.tech"; MAIL = "inf.unit@bigdogma.tech"
 
 # ------------------------------------------------------------------ strings (company language)

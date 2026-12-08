@@ -7,7 +7,7 @@ Same page engine as the other pitches (cut/new_pitches.py -> cut/pitch_v3.build)
   PITCH_FIN=<dir with <film>_16x9.mp4 and <film>_9x16.mp4> python3 build_dongfeng.py [dongfeng] [dongfeng_mk]
 Pages go to /dev/shm/pub/<token>/, emails to <scratchpad>/email_new/. Tokens and recipients never enter the repo; nothing is sent here."""
 import os, sys, json, shutil, subprocess, re
-sys.path.insert(0, "/home/user/3p4e/projects/b2b-studio/cut")
+sys.path.insert(0, "/a0/usr/projects/vast/projects/b2b-studio/cut")
 import new_pitches as N
 HERE = os.path.dirname(os.path.abspath(__file__)); S = N.S
 D = json.load(open(f"{HERE}/dongfeng_pitch.json", encoding="utf-8")); FILM = {f["id"]: f for f in D["films"]}
@@ -77,7 +77,7 @@ def hero(key, first):   # hero loop + poster from the first film, starting on it
 
 def pdf(key):
     import importlib.util   # the cut/ offer_pdf (page PDF), not the offer service's module of the same name
-    sp = importlib.util.spec_from_file_location("cut_offer_pdf", "/home/user/3p4e/projects/b2b-studio/cut/offer_pdf.py")
+    sp = importlib.util.spec_from_file_location("cut_offer_pdf", "/a0/usr/projects/vast/projects/b2b-studio/cut/offer_pdf.py")
     m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m); m.render([key])
 
 _orig_build = N.PV.build

@@ -10,7 +10,12 @@ def render(keys=None):
         c = N.CO[k]; d = f"/dev/shm/pub/{T[k]}"
         h = N.pdf_html(c["lang"], c["name"], N.offer_section(c))
         open(f"{d}/offer.html", "w", encoding="utf-8").write(h); files.append(f"{d}/offer.html")
-    subprocess.run(["node", "-e", JS] + files, check=True, env=dict(os.environ, NODE_PATH=subprocess.run(["npm", "root", "-g"], capture_output=True, text=True).stdout.strip(), TMPDIR="/dev/shm"))
+    from playwright.sync_api import sync_playwright   # node playwright is not installed here; the python one is (chromium-1255)
+    with sync_playwright() as pw:
+        b = pw.chromium.launch(args=["--disable-dev-shm-usage"])
+        for f in files:
+            p = b.new_page(); p.goto("file://" + f); p.pdf(path=f.replace("offer.html", "offer.pdf"), format="A4", print_background=True); p.close()
+        b.close()
     for f in files: os.remove(f)
     print("pdf", len(files))
 
