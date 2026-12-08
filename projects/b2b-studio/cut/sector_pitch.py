@@ -11,7 +11,8 @@ S = N.S; CUT = f"{S}/showcase_cut"; SEC = "/dev/shm/secf"; STAGE = "/dev/shm/sec
 # film id -> (title, {lang: line}); concept films keep their English titles (they are names)
 def _c(brand):
     return {"en": f"Concept film for {brand} (not commissioned).", "mk": f"Концепт филм за {brand} (не е нарачан).",
-            "sr": f"Koncept film za {brand} (nije naručen).", "sq": f"Film koncept për {brand} (i pa porositur)."}
+            "sr": f"Koncept film za {brand} (nije naručen).", "sq": f"Film koncept për {brand} (i pa porositur).",
+            "fr": f"Film conceptuel pour {brand} (non commandé)."}
 def _m(en, mk, sr, sq):
     return {"en": f"Studio film for the {en} sector, with original music.", "mk": f"Студиски филм за {mk}, со оригинална музика.",
             "sr": f"Studijski film za sektor {sr}, sa originalnom muzikom.", "sq": f"Film studioje për sektorin e {sq}, me muzikë origjinale."}
@@ -114,7 +115,7 @@ E = {
    pre="Tri kratka AI filma iz vašeg sektora, bez snimanja. Privatna stranica samo za vas, 2 minuta."),
  "hr": dict(greeting="Poštovani,", cta="Pogledajte filmove", role="Osnivač i kreativni direktor", closing="Srdačan pozdrav,", sec="s", voice="AI film", vw="video",
    p1="{hook} Pripremili smo za vas privatnu stranicu s tri kratka AI filma iz našeg rada u sektoru {s}, bez snimanja. Stranica je na engleskom.",
-   p2="Od vaših fotografija, rendera i proizvoda radimo nove ovakve filmove za nekoliko dana. Svaki film koji napravimo za vas dobivate i u formatu 16:9 za ekrane i u okomitom 9:16 za mobitel, a svaki je paket fleksibilan: bilo koju stavku možete zamijeniti drugom iste vrijednosti.",
+   p2="Od vaših fotografija, rendera i proizvoda radimo nove ovakve filmove za nekoliko dana. Svaki film koji napravimo za vas dobivate i u formatu 16:9 za ekrane i u okomitom 9:16 za mobitel, a svaki je paket fleksibilan: možete zamijeniti bilo koju stavku drugom iste vrijednosti.",
    p3="Ništa od ovoga nije objavljeno i neće biti bez vaše pisane suglasnosti. Ako vam neki od filmova odgovara, rado ćemo vam u 15 minuta pokazati kako izgleda s vašim materijalom. Pilot film stoji od {pr}.",
    subj="{n}: tri kratka AI filma za vaš sektor", note="Privatna stranica samo za vas: filmovi, ponuda i PDF za preuzimanje.",
    opt="Ova poruka poslana je samo vama. Ako ne želite više poruka od nas, odgovorite s „ne, hvala“ i nećemo vam više pisati.",
@@ -149,8 +150,8 @@ UI = {
  "sr": dict(lead="BIG DOGMA · AI STUDIO | MK. Primeri našeg AI rada za vaš sektor, bez snimanja.",
             pts=["{n} AI filma iz vašeg sektora", "16:9 za ekrane i web, 9:16 za društvene mreže", "Ponuda kao PDF"],
             nav=[["films", "Filmovi"], ["offer", "Ponuda"], ["dl", "Preuzimanje"], ["bd", "BD galerija"]], c_e="Ponuda", h1="AI filmovi za <em>{c}</em>",
-            sub="Primeri našeg rada u vašem sektoru. Isto radimo s vašim proizvodima i prostorima, svaki film u formatu 16:9 i vertikalnom 9:16. Paketi su fleksibilni: zamenite bilo koju stavku drugom iste vrednosti.", f_h="{n} filma iz vašeg sektora",
-            f_p="Filmovi u formatu 16:9 za ekrane, sajmove i web, a gde je dostupno i 9:16 za Reels, TikTok i Stories.",
+            sub="Primeri našeg rada u vašem sektoru. Isto radimo s vašim proizvodima i mestima, svaki film u formatu 16:9 i vertikalnom 9:16. Paketi su fleksibilni: zamenite bilo koju stavku drugom iste vrednosti.", f_h="{n} filma iz vašeg sektora",
+            f_p="Filmovi u formatu 16:9 za ekrane, sajmove i web, a gde je dostupno i u 9:16 za Reels, TikTok i Stories.",
             end_p="Onlajn. Recite nam koji vam se film dopada i napravićemo ga s vašim materijalom."),
  "sq": dict(lead="BIG DOGMA · AI STUDIO | MK. Shembuj të punës sonë me AI për sektorin tuaj, pa xhirime.",
             pts=["{n} filma AI nga sektori juaj", "16:9 për ekrane dhe web, 9:16 për rrjetet sociale", "Oferta si PDF"],
@@ -190,7 +191,7 @@ F.update({
  "sec_fashion": ("Thread", _m("fashion", "мода", "mode", "modës")),
  "sec_tiles": ("Stone, Water, Light", _m("tiles and building materials", "плочки и камен", "pločica i kamena", "pllakave dhe gurit")),
  "sec_outdoor": ("The Outdoor Room", _m("outdoor living", "надворешен простор", "spoljnog prostora", "hapësirave të jashtme")),
- "sec_gear": ("Into the Wild", _m("outdoor gear", "опрема за природа", "opreme za prirodu", "pajisjeve për natyrë")),
+ "sec_gear": ("Into the Wild", _m("outdoor gear", "опрема за природа", "opreme za prirodu", "pajisjeve za natyrë")),
  "sec_packaging": ("Made to Hold", _m("packaging", "пакување", "ambalaže", "paketimit")),
  "sec_origin": ("Origin", _m("origin products", "производи со потекло", "proizvoda sa poreklom", "produkteve me origjinë")),
  "sec_agri": ("The Season", _m("agriculture", "земјоделство", "poljoprivrede", "bujqësisë")),
@@ -217,6 +218,67 @@ SETS.update(
     it=["sec_it", "sec_tech", "sec_industrial"], packaging=["sec_packaging", "sec_industrial", "sec_tiles"])
 SW["en"].update(jewellery="fine jewellery", ebike="e-bikes and urban mobility", tech="consumer technology", fashion="fashion",
                 industrial="industry and building materials", packaging="packaging and materials", it="telecoms and IT")
+# French sector-page localization (9 Dec 2026). Generic studio films get local titles and descriptions;
+# court ranks and the names of concept films remain unchanged.
+F["onedrop"][1]["fr"] = "Film conceptuel de studio : une goutte, un produit, sans tournage."
+F["flexled_d"][1]["fr"] = "Film conceptuel pour LED flexible : bandeau, mur incurvé, colonne, vitrine, scène."
+F["flexled_e"][1]["fr"] = "Film conceptuel pour LED flexible : panneau ondulé, sphère, plafond, escalier, affichage 3D."
+F["led_showreel"][1]["fr"] = "Façade, vitrine, colonne, mur incurvé et angle 3D : des boucles originales pour chaque forme."
+FR_FILMS = {
+ "sector_wine": ("Vignobles", "Film de studio consacré au vin, avec une musique originale."),
+ "sector_food": ("Industrie agroalimentaire", "Film de studio consacré à l’industrie agroalimentaire, avec une musique originale."),
+ "sector_pharma": ("Pharmacie", "Film de studio consacré à l’industrie pharmaceutique, avec une musique originale."),
+ "sector_automotive": ("Automobile", "Film de studio consacré à l’automobile, avec une musique originale."),
+ "sector_real_estate": ("Immobilier", "Film de studio consacré à l’immobilier, avec une musique originale."),
+ "sector_product_launch": ("Lancement de produit", "Film de studio consacré au lancement de produits, avec une musique originale."),
+ "sector_recruitment": ("Recrutement", "Film de studio consacré à la marque employeur, avec une musique originale."),
+ "timelapse_solar": ("Accéléré solaire", "Film de studio consacré à l’énergie solaire, avec une musique originale."),
+ "timelapse_developer": ("Pour les promoteurs", "Film de studio consacré à la promotion immobilière, avec une musique originale."),
+ "sec_cosmetics": ("Première lumière", "Film de studio consacré à la cosmétique, avec une musique originale."),
+ "sec_furniture": ("La cuisine à sept heures", "Film de studio consacré au mobilier et à l’aménagement intérieur, avec une musique originale."),
+ "sec_water": ("Source", "Film de studio consacré à l’eau embouteillée et aux boissons, avec une musique originale."),
+ "sec_spa": ("Vapeur", "Film de studio consacré au spa et au bien-être, avec une musique originale."),
+ "sec_clinic": ("La clinique", "Film de studio consacré aux cliniques privées, avec une musique originale."),
+ "sec_heatpump": ("Hiver silencieux", "Film de studio consacré au chauffage et aux pompes à chaleur, avec une musique originale."),
+ "sec_bank": ("Matin en ville", "Film de studio consacré à la banque, avec une musique originale."),
+ "sec_education": ("Premier jour", "Film de studio consacré à l’éducation, avec une musique originale."),
+ "sec_jewellery": ("Lumière précieuse", "Film de studio consacré à la haute joaillerie, avec une musique originale."),
+ "sec_industrial": ("Fabriqué ici", "Film de studio consacré à l’industrie et à la production, avec une musique originale."),
+ "sec_tech": ("Petites merveilles", "Film de studio consacré aux technologies grand public, avec une musique originale."),
+ "sec_ebike": ("La ville en mouvement", "Film de studio consacré aux vélos électriques et à la mobilité urbaine, avec une musique originale."),
+ "sec_it": ("Signal", "Film de studio consacré à l’informatique et aux télécommunications, avec une musique originale."),
+ "sec_logistics": ("À l’heure", "Film de studio consacré à la logistique, avec une musique originale."),
+ "sec_fashion": ("Fil", "Film de studio consacré à la mode, avec une musique originale."),
+ "sec_tiles": ("Pierre, eau, lumière", "Film de studio consacré au carrelage et aux matériaux de construction, avec une musique originale."),
+ "sec_outdoor": ("La pièce extérieure", "Film de studio consacré à l’aménagement extérieur, avec une musique originale."),
+ "sec_gear": ("Dans la nature", "Film de studio consacré à l’équipement de plein air, avec une musique originale."),
+ "sec_packaging": ("Conçu pour contenir", "Film de studio consacré à l’emballage, avec une musique originale."),
+ "sec_origin": ("Origine", "Film de studio consacré aux produits d’origine, avec une musique originale."),
+ "sec_agri": ("La saison", "Film de studio consacré à l’agriculture, avec une musique originale.")}
+for _fid, (_title, _line) in FR_FILMS.items():
+    F[_fid][1]["fr"] = _line
+    TT.setdefault(_fid, {})["fr"] = _title
+SW["fr"] = dict(insurance="l’assurance", bank="la banque", residential="l’immobilier", coastal="l’immobilier côtier", wine="le vin", auto="l’automobile",
+                fmcg="l’agroalimentaire et les biens de consommation", solar="l’énergie solaire", pharma="l’industrie pharmaceutique", resort="l’hôtellerie et les resorts", yacht="le yachting", whisky="les spiritueux",
+                perfume="la parfumerie", ev="la recharge de véhicules électriques", battery="le stockage d’énergie à domicile", led="les écrans LED créatifs",
+                cosmetics="la cosmétique et les soins", furniture="le mobilier et l’aménagement intérieur", water="l’eau embouteillée et les boissons", spa="le spa et le bien-être", clinic="les cliniques privées", heatpump="le chauffage et les pompes à chaleur", education="l’éducation",
+                jewellery="la haute joaillerie", ebike="les vélos électriques et la mobilité urbaine", tech="les technologies grand public", fashion="la mode",
+                industrial="l’industrie et les matériaux de construction", packaging="l’emballage et les matériaux", it="les télécommunications et l’informatique")
+E["fr"] = dict(greeting="Bonjour,", cta="Voir les films", role="Fondateur et directeur de la création", closing="Bien cordialement,", sec="s", voice="Film IA", vw="vidéo",
+   p1="{hook} Nous avons préparé pour {n} une page privée présentant trois courts films IA issus de notre travail pour {s}, réalisés sans tournage.",
+   p2="À partir de vos propres photos, rendus et produits, nous créons de nouveaux films de ce type en quelques jours. Chaque film réalisé pour vous est livré en 16:9 pour les écrans et en 9:16 vertical pour le mobile. Chaque pack est flexible : vous pouvez remplacer tout élément par un autre de même valeur.",
+   p3="Rien de ce qui figure ici n’est publié, et rien ne le sera sans votre accord écrit. Si l’un de ces films vous intéresse, nous serions heureux de vous montrer en 15 minutes le résultat avec vos propres contenus. Un film pilote est proposé à partir de {pr}.",
+   subj="{n} : trois courts films IA pour votre secteur", note="Une page privée réservée à {n} : les films, notre offre et un PDF à télécharger.",
+   opt="Ce message a été envoyé uniquement à {n}. Si vous ne souhaitez plus recevoir de messages de notre part, répondez simplement « non, merci » et nous ne vous écrirons plus.",
+   pre="Trois courts films IA de votre secteur, réalisés sans tournage. Une page privée pour {n}, 2 minutes.")
+UI["fr"] = dict(lead="BIG DOGMA · AI STUDIO | MK. Exemples de nos réalisations IA pour votre secteur, sans tournage.",
+            pts=["{n} films IA de votre secteur", "16:9 pour les écrans et le web, 9:16 pour les réseaux sociaux", "L’offre au format PDF"],
+            nav=[["films", "Films"], ["offer", "Offre"], ["dl", "Téléchargement"], ["bd", "Galerie BD"]], c_e="Offre", h1="Films IA pour <em>{c}</em>",
+            sub="Exemples de notre travail dans votre secteur. Nous réalisons la même chose avec vos propres produits et lieux, chaque film en 16:9 et en 9:16 vertical. Les packs sont flexibles : remplacez tout élément par un autre de même valeur.", f_h="{n} films de votre secteur",
+            f_p="Les films en 16:9 pour les écrans, les salons et le web et, lorsqu’ils sont disponibles, en 9:16 pour Reels, TikTok et les Stories.",
+            end_p="En ligne. Dites-nous quel film vous plaît et nous le réaliserons avec vos propres contenus.")
+UI["fr"].update(sub_ns=UI["fr"]["sub"], f_p_nv=UI["fr"]["f_p"])
+
 def src_file(fid, ar, page_lang):
     if fid.startswith(("sector_", "timelapse_")):   # owner 3 Dec: no speech in any film, music only (scratchpad/secf_music, made by tools/remove_speech.py)
         m = f"{N.S}/secf_music/{fid}.mp4"
@@ -229,7 +291,7 @@ def setup(k, row):
     name, cc, to, srcurl, pl, el, sector, part, hook = row
     films = SETS[sector]
     sys.path.insert(0, f"{N.P}/offer"); import catalog as CAT            # pilot (SQUIRE) price of the client's market, not of the page language
-    v = CAT.SQUIRE_V3[CAT.region_of_country(cc)]; pr = "€" + (f"{v:,}" if el == "en" else f"{v:,}".replace(",", "."))
+    v = CAT.SQUIRE_V3[CAT.region_of_country(cc)]; pr = CAT.fmt(v, el)
     e = E[el]; s = SW.get(el, {}).get(sector) or SW["en"][sector]
     if el == "sr" and cc in ("ME", "BA"): e = {x: ijek(y) for x, y in e.items()}; s = ijek(s)
     N.CO[k] = dict(key=k, name=name, lang=pl, accent="#f2c14e", cats=["product_launch"], tags="#AIfilm #BIGDOGMA", site=None, pk=["b5"] if pl != "en" else ["b4", "b5"], cc=[],
