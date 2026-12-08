@@ -1,0 +1,20 @@
+---
+name: north-star-metrics
+description: Use when a founder needs to decide what to measure
+plugin: Founder OS
+---
+
+# North Star Metrics
+
+Part of the **Founder OS** plugin (26 skills).
+
+The open operating system for first-time founders: AI skills, flows, loops, and advisor agents spanning the whole founder journey - idea, validation, MVP, launch, fundraising, and operations
+
+## When to use
+
+Use when a founder needs to decide what to measure
+
+## Usage
+
+Invoke via your agent's skill system. Full skill body available in the claude.ai
+plugin directory; this SKILL.md provides routing metadata for agent-side discovery.

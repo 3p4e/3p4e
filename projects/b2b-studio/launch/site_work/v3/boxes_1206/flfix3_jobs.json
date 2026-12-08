@@ -1,0 +1,69 @@
+{
+ "fps": 24,
+ "steps": 8,
+ "cfg": 1.0,
+ "strength": 1.0,
+ "negative": "static image, still photo, slideshow, frozen frame, ken burns, only zooming, logo changing shape, morphing, melting mark, flicker, jitter, cut, scene change, text, letters, watermark, cartoon, CGI look, mark fading away, mark disappearing, mark changing shape, mark breaking apart, camera moving away from the mark",
+ "jobs": [
+  {
+   "id": "bd_vitraj5",
+   "start": "v_vitraj3.png",
+   "mid": "v_vitraj3.png",
+   "end": "v_vitraj3.png",
+   "fl": true,
+   "prompt": "Live-action film shot, photoreal, large-format cinema camera, locked-off or slowly gliding camera, real physics, lots of natural motion in the scene, the BD mark keeps its exact shape and stays clearly readable from the first to the last frame. Sunlight shifts and strengthens, coloured light beams sweep across the stone floor and pillars, dust swirls through the beams, a flock of pigeons flies past the windows outside casting moving shadows, candle flames flicker. The BD mark never leaves the frame and never dissolves: all three triangles stay visible and readable in every single frame of the shot.",
+   "seed": 10277,
+   "w": 1536,
+   "h": 864,
+   "frames": 193,
+   "model": "distilled",
+   "steps": 8,
+   "cfg": 1.0
+  },
+  {
+   "id": "bd_holo5",
+   "start": "v_holo3.png",
+   "mid": "v_holo3.png",
+   "end": "v_holo3.png",
+   "fl": true,
+   "prompt": "Live-action film shot, photoreal, large-format cinema camera, locked-off or slowly gliding camera, real physics, lots of natural motion in the scene, the BD mark keeps its exact shape and stays clearly readable from the first to the last frame. Heavy rain falls through the hologram light, the hologram flickers with scan lines, flying cars pass in front, crowds with umbrellas walk below, neon reflections ripple in puddles. The BD mark never leaves the frame and never dissolves: all three triangles stay visible and readable in every single frame of the shot.",
+   "seed": 10285,
+   "w": 1536,
+   "h": 864,
+   "frames": 193,
+   "model": "distilled",
+   "steps": 8,
+   "cfg": 1.0
+  },
+  {
+   "id": "bd_iceage5",
+   "start": "v_iceage3.png",
+   "mid": "v_iceage3.png",
+   "end": "v_iceage3.png",
+   "fl": true,
+   "prompt": "Live-action film shot, photoreal, large-format cinema camera, locked-off or slowly gliding camera, real physics, lots of natural motion in the scene, the BD mark keeps its exact shape and stays clearly readable from the first to the last frame. A snowstorm blows across the lake, snow streams around the sculpture, green aurora ripples across the sky, ice crystals sparkle, a lone figure with a lantern walks past. The BD mark never leaves the frame and never dissolves: all three triangles stay visible and readable in every single frame of the shot.",
+   "seed": 10286,
+   "w": 1536,
+   "h": 864,
+   "frames": 193,
+   "model": "distilled",
+   "steps": 8,
+   "cfg": 1.0
+  },
+  {
+   "id": "bd_sand5",
+   "start": "v_sand3.png",
+   "mid": "v_sand3.png",
+   "end": "v_sand3.png",
+   "fl": true,
+   "prompt": "Live-action film shot, photoreal, large-format cinema camera, locked-off or slowly gliding camera, real physics, lots of natural motion in the scene, the BD mark keeps its exact shape and stays clearly readable from the first to the last frame. A sandstorm blows through, sand streams over the rock edges and dunes, a camel caravan walks past in silhouette, the sun flares through the dust. The BD mark never leaves the frame and never dissolves: all three triangles stay visible and readable in every single frame of the shot.",
+   "seed": 10295,
+   "w": 1536,
+   "h": 864,
+   "frames": 193,
+   "model": "distilled",
+   "steps": 8,
+   "cfg": 1.0
+  }
+ ]
+}

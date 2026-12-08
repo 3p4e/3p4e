@@ -1,0 +1,21 @@
+[
+  {
+    "id": "x21",
+    "shot": 21,
+    "frames": 121,
+    "resolution": "1280x704",
+    "control": "pose+depth",
+    "first_frame_strength": 0.55,
+    "character_lora": "dd_demon_hunter_lora.safetensors (0.9) + az_paladin_lora.safetensors (0.9)",
+    "character_lora_total": 1.8,
+    "start": "kf_21_start.png",
+    "end": "kf_21_end.png",
+    "prompt": "The composition, subjects, lighting direction, teal-slate palette with pale-blue bioluminescence and one molten-gold accent, and subject count (two — DD and AZ) remain exactly as in the start frame. Only the named action moves. DD and AZ spin in opposite directions with weapons extended, crossbows blazing rapid frost-white bolts and greatsword sweeping molten-gold arcs; they strike Bloom tendrils on all sides in a continuous rotating assault, spore-mist exploding violently with each impact. Camera locked, wide eye-level. Audio: rapid crossbow fire, greatsword spinning whoosh, continuous Bloom impact explosions, spore-mist blast roar.",
+    "fps": 24,
+    "steps": 8,
+    "cfg": 1.0,
+    "two_stage": true,
+    "spatial_upscaler": "ltx-2.5-latent-spatial-upscaler-x2",
+    "audio": true
+  }
+]

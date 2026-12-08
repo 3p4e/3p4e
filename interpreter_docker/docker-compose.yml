@@ -1,0 +1,40 @@
+# Open Interpreter Workstation on KVM4
+#
+#   cp .env.example .env && \$EDITOR .env
+#   ./deploy_on_kvm4.sh
+#
+# Serves the Workstation GUI in a browser via noVNC at
+#   https://interpreter.\$KVM4_REVERSE_DNS  (Traefik, Let's Encrypt)
+#
+# Layout follows setup/INFRASTRUCTURE.md: compose project on the KVM4 host,
+# Traefik on the host network routes by Host() rule.
+
+services:
+  interpreter:
+    build: .
+    image: interpreter-workstation:1.0
+    container_name: interpreter-workstation
+    restart: unless-stopped
+    env_file: .env
+    shm_size: "1gb"            # Electron needs more than the default 64 MB /dev/shm
+    environment:
+      SCREEN: ${SCREEN:-1600x900x24}
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.interpreter.rule=Host(`interpreter.${KVM4_REVERSE_DNS}`)"
+      - "traefik.http.routers.interpreter.entrypoints=websecure"
+      - "traefik.http.routers.interpreter.tls.certresolver=letsencrypt"
+      - "traefik.http.services.interpreter.loadbalancer.server.port=6080"
+    networks:
+      - traefik
+    mem_limit: ${MEM_LIMIT:-3g}
+    cpus: ${CPUS:-2.0}
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  traefik:
+    external: true

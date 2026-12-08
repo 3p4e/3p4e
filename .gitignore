@@ -61,3 +61,9 @@ projects/b2b-studio/showcase/out_films/
 
 # generated music takes (ACE-Step FLAC); kept on the server in /opt/bd_masters, never in git
 projects/b2b-studio/music/ace_flac/
+
+# LoRA weight tensors are 214MB each - over GitHub 100MB limit, kept local only (2026-12-08)
+higgsfield/lora_weights/
+
+# abra box instance state (contract ids) - same rule as .sunder_*.json
+.abra_*_box.json

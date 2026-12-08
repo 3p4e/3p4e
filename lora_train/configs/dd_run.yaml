@@ -1,0 +1,91 @@
+training_strategy:
+  name: flexible
+  share_sigmas: true
+  model:
+    model_path: /workspace/models/ltx25/diffusion_models/ltx-2.5-22b-distilled-transformer-comfy-int8-convrot.safetensors
+    video_vae_path: /workspace/models/ltx25/vae/ltx-2.5-video-vae-bf16.safetensors
+    audio_vae_path: null
+    text_encoder_path: /workspace/models/ltx25/text_encoders/gemma4-12b-with-proj-ltx-2.5-comfy-int8-convrot.safetensors
+    load_text_encoder_in_8bit: true
+  training_mode: lora
+  lora:
+    rank: 16
+    alpha: 16
+    dropout: 0.0
+    target_modules:
+    - to_k
+    - to_q
+    - to_v
+    - to_out.0
+  quantization: null
+  data:
+    preprocessed_data_root: /workspace/dd_dataset/processed
+    num_dataloader_workers: 2
+    dataset_file: /workspace/lora_train/data/dd_dataset.json
+    resolution_buckets:
+    - - 768
+      - 768
+      - 1
+    skip_audio: true
+    lora_trigger: dd_demon_hunter
+  video:
+    is_generated: true
+    latents_dir: latents
+  optimizer:
+    learning_rate: 1e-4
+    optimizer_type: adamw8bit
+    scheduler_type: linear
+    scheduler_params: {}
+    gradient_checkpointing: true
+  timestep_sampling:
+    timestep_sampling_mode: shifted_logit_normal
+    timestep_sampling_params: {}
+  validation:
+    samples:
+    - prompt: dd_demon_hunter, a close-up portrait of the character, steady locked camera, subtle natural breathing motion.
+    negative_prompt: worst quality, inconsistent motion, blurry, jittery, distorted
+    video_dims:
+    - 576
+    - 576
+    - 1
+    frame_rate: 25.0
+    seed: 42
+    inference_steps: 30
+    video_cfg_scale: 3.0
+    audio_cfg_scale: 7.0
+    video_stg_scale: 1.0
+    audio_stg_scale: 1.0
+    stg_blocks:
+    - 28
+    guidance_rescale: 0.7
+    video_modality_guidance_scale: 3.0
+    audio_modality_guidance_scale: 3.0
+    generate_audio: false
+optimization:
+  steps: 1500
+  batch_size: 1
+  gradient_accumulation_steps: 1
+  max_grad_norm: 1.0
+  mixed_precision_mode: bf16
+  offload_optimizer_during_validation: true
+validation:
+  interval: 100
+  skip_initial_validation: false
+checkpoints:
+  load_checkpoint: null
+  interval: 250
+  keep_last_n: -1
+  precision: bfloat16
+wandb:
+  enabled: false
+  project: ltx-2-trainer
+  entity: null
+  tags:
+  - ltx2
+  - lora
+  - t2v
+  - low-vram
+  log_validation_videos: true
+allow_stale_preprocessed: false
+seed: 42
+output_dir: /workspace/lora_train/outputs/sunder_dd

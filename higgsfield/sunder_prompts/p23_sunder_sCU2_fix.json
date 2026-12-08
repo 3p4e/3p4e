@@ -1,0 +1,21 @@
+[
+  {
+    "id": "sCU2",
+    "shot": "CU2",
+    "timecode": "insert ~ before shot 05",
+    "frames": 49,
+    "resolution": "1280x704",
+    "control": "none",
+    "first_frame_strength": 0.85,
+    "character_lora": "az_paladin_lora.safetensors (1.1)",
+    "character_lora_total": 1.1,
+    "start": "kf_CU2_az_rune_wake.png",
+    "end": "",
+    "prompt": "Runes ignite sequentially down the forearm like embers catching; molten-gold light spills onto the plate edges and pools in the engraved channels. Camera locked, extreme close-up on the forearm as the glow brightens to a steady peak.",
+    "fps": 24,
+    "steps": 8,
+    "cfg": 1.0,
+    "audio": false,
+    "note": "prompt rewritten to continuation form per doc 43/67 + phase-1 post-mortem (old 'remain exactly as in the start frame' opening was the slideshow root cause); control=none keyframe route, 1280x704 (32-divisible)."
+  }
+]
