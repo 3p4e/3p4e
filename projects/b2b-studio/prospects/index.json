@@ -1,6 +1,6 @@
 {
  "generated_from": "prospects/*/*.md YAML headers",
- "count": 12,
+ "count": 22,
  "prospects": [
   {
    "id": "BE-consumer-cowboy",
@@ -114,6 +114,30 @@
    "path": "furniture/BE-furniture-ethnicraft.md"
   },
   {
+   "id": "BE-automotive-ginion",
+   "company": "Ginion Group",
+   "brand_for_film": "Ginion (Toyota/Lexus Belgium)",
+   "country": "BE",
+   "markets": [
+    "BE",
+    "LU"
+   ],
+   "region_pricing": "west",
+   "sector": "automotive",
+   "bd_film_category": "automotive",
+   "growth_tier": "B",
+   "fit_score": 7,
+   "priority": "P2",
+   "website": "https://www.ginion.be",
+   "lang_pitch": "fr",
+   "recommended_package": "knight",
+   "already_pitched_check": "repo grep clean 2026-12-08 (dupcheck.py); server-list check pending before send",
+   "research_date": "2026-12-08",
+   "researched_by": "orchestrator (Agent Zero) — BE pilot wave 2",
+   "film_status": "research_done",
+   "path": "automotive/BE-automotive-ginion.md"
+  },
+  {
    "id": "BE-consumer-renson",
    "company": "Renson",
    "brand_for_film": "Renson",
@@ -142,6 +166,34 @@
    "path": "consumer/BE-consumer-renson.md"
   },
   {
+   "id": "BE-furniture-extremis",
+   "company": "Extremis",
+   "brand_for_film": "Extremis",
+   "country": "BE",
+   "markets": [
+    "BE",
+    "NL",
+    "FR",
+    "DE",
+    "US",
+    "JP"
+   ],
+   "region_pricing": "west",
+   "sector": "furniture",
+   "bd_film_category": "design-furniture",
+   "growth_tier": "B",
+   "fit_score": 7,
+   "priority": "P2",
+   "website": "https://www.extremis.com",
+   "lang_pitch": "en",
+   "recommended_package": "knight",
+   "already_pitched_check": "repo grep clean 2026-12-08 (dupcheck.py); server-list check pending before send",
+   "research_date": "2026-12-08",
+   "researched_by": "orchestrator (Agent Zero) — BE pilot wave 2",
+   "film_status": "research_done",
+   "path": "furniture/BE-furniture-extremis.md"
+  },
+  {
    "id": "BE-hotels-martins",
    "company": "Martin's Hotels",
    "brand_for_film": "Martin's Hotels",
@@ -167,6 +219,29 @@
    "researched_by": "orchestrator (Agent Zero) — BE pilot wave",
    "film_status": "research_done",
    "path": "hotels/BE-hotels-martins.md"
+  },
+  {
+   "id": "BE-insurance-ethias",
+   "company": "Ethias",
+   "brand_for_film": "Ethias",
+   "country": "BE",
+   "markets": [
+    "BE"
+   ],
+   "region_pricing": "west",
+   "sector": "insurance",
+   "bd_film_category": "insurance",
+   "growth_tier": "A",
+   "fit_score": 7,
+   "priority": "P2",
+   "website": "https://www.ethias.be",
+   "lang_pitch": "fr",
+   "recommended_package": "knight",
+   "already_pitched_check": "repo grep clean 2026-12-08 (dupcheck.py); server-list check pending before send",
+   "research_date": "2026-12-08",
+   "researched_by": "orchestrator (Agent Zero) — BE pilot wave 2",
+   "film_status": "research_done",
+   "path": "insurance/BE-insurance-ethias.md"
   },
   {
    "id": "BE-leisure-plopsa",
@@ -219,6 +294,34 @@
    "path": "real_estate/BE-real_estate-home-invest.md"
   },
   {
+   "id": "BE-real_estate-xior",
+   "company": "Xior Student Housing",
+   "brand_for_film": "Xior",
+   "country": "BE",
+   "markets": [
+    "BE",
+    "NL",
+    "ES",
+    "PT",
+    "PL",
+    "DE"
+   ],
+   "region_pricing": "west",
+   "sector": "real_estate",
+   "bd_film_category": "developer",
+   "growth_tier": "B",
+   "fit_score": 7,
+   "priority": "P2",
+   "website": "https://www.xior.be",
+   "lang_pitch": "en",
+   "recommended_package": "knight",
+   "already_pitched_check": "repo grep clean 2026-12-08 (dupcheck.py); server-list check pending before send",
+   "research_date": "2026-12-08",
+   "researched_by": "orchestrator (Agent Zero) — BE pilot wave 2",
+   "film_status": "research_done",
+   "path": "real_estate/BE-real_estate-xior.md"
+  },
+  {
    "id": "BE-food_drink-duvel-moortgat",
    "company": "Duvel Moortgat",
    "brand_for_film": "Duvel",
@@ -245,6 +348,84 @@
    "researched_by": "orchestrator (Agent Zero) — BE pilot wave",
    "film_status": "research_done",
    "path": "food_drink/BE-food_drink-duvel-moortgat.md"
+  },
+  {
+   "id": "BE-consumer-cime",
+   "company": "CÎME",
+   "brand_for_film": "CÎME",
+   "country": "BE",
+   "markets": [
+    "BE",
+    "NL",
+    "FR",
+    "DE",
+    "LU"
+   ],
+   "region_pricing": "west",
+   "sector": "consumer",
+   "bd_film_category": "beauty",
+   "growth_tier": "C",
+   "fit_score": 6,
+   "priority": "P3",
+   "website": "https://www.cime-skincare.com",
+   "lang_pitch": "en",
+   "recommended_package": "herald",
+   "already_pitched_check": "repo grep clean 2026-12-08 (dupcheck.py); server-list check pending before send",
+   "research_date": "2026-12-08",
+   "researched_by": "orchestrator (Agent Zero) — BE pilot wave 2",
+   "film_status": "research_done",
+   "path": "consumer/BE-consumer-cime.md"
+  },
+  {
+   "id": "BE-consumer-rainpharma",
+   "company": "RainPharma",
+   "brand_for_film": "RainPharma",
+   "country": "BE",
+   "markets": [
+    "BE",
+    "NL",
+    "FR",
+    "DE"
+   ],
+   "region_pricing": "west",
+   "sector": "consumer",
+   "bd_film_category": "beauty",
+   "growth_tier": "C",
+   "fit_score": 6,
+   "priority": "P3",
+   "website": "https://www.rainpharma.be",
+   "lang_pitch": "nl",
+   "recommended_package": "herald",
+   "already_pitched_check": "repo grep clean 2026-12-08 (dupcheck.py); server-list check pending before send",
+   "research_date": "2026-12-08",
+   "researched_by": "orchestrator (Agent Zero) — BE pilot wave 2",
+   "film_status": "research_done",
+   "path": "consumer/BE-consumer-rainpharma.md"
+  },
+  {
+   "id": "BE-education-my-sherpa",
+   "company": "My Sherpa",
+   "brand_for_film": "My Sherpa",
+   "country": "BE",
+   "markets": [
+    "BE",
+    "NL",
+    "FR"
+   ],
+   "region_pricing": "west",
+   "sector": "education",
+   "bd_film_category": "education",
+   "growth_tier": "C",
+   "fit_score": 6,
+   "priority": "P3",
+   "website": "https://www.my-sherpa.be",
+   "lang_pitch": "nl",
+   "recommended_package": "herald",
+   "already_pitched_check": "repo grep clean 2026-12-08 (dupcheck.py); server-list check pending before send",
+   "research_date": "2026-12-08",
+   "researched_by": "orchestrator (Agent Zero) — BE pilot wave 2",
+   "film_status": "research_done",
+   "path": "education/BE-education-my-sherpa.md"
   },
   {
    "id": "BE-food_drink-neuhaus",
@@ -298,6 +479,79 @@
    "researched_by": "orchestrator (Agent Zero) — BE pilot wave",
    "film_status": "research_done",
    "path": "hotels/BE-hotels-la-butte-aux-bois.md"
+  },
+  {
+   "id": "BE-hotels-thermae-palace",
+   "company": "Thermae Palace Hotel",
+   "brand_for_film": "Thermae Palace",
+   "country": "BE",
+   "markets": [
+    "BE",
+    "NL",
+    "FR",
+    "DE",
+    "UK"
+   ],
+   "region_pricing": "west",
+   "sector": "hotels",
+   "bd_film_category": "hotel-resort",
+   "growth_tier": "C",
+   "fit_score": 6,
+   "priority": "P3",
+   "website": "https://www.thermaepalace.be",
+   "lang_pitch": "en",
+   "recommended_package": "herald",
+   "already_pitched_check": "repo grep clean 2026-12-08 (dupcheck.py); server-list check pending before send",
+   "research_date": "2026-12-08",
+   "researched_by": "orchestrator (Agent Zero) — BE pilot wave 2",
+   "film_status": "research_done",
+   "path": "hotels/BE-hotels-thermae-palace.md"
+  },
+  {
+   "id": "BE-insurance-dvv",
+   "company": "DVV (KBC Group)",
+   "brand_for_film": "DVV",
+   "country": "BE",
+   "markets": [
+    "BE"
+   ],
+   "region_pricing": "west",
+   "sector": "insurance",
+   "bd_film_category": "insurance",
+   "growth_tier": "B",
+   "fit_score": 6,
+   "priority": "P3",
+   "website": "https://www.dvv.be",
+   "lang_pitch": "nl",
+   "recommended_package": "herald",
+   "already_pitched_check": "repo grep clean 2026-12-08 (dupcheck.py); server-list check pending before send",
+   "research_date": "2026-12-08",
+   "researched_by": "orchestrator (Agent Zero) — BE pilot wave 2",
+   "film_status": "research_done",
+   "path": "insurance/BE-insurance-dvv.md"
+  },
+  {
+   "id": "BE-consumer-eli",
+   "company": "Eli (energy network)",
+   "brand_for_film": "Eli",
+   "country": "BE",
+   "markets": [
+    "BE"
+   ],
+   "region_pricing": "west",
+   "sector": "consumer",
+   "bd_film_category": "consumer-service",
+   "growth_tier": "B",
+   "fit_score": 5,
+   "priority": "P3",
+   "website": "https://www.eli.be",
+   "lang_pitch": "nl",
+   "recommended_package": "herald",
+   "already_pitched_check": "repo grep clean 2026-12-08 (dupcheck.py); server-list check pending before send",
+   "research_date": "2026-12-08",
+   "researched_by": "orchestrator (Agent Zero) — BE pilot wave 2",
+   "film_status": "research_done",
+   "path": "consumer/BE-consumer-eli.md"
   },
   {
    "id": "BE-food_drink-filliers",
