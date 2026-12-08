@@ -309,7 +309,7 @@ dialog .x{{position:absolute;right:0;top:-44px;z-index:2;background:none;border:
 <footer><div class="wrap">{E(s["legal"])}<br>© 2026 BIG DOGMA · AI STUDIO | MK · <a href="{SITE}">bigdogma.tech</a></div></footer>
 <dialog id="lb"><button class="x" type="button" aria-label="{E(s["close"])}">×</button><video controls playsinline controlslist="nodownload noplaybackrate" disablepictureinpicture></video><p></p></dialog>
 <script>window.H3V=false;{"window.NOH3=true;window.H3T={};" if c.get("no_h3") else "window.H3T=" + json.dumps({"ad": s["h3_ad"], "film": s["h3_film"], "ai": s["ai_film"], "mark": SITE + "/media/h3_mark.png"}, ensure_ascii=False) + ";"}</script>
-<script src="{SITE}/vplay.js"></script><script>window.DOGMA_HDR_BASE="{SITE}/logo_fx/hdr/";window.DOGMA_INTRO={json.dumps(intro)};(function(){{var c=navigator.connection||{{}};if(innerWidth<760||/(^|-)2g|3g/.test(c.effectiveType||""))window.DOGMA_INTRO=window.DOGMA_INTRO.map(function(u){{return u.replace("/lite/intro/","/lite480/intro/")}}}})();window.DOGMA_HERO={{intro:{json.dumps(bg_clips)}}};window.BDBG_WAIT=true;window.BD_CHAT={{company:{json.dumps(name)}}};</script><script src="{SITE}/logo_fx/hero_bg.js?v=202611281933"></script><script src="{SITE}/chat.js" defer></script>
+<script src="{SITE}/vplay.js"></script><script>window.DOGMA_HDR_BASE="{SITE}/logo_fx/hdr/";window.DOGMA_INTRO={json.dumps(intro)};(function(){{var c=navigator.connection||{{}};if(innerWidth<760||/(^|-)2g|3g/.test(c.effectiveType||""))window.DOGMA_INTRO=window.DOGMA_INTRO.map(function(u){{return u.replace("/lite/intro/","/lite480/intro/")}})}})();window.DOGMA_HERO={{intro:{json.dumps(bg_clips)}}};window.BDBG_WAIT=true;window.BD_CHAT={{company:{json.dumps(name)}}};</script><script src="{SITE}/logo_fx/hero_bg.js?v=202611281933"></script><script src="{SITE}/chat.js" defer></script>
 <script src="{SITE}/logo_fx/mark_data.js"></script><script src="{SITE}/logo_fx/logo_fx.js"></script><script src="{SITE}/logo_fx/hdr/list.js"></script><script src="{SITE}/logo_fx/hdr.js?v=202611281933"></script>
 <script>
 (function(){{
@@ -330,8 +330,8 @@ document.addEventListener('contextmenu',function(e){{if(e.target.closest&&e.targ
 document.addEventListener('dragstart',function(e){{if(e.target.tagName==='VIDEO'||e.target.tagName==='IMG')e.preventDefault()}});
 /* H3 versions sit next to the same film (grid + 9:16 row); the server only answers h3/ outside the EU, UK, USA and South Korea */
 if(!window.NOH3)fetch('h3/',{{cache:'no-store'}}).then(function(r){{return r.ok?r.json():[]}}).then(function(d){{var N={{}},T=window.H3T,fg=$('#fg'),vr=$('.vrow');
- (d||[]).forEach(function(f){{var m=/^(.+?)(_9x16)?\.mp4$/.exec(f.name);if(m){{N[m[1]]=N[m[1]]||{{}};if(!m[2]||window.H3V)N[m[1]][m[2]?'v':'h']=1}}}});
- var nice=function(k){{return k.replace(/^[a-z0-9]+_/,'').replace(/_/g,' ').replace(/\b\w/g,function(c){{return c.toUpperCase()}})}};
+ (d||[]).forEach(function(f){{var m=/^(.+?)(_9x16)?\\.mp4$/.exec(f.name);if(m){{N[m[1]]=N[m[1]]||{{}};if(!m[2]||window.H3V)N[m[1]][m[2]?'v':'h']=1}}}});
+ var nice=function(k){{return k.replace(/^[a-z0-9]+_/,'').replace(/_/g,' ').replace(/\\b\\w/g,function(c){{return c.toUpperCase()}})}};
  Object.keys(N).sort().forEach(function(k){{var h='h3/'+k,x=N[k],tw=fg&&fg.querySelector('a[data-play="'+k+'.mp4"]'),t=tw?tw.dataset.t:nice(k),ln=(tw&&tw.querySelector('.tx span'))?tw.querySelector('.tx span').textContent:'',li;
   if(x.h&&fg){{li=document.createElement('li');li.className='fc h3';
    li.innerHTML='<a href="'+h+'.mp4" data-play="'+h+'.mp4" data-t="'+t+'" data-p="'+h+'.jpg"'+(x.v?' data-v="'+h+'_9x16.mp4" data-vp="'+h+'_9x16.jpg"':'')+'><span class="im"><img src="'+(fmt==='v'&&x.v?h+'_9x16.jpg':h+'.jpg')+'" alt="" loading="lazy"><span class="ct">'+T.ai+'</span><span class="pl"></span><img class="h3m" src="'+T.mark+'" alt="MiniMax H3"></span><span class="tx"><b>'+t+'</b><span>'+ln+'</span></span></a>';
@@ -371,7 +371,7 @@ var ro=new IntersectionObserver(function(es){{es.forEach(function(e){{if(e.isInt
     if c.get("lsw"):   # one page, two languages (owner 2026-11-28: Foton Motor, English by default): EN | 中文 switch in the nav
         cur, other, href = c["lsw"]
         sw = (f'<span class="lsw" style="display:inline-flex;gap:8px;align-items:center;white-space:nowrap;flex:none;margin-right:12px;font:600 13px/1 Inter,system-ui,sans-serif">'
-              f'<b style="color:var(--ac)">{cur}</b><span style="opacity:.4">|</span><a href="{href}" lang={"zh" if other == "中文" else "en"} style="color:var(--fg);text-decoration:none">{other}</a></span>')
+              f'<b style="color:var(--ac)">{cur}</b><span style="opacity:.4">|</span><a href="{href}" lang="{"zh" if other == "中文" else "en"}" style="color:var(--fg);text-decoration:none">{other}</a></span>')
         page = page.replace('<a class="btn a want"', sw + '<a class="btn a want"', 1)
         if c["lang"] == "en":   # ?lang=zh (the Chinese email's link) opens the Chinese version of the same page
             page = page.replace("</head>", "<script>if(/[?&]lang=zh/.test(location.search))location.replace('zh.html'+location.hash)</script></head>", 1)
