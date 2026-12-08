@@ -38,6 +38,10 @@ TERMS["hr"] = "Isporuka 7–10 radnih dana nakon odobrenja ključnih kadrova · 
 TERMS["bg"] = "Доставка 7–10 работни дни след одобрение на ключовите кадри · 2 кръга корекции · права: уеб, социални мрежи, вашите екрани, шоуруми и изложения (ТВ / билбордове / кино +25 %) · всеки филм е генериран с AI и е означен · всеки кадър се проверява кадър по кадър: кадър с видима AI грешка се прави наново безплатно · цени в евро, без ДДС · офертата е валидна 30 дни."
 ON_REQUEST["hr"] = "Cijena na upit"; ON_REQUEST["bg"] = "Цена при запитване"
 ASK["hr"] = "Zatražite ponudu"; ASK["bg"] = "Поискайте оферта"
+TERMS["fr"] = "Livraison sous 7–10 jours ouvrés après validation des images clés · 2 séries de retouches · droits : web, réseaux sociaux, vos écrans, showrooms et salons (TV / affichage / cinéma +25 %) · chaque film est généré avec l’IA et identifié comme tel · chaque plan est vérifié image par image : tout plan présentant un défaut visible de l’IA est refait gratuitement · prix en euros, TVA non facturée · offre valable 30 jours."
+ON_REQUEST["fr"] = "Prix sur demande"
+ASK["fr"] = "Demander une offre"
+BLURB_FR = "Film de marque 45 s · film principal 45 s · 6 spots produits / services de 15 s · 10 clips courts · 16:9, 9:16, 1:1 et 4:5"
 BLURB = {
  "finance_king": L("Бренд филм 45 сек. · главен филм 45 сек. · 6 спотови 15 сек. за производи и услуги · 10 кратки клипови · 16:9, 9:16, 1:1 и 4:5",
                    "Brend film 45 sek. · glavni film 45 sek. · 6 spotova 15 sek. za proizvode i usluge · 10 kratkih klipova · 16:9, 9:16, 1:1 i 4:5",
@@ -46,13 +50,16 @@ BLURB = {
                    "Brand film 45 s · hero film 45 s · 6 product / service spots 15 s · 10 short clips · 16:9, 9:16, 1:1 and 4:5",
                    "45秒品牌影片 · 45秒主片 · 6支15秒产品 / 服务短片 · 10条短视频 · 16:9、9:16、1:1 及 4:5"),
 }
+BLURB["finance_king"]["fr"] = BLURB_FR
 
 def _rng(s):
-    m = re.search(r"([\d.,]+)\s*[–-]\s*([\d.,]+)", s or "")
-    return f'{int(re.sub(r"[.,]", "", m.group(1)))}-{int(re.sub(r"[.,]", "", m.group(2)))}' if m else None
+    m = re.search(r"([\d\s.,]+)\s*[–-]\s*([\d\s.,]+)", s or "")
+    return f'{int(re.sub(r"\D", "", m.group(1)))}-{int(re.sub(r"\D", "", m.group(2)))}' if m else None
 
 def money(n, lang):
-    s = f"{int(n):,}"; return "€" + (s if lang in ("en", "zh") else s.replace(",", "."))
+    s = f"{int(n):,}"
+    if lang == "fr": return s.replace(",", "\u202f") + " €"
+    return "€" + (s if lang in ("en", "zh") else s.replace(",", "."))
 
 def card_price(pid, lang, region):
     """One price per card: '€2,350'; BARON: 'from €400 / month'."""
@@ -121,7 +128,7 @@ def annotate_offer(offer, lang, region, cards=None, quote_only=False, blurb=None
     if i < 0: i = offer.rfind("</div></section>")
     return offer[:i] + custom_card(lang, region, quote_only) + offer[i:]
 
-VERSION = "4"    # cache-busting query on the configurator files; bump when configurator.js/css change in a way old caches must not mix
+VERSION = "5"    # cache-busting query on the configurator files; v5 adds French locale support
 
 def tags(api_base="", region="intl", site=False):
     b = api_base.rstrip("/") + "/api/offer"; extra = ' data-site="1"' if site else f' data-region="{region}"'

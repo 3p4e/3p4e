@@ -35,8 +35,10 @@ def fonts(lang):
 
 def money(n, lang):
     s = f"{abs(int(n)):,}"
+    if lang == "fr": return ("−" if n < 0 else "") + s.replace(",", "\u202f") + " €"
     return ("−" if n < 0 else "") + "€" + (s if lang in ("en", "zh") else s.replace(",", "."))
 def dfmt(d, lang):
+    if lang == "fr": return d.strftime("%d/%m/%Y")
     return d.strftime("%Y-%m-%d") if lang in ("zh",) else d.strftime("%d.%m.%Y") if lang != "en" else d.strftime("%d %b %Y")
 
 from reportlab.pdfgen import canvas as _canvas

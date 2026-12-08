@@ -27,7 +27,8 @@ Account deletion: `POST /api/offer/acct/delete {password}` or by hand: `accounts
 - Consent is required and stored with time and version. Daily purge (RETENTION_DAYS 730, IP_DAYS 30).
 - **Client copy e-mail stays OFF** (`CLIENT_COPY` unset) until SPF/DKIM/DMARC for bigdogma.tech are verified. Offers reach us via Telegram or SMTP-to-us only.
 - PDF issuer: BIG DOGMA · AI STUDIO | MK / Blagoj N., Founder / inf.unit@bigdogma.tech / bigdogma.tech (no address, no registration or VAT numbers). Sign-off "For BIG DOGMA: Blagoj N., Founder". Light logo on the dark band, bigdogma.tech under the logo, footer with page x of y.
-- **TODO:** native-speaker check of the mk / sq / sl / sr / zh terms, notes and add-on labels (`catalog.py` UI/PDF/ADDONS, `inject.py` TERMS/BLURB) before sending offers.
+- **French (9 Dec 2026):** `fr` is available in the sector pitch generator, catalogue, configurator and PDF. France uses the `west` region. Base page copy is in `cut/pitch_v3_data/strings_fr.json`, gallery and industry-film titles in `gallery_fr.json`; catalogue copy is translated from English through `lang_fr.json`; sector film, vocabulary, UI and formal-vous draft-email copy is in `cut/sector_pitch.py`.
+- **TODO:** native-speaker check of the mk / sq / sl / sr / zh / fr terms, notes and add-on labels (`catalog.py` UI/PDF/ADDONS, `inject.py` TERMS/BLURB) before sending offers. French review is still required before any outreach; generating a draft never authorises sending it.
 
 ## v1 notes (still valid for deploy / operations)
 
@@ -39,14 +40,14 @@ If the script or the API is down, the existing mailto buttons keep working; if a
 
 | File | What |
 |---|---|
-| `catalog.py` → `catalog.json` | option model for p1 p2 p3 b1–b6 + custom, 6 languages, prices scaled from `launch/site_work/prices_by_lang.json`; `python3 catalog.py` rebuilds and asserts Minimum = bottom, Full = top of every range |
+| `catalog.py` → `catalog.json` | option model for p1 p2 p3 b1–b6 + custom, 9 languages (including French), prices scaled from `launch/site_work/prices_by_lang.json`; `python3 catalog.py` rebuilds and asserts Minimum = bottom, Full = top of every range |
 | `configurator.js` / `.css` | front end (no libraries), served by the service at `/api/offer/static/…` |
 | `inject.py` | adds `data-pkg` to cards, the Custom-offer card and the `<link>`/`<script>` (used by `cut/pitch_v3.build` → `offer_configurator()`, so every generator gets it) |
 | `offer_service.py` | stdlib HTTP service, port 8790; SQLite numbering; PDFs under `$DATA/offers/` |
 | `offer_pdf.py` | A4 PDF (reportlab), DejaVu Sans for Latin/Cyrillic, WenQuanYi Zen Hei for Chinese |
 | `patch_live_pages.py` | server-side roll-out to the live pages (idempotent, backups, `--dry-run`, `--undo`) |
 | `Dockerfile`, `docker-compose.yml`, `nginx_offer.conf` | deployment |
-| `tests/make_samples.py`, `tests/e2e_test.js` | sample PDFs + preset checks; Playwright end-to-end |
+| `tests/make_samples.py`, `tests/e2e_test.js`, `tests/fr_pitch_test.py` | sample PDFs + preset checks; Playwright end-to-end; French localization and west-region integration checks |
 
 ## Deploy (India server)
 1. Copy the code: `rsync -a offer/ india:/opt/stacks/offer/app/` (only code + `catalog.json` + `assets/`; no data, no secrets).
