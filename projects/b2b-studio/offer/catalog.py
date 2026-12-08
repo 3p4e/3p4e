@@ -28,7 +28,7 @@ REGIONS = {
     "west": dict(f=2.00, countries=["GB", "UK", "CH", "NO", "IS", "DE", "AT", "NL", "BE", "LU", "DK", "SE", "FI", "IE", "FR", "US", "CA", "AU"]),
 }
 DEFAULT_REGION = "intl"
-LANG_REGION = dict(mk="base", sq="base", sr="rs", sl="si", en="intl", zh="intl")   # fallback when a page carries no region
+LANG_REGION = dict(mk="base", sq="base", sr="rs", sl="si", en="intl", zh="intl", fr="west")   # fallback when a page carries no region
 def region_of_country(cc):
     cc = (cc or "").upper()
     return next((r for r, v in REGIONS.items() if cc in v["countries"]), DEFAULT_REGION)
@@ -440,6 +440,7 @@ def build_core():
                 rank=RANK, ladder=LADDER, ladder_ids=LADDER_IDS, legacy=LEGACY, lang_region=LANG_REGION, default_region=DEFAULT_REGION)
 
 EXTRA = os.path.join(HERE, "langs_extra.json")
+FR_EXTRA = os.path.join(HERE, "lang_fr.json")
 def _map(o, tr, lg):
     if isinstance(o, str):
         if o in tr: return tr[o].get(lg, o)
@@ -450,16 +451,22 @@ def _map(o, tr, lg):
     if isinstance(o, list): return [_map(v, tr, lg) for v in o]
     return o
 def build():
-    """Catalogue with the 6 hand-written languages plus Croatian and Bulgarian (machine translated once, langs_extra.json)."""
+    """Catalogue with the hand-written languages plus reviewed translation overlays."""
     cat = build_core()
     if os.path.exists(EXTRA):
         tr = json.load(open(EXTRA, encoding="utf-8"))
         for lg in ("hr", "bg"): cat["langs"][lg] = _map(cat["langs"]["en"], tr, lg)
         cat["lang_region"] = dict(cat["lang_region"], hr="hr", bg="base")
+    if os.path.exists(FR_EXTRA):
+        raw = json.load(open(FR_EXTRA, encoding="utf-8"))
+        tr = {source: {"fr": translated} for source, translated in raw.items()}
+        cat["langs"]["fr"] = _map(cat["langs"]["en"], tr, "fr")
+        cat["lang_region"] = dict(cat["lang_region"], fr="west")
     return cat
 
 def fmt(n, lang):
     s = f"{abs(int(n)):,}"
+    if lang == "fr": return ("−" if n < 0 else "") + s.replace(",", "\u202f") + " €"
     return ("−" if n < 0 else "") + "€" + (s if lang in ("en", "zh") else s.replace(",", "."))
 
 def ladder_prices(cat, region="base"):
