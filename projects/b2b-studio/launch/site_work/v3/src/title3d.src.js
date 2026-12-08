@@ -13,7 +13,7 @@
      sweeping across it, then rests. Afterwards it only moves in answer to the visitor: it tilts towards the pointer (or with
      scroll on touch screens). Nothing moves on its own for more than a few seconds (WCAG 2.2.2).
    - Off under prefers-reduced-motion, without WebGL, and for any heading the font has no glyphs for (Chinese): plain text then.
-   - The hero title keeps the AI video (title_video.js) in MK and EN; in the other languages it is 3D too.
+   - The hero title is the AI video (title_video.js) in every language; the real h1 text stays in the page as the plain-text fallback and for search. The old 3D hero title was removed 8 Dec (owner: "removed from everywhere").
    - 2.5D subtitle: the hero line below the title gets layered depth and a word-by-word entrance from depth, plus the same
      pointer tilt. */
 import {
@@ -26,7 +26,7 @@ import { parse as parseFont } from 'opentype.js';
 const W = window, D = document, H = D.documentElement;
 const V = '?v=20261205f';
 const FONTS = ['latin', 'latin-ext', 'cyrillic', 'cyrillic-ext'].map(n => 'v3/fonts/3d/sofia900-' + n + '.ttf' + V);
-const SEL = '.sh h2, #h1, main h1, .dossier h2, .card h2, .pm h2';
+const SEL = '.sh h2, main h1, .dossier h2, .card h2, .pm h2';   // 8 Dec (owner): the hero title is video-only (title_video.js) — never draw the old 3D copy of it
 const RM = W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const COARSE = W.matchMedia && W.matchMedia('(pointer: coarse)').matches;
 
