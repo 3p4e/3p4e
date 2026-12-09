@@ -1,0 +1,123 @@
+{
+  "change": "BD space cinematic gallery deployment",
+  "date": "2026-12-09",
+  "public_url": "https://bigdogma.tech/",
+  "deployment": {
+    "region": "Mumbai",
+    "site_root": "/opt/stacks/bigdogma-site/site/",
+    "backup": "/opt/bd_work/bd_space_pre_20261209025149",
+    "older_films_modified": false
+  },
+  "cache_versions": {
+    "bd3-v": "20261209bd",
+    "i18n.js": "063d067d45"
+  },
+  "source_files": {
+    "index.html": {
+      "sha256": "81151821920bdcebde78fdfb78f6aceb7fd46087e59accfbe060d1b4e238421a"
+    },
+    "classic.html": {
+      "sha256": "4225deb056c8b215a559b593e2c40f957b2e4a3b93deca5cb5dae9122bb10c06"
+    },
+    "i18n.js": {
+      "sha256": "063d067d45cfe64d187432e28c9e49097fa382416209f183aa848ad538939c2e"
+    }
+  },
+  "video_contract": {
+    "codec": "H.264",
+    "container": "MP4",
+    "width": 1536,
+    "height": 864,
+    "fps": 24,
+    "frames": 121,
+    "duration_seconds": 5.041667,
+    "audio": false,
+    "faststart": true
+  },
+  "films": [
+    {
+      "id": "bd_six_lances",
+      "title": "Six Lances",
+      "video": {
+        "path": "media/intro/six_lances.mp4",
+        "sha256": "d054491c4c9aab1f090afca114f191d305060c2c45ce2713fb4e4a2c0015cced"
+      },
+      "poster": {
+        "path": "media/intro/six_lances.jpg",
+        "sha256": "4b4075b8b562d5134adbc8b25a7b79b722851faf645af7682d2ec4c1a8e731d5"
+      }
+    },
+    {
+      "id": "bd_aegis",
+      "title": "Aegis",
+      "video": {
+        "path": "media/intro/aegis.mp4",
+        "sha256": "537808ea6b1b4bc1ab4d0c507642be76dad5cf3f58ff570fb9c21dbf482951fd"
+      },
+      "poster": {
+        "path": "media/intro/aegis.jpg",
+        "sha256": "2ddbf07c4dd677b0b5218b4653f7ca173784a40a24c7accbe2c4b3bf69605c76"
+      }
+    },
+    {
+      "id": "bd_triad_gate",
+      "title": "Triad Gate",
+      "video": {
+        "path": "media/intro/triad_gate.mp4",
+        "sha256": "2294ca0a023b1a32b37e0d308f8abead6f0f2af699e52b2f3c4ae5cff0f7d844"
+      },
+      "poster": {
+        "path": "media/intro/triad_gate.jpg",
+        "sha256": "7048cf6284874c7ca737a01d28dbf4dc2ccc3e40f05a62cfeefc18f7ad551e59"
+      }
+    }
+  ],
+  "installer_validation": {
+    "clean_authoritative_mirror": "passed",
+    "idempotent_rerun": "passed",
+    "byte_for_byte_match": [
+      "index.html",
+      "classic.html",
+      "i18n.js"
+    ]
+  },
+  "qa": {
+    "ffprobe_stream_and_frame_count": "passed for all three films",
+    "full_ffmpeg_decode": "passed for all three films",
+    "visual_frames_inspected": [
+      0,
+      30,
+      60,
+      90,
+      120
+    ],
+    "native_resolution_png_inspection": "passed",
+    "unlisted_preview_playback": "passed for all three films",
+    "public_live_playback": "passed; Triad Gate sampled on public page",
+    "languages": {
+      "codes": [
+        "mk",
+        "en",
+        "sq",
+        "sr",
+        "hr",
+        "sl",
+        "bg",
+        "zh"
+      ],
+      "result": "passed"
+    },
+    "desktop_browser": "passed",
+    "mobile_browser": {
+      "viewport_px": 375,
+      "document_width_px": 375,
+      "horizontal_overflow": false,
+      "result": "passed"
+    },
+    "console_errors": [],
+    "http_errors": []
+  },
+  "repository_media_policy": "MP4/JPEG site media remains on the deployment server and is not committed to git.",
+  "renderer_preservation": "Vast instance 64783887 remains preserved for additional tasks.",
+  "installer_sha256": "d936d156d6c03a94868357231eb805ff89208ab19daa361c0ecc140d6722fc6c"
+}
