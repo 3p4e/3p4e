@@ -10,6 +10,14 @@ Adult male/male video production: explicit keyframes first, then image-to-video.
 Separate branch because the register, the model set and the gates differ from
 the B2B/film work on `main`.
 
+## Research update — 2026-12-10
+
+See [REFERENCE_ANALYSIS_NON_EXPLICIT_20261210.md](REFERENCE_ANALYSIS_NON_EXPLICIT_20261210.md)
+for the user-supplied reference's full-decode camera, lighting, motion, and
+transition analysis, plus a three-shot non-explicit AZ/DD adaptation. The commit
+contains no source video, source frames, explicit prompts, or explicit outputs.
+No render or rental is authorized by that document.
+
 ## Research update — 2026-12-09
 
 See [RESEARCH_LTX25_AND_PAID_ROUTES.md](RESEARCH_LTX25_AND_PAID_ROUTES.md).
@@ -96,6 +104,7 @@ yet proven for this project, and no explicit-output success is claimed.
 
 ## Canonical paths
 
+- `projects/gay-porn-videos/REFERENCE_ANALYSIS_NON_EXPLICIT_20261210.md` — full-decode reference analysis and non-explicit shot plan
 - `projects/gay-porn-videos/RESEARCH_LTX25_AND_PAID_ROUTES.md` — sourced route decision
 - `media/gay_porn_test/` — probes, un-ignored on this branch
 - `media/gay_porn_test/hosted/` — hosted-route keyframes
