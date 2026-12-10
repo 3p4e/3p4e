@@ -17,6 +17,6 @@
 - [x] No rendering, rental, or higher-quality pilot authorized.
 - [x] Open Brain authentication failure recorded without credential values.
 
-## Branch note
+## Pull-request note
 
-This review checklist records the capture close-out on `project/gay-porn-videos`. No branch history is rewritten.
+This documentation PR records the capture close-out and review on a separate branch. The analysis, metrics, README index, and Open Brain status were committed directly to the base branch before this PR was created; no branch history is rewritten.
