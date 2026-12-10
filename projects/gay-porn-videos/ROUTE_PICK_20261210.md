@@ -33,6 +33,9 @@ no disk retained.
 
 ## Standing constraints at pick time
 
-- Disk **96%** (8 G free) — enough for plates, **not** for K6 weights (~15 GB).
+- **Weights land on the box, not here.** `k6_autorun.sh` sets `HF_HOME=/workspace/hf` on the
+  rented instance and prefetches 26.6 GB (K6 Lite + VSR) there; only `/workspace/out` results
+  come home. Local disk needs room for the three plates and the pulled clips only — it does
+  not gate the render.
 - Vast.ai's "obscene" clause still unclarified in writing; keyframes are safe, publishing is not.
 - Consent on file (`CONSENT_AND_LIKENESS_RECORD.md`) — plates may be made now.
