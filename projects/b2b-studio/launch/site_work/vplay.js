@@ -14,6 +14,8 @@
   function hlsUrl(src) {
     try {
       const u = new URL(src, location.href), p = u.pathname;
+      // The Belgian release is mastered 1080p MP4-only; do not probe absent HLS playlists before playback.
+      if (/\/films\/con_be_[^/]+\.mp4$/.test(p)) return null;
       const ok = /\/films\/(?:hunt\/)?[^/]+\.mp4$/.test(p) || /\/media\/(showreel|showreel_9x16|howto)\.mp4$/.test(p) ||
                  (/^pitch\./.test(u.host) && /^\/[A-Za-z0-9_-]{8,}\/(?:[\w-]+\/)*[^/]+\.mp4$/.test(p));
       if (!ok) return null;

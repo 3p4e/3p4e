@@ -16,7 +16,9 @@ recommended_package: "baron"
 already_pitched_check: "repo grep clean 2026-12-08; server-list check pending before send"
 research_date: 2026-12-08
 researched_by: "orchestrator (Agent Zero) — BE pilot wave"
-film_status: research_done
+film_status: video_in_progress
+keyframe_approval: "Owner statement: Key frames approved. (2026-12-11)"
+keyframe_approval_scope: "Selected exact-reference and generic keyframes; blocked Ethias shot 1 excluded; alternates excluded from primary render"
 ---
 
 # Baunat — prospect dossier
@@ -61,7 +63,7 @@ film_status: research_done
 - **Hero (product/idea):** one engagement ring, lit like the city that cut it — the diamond carries a skyline reflection.
 - **Visual language:** dark velvet macro world; light moves around the stone like a lighthouse beam; slow, reverent camera.
 - **Palette:** deep charcoal, champagne gold, diamond white; accent from their brand (verify hex on site).
-- **Official reference images:** ring macro shots + lifestyle images from baunat.com collection pages.
+- **Official reference images:** BAUNAT One Collection solitaire product page, https://www.baunat.com/en/1-00-carat-solitaire-diamond-ring-in-white-gold2; official ring image exposed by that page, https://www.baunat.com/en/15148116_CL-GW-R3-0125S_1/1-25-carat-solitaire-diamond-engagement-ring-in-white-gold.jpg. The image is the sole product-geometry reference; make no carat, alloy, certificate, origin, or price claim in the film.
 - **Formats:** 16:9 film 20 s (4 × 5 s clips) + 9:16 cut + 6 s bumper
 - **Shot list:**
 
@@ -89,3 +91,41 @@ film_status: research_done
 ## Verification 2026-12-08 (live search)
 
 - **Site verified, bot-protected:** `baunat.com` returns a Cloudflare challenge to automated fetches (site exists and is live). Manual browser check before send.
+
+## 10. Production log
+
+- 2026-12-10 — Owner approved the selected P1 briefs with “proceed”: `research_done → brief_approved`. Official BAUNAT product-page ring reference verified at 722×722; `brief_approved → kf_in_progress`. Image-edit keyframes requested; custom video remains blocked pending separate owner `kf_approved`. Direct browser retrieval remains Cloudflare-blocked and requires recheck before outreach.
+- 2026-12-10 — Candidate keyframe and draft-page handoff complete; status remains `kf_in_progress`.
+  - Owner-review keyframes: `showcase/films/be_baunat/keyframes/owner_review/shot_01.png` through `shot_04.png`; overview: `showcase/films/be_baunat/keyframes/owner_review/contact_sheet.jpg`. Selected attempts: shot 3 = v2; shots 1, 2 and 4 = original candidates. Shot 3 v2 includes the required Antwerp rooftop/cathedral-spire reflection. Selection hashes and traceability: `/mnt/agents/output/belgium-p1/owner-review/manifest.json`.
+  - English pitch-page draft: `showcase/films/be_baunat/pitch_page_draft/index.html`; offer PDF: `showcase/films/be_baunat/pitch_page_draft/offer.pdf`. Belgian `west` pricing verified: SQUIRE €1,250; recommended BARON from €1,500/month, three-month minimum. Browser desktop/mobile checks passed with working reference-film and offer dialogs, no horizontal overflow and no console errors; report: `prospects/_production/BE-P1-browser-report.json`.
+  - Role-only email drafts, not sent: `prospects/_production/BE-jewellery-baunat/draft_email.txt`, `.html` and `.json`. Private-page URL remains a placeholder pending approval and deployment.
+  - Temporary generic 16:9 reference-film candidates only: `https://bigdogma.tech/films/sec_jewellery.mp4`, `sec_cosmetics.mp4`, `sec_fashion.mp4`. No example-film reuse decision has been approved; no vertical variant is claimed.
+  - Local relay staging: `/mnt/agents/output/belgium-p1/render-relay/kf_q/be_baunat/`; actual server relay transfer remains pending. Custom video has not started and awaits explicit owner keyframe approval. No carat, alloy, certificate, origin or price claim was added to the film concept.
+<!-- BE-P1-SYNC-2026-12-10 -->
+- 2026-12-10 — Written production pack synchronised with the actual selected owner-review candidates: `prospects/_production/BE-jewellery-baunat/keyframes.md`. The prompt pack now requires the exact official white-metal One Collection reference ring and preserves its band, setting, prongs, stone and proportions. Erroneous champagne-gold wording is excluded. Shot 3 remains corrected v2. Exact official URLs and selection/hash verification are recorded in the pack. Status remains `kf_in_progress`; candidates are not `kf_approved`, and no custom video, credit expenditure, deployment, publication or outreach is authorised. Combined batch handoff: `prospects/_production/BE-PRODUCTION-HANDOFF.md`.
+
+<!-- BE-CINEMATOGRAPHY-AUDIT-2026-12-10 -->
+- 2026-12-10 — Cinematography/reference-fidelity audit and reusable-concept close-out; dossier approval state is unchanged.
+  - Full audit: `/mnt/agents/output/belgium-batch/Belgium-cinematography-audit.md`; structured per-shot register: `/mnt/agents/output/belgium-batch/Belgium-cinematography-audit.json`. Corrected production pack: `prospects/_production/BE-jewellery-baunat/keyframes.md`.
+  - Selected replacements: shot 3 = `shot_03_audit_v3.png`. Selection hashes and owner-review/showcase/relay paths: `/mnt/agents/output/belgium-p1/owner-review/manifest.json`. Corrected sheet: `projects/b2b-studio/showcase/films/be_baunat/keyframes/owner_review/contact_sheet.jpg`.
+  - Separate generic concept, not the actual prospect product: `/mnt/agents/output/reusable-concept-library/jewellery/solitaire-neutral-macro.png`; showcase: `projects/b2b-studio/showcase/films/be_baunat/keyframes/owner_review/generic-concept.png`; relay: `/mnt/agents/output/belgium-p1/render-relay/kf_q/be_baunat/generic-concept.png`. Library policy/prompts: `/mnt/agents/output/reusable-concept-library/Reusable-concept-library.md` and `/mnt/agents/output/reusable-concept-library/manifest.json`.
+  - Agent visual review and hash/dimension validation are complete; owner visual acceptance is still pending. Status remains `kf_in_progress`; no custom video, Vast rental, deployment, publication, outreach, merge or `pitch_sent` action occurred.
+
+<!-- BE-OWNER-KF-APPROVAL-2026-12-11 -->
+### Production log — owner keyframe approval — 2026-12-11
+- Owner statement: **“Key frames approved.”**
+- Scope: selected exact-reference keyframes and the separately labelled generic concept library. Blocked Ethias shot 1 has no candidate and is not approved or renderable. Alternate-only shots remain outside the primary cut.
+- State: `kf_approved`; video-job finalisation and rendering may proceed. This records visual keyframe acceptance only and does not assert a separate historical brief-approval event.
+- Still closed: outreach, deployment, publication, repository merge and `pitch_sent`. Video files still require technical QC and separate visual video review.
+
+<!-- BE-FULL-RENDER-STARTED-2026-12-11 -->
+### Production log — primary LTX queue started — 2026-12-11
+- The 73-shot primary queue is running on dedicated on-demand instance `65239652` (RTX 6000 Ada); 72 jobs remained after the Cowboy dry run.
+- State: `video_in_progress`. Continuous relay recovery is active. No whole-film completion, `film_qc`, outreach, deployment, publication or merge is implied.
+
+<!-- BE-STUDIO-SHOWCASE-2026-12-12 -->
+### Production log — studio showcase release — 2026-12-12
+- Public concept film: `https://bigdogma.tech/films/con_be_baunat.mp4`; poster: `https://bigdogma.tech/films/con_be_baunat.jpg`. Studio catalogue: `https://bigdogma.tech/` (Concept films).
+- Local master: `/mnt/agents/output/belgium-batch/final-films/con_be_baunat.mp4`; editorial decision list: `/mnt/agents/output/belgium-batch/editing/edit-decision-list.json`.
+- Delivered-file QC: 12.709 s; -14.2 LUFS integrated; -3.0 dBTP; full decode and fast-start passed. SHA-256: `35f08a23a7f2762834a8afba22d29d1f34725d4950845264f2d2301302fce58f`. The 19-film release gate passed 19/19.
+- Owner whole-film acceptance remains `false`; dossier `film_status` remains `video_in_progress`, not `film_qc` or `pitch_sent`. Studio display was explicitly owner-authorised. No email was sent and all financial, registry, legal, language and duplicate-check outreach gates remain open.

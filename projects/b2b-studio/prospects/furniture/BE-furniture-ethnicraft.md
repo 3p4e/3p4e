@@ -16,7 +16,9 @@ recommended_package: "markets"
 already_pitched_check: "repo grep clean 2026-12-08; server-list check pending before send"
 research_date: 2026-12-08
 researched_by: "orchestrator (Agent Zero) — BE pilot wave"
-film_status: research_done
+film_status: video_in_progress
+keyframe_approval: "Owner statement: Key frames approved. (2026-12-11)"
+keyframe_approval_scope: "Selected exact-reference and generic keyframes; blocked Ethias shot 1 excluded; alternates excluded from primary render"
 ---
 
 # Ethnicraft — prospect dossier
@@ -61,7 +63,7 @@ film_status: research_done
 - **Hero (product/idea):** the wood itself — a table that carries a forest's memory into a modern room.
 - **Visual language:** macro grain textures dissolving into room scenes; slow lateral moves; natural light arcs.
 - **Palette:** warm oak, charcoal, linen white, brass accent.
-- **Official reference images:** collection lookbook pages on ethnicraft.com (hero tables, sideboards, chairs).
+- **Official reference images:** Bok collection page, https://inspiration.ethnicraft.com/en/bok-collection; Bok oak dining-table image, https://inspiration.ethnicraft.com/hubfs/Oak_Bok_dining_table.jpg; Bok room image, https://inspiration.ethnicraft.com/hs-fs/hubfs/51494_Bok_extendable_dining_table_51490_Bok_dining_chair_03_WEB-2.jpg?width=1536&height=1920&name=51494_Bok_extendable_dining_table_51490_Bok_dining_chair_03_WEB-2.jpg; Stairs sideboard image, https://inspiration.ethnicraft.com/hubfs/50764%20Oak%20Stairs%20sideboard%20-front_1%20(1)-2.jpg; N2 lounge-chair image, https://inspiration.ethnicraft.com/hubfs/50686_Oak_N2_lounge_chair_profile_cut_web.jpg. Preserve each referenced model's geometry and wood appearance; no invented product variants or readable text.
 - **Formats:** 16:9 film 25 s (5 × 5 s clips) + 9:16 cut + 6 s bumper + dealer-screen loop
 - **Shot list:**
 
@@ -86,3 +88,41 @@ film_status: research_done
 ## 9. Sources
 1. Ethnicraft official site, https://www.ethnicraft.com, accessed 2026-12-08
 2. Belgian filings, CBSO consult.cbso.nbb.be — pull before send
+
+## 10. Production log
+
+- 2026-12-10 — Owner approved the selected P1 briefs with “proceed”: `research_done → brief_approved`. Official Ethnicraft Bok table/room, Stairs sideboard, and N2 lounge-chair references verified; `brief_approved → kf_in_progress`. Image-edit keyframes requested; custom video remains blocked pending separate owner `kf_approved`.
+- 2026-12-10 — Candidate keyframe and draft-page handoff complete; status remains `kf_in_progress`.
+  - Owner-review keyframes: `showcase/films/be_ethnicraft/keyframes/owner_review/shot_01.png` through `shot_05.png`; overview: `showcase/films/be_ethnicraft/keyframes/owner_review/contact_sheet.jpg`. Selected attempt for shot 3 = v3; the other shots use the original candidates. Shot 3 v3 has four separate doors and four matching recessed handles. Selection hashes and traceability: `/mnt/agents/output/belgium-p1/owner-review/manifest.json`.
+  - English pitch-page draft: `showcase/films/be_ethnicraft/pitch_page_draft/index.html`; offer PDF: `showcase/films/be_ethnicraft/pitch_page_draft/offer.pdf`. Belgian `west` pricing verified: SQUIRE €1,250; recommended KING · Multi-market €11,700 with twelve films and eight localisations. Browser desktop/mobile checks passed with working reference-film and offer dialogs, no horizontal overflow and no console errors; report: `prospects/_production/BE-P1-browser-report.json`.
+  - Role-only email drafts, not sent: `prospects/_production/BE-furniture-ethnicraft/draft_email.txt`, `.html` and `.json`. Private-page URL remains a placeholder pending approval and deployment.
+  - Temporary generic 16:9 reference-film candidates only: `https://bigdogma.tech/films/sec_furniture.mp4`, `sector_real_estate.mp4`, `sector_product_launch.mp4`. No example-film reuse decision has been approved; no vertical variant is claimed.
+  - Local relay staging: `/mnt/agents/output/belgium-p1/render-relay/kf_q/be_ethnicraft/`; actual server relay transfer remains pending. Custom video has not started and awaits explicit owner keyframe approval.
+<!-- BE-P1-SYNC-2026-12-10 -->
+- 2026-12-10 — Written production pack synchronised with the actual selected owner-review candidates: `prospects/_production/BE-furniture-ethnicraft/keyframes.md`. The prompt pack pins the exact Bok dining table, Stairs sideboard and N2 lounge chair; Stairs must retain four doors and four recessed handles. Shot 3 remains corrected v3. Exact official URLs and selection/hash verification are recorded in the pack. Status remains `kf_in_progress`; candidates are not `kf_approved`, and no custom video, credit expenditure, deployment, publication or outreach is authorised. Combined batch handoff: `prospects/_production/BE-PRODUCTION-HANDOFF.md`.
+
+<!-- BE-CINEMATOGRAPHY-AUDIT-2026-12-10 -->
+- 2026-12-10 — Cinematography/reference-fidelity audit and reusable-concept close-out; dossier approval state is unchanged.
+  - Full audit: `/mnt/agents/output/belgium-batch/Belgium-cinematography-audit.md`; structured per-shot register: `/mnt/agents/output/belgium-batch/Belgium-cinematography-audit.json`. Corrected production pack: `prospects/_production/BE-furniture-ethnicraft/keyframes.md`.
+  - Selected replacements: shot 3 = `shot_03_audit_v4.png`, shot 5 = `shot_05_audit_v2.png`. Selection hashes and owner-review/showcase/relay paths: `/mnt/agents/output/belgium-p1/owner-review/manifest.json`. Corrected sheet: `projects/b2b-studio/showcase/films/be_ethnicraft/keyframes/owner_review/contact_sheet.jpg`.
+  - Separate generic concept, not the actual prospect product: `/mnt/agents/output/reusable-concept-library/furniture/solid-oak-dining-light.png`; showcase: `projects/b2b-studio/showcase/films/be_ethnicraft/keyframes/owner_review/generic-concept.png`; relay: `/mnt/agents/output/belgium-p1/render-relay/kf_q/be_ethnicraft/generic-concept.png`. Library policy/prompts: `/mnt/agents/output/reusable-concept-library/Reusable-concept-library.md` and `/mnt/agents/output/reusable-concept-library/manifest.json`.
+  - Agent visual review and hash/dimension validation are complete; owner visual acceptance is still pending. Status remains `kf_in_progress`; no custom video, Vast rental, deployment, publication, outreach, merge or `pitch_sent` action occurred.
+
+<!-- BE-OWNER-KF-APPROVAL-2026-12-11 -->
+### Production log — owner keyframe approval — 2026-12-11
+- Owner statement: **“Key frames approved.”**
+- Scope: selected exact-reference keyframes and the separately labelled generic concept library. Blocked Ethias shot 1 has no candidate and is not approved or renderable. Alternate-only shots remain outside the primary cut.
+- State: `kf_approved`; video-job finalisation and rendering may proceed. This records visual keyframe acceptance only and does not assert a separate historical brief-approval event.
+- Still closed: outreach, deployment, publication, repository merge and `pitch_sent`. Video files still require technical QC and separate visual video review.
+
+<!-- BE-FULL-RENDER-STARTED-2026-12-11 -->
+### Production log — primary LTX queue started — 2026-12-11
+- The 73-shot primary queue is running on dedicated on-demand instance `65239652` (RTX 6000 Ada); 72 jobs remained after the Cowboy dry run.
+- State: `video_in_progress`. Continuous relay recovery is active. No whole-film completion, `film_qc`, outreach, deployment, publication or merge is implied.
+
+<!-- BE-STUDIO-SHOWCASE-2026-12-12 -->
+### Production log — studio showcase release — 2026-12-12
+- Public concept film: `https://bigdogma.tech/films/con_be_ethnicraft.mp4`; poster: `https://bigdogma.tech/films/con_be_ethnicraft.jpg`. Studio catalogue: `https://bigdogma.tech/` (Concept films).
+- Local master: `/mnt/agents/output/belgium-batch/final-films/con_be_ethnicraft.mp4`; editorial decision list: `/mnt/agents/output/belgium-batch/editing/edit-decision-list.json`.
+- Delivered-file QC: 22.709 s; -14.2 LUFS integrated; -5.8 dBTP; full decode and fast-start passed. SHA-256: `da64c9b7cf501885e62beb7d623a593a0a4d4aa88c654fbc76f850a67ef70380`. The 19-film release gate passed 19/19.
+- Owner whole-film acceptance remains `false`; dossier `film_status` remains `video_in_progress`, not `film_qc` or `pitch_sent`. Studio display was explicitly owner-authorised. No email was sent and all financial, registry, legal, language and duplicate-check outreach gates remain open.

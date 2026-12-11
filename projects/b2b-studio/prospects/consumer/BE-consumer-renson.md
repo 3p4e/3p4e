@@ -16,7 +16,9 @@ recommended_package: "knight"
 already_pitched_check: "repo grep clean 2026-12-08; server-list check pending before send"
 research_date: 2026-12-08
 researched_by: "orchestrator (Agent Zero) — BE pilot wave"
-film_status: research_done
+film_status: video_in_progress
+keyframe_approval: "Owner statement: Key frames approved. (2026-12-11)"
+keyframe_approval_scope: "Selected exact-reference and generic keyframes; blocked Ethias shot 1 excluded; alternates excluded from primary render"
 ---
 
 # Renson — prospect dossier
@@ -86,3 +88,49 @@ film_status: research_done
 ## 9. Sources
 1. Renson official site, https://www.renson.eu, accessed 2026-12-08
 2. Belgian filings, CBSO consult.cbso.nbb.be — pull before send
+
+## 10. Production log
+<!-- BE-EXPANDED-2026-12-10 -->
+- 2026-12-10 — Expanded Belgium production preparation recorded; dossier status remains `research_done`. No owner brief approval is inferred. Corrected concept: **Camargue: From First Sun to Shelter**.
+  - Current evidence: Current Camargue product context; the exact dated 2026 collection source remains to be recorded before outreach. Source: https://renson.net/en-au/products/pergolas/camargue. Trigger state: `dated_trigger_pending`.
+  - Complete shot-by-shot image-edit and continuation-form video prompt pack: `prospects/_production/BE-consumer-renson/keyframes.md`. Reference state: `ready_after_download`; zero new candidate keyframes and zero custom videos generated. Structural rule: Preserve the exact Camargue structure, columns, frame, louvres, fixings and proportions. Do not substitute Camargue Skye or invent a retractable/fabric roof.
+  - Official-reference register: `showcase/films/be_renson/references/official/`; register: `prospects/_production/BE-consumer-renson/reference-manifest.json`. 3 validated local assets: 3 exact-target and 0 supporting-only. Download and hashing do not grant reuse rights or keyframe approval.
+  - Recommended package: KNIGHT · Campaign — €2,700; Belgium `west` pricing.
+  - NL copy deck: `prospects/_production/BE-consumer-renson/copy_deck.nl.md`. NL/FR production generation is not verified; no silent English page substitution was made. Native-speaker review is required before localisation or outreach.
+  - Role-only email drafts, **not sent**: `prospects/_production/BE-consumer-renson/draft_email.txt`, `.html` and `.json`. Private-page URL remains a placeholder. No personal recipient data is included.
+  - Local preparation-only relay staging: `/mnt/agents/output/belgium-batch/render-relay/kf_q/be_renson/`; `STATUS.json` sets `execute: false`. Actual `/opt/bd_work` transfer is not available in this sandbox.
+  - Compliance boundary: No energy, acoustic, weatherproofing or health claims. No readable control interfaces.
+  - Remaining gates: owner brief approval; exact-reference clearance where blocked; separate image-credit approval; candidate generation and separate owner keyframe approval; custom-video and publication approvals; asset-rights, CBSO/official-financial, registry/current-trigger and Belgian legal checks; native review where applicable; and `dupcheck.py --server-list` on the outreach machine. Deployment and sending require separate explicit owner approval.
+
+<!-- BE-CANDIDATES-2026-12-10 -->
+- 2026-12-10 — Reference-audited candidate production update; dossier status remains `research_done` and no approval state is inferred.
+  - Exact official references are registered in `prospects/_production/BE-consumer-renson/reference-manifest.json`; the revised creative and all image/video prompts are in `prospects/_production/BE-consumer-renson/keyframes.md`.
+  - 5 candidate keyframes generated for owner review; contact sheet: `showcase/films/be_renson/keyframes/owner_review/contact-sheet.jpg`. Candidate manifest: `/mnt/agents/output/belgium-batch/owner-review/BE-consumer-renson/manifest.json`. Local render relay: `/mnt/agents/output/belgium-batch/render-relay/kf_q/be_renson/candidates/`.
+  - Agent visual review completed at contact-sheet scale. These are not owner-approved keyframes; custom video rendering remains blocked pending representative visual acceptance.
+  - No email, deployment, public film, merge, `pitch_sent`, or Vast rental action has occurred. Rights, legal, financial, trigger, language and duplicate-check outreach gates remain open.
+
+<!-- BE-CINEMATOGRAPHY-AUDIT-2026-12-10 -->
+- 2026-12-10 — Cinematography/reference-fidelity audit and reusable-concept close-out; dossier approval state is unchanged.
+  - Full audit: `/mnt/agents/output/belgium-batch/Belgium-cinematography-audit.md`; structured per-shot register: `/mnt/agents/output/belgium-batch/Belgium-cinematography-audit.json`. Corrected production pack: `prospects/_production/BE-consumer-renson/keyframes.md`; candidate manifest: `/mnt/agents/output/belgium-batch/owner-review/BE-consumer-renson/manifest.json`.
+  - Primary shot order: 1, 2, 3, 5; alternate-only: 4; blocked/absent: none. Corrected sheet: `/mnt/agents/output/belgium-batch/owner-review/BE-consumer-renson/contact-sheet.jpg`; showcase sheet: `showcase/films/be_renson/keyframes/owner_review/contact-sheet.jpg`.
+  - Separate generic concept, not the actual prospect offering: `/mnt/agents/output/reusable-concept-library/outdoor-living/minimal-terrace-shade.png`; showcase: `showcase/films/be_renson/keyframes/owner_review/generic-concept.png`; relay: `/mnt/agents/output/belgium-batch/render-relay/kf_q/be_renson/candidates/generic-concept.png`. Library policy/prompts: `/mnt/agents/output/reusable-concept-library/Reusable-concept-library.md` and `/mnt/agents/output/reusable-concept-library/manifest.json`.
+  - Agent visual review and hash/dimension/copy validation are complete; owner visual acceptance is still pending. Status remains `research_done`; no custom video, Vast rental, deployment, publication, outreach, merge or `pitch_sent` action occurred.
+
+<!-- BE-OWNER-KF-APPROVAL-2026-12-11 -->
+### Production log — owner keyframe approval — 2026-12-11
+- Owner statement: **“Key frames approved.”**
+- Scope: selected exact-reference keyframes and the separately labelled generic concept library. Blocked Ethias shot 1 has no candidate and is not approved or renderable. Alternate-only shots remain outside the primary cut.
+- State: `kf_approved`; video-job finalisation and rendering may proceed. This records visual keyframe acceptance only and does not assert a separate historical brief-approval event.
+- Still closed: outreach, deployment, publication, repository merge and `pitch_sent`. Video files still require technical QC and separate visual video review.
+
+<!-- BE-FULL-RENDER-STARTED-2026-12-11 -->
+### Production log — primary LTX queue started — 2026-12-11
+- The 73-shot primary queue is running on dedicated on-demand instance `65239652` (RTX 6000 Ada); 72 jobs remained after the Cowboy dry run.
+- State: `video_in_progress`. Continuous relay recovery is active. No whole-film completion, `film_qc`, outreach, deployment, publication or merge is implied.
+
+<!-- BE-STUDIO-SHOWCASE-2026-12-12 -->
+### Production log — studio showcase release — 2026-12-12
+- Public concept film: `https://bigdogma.tech/films/con_be_renson.mp4`; poster: `https://bigdogma.tech/films/con_be_renson.jpg`. Studio catalogue: `https://bigdogma.tech/` (Concept films).
+- Local master: `/mnt/agents/output/belgium-batch/final-films/con_be_renson.mp4`; editorial decision list: `/mnt/agents/output/belgium-batch/editing/edit-decision-list.json`.
+- Delivered-file QC: 21.709 s; -14.2 LUFS integrated; -3.0 dBTP; full decode and fast-start passed. SHA-256: `6ccb8075d4b87f6c1f0b2bbb4bf4e77ee00629b2dc9e6df09ca4f5dabb8e2b1d`. The 19-film release gate passed 19/19.
+- Owner whole-film acceptance remains `false`; dossier `film_status` remains `video_in_progress`, not `film_qc` or `pitch_sent`. Studio display was explicitly owner-authorised. No email was sent and all financial, registry, legal, language and duplicate-check outreach gates remain open.

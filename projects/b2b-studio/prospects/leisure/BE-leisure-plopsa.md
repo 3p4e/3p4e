@@ -16,7 +16,9 @@ recommended_package: "launch"
 already_pitched_check: "repo grep clean 2026-12-08; server-list check pending before send"
 research_date: 2026-12-08
 researched_by: "orchestrator (Agent Zero) — BE pilot wave"
-film_status: research_done
+film_status: video_in_progress
+keyframe_approval: "Owner statement: Key frames approved. (2026-12-11)"
+keyframe_approval_scope: "Selected exact-reference and generic keyframes; blocked Ethias shot 1 excluded; alternates excluded from primary render"
 ---
 
 # Plopsa Group — prospect dossier
@@ -85,3 +87,49 @@ film_status: research_done
 ## 9. Sources
 1. Plopsa official site & press section, https://www.plopsa.be, accessed 2026-12-08
 2. Belgian filings, CBSO consult.cbso.nbb.be — pull before send
+
+## 10. Production log
+<!-- BE-EXPANDED-2026-12-10 -->
+- 2026-12-10 — Expanded Belgium production preparation recorded; dossier status remains `research_done`. No owner brief approval is inferred. Corrected concept: **Vliegende Cinema: The First Flight**.
+  - Current evidence: Official Plopsa pages announce selected-day avant-première access from 19 December 2026 for subscribers and resort guests. Source: https://www.plopsa.com/nl/plopsaland-belgium/attracties/vliegende-cinema/avant-premiere. Trigger state: `current_official`.
+  - Complete shot-by-shot image-edit and continuation-form video prompt pack: `prospects/_production/BE-leisure-plopsa/keyframes.md`. Reference state: `ready_after_download`; zero new candidate keyframes and zero custom videos generated. Structural rule: Use only official Studio 100/Plopsa renders and artwork. Preserve the flying gondola, wing, mast, seating and environment exactly. No wrapped coaster, invented track, construction-fabric reveal or new character pose.
+  - Official-reference register: `showcase/films/be_plopsa/references/official/`; register: `prospects/_production/BE-leisure-plopsa/reference-manifest.json`. 3 validated local assets: 3 exact-target and 0 supporting-only. Download and hashing do not grant reuse rights or keyframe approval.
+  - Recommended package: LAUNCH · Attraction launch — €2,900; Belgium `west` pricing.
+  - NL copy deck: `prospects/_production/BE-leisure-plopsa/copy_deck.nl.md`. NL/FR production generation is not verified; no silent English page substitution was made. Native-speaker review is required before localisation or outreach.
+  - Role-only email drafts, **not sent**: `prospects/_production/BE-leisure-plopsa/draft_email.txt`, `.html` and `.json`. Private-page URL remains a placeholder. No personal recipient data is included.
+  - Local preparation-only relay staging: `/mnt/agents/output/belgium-batch/render-relay/kf_q/be_plopsa/`; `STATUS.json` sets `execute: false`. Actual `/opt/bd_work` transfer is not available in this sandbox.
+  - Compliance boundary: No unapproved character art, safety claims, opening-date changes or children in close-up. Any Maya depiction requires the approved artwork and rights check.
+  - Remaining gates: owner brief approval; exact-reference clearance where blocked; separate image-credit approval; candidate generation and separate owner keyframe approval; custom-video and publication approvals; asset-rights, CBSO/official-financial, registry/current-trigger and Belgian legal checks; native review where applicable; and `dupcheck.py --server-list` on the outreach machine. Deployment and sending require separate explicit owner approval.
+
+<!-- BE-CANDIDATES-2026-12-10 -->
+- 2026-12-10 — Reference-audited candidate production update; dossier status remains `research_done` and no approval state is inferred.
+  - Exact official references are registered in `prospects/_production/BE-leisure-plopsa/reference-manifest.json`; the revised creative and all image/video prompts are in `prospects/_production/BE-leisure-plopsa/keyframes.md`.
+  - 4 candidate keyframes generated for owner review; contact sheet: `showcase/films/be_plopsa/keyframes/owner_review/contact-sheet.jpg`. Candidate manifest: `/mnt/agents/output/belgium-batch/owner-review/BE-leisure-plopsa/manifest.json`. Local render relay: `/mnt/agents/output/belgium-batch/render-relay/kf_q/be_plopsa/candidates/`.
+  - Agent visual review completed at contact-sheet scale. These are not owner-approved keyframes; custom video rendering remains blocked pending representative visual acceptance.
+  - No email, deployment, public film, merge, `pitch_sent`, or Vast rental action has occurred. Rights, legal, financial, trigger, language and duplicate-check outreach gates remain open.
+
+<!-- BE-CINEMATOGRAPHY-AUDIT-2026-12-10 -->
+- 2026-12-10 — Cinematography/reference-fidelity audit and reusable-concept close-out; dossier approval state is unchanged.
+  - Full audit: `/mnt/agents/output/belgium-batch/Belgium-cinematography-audit.md`; structured per-shot register: `/mnt/agents/output/belgium-batch/Belgium-cinematography-audit.json`. Corrected production pack: `prospects/_production/BE-leisure-plopsa/keyframes.md`; candidate manifest: `/mnt/agents/output/belgium-batch/owner-review/BE-leisure-plopsa/manifest.json`.
+  - Primary shot order: 1, 2, 4; alternate-only: 3; blocked/absent: none. Corrected sheet: `/mnt/agents/output/belgium-batch/owner-review/BE-leisure-plopsa/contact-sheet.jpg`; showcase sheet: `showcase/films/be_plopsa/keyframes/owner_review/contact-sheet.jpg`.
+  - Separate generic concept, not the actual prospect offering: `/mnt/agents/output/reusable-concept-library/leisure/immersive-cinema-original.png`; showcase: `showcase/films/be_plopsa/keyframes/owner_review/generic-concept.png`; relay: `/mnt/agents/output/belgium-batch/render-relay/kf_q/be_plopsa/candidates/generic-concept.png`. Library policy/prompts: `/mnt/agents/output/reusable-concept-library/Reusable-concept-library.md` and `/mnt/agents/output/reusable-concept-library/manifest.json`.
+  - Agent visual review and hash/dimension/copy validation are complete; owner visual acceptance is still pending. Status remains `research_done`; no custom video, Vast rental, deployment, publication, outreach, merge or `pitch_sent` action occurred.
+
+<!-- BE-OWNER-KF-APPROVAL-2026-12-11 -->
+### Production log — owner keyframe approval — 2026-12-11
+- Owner statement: **“Key frames approved.”**
+- Scope: selected exact-reference keyframes and the separately labelled generic concept library. Blocked Ethias shot 1 has no candidate and is not approved or renderable. Alternate-only shots remain outside the primary cut.
+- State: `kf_approved`; video-job finalisation and rendering may proceed. This records visual keyframe acceptance only and does not assert a separate historical brief-approval event.
+- Still closed: outreach, deployment, publication, repository merge and `pitch_sent`. Video files still require technical QC and separate visual video review.
+
+<!-- BE-FULL-RENDER-STARTED-2026-12-11 -->
+### Production log — primary LTX queue started — 2026-12-11
+- The 73-shot primary queue is running on dedicated on-demand instance `65239652` (RTX 6000 Ada); 72 jobs remained after the Cowboy dry run.
+- State: `video_in_progress`. Continuous relay recovery is active. No whole-film completion, `film_qc`, outreach, deployment, publication or merge is implied.
+
+<!-- BE-STUDIO-SHOWCASE-2026-12-12 -->
+### Production log — studio showcase release — 2026-12-12
+- Public concept film: `https://bigdogma.tech/films/con_be_plopsa.mp4`; poster: `https://bigdogma.tech/films/con_be_plopsa.jpg`. Studio catalogue: `https://bigdogma.tech/` (Concept films).
+- Local master: `/mnt/agents/output/belgium-batch/final-films/con_be_plopsa.mp4`; editorial decision list: `/mnt/agents/output/belgium-batch/editing/edit-decision-list.json`.
+- Delivered-file QC: 15.292 s; -14.1 LUFS integrated; -1.9 dBTP; full decode and fast-start passed. SHA-256: `6ef5087e5b78cbb11c0e13712f0a4c06c2deb5a60d5a6f732cef6fa79c6314f7`. The 19-film release gate passed 19/19.
+- Owner whole-film acceptance remains `false`; dossier `film_status` remains `video_in_progress`, not `film_qc` or `pitch_sent`. Studio display was explicitly owner-authorised. No email was sent and all financial, registry, legal, language and duplicate-check outreach gates remain open.
