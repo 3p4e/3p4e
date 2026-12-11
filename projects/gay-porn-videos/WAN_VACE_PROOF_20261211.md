@@ -14,4 +14,6 @@ First working Wan 2.2 VACE clip pulled home: `media/ddaz_clips_v4/vace_proof_a.m
 - Motion: mean 2.471, min 0.794, max 22.435, frozen 0 (0.0%).
 - Luma: mean 157.31, std 4.26, min 139.86, max 159.52, black 0, detail_std_mean 36.46.
 - Visual: 2 adult men in all 5 sampled frames (f0/21/42/63/84), both heads visible, stable faces, no third person, no scene change, no morphing.
-- Known limits: (1) motion is subtle standing embrace (matches 0–2 s wide reference), (2) reference plate is the Dec 6 SDXL `kf01` render rather than AZ/DD InstantID-locked yet (InstantID plates from `kf01` cropped heads at 832x480; fix crop anchors before locking), (3) silent output (no audio track in VACE).
+- SFace on extracted f0: one detection (YuNet 0.90), DD **0.068**, AZ **0.132** — **IDENTITY FAIL** (gate >=0.50). Expected: the proof used Dec 6 `kf01_169.png` as `reference_image`, not an AZ/DD-locked plate.
+- Overall: **MOTION/TWO-MAN PROOF PASS; AZ/DD IDENTITY FAIL; EXPLICIT BEAT NOT YET TESTED.**
+- Known limits: (1) motion is subtle standing embrace (matches 0–2 s wide reference), (2) InstantID plate attempts cropped the second head at 832x480 or introduced texture artifacts, so identity remains the next gate, (3) silent output (no audio track in VACE), (4) local media are gitignored and were not force-added.
