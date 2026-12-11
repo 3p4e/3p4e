@@ -1,99 +1,141 @@
-# UK pilot — market screen (METHODOLOGY.md Stage 1)
+# United Kingdom prospect research — closed register
 
-> Country: United Kingdom (ISO-2: GB) — city focus: **London** per G1 execution order (Berlin → **London** → Brussels → Paris).
-> Live search used: Wikipedia API category members + opensearch (this session). All trigger dates and financials ⚠️ pending Companies House verification before any send.
+> Country: United Kingdom (`GB`)  
+> Research closed: **2026-12-11**  
+> Status: **5 ACTIVE_RESEARCH · 10 HOLD · 2 DROP** among the 17 opened dossiers.  
+> Production/outreach status: **no candidate is send-ready; no candidate has owner brief approval.**
 
-## 1. Languages and pitch language
-- **Primary:** English (UK) — the `en` price tier in `prices_by_lang.json`.
-- **Pitch language:** English. No localisation required beyond UK spelling/terminology.
+This register replaces the legacy pilot. The earlier file used inferred triggers, unverified revenue ranges and obsolete ownership/listing claims. Those claims are not carried forward. A repository-side clean result is not private-server clearance.
 
-## 2. Outreach law (cold B2B e-mail)
-- **PECR 2003 (Privacy and Electronic Communications Regulations) + UK GDPR.**
-- **Corporate subscribers** (limited companies, LLPs, PLCs, Scottish partnerships): cold B2B e-mail **permitted without prior consent** provided (a) sender is clearly identified, (b) a valid opt-out / unsubscribe mechanism is included, (c) the e-mail is relevant to the recipient's business. (PECR reg 22 — 'corporate subscribers' are not 'individual subscribers').
-- **Individual subscribers** (sole traders, general partnerships in England/Wales/NI): treated as consumers — **prior consent required** for marketing e-mail.
-- **Practical rule for this pilot:** target **corporate subscribers only** (Companies House legal form = PLC, LTD, LLP, Scottish partnership). Skip sole traders and general partnerships unless consent is evidenced.
-- **ICO guidance:** keep records of the corporate-subscriber determination; include a physical address and free opt-out in every e-mail.
-- **Companies Act 2006 / Consumer Protection from Unfair Trading Regulations 2008:** claims must be substantiated; no misleading omissions.
-- **Difference vs BE/DE:** UK is the **most permissive** of the three for B2B cold e-mail — corporate subscribers are fair game with ID + opt-out. This re-opens the e-mail channel that DE closed.
+## 1. Market screen
 
-## 3. Price region and price perception
-- **Region factor:** **west = 2.0** (the `en` tier in `launch/site_work/prices_by_lang.json`).
-- **Price ladder (en):** SQUIRE `p1.a` €900–1,500 · KING `p2.a` €3,500–6,000 · ACE `p3.a` €900–1,800; bundle `b1.a` €3,000–7,000 · staging `b2.a` €200–600.
-- **Local anchor:** London video production for a 30 s brand film typically **£3k–£20k** (day-shoot + edit; ⚠️ market knowledge, verify with 2–3 quotes from UK production associations / The Knowledge / Calltime). Our west-ladder films land at **10–25 % of that**, which is the price story of every pitch.
-- **G1 note:** London has **"premium price tolerance"** and the **largest venue count** of the four cities — volume outreach is cheapest here.
+- **Primary/pitch language:** English (UK spelling). `lang_pitch: en` for every active dossier.
+- **Pricing:** `region_pricing: west`; use the canonical `offer/catalog.json` package definitions. No unsupported local-production price comparison is used.
+- **Discovery method:** sector screen → named discovery pool → exact legal entity → dated Gate 1 trigger → filed/official financial evidence → website/video/paid audit → explicit decision. The discovery pool is not a dossier quota.
+- **Primary financial source:** Companies House company profiles and latest filed accounts. Press figures are labelled separately and never promoted to official-filing status.
+- **Current trigger window:** dated event within the previous six months, or launch within the next six months, measured on 2026-12-11. P1 additionally requires a trigger within 90 days and score 8+.
+- **Scoring:** trigger 0–3 + visual hero 0–2 + video gap 0–2 + budget signal 0–2 + reachability 0–1; deduct 2 for evidenced ad-rule friction or an in-house studio where applicable.
+- **Negative-evidence rule:** an empty search, timeout, HTTP 403, inaccessible ad library or partial extraction is not evidence that a trigger, video or advertisement does not exist.
 
-## 4. Growth data sources (for verification and the feedback loop)
-- **Companies House (free API + filing history)** — identity, legal form, status, SIC codes, filed accounts (revenue, profit, headcount): `api.company-information.service.gov.uk` ✅ official, free.
-- **FAME / Bureau van Dijk (Orbis)** — detailed financials, ownership, growth metrics ⚠️ paid subscription.
-- **Sunday Times Tech Track 100 / Fast Track 100** — UK private tech growth rankings ⚠️ paywalled; public summaries sometimes available.
-- **FT1000 (Europe's Fastest-Growing Companies)** — UK entries ⚠️ press (partial free list).
-- **London & Partners** — inward investment agency; sector reports, company lists ✅ official.
-- **ONS (Office for National Statistics)** — regional GVA, business demography ✅ official.
-- **British Business Bank / ScaleUp Institute** — scale-up cohorts, investor data ✅ official.
-- **Trade-fair calendars** (via AUMA / London & Partners) — dated triggers for launches.
+## 2. Sector screen
 
-## 5. Sector screen (score 0–3 per criterion; keep top sectors)
-| Sector | Visual hero | Launch/content freq | Local growth momentum | Ad-rule freedom | Our proof | Total /15 |
+| Sector | Visual potential | Trigger availability | Rule friction | Close-out treatment |
+|---|---|---|---|---|
+| Automotive retail | High | Dealership openings and franchise launches | Manufacturer/IP approvals | Keep only with a specific dated site/model event |
+| Furniture/design retail | High | Collections, limited editions and stores | Design/archive IP | Keep only with a dated hero product or opening |
+| Luxury D2C/editorial | High | Drops and editorial activations | Image/likeness and claims | Keep only with current dated activation and exact SKU route |
+| Jewellery/luxury experience | High | Collections, boutiques and experiences | Product/partner IP | Keep; awards alone must connect to a filmable current story |
+| Premium food/gifting/retail | High | Seasonal installations, stores and products | Product/food claims | Keep only when the exact date and current season are evidenced |
+| Hotels/hospitality | High | Openings and material refurbishments | Property/entity mapping | HOLD where only recurring seasonal programming exists |
+| Alcohol | High | Releases and visitor experiences | CAP/BCAP and responsible-marketing friction | Conditional; no active candidate this round |
+| Off-plan real estate | High at project level | Project launches | Entity/project/CGI mapping | Reopen only at exact project level |
+| Pharma/medical and abstract financial services | Low or high-friction | Not pursued | High | Excluded from this wave |
+
+## 3. UK electronic-marketing operating rule
+
+The UK route is narrower than the legacy register suggested:
+
+1. **PECR corporate-subscriber rule:** marketing email to a corporate subscriber does not require prior PECR consent in the same way as email to an individual subscriber. This does not remove UK GDPR, identity, opt-out or suppression obligations.
+2. **Individual subscribers:** sole traders and some partnerships require a separate analysis; do not assume the corporate-subscriber route applies. Prior consent or a valid soft opt-in must be evidenced where required.
+3. **Lawful basis:** document the UK GDPR lawful basis separately from PECR. Legitimate interests is not a blanket exemption and requires the appropriate assessment and balancing.
+4. **Message requirements:** identify the sender, provide a valid simple opt-out and honour objections. Maintain suppression so an opted-out recipient is not contacted again.
+5. **Forms/social routes:** do not assume a website contact form, LinkedIn or another direct-message route is outside electronic-marketing rules. Each proposed channel needs its own review.
+6. **Binding send gates:** exact legal form and recipient role, lawful basis, repository duplicate check, private `--server-list` and `--sent-log` checks, owner approval, approved brief/page/assets, and current suppression review.
+7. **No sending from research:** every `outreach_status` remains draft-only or disabled. Only the owner can move a qualified dossier to `brief_approved`.
+
+Official starting point: ICO direct-marketing and PECR guidance, `https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/`.
+
+## 4. ACTIVE_RESEARCH handoff queue
+
+Work order follows `priority`, then descending `fit_score`; where scores tie, the register order is not an owner approval sequence.
+
+| Dossier | Exact entity | Trigger | Tier | Score | Package | Immediate handoff blockers |
 |---|---|---|---|---|---|---|
-| **Hotels & boutique hospitality (London)** | 3 | 3 (seasonal / refurb) | 3 | 3 | 2 (Berlin venue films transfer) | **14** |
-| **Design furniture & home (export/D2C)** | 3 | 2 (collections 2×/yr) | 2 | 3 | 2 (Ethnicraft/Extremis films) | **12** |
-| **Jewellery e-commerce / heritage** | 3 | 3 (seasonal) | 2 | 3 | 2 (Baunat/perfume films) | **13** |
-| **Craft breweries & distilleries (export/tourism)** | 3 | 2 (seasonal / visitor centre) | 2 | **2 (alcohol ad rules: CAP/BCAP + Portman Group)** | 1 (Duvel/Filliers export angle) | **10** (kept with export/tourism only) |
-| **Automotive dealer groups (EV transition)** | 3 | 3 (model launches) | 3 | 3 | 2 (Omoda/Jaecoo/Dongfeng films) | **14** |
-| **Luxury D2C consumer (beauty, apparel, wellness)** | 3 | 3 (drops/campaigns) | 3 | 3 | 1 (CÎME/RainPharma set) | **13** |
-| **Off-plan real estate / listed residential (London)** | 3 | 2 (project launches) | 2 | 3 | 2 (Home Invest/Xior wave) | **12** |
-| **Premium food export (chocolate, cheese, gin)** | 3 | 2 (gift seasons) | 2 | 2 (food claims) | 1 (Neuhaus/whisky set) | **10** |
-| **Financial services / wealth (mutuals, fintech)** | 1 (abstract) | 2 | 3 | **1 (FCA financial promotion rules)** | 1 | **8** — excluded §1.2 unless creative solve found |
-| **SaaS / B2B services** | 0–1 | 2 | 3 | 3 | 0 | ≤9 — explainer-only, not this wave |
-| **Heavy industry / commodities** | 1 | 1 | 1 | 3 | 0 | 6 — excluded §1.2 |
-| **Pharma / medtech** | 2 | 2 | 2 | **0 (Human Medicines Regs 2012 / ABPI code)** | 0 | 6 — excluded §1.2 |
+| `automotive/GB-automotive-lookers.md` | Lookers Limited, `00111876` | Battersea Omoda/Jaecoo formal launch reported 7 Dec 2026 for Jan 2027 | B | 8/P1 | king | Reconfirm launch; private duplicates; owner brief; site/OEM asset permission |
+| `food_drink/GB-food_drink-fortnum-mason.md` | Fortnum & Mason Public Limited Company, `00084909` | Official Christmas-windows making-of published 3 Nov 2026 | B | 8/P1 | king | Revalidate season; private duplicates; owner brief; window/artist asset permission |
+| `jewellery/GB-jewellery-boodles.md` | Boodle & Dunthorne Limited, `00472968` | Walpole Best Luxury Experience award dated 9 Nov 2026; current Townhouse context | B | 8/P1 | king | Check existing Townhouse coverage; private duplicates; owner brief; interior/product permission |
+| `furniture/GB-furniture-heals.md` | Heal's (1810) Limited, `12111617` | Owl Cabinet available 6 Aug / 1 Sep 2026 | C | 6/P2 | knight | Revalidate limited availability; private duplicates; owner brief; exact product-image permission |
+| `consumer/GB-consumer-bluebella.md` | Blue Bella Ltd, `05566892` | Modern Sensuality editorial dated 7 Dec 2026 | C | 6/P2 | knight | Select exact SKU; private duplicates; owner brief; product/likeness permission and brand-safety review |
 
-**Kept (7 core + 1 conditional):** hotels & boutique hospitality, automotive dealer groups, design furniture, jewellery, luxury D2C, off-plan real estate, craft breweries/distilleries (export/tourism only), premium food export. Total 8 sectors.
+### Required negative signals retained
 
-## 6. Long list (Stage 2 output — named companies; Gate 1 applied)
-Gate 1 = top sector + dated trigger ≤6 mo (or launch ≤6 mo) + not in `INVENTORY_PITCHED_2026-12-07.md` (repo grep clean 2026-12-08 — **server-list check still mandatory before first send**, README rule 3) + not an exclusion class.
+- **Lookers:** FY2025 gross profit fell 2.9%, aftersales revenue fell 5.0%, and structural changes/closures and margin pressure remain relevant despite statutory PBT growth.
+- **Fortnum & Mason:** 5% revenue growth is not tier-A hyper-growth; consumer, cost, supply-chain, cyber and product-safety risks remain.
+- **Boodles:** FY2025 operating profit and profit after tax declined despite 19% revenue growth; partner concentration and FX/gemstone exposure remain.
+- **Heal's:** FY2025 turnover declined approximately 3% and gross margin fell from 51.5% to 50.8%, despite improved operating profit and EBITDA.
+- **Bluebella:** latest filed group turnover was broadly flat/down slightly, adjusted EBITDA moved into loss, loss increased, and cash/net assets declined. Double-digit e-commerce growth does not erase those figures.
 
-All companies below are **live-verified via Wikipedia API this session** (category members + opensearch). Trigger dates and financials are **⚠️ inferred** — must be confirmed via Companies House filings / FAME / trade press before any send.
+## 5. HOLD decisions — opened dossiers
 
-| # | Company | Sector | Trigger (≤6 mo, ⚠️ verify) | Tier guess | Keep? |
-|---|---|---|---|---|---|
-| 1 | **Adnams** (Suffolk brewery) | craft brewery (export) | new export markets, visitor centre refresh | A | ✅ dossier |
-| 2 | **Cotswolds Distillery** (whisky/gin) | distillery (export) | whisky maturation releases, tourism growth | A | ✅ dossier (export angle) |
-| 3 | **Heal's** (furniture, London) | design furniture | new collections, flagship refresh | A | ✅ dossier |
-| 4 | **Asprey** (jewellery, London) | jewellery heritage | royal warrant refresh, global e-comm push | A | ✅ dossier |
-| 5 | **Boodles** (jewellery, London/Liverpool) | jewellery | new high-jewellery collection launch | A | ✅ dossier |
-| 6 | **Pendragon PLC** (dealer group) | automotive (EV) | EV model launches (BYD, Polestar, etc.) | A | ✅ dossier |
-| 7 | **Lookers PLC** (dealer group) | automotive (EV) | OEM EV transitions, site upgrades | A | ✅ dossier |
-| 8 | **Sytner Group** (dealer group) | automotive (premium/EV) | new EV franchises, London sites | B | ✅ dossier |
-| 9 | **The Body Shop** (D2C beauty) | luxury D2C | refill/activism campaigns, B Corp recert | B | ✅ dossier |
-| 10 | **Bluebella** (lingerie/D2C) | luxury D2C | seasonal drops, influencer campaigns | B | ✅ dossier |
-| 11 | **Ace Hotel London** (boutique hotel) | hotels/boutique | Shoreditch refurb / programming | B | ✅ dossier |
-| 12 | **Bulgari Hotel London** (luxury hotel) | hotels/boutique | Knightsbridge events, brand collabs | B | ✅ dossier |
-| 13 | **Canary Riverside Plaza** (hotel/residences) | hotels/real estate | new residence phase launch | B | ✅ dossier |
-| 14 | **Berkeley Group** / **St James** (off-plan residential) | real estate | London project launches (Kensington, etc.) | B | ✅ dossier |
-| 15 | **Barratt / Taylor Wimpey** (listed housebuilders) | real estate | new London developments | B | long list only |
-| 16 | **Hotel Chocolat** (chocolate D2C) | premium food | seasonal collections, cocoa farm tourism | C | ✅ dossier |
-| 17 | **Fortnum & Mason** (premium food) | premium food | Christmas/hampers campaign | C | ✅ dossier |
-| 18 | **Masons Gin** (Yorkshire distillery) | distillery (export) | new expressions, export growth | C | ✅ dossier (export angle) |
-| 19 | **Plymouth Gin** (heritage distillery) | distillery (export) | visitor centre, tourism | C | long list only |
-| 20 | **Sacred Spirits** (London distillery) | distillery (export) | micro-distillery tours, export | C | long list only |
-| 21 | **Blacks Outdoor Retail** (outdoor/D2C) | luxury D2C | seasonal kit launches | C | long list only |
-| 22 | **Argos / Sainsbury's (Habitat)** — excluded (retail price-led, no hero film need) | — | — | — | ❌ Gate 1 |
+| Dossier | Decision | Binding reason | Reopen evidence required |
+|---|---|---|---|
+| `automotive/GB-automotive-sytner.md` | HOLD | Legacy EV/site triggers not revalidated | Exact current launch/opening, current accounts and fresh marketing audit |
+| `consumer/GB-consumer-body-shop.md` | HOLD | Current UK entity/perimeter and fresh trigger unresolved | Exact entity, post-restructuring scope, current launch and financials |
+| `food_drink/GB-food_drink-adnams.md` | HOLD | Inferred export/tourism trigger; alcohol friction | Dated release/opening, exact entity/accounts and compliant treatment |
+| `food_drink/GB-food_drink-cotswolds-distillery.md` | HOLD | Inferred maturation/export trigger; alcohol friction | Dated release, exact entity/accounts and responsible-marketing plan |
+| `food_drink/GB-food_drink-hotel-chocolat.md` | HOLD | Fresh trigger and current post-acquisition scope unresolved | Exact entity, current launch and comparable financial evidence |
+| `food_drink/GB-food_drink-masons-gin.md` | HOLD | No current launch/growth/budget evidence; alcohol friction | Exact entity, fresh release/opening and official growth evidence |
+| `hotels/GB-hotels-bulgari.md` | HOLD | No dated London-specific launch; entity/financial scope unresolved | Property-specific trigger and exact UK entity/accounts |
+| `hotels/GB-hotels-canary-riverside.md` | HOLD | Inferred residence/property trigger; entity scope unresolved | Current launch and separate hotel/residence entity mapping |
+| `jewellery/GB-jewellery-asprey.md` | HOLD | Heritage is not a trigger; current launch and financials unresolved | Dated collection/boutique event and exact entity/accounts |
+| `real_estate/GB-real_estate-berkeley.md` | HOLD | Combined group/brand record lacks one exact project/entity trigger | Project-level launch, marketing entity and approved CGI |
 
-**Dropped at Gate 1:** major banks (in-house creative), telecoms (BT/Vodafone — in-house), pharma (GSK/AstraZeneca — ad rules), supermarkets (Tesco/Sainsbury's — price-led), oil/gas (BP/Shell — heavy industry).
+HOLD records contain nine sections for audit continuity but deliberately contain no film concept or outreach draft. They are excluded from the active work queue.
 
-## 7. What Stage 6 (feedback loop) needs from the server
-- **Channel attribution:** UK e-mail (corporate-subscriber) vs LinkedIn vs contact form vs walk-in (London venues). `feedback.json` needs a `channel` field per send.
-- **PECR compliance log:** every e-mail send must record (a) corporate-subscriber determination (Companies House legal form), (b) opt-out link inclusion, (c) physical address in footer.
-- **Per-sector reply rates:** computed from `sent.log` + Hostinger open/click + pitch-page analytics, every 2 weeks.
-- **DROP rule:** 0 replies after ≥40 sends in a sector → drop sector.
-- **DOUBLE rule:** reply rate >5 % in a sector → double send cadence.
-- **Re-weighted "Our proof" score (0–3):** carried into the next market screen (Brussels/Paris).
+## 6. DROP decisions
 
-## 8. Sources + blockers
-- Wikipedia API category members (this session): `Breweries in England`, `Distilleries in England`, `Hotels in London`, `Furniture companies of the United Kingdom`, `Jewellery retailers of the United Kingdom`, `Retail companies of the United Kingdom`.
-- Prices: `launch/site_work/prices_by_lang.json` `en` tier.
-- Law: PECR 2003 reg 22, ICO direct marketing guidance, UK GDPR.
-- **Blocker:** Companies House API rate limits (60 req/min) — batch verification needs pacing.
-- **Blocker:** FAME / Tech Track / FT1000 paywalls — rely on public summaries + Companies House filed accounts.
-- **Blocker:** Alcohol ad rules (CAP/BCAP + Portman Group) — brewery/distillery dossiers must be export/tourism angle only, no product-consumption imagery.
+| Dossier | Decision | Reason |
+|---|---|---|
+| `automotive/GB-automotive-pendragon.md` | DROP | The legacy standalone dealership-network prospect no longer matches the post-Lithia operating perimeter. Any future opportunity requires a newly scoped entity and trigger. |
+| `hotels/GB-hotels-ace-hotel.md` | DROP | Ace Hotel London permanently closed in September 2024; it is not a current property prospect. |
+
+DROP records remain only as duplicate-prevention/audit records. No production or outreach is permitted.
+
+## 7. Other named discovery-pool candidates — closed at discovery
+
+These names appeared in the legacy long list but did not receive a corrected nine-section dossier. They are not active and must not enter an outreach list.
+
+| Name | Decision | Reason |
+|---|---|---|
+| Barratt / Taylor Wimpey | HOLD at discovery | Combined legacy reference is not an exact current project/entity trigger |
+| Plymouth Gin | HOLD at discovery | No current dated company-specific trigger established; alcohol friction |
+| Sacred Spirits | HOLD at discovery | No current dated company-specific trigger established; alcohol friction |
+| Blacks Outdoor Retail | HOLD at discovery | Generic seasonal-kit rationale does not meet Gate 1 |
+| Argos / Sainsbury's Habitat | DROP for this wave | Legacy combined prospect is not an exact entity/project with a evidenced visual-hero trigger |
+| Major banks, telecoms, pharma, supermarkets and oil/gas named in the legacy exclusion note | DROP for this wave | Sector/exclusion decision only; not individually qualified companies or dossiers |
+
+No unreviewed name may be treated as approved merely because it appeared in the old discovery list.
+
+## 8. Production and asset handoff rules
+
+1. `ACTIVE_RESEARCH` means research complete only. It does not imply `brief_approved`, keyframe approval, page generation or outreach approval.
+2. Section 7 in each active dossier is the production starting point. Follow `VIDEO_STANDARD_PRACTICE.md` and the showcase concept rules.
+3. Product-specific keyframes require official imagery through approved image-edit routes. Official URLs are research references, not reuse permission.
+4. Do not draw a real vehicle, furniture item, jewellery piece, lingerie SKU, window installation or Townhouse interior from imagination.
+5. Logos, claims and readable text are added in post only from authorised copy/artwork. Preserve the concept-film end card and AI disclosure.
+6. The user-authorised generic-asset exception permits original unbranded previsualisation only when clearly labelled generic. It cannot be substituted for a prospect's actual product or premises.
+7. Personal contacts are excluded. If the owner later authorises private contact storage, it belongs only in the private server store, never in these dossiers or generated pages.
+8. Revalidate time-sensitive launches, seasonal displays and product availability immediately before proposed use.
+
+## 9. Outreach-draft status
+
+The five active dossiers contain a subject and three-sentence opener for owner review only. They are **not approved drafts for sending**. Before any first email run on the outreach machine:
+
+```bash
+python3 dupcheck.py --server-list /path/recipients.json --sent-log /path/sent.log
+```
+
+A zero repository-side duplicate result does not satisfy this private check. No send, follow-up, page publication or social/contact-form message is authorised by this register.
+
+## 10. Primary sources and audit limitations
+
+- Companies House filing histories: Lookers `00111876`; Heal's `12111617`; Blue Bella `05566892`; Fortnum & Mason `00084909`; Boodle & Dunthorne `00472968`; Sytner `02883766`.
+- Lookers trigger: Motor Trader Lookers index, `https://www.motortrader.com/tag/lookers`, 7 December 2026; trade press.
+- Heal's trigger and product references: `https://www.heals.com/pages/the-owl-cabinet`.
+- Bluebella trigger: `https://www.bluebella.com/pages/bb-world`, 7 December 2026 item.
+- Fortnum & Mason trigger: official film `https://www.youtube.com/watch?v=xIVgwc43Rtg`, 3 November 2026; campaign page `https://www.fortnumandmason.com/stories/christmas-windows-2026`.
+- Boodles trigger: Walpole official winners report `https://www.thewalpole.co.uk/news/all-the-winners-at-the-british-luxury-awards-2026`, 9 November 2026; Boodles journal and official channel.
+- Ace Hotel closure: public closure announcement/reporting; closed September 2024.
+- Pendragon transaction: official/company reporting of the completed Lithia acquisition in February 2024.
+- Paid-media status remains unknown where Meta/Google libraries could not be accessed. Fast checks and empty search results were not converted into “no ads.”
+- Scanned Companies House PDFs were OCRed for research. Ambiguous figures require visual filing verification before external publication; the figures used in active dossiers were reconciled to the extracted accounts and carry year/scope labels.

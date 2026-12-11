@@ -1,142 +1,110 @@
-# Germany market screen (METHODOLOGY.md Stage 1) — with Stage 2 named long list
+# Germany prospect research — closed register and production handoff
 
-> Status: **LIVE-SEARCH VERIFIED (partial)** — live search restored 2026-12-08 via `tools/websearch.py` (Bing HTML + chromium headless shell). Company names below are **documented entities** (Wikipedia / industry directories / own sites, verified this session); financials and current triggers still need the Handelsregister + Bundesanzeiger pull before any send (❓ marks). Legal analysis grounded in statute text (UWG §7, GDPR, AI Act Art. 50).
+> **State at 2026-12-10:** the 20 named company candidates from the discovery wave are closed as **1 ACTIVE_RESEARCH, 18 HOLD and 1 DROP**. No candidate is send-ready or brief-approved. Hermle has a complete nine-section film handoff; electronic outreach remains disabled for every German candidate without documented prior express consent. This register supersedes the earlier live-search/pending version.
 
----
+## 1. Market and language
 
-## 1. Languages and pitch language
+- **Primary pitch language:** German, formal Sie. English may support international technical groups, but a German pitch page must exist before any authorised approach.
+- **Region:** `west`; use only the approved catalogue. The former claims about local production-house price floors and percentage undercutting were unsupported and are removed.
+- **Entity evidence:** Handelsregister and Bundesanzeiger/official issuer filings for the exact legal entity; official product/event material for the trigger. Registry access or extraction failure is not a negative finding.
+- **Discovery discipline:** a discovery pool is not a dossier quota. Failed gates remain HOLD/DROP rather than being promoted to fill a market target.
 
-| Language | Where | Pitch rule |
+## 2. Binding German electronic-marketing rule
+
+Under [UWG §7(2) no. 2](https://www.gesetze-im-internet.de/uwg_2004/__7.html), advertising by electronic mail requires prior express consent, including in B2B. Section 7(3)'s existing-customer exception is not available to a new BIG DOGMA prospect. A GDPR lawful basis does not displace this channel-specific requirement.
+
+Accordingly:
+
+- no cold promotional email;
+- no promotional website contact-form submission presented as a loophole;
+- no unsolicited promotional LinkedIn, Xing or other social/direct message presented as exempt;
+- an Impressum, generic company address or public profile is not advertising consent;
+- research, qualification and non-electronic production planning may continue, but do not make a record send-ready.
+
+Postal, telephone and in-person/event routes require their own exact-route legal and owner review; they are not automatically cleared by this register. AI-generated concept material remains subject to the project's disclosure and end-card rules.
+
+## 3. Sector screen
+
+| Sector | Visual hero | Budget | Lawful-route reachability | Trigger density | Current decision |
+|---|---:|---:|---:|---:|---|
+| Precision manufacturing / automation | 3 | 3 | 1 | 3 | KEEP for research and approved event/in-person planning |
+| Design furniture / interiors | 3 | 2 | 1 | 2 | HOLD this wave except where a new exact trigger and lawful route are evidenced |
+| Hotels / hospitality | 3 | 2 | 1 | 2 | HOLD; no unsolicited electronic queue |
+| Regional food / drink | 3 | 2 | 1 | 2 | HOLD; seasonal and alcohol-rule friction require exact review |
+| Cycling / automotive retail | 3 | 2 | 1 | 2 | HOLD; no current qualified trigger/entity/budget combination |
+| Real estate | 2 | 2 | 1 | 2 | No exact candidate was opened in this wave |
+
+Scores are comparative research-screen scores, not company fit scores. Germany has no response-proof score yet. No channel-mix response assumptions are carried over from the obsolete register.
+
+## 4. ACTIVE_RESEARCH handoff
+
+| Candidate | Exact scope | Tier | Score | Trigger | Handoff | Contact state |
+|---|---|---:|---:|---|---|---|
+| [HERMLE](../manufacturing/DE-manufacturing-hermle.md) | Maschinenfabrik Berthold HERMLE AG; C 22 MT GEN2 | B | 7 / P2 | Official 8 Jul 2026 launch announcement; planned 2026–2027 rollout and dated 2027 events | Nine sections complete; official product-image research references; `research_done` | `disabled_no_prior_express_electronic_marketing_consent` |
+
+HERMLE's official 9M2026 group release reports €373.0M turnover (+14.0%) and €427.2M orders (+21.0%). The same release retains volatility, tariff, product-mix, one-off and profit-momentum qualifications; the dossier preserves them. Existing official product/application videos mean zero video-gap points.
+
+Before production: owner brief approval, launch/event revalidation, exact variant/configuration lock, approved official imagery and technical/brand QC. The generic unbranded CNC keyframe is framing previsualisation only, never a HERMLE product depiction. Before any approach: direct registry refresh, exact lawful-route evidence, German page, private server/sent-log duplicate check, approved brief/page/assets and explicit owner approval.
+
+## 5. HOLD register — 18 candidates
+
+HOLD means no complete production dossier and no outreach draft. Reopening requires a new dated trigger plus exact entity, budget/visual-fit and lawful-route evidence; it is not an indefinite “pending verification” label.
+
+| Candidate | Sector | Decision and re-entry condition |
 |---|---|---|
-| **German** | National; mandatory for Mittelstand, public sector, southern Länder | **Primary** — German-language pitch page + opener. Formal "Sie" form. |
-| **English** | Berlin startup/tech scene, international HQs, expat-heavy hospitality | **Secondary** — acceptable in Berlin creative/tech sectors; never for Mittelstand or southern Germany. |
-| Regional (Bavarian, etc.) | Never in writing | — |
+| Augustiner-Bräu | food_drink | HOLD — recurring Oktoberfest/seasonality is not a fresh company-specific trigger; require a new dated launch/event and exact entity/budget review. |
+| Erdinger Weißbräu | food_drink | HOLD — generic season/export claims do not pass Gate 1; require a dated launch and current company scope. |
+| Dr. Loosen | food_drink | HOLD — ProWein seasonality alone is insufficient; require official participation/product news and exact estate/entity scope. |
+| Weingut Robert Weil | food_drink | HOLD — trade-fair timing alone is insufficient; require dated company news and current financial/budget evidence. |
+| CHIRON Group | manufacturing | HOLD — no current company-specific launch dossier completed; require exact entity, fresh product trigger and current filings. |
+| HELLER | manufacturing | HOLD — EMO/Hannover references are not a dated current trigger by themselves; require exact entity and launch evidence. |
+| Walter Knoll | furniture | HOLD — former imm Cologne assumption is not current; require a fresh official launch/showroom trigger and entity review. |
+| Rolf Benz | furniture | HOLD — no current qualified trigger and entity/budget package; retain outside production. |
+| Autohaus Wolfsburg / Hotz & Heitmann | automotive | HOLD — generic OEM model calendars do not prove a dealer-specific campaign; require exact dealer entity, launch scope and local budget evidence. |
+| Gottfried Schultz | automotive | HOLD — group perimeter and a current campaign trigger require refresh; no outreach. |
+| Riese & Müller | automotive | HOLD — Eurobike seasonality is not enough; require an official dated model launch and current entity/financial scope. |
+| CUBE | automotive | HOLD — no current exact model/entity package passed the gates; reopen only on official dated evidence. |
+| Orania.Berlin | hotels | HOLD — ITB/seasonality is not a fresh opening or campaign trigger; require current operator/entity and dated event evidence. |
+| Hotel am Steinplatz | hotels | HOLD — exact operating entity and fresh trigger not established; brand/owner/operator must be separated before reopening. |
+| nhow Berlin | hotels | HOLD — brand/property/operator perimeter and dated property-specific trigger require resolution. |
+| Annemarie Börlind | consumer | HOLD — former trade-fair assumption is stale; require a current official launch and exact entity/financial review. |
+| VAUDE | consumer | HOLD — ISPO seasonality alone is not Gate 1 evidence; require a current product/sustainability launch with film placement. |
+| The Barn | food_drink | HOLD — café seasonality is not a qualified trigger; require a dated opening/product launch and exact entity/budget evidence. |
 
-**Rule:** German first, English fallback only for Berlin creative/tech and international hospitality. The pitch page must exist in German before any outreach.
+## 6. DROP register — 1 candidate
 
----
+| Candidate | Decision |
+|---|---|
+| Interlübke / Lübke GmbH | **DROP for this wave.** Contemporary reporting on 28 April 2026 describes a new insolvency filing and search for an investor. Do not use the legacy imm Cologne hypothesis or treat the former Interlübke Gebr. Lübke GmbH & Co. KG as the current entity. Reconsider only after a verified completed restructuring, stable exact entity and new commercial trigger. |
 
-## 2. Outreach law (cold B2B contact) — **CRITICAL DIFFERENCE FROM BELGIUM**
+Source: [RP Online, 28 April 2026](https://rp-online.de/wirtschaft/unternehmen/interluebke-insolvent-traditionsmarke-vor-dem-aus_aid-147513779). This decision is a prospecting gate, not a claim that every successor or asset transaction is legally resolved.
 
-| Instrument | Rule | Impact |
-|---|---|---|
-| **UWG §7 (Gesetz gegen den unlauteren Wettbewerb)** | **Cold e-mail to businesses is generally NOT permitted** without prior express consent. Exceptions (existing customer / similar products) both require an existing relationship. B2B cold e-mail = **abmahnfähig** (cease-and-desist risk from competitors and consumer-protection associations, per-message fines). | **The BE methodology's e-mail-led funnel is BLOCKED for Germany.** Outreach must use: (a) contact forms on the company's own site (Impressumspflicht anchors a reachable contact), (b) LinkedIn/Xing InMail (platform ToS), (c) in-person/walk-in (G1 launch kit model), (d) postal mail (not covered by §7). |
-| GDPR | Lawful basis for B2B contact: legitimate interest (Recital 47) — but UWG §7 overrides for the *channel* (e-mail). | Contact-form and LinkedIn outreach are compliant; cold e-mail is not. |
-| AI Act Art. 50 | Same transparency duty as BE: label AI-generated content. | Same disclosure line on the pitch page. |
-| Impressumspflicht (TMG §5) | Every German commercial website must carry an Impressum with a reachable contact. | Contact-form route is legally anchored. |
+## 7. Discovery patterns that were never company dossiers
 
-**Channel mix for DE (replaces BE's e-mail-first):**
-1. **Contact form** on the target's own website (primary; documented in each dossier).
-2. **LinkedIn** to the named role (secondary; InMail or connection request with note).
-3. **Walk-in / in-person** for hospitality/venue targets in Berlin (G1 launch kit §3 model).
-4. **Postal** (optional; slow, no §7 risk).
+The old register's three unnamed Berlin walk-in venue patterns and unnamed Bauträger pattern are not counted as opened companies and are not silently converted into leads. Any future venue or developer requires its own exact entity, Gate 1 evidence and route review. The previous “40-venue” execution pattern does not override the current no-quota rule.
 
-**Never:** cold e-mail to a German address. Not even "just one". The Abmahnung risk is real and the fine is per-message.
+## 8. Asset and production rules
 
----
+- Official images are references, not permission to reuse.
+- Product-specific films require approved official references through the approved image-edit route; no imagined machine geometry, interface, logo or technical claim.
+- Original unbranded previsualisation may be reused only when labelled generic and never presented as the prospect's actual product.
+- `research_done → brief_approved → kf_in_progress → kf_approved → video_in_progress → film_qc → pitch_sent`; only the owner sets `brief_approved`.
+- Work order is priority then descending fit score, skipping HOLD/DROP. ACTIVE_RESEARCH is not page-generation, production or outreach approval.
 
-## 3. Price region and price perception
+## 9. Validation and contact gates
 
-- **Region:** west (same as BE/NL/FR/UK). Ladder already calibrated: KRONOS €2,400–4,800 · HERALD €800–1,600 · BARON €400–800/mo.
-- **Berlin premium:** creative-agency density is high; price sensitivity lower in hospitality/venues (G1 kit: CORE package $800–1,500 + $50–150/mo for menu-board wedge).
-- **Mittelstand reality:** traditional SMBs expect local production-house pricing (€3,000–8,000 for a 30 s spot); our €2,400–4,800 KRONOS-west undercuts the local floor by 30–50% — lead with that anchor.
-- **Trade-fair calendar as trigger:** Hannover Messe, IAA, Gamescom, ITB, ISM, Ambiente, Automechanika, Eurobike, ISPO, ProWein — each is a dated trigger for pre-fair film demand (6–8 weeks before).
+After dossier writes:
 
----
+```bash
+python3 build_index.py
+python3 build_index.py --check
+python3 dupcheck.py
+```
 
-## 4. Growth data sources (for verification and the feedback loop)
+The repository duplicate check is only one gate. On the outreach machine, immediately before any lawful first contact:
 
-| Source | What it gives | Access |
-|---|---|---|
-| **Handelsregister** (handelsregister.de) | Company registration, legal form, directors (roles only) | Free, public |
-| **Bundesanzeiger** (bundesanzeiger.de) | Annual filings, financial statements | Free, public |
-| **AUMA** (auma.de) | Trade-fair calendar = dated triggers | Free |
-| **Wikipedia list/category pages** | Named company candidates per sector (used this session) | Free |
-| **weingut-ranglisten.de / Eichelmann** | Winery rankings (top estates) | Free/paid |
-| **bautraeger24.de** | Developer directory | Free |
-| **Destatis** (destatis.de) | Regional business statistics | Free |
+```bash
+python3 dupcheck.py --server-list /path/recipients.json --sent-log /path/sent.log
+```
 
-**Mandatory before any send:** Handelsregister extract + Bundesanzeiger filing check for the specific company (same discipline as CBSO/KBO for BE).
-
----
-
-## 5. Sector screen (score 0–3 per criterion; keep top sectors)
-
-Criteria: (1) visual hero strength, (2) budget signal, (3) outreach reachability under §7 channel mix, (4) trigger frequency, (5) our proof (DE has none yet → 0 for all until first sends).
-
-| Sector | Visual | Budget | Reachable | Trigger | Proof | **Total** | Verdict |
-|---|---|---|---|---|---|---|---|
-| **Hospitality / venues (Berlin wedge)** | 3 | 2 | 3 (walk-in) | 3 (seasonal + G1) | 0 | **11** | KEEP — G1 launch kit primary |
-| **Mittelstand manufacturing (B2B)** | 2 | 3 | 2 (contact form) | 2 (trade fairs) | 0 | **9** | KEEP — Hannover Messe trigger |
-| **Design furniture / interiors** | 3 | 2 | 2 | 2 (imm Cologne) | 0 | **9** | KEEP |
-| **Automotive dealers / mobility** | 3 | 2 | 2 | 2 (IAA, launches) | 0 | **9** | KEEP — exclude OEM in-house giants |
-| **Food & beverage (regional)** | 3 | 1 | 2 | 2 (ISM, ProWein, seasons) | 0 | **8** | KEEP — alcohol rules flagged |
-| **Hotels / hospitality (non-Berlin)** | 3 | 2 | 2 | 2 (ITB, seasons) | 0 | **9** | KEEP |
-| **Construction / real estate** | 2 | 2 | 2 | 2 (EXPO REAL, BAU) | 0 | **8** | KEEP |
-| **Education / Nachhilfe** | 1 | 1 | 2 | 2 (exam seasons) | 0 | **6** | Bench — weak visual hero |
-| **Insurance / finance** | 1 | 3 | 2 | 1 | 0 | **7** | Bench — BaFin rules add friction |
-| **Big OEMs / pharma / energy / listed landlords** | — | — | — | — | — | — | EXCLUDE (in-house studios, ad rules, procurement walls) |
-
-**Top 6 sectors for DE pilot:** hospitality/venues (Berlin), Mittelstand manufacturing, design furniture, automotive dealers, food & beverage, hotels. Same 30/40/30 tier target.
-
----
-
-## 6. Long list (Stage 2 output, 24 named companies; Gate 1 applied)
-
-Gate 1: top sector + dated trigger (6 mo) + not in INVENTORY_PITCHED_2026-12-07.md + not an exclusion class. Names verified this session via Wikipedia / industry directories / own sites (sources in §9); **financials + current triggers pending Handelsregister/Bundesanzeiger pull (❓) before any send**.
-
-| # | Company | Sector | City/Region | Trigger (verify ❓) | Tier guess |
-|---|---|---|---|---|---|
-| 1 | (G1 walk-in venue — pattern) | hospitality | Berlin | G1 40-venue gate | C |
-| 2 | (G1 walk-in café/bakery — pattern) | hospitality | Berlin | G1 wedge | C |
-| 3 | (G1 walk-in Balkan grill — pattern) | hospitality | Berlin | G1 wedge | C |
-| 4 | Augustiner-Bräu | food_drink | Munich, Bavaria | Oktoberfest pre-season | B |
-| 5 | Erdinger Weißbräu | food_drink | Erding, Bavaria | season + export | B |
-| 6 | Dr. Loosen (Weingut) | food_drink | Bernkastel, Mosel | ProWein (Mar) | B |
-| 7 | Weingut Robert Weil | food_drink | Kiedrich, Rheingau | ProWein (Mar) | B |
-| 8 | Hermle (Maschinenbau) | manufacturing | Gosheim, BW | Hannover Messe (Apr) | A |
-| 9 | Chiron Group | manufacturing | Tuttlingen, BW | Hannover Messe / EMO | A |
-| 10 | Heller (Maschinenbau) | manufacturing | Nürtingen, BW | EMO / Hannover Messe | A |
-| 11 | Walter Knoll | furniture | Herrenberg, BW | imm Cologne (Jan) | B |
-| 12 | Rolf Benz | furniture | Nagold, BW | imm Cologne (Jan) | B |
-| 13 | Interlübke | furniture | Lippstadt, NRW | imm Cologne (Jan) | C |
-| 14 | Autohaus Wolfsburg (Hotz & Heitmann) | automotive | Wolfsburg, NI | model launch calendar | C |
-| 15 | Gottfried Schultz (dealer group) | automotive | Duisburg, NRW | model launch calendar | B |
-| 16 | Riese & Müller (e-bikes) | automotive | Mühltal, Hesse | Eurobike (Jun) | B |
-| 17 | Cube (bicycles/e-bikes) | automotive | Waldershof, Bavaria | Eurobike (Jun) | B |
-| 18 | Orania.Berlin (hotel) | hotels | Berlin | ITB (Mar) + season | B |
-| 19 | Hotel am Steinplatz (design hotel) | hotels | Berlin | ITB (Mar) + season | B |
-| 20 | nhow Berlin (design hotel) | hotels | Berlin | ITB (Mar) + season | C |
-| 21 | (Bauträger pattern — verify via bautraeger24.de) | real_estate | Berlin/Munich | EXPO REAL (Oct) | A |
-| 22 | Annemarie Börlind (natural cosmetics) | consumer | Calw, BW | Beautyworld (May) | B |
-| 23 | VAUDE (outdoor) | consumer | Tettnang, BW | ISPO (Nov) | B |
-| 24 | The Barn (specialty coffee roaster) | food_drink | Berlin | season + café channel | C |
-
-**Execution note:** the G1 launch kit's 40-venue Berlin walk-in plan (§3) runs **parallel** to this dossier pipeline — rows 1–3 are the G1 wedge (no dossier, walk-in); rows 4–24 are the standard dossier funnel via contact form + LinkedIn. Rows 8–10 (Maschinenbau) are B2B industrial: the film brief is the factory/product-process film for trade-fair screens, not consumer emotion.
-
----
-
-## 7. What Stage 6 (feedback loop) needs from the server
-
-Same as BE: counts only (sent, opens, page_views, replies) per sector, per country, per tier — pulled every 2 weeks. **Channel attribution must distinguish contact-form vs LinkedIn vs walk-in** (the §7 channel mix makes e-mail metrics irrelevant for DE). Add a `channel` field to `feedback.json` for DE rows.
-
----
-
-## 8. Blockers and open questions
-
-1. **Live search restored but noisy** — `tools/websearch.py` (Bing HTML) returns irrelevant results for German business queries; Wikipedia API + direct site fetches are the reliable evidence path (used for the names above). Search-engine tooling needs a better engine (or the `search_engine` tool back) for broad discovery.
-2. **UWG §7 channel mix** — the contact-form + LinkedIn model is slower than e-mail; expect longer cycles and lower volume. The G1 walk-in wedge (Berlin venues) bypasses this entirely for hospitality.
-3. **German-language pitch page** — must exist before any outreach; the BE pitch-page engine (`cut/sector_pitch.py`) needs a `lang=de` template variant.
-4. **Registry pull pending** — every row needs Handelsregister + Bundesanzeiger before send (❓ marks).
-5. **Server-list duplicate check** — same `dupcheck.py --server-list` run required on the outreach machine before any DE send.
-
----
-
-## 9. Sources (this session, 2026-12-08)
-
-1. Wikipedia API (de.wikipedia.org/w/api.php) — Kategorie:Hotel in Berlin (Orania, am Steinplatz, nhow, Estrel, Adlon…); Liste von Fahrradherstellern (Riese & Müller, Cube, Canyon…); accessed 2026-12-08
-2. autohaus-wolfsburg.de — dealer site verified live (Hotz & Heitmann GmbH & Co. KG), accessed 2026-12-08
-3. weingut-ranglisten.de — German winery ranking directory, accessed 2026-12-08
-4. bautraeger24.de — developer directory, accessed 2026-12-08
-5. wellness-heaven.de — German wellness-hotel directory, accessed 2026-12-08
-6. UWG §7 / GDPR Art. 6(1)(f) + Recital 47 / AI Act Art. 50 / TMG §5 — statute text
+Private server results and any personal contact data stay outside repository research. No send occurs from this work. Any future electronic route needs documented prior express consent, sender identity, opt-out/suppression handling where applicable, exact legal review and explicit owner approval.

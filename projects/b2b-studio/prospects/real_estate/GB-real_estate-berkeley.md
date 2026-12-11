@@ -1,95 +1,72 @@
 ---
 # ===== MACHINE-READABLE HEADER =====
 id: GB-real_estate-berkeley
-company: "Berkeley Group / St James"
-brand_for_film: "Berkeley Group"
+company: "Berkeley Group / St James — intended brand/entity/project mapping unresolved"
+brand_for_film: "Berkeley Group / St James"
 country: "GB"
-markets: ["GB", "CN", "HK", "SG", "AE", "MY"]
+markets: [GB]
 region_pricing: "west"
 sector: "real_estate"
 bd_film_category: "developer"
 growth_tier: "B"
-fit_score: 7
-priority: "P2"
-website: "https://www.berkeleygroup.co.uk"
+fit_score: 5
+priority: "HOLD"
+website: "https://www.berkeleygroup.co.uk/"
 lang_pitch: "en"
-recommended_package: "king"
-already_pitched_check: "grep clean 2026-12-08"
-research_date: 2026-12-08
-researched_by: "prospect_agent_uk"
+recommended_package: "knight"
+research_decision: "HOLD"
+already_pitched_check: "repo-side clean 2026-12-11; private server-list and sent-log checks not run because candidate is HOLD"
+research_date: 2026-12-11
+researched_by: "GB research reconstruction"
 film_status: research_done
+outreach_status: "disabled_hold"
 ---
 
-# Berkeley Group / St James — prospect dossier
+# Berkeley Group / St James — intended brand/entity/project mapping unresolved — closed research record
 
-## 1. Snapshot
-- **What they do:** UK's premier residential developer (LSE: BKG), ~£3B revenue. Brands: Berkeley, St James (London prime), St Edward, St George, St William. Kensington, Chelsea, Southbank, Greenwich, major regeneration.
-- **Why them, why now:** **⚠️ Inferred** — major London project launches (Kensington, Southbank, Greenwich Peninsula 2024-25), international buyer roadshows, sustainability/net-zero commitments, St James brand refresh.
-- **Growth tier & evidence:** B — scale, London prime dominance, international buyer reliance. Revenue ~£3B (⚠️ Companies House 2023 pending).
-- **One-line pitch:** "London's address makers — the film that makes every show apartment feel like home for Hong Kong and Singapore buyers."
+## 1. Snapshot (30-second read)
+- **Decision:** `HOLD`. No single current project launch was mapped to an exact marketing entity and approved visual asset set. The legacy combined brand/entity record is too broad for outreach or film handoff.
+- **Gate conclusion:** this is a final research decision for the current round, not an indefinite pending label. No quota is filled by retaining this record.
+- **Commercial status:** not a production or outreach candidate. The score is diagnostic only while priority is `HOLD`.
 
 ## 2. Business deep dive
-- Model: Residential development (sale), mixed-use regeneration, build-to-rent, affordable housing partnerships.
-- Brands: St James (prime central London), Berkeley (regional), St Edward (joint ventures), St George (London), St William (joint venture).
-- Customers: UK owner-occupiers, international investors (HK, SG, CN, AE, MY), institutional, PRS operators.
-- Geography: London & South East (core), Birmingham, Oxford, Cambridge, Home Counties.
-- Size: ~3,500 employees, revenue ~£3B, LSE listed, FTSE 250.
-- Ownership: Public (LSE: BKG), family influence (Pidgley legacy).
+- Reopen at project level only after confirming the development brand, legal entity, launch date, current financial/group context and approved computer-generated imagery. A group-level revenue estimate is not a project trigger.
+- Only the official brand/group context in Section 9 is retained. Unsupported legacy store counts, revenue ranges, launch claims and ownership descriptions have been removed rather than repeated with a new date.
 
 ## 3. Growth & financial signals
 | Metric | Value | Year | Source | Confidence |
 |---|---|---|---|---|
-| Revenue | ~£3B | 2023 | Annual report | ✅ official |
-| London share | ~70% | 2023 | Annual report | ✅ official |
-| Int'l buyers | ~40% (prime) | 2023 | Press | ⚠️ press |
-| Units/yr | 3,500+ | 2023 | Annual report | ✅ official |
-| Net zero target | 2040 | 2024 | Website | ✅ official |
+| Current qualification evidence | Not established to the required standard | 2026 close-out | Section 9 | ❓ unresolved; no numeric estimate used |
+
+- No revenue, growth rate or profit is inferred. A failed, empty or partial search is not treated as a negative financial finding.
 
 ## 4. Website & marketing audit
-- Site: berkeleygroup.co.uk + stjameslondon.co.uk — premium, show apartment tours, sustainability, investor relations.
-- Video: YouTube (show apartment tours, area films), Instagram. **Gap: no single cinematic brand film for international roadshows / show apartments globally**.
-- Ad: Targeted (property portals, wealth channels), print; limited evergreen brand film.
-- **Gap BIG DOGMA fills:** London prime — Kensington garden → St James show apartment → Greenwich Peninsula skyline → buyer's home in Hong Kong — silent, 25s, for global roadshow screens.
+- The official site/source list was used for identity/context only. No current video-gap or paid-advertising absence is claimed.
+- Meta/Google paid status and complete channel cadence were not established; both remain unknown and irrelevant while the candidate is HOLD.
 
-## 5. Buying committee
-- Decision makers: CEO (Rob Perrins), Group Marketing Director, St James Sales Director, International Sales Director.
-- Gatekeeper: Property marketing agencies (prime central London specialists).
-- Channel: https://www.berkeleygroup.co.uk/contact, international@berkeleygroup.co.uk.
+## 5. Buying committee (roles only)
+- No buying committee is assembled and no contact is stored while the record is HOLD.
+- If reopened, use public company channels and role-based routing only; private server duplicate checks become binding before outreach.
 
 ## 6. Risks & objections
-- Public company — strict compliance, disclosure.
-- Multiple brands = approval matrix.
-- International buyers = sensitive (political/regulatory).
-- Objection: "We have show apartment films." Answer: "Show apartment films are unit-specific. This is BRAND — 25s, silent, plays on every screen from Kensington to Singapore."
+- **Primary risk:** acting on stale or inferred evidence.
+- **Production:** disabled. No official imagery, trademarks, products, properties or people may be used under this closed record.
+- **Outreach:** disabled. No email, form, social message or follow-up is drafted or authorised.
 
-## 7. FILM BRIEF
-- **Concept title:** "The London Address"
-- **Hero:** A Berkeley address — from Kensington garden square → St James show apartment → Greenwich Peninsula → global buyer's door.
-- **Visual language:** Garden square morning, show apartment light, Peninsula skyline, key handover, global door montage.
-- **Palette:** Berkeley green (#006B3F approx), Portland stone, charcoal, gold, ivory — **verify hex**.
-- **Reference images:** Show apartments (Kensington, Southbank, Greenwich), garden squares, construction aerials, key ceremony, area films.
-- **Formats:** 16:9 25s (5×5s) + 9:16 + 6s bumper
-- **Shot list:**
-| # | Dur | Camera | Scene | Held → next | Model |
-|---|---|---|---|---|---|
-| 1 | 5s | drone low | Kensington garden square, morning mist | light lifts → show apartment | LTX-2.5 dev |
-| 2 | 5s | slow dolly | St James show apartment, key on marble | key turns → Peninsula | distilled |
-| 3 | 5s | drone rise | Greenwich Peninsula, Thames, towers rising | crane moves → key | LTX-2.5 dev |
-| 4 | 5s | orbit | key handover, buyer's hands, global door montage | door opens → garden | distilled |
-| 5 | 5s | static | Berkeley crest on Portland stone, London skyline | glow holds → end card | LTX-2.5 dev |
-- **Sound:** Orchestral minimal, piano + strings, 60–70 BPM.
-- **End card:** "Concept film · not commissioned by Berkeley Group" + BIG DOGMA · AI STUDIO | MK
-- **Do-not-show:** Prices, floor plans, competitor developments, readable plans, faces close-up.
+## 7. FILM BRIEF — not authorised
+- **Concept title:** None — `HOLD`.
+- **Hero / visual language / palette:** not commissioned and not to be developed.
+- **Official reference images:** none approved for production.
+- **Formats / shot list / sound:** not applicable while closed.
+- **End card:** not applicable; no concept film is to be produced.
+- **Do-not-show list:** all company products, premises, marks and people until a future reopened dossier passes every gate.
 
 ## 8. Outreach plan
-- Channel: B2B e-mail (corporate subscriber — PLC) PECR permitted; LinkedIn to CEO/Group Marketing Dir; contact form.
-- Subject: "London's address makers — one film for every global roadshow"
-- Opener: "Your Kensington and Greenwich launches and international buyer roadshows deserve a film that travels. We made it — 25s, silent, for every show apartment screen worldwide. No cost to review."
-- Cadence: Day 3 LinkedIn, Day 7 e-mail, Day 14 final.
+- **Channel & legal basis:** none; `HOLD`.
+- **Subject/opener/follow-up:** intentionally omitted. Do not resurrect legacy copy.
+- **Reopen condition:** a new research cycle must document the exact entity, a valid dated trigger, current financial/growth evidence, marketing audit, repository and private duplicate checks, and owner approval.
 
 ## 9. Sources
-1. Berkeley Group website, accessed 2026-12-08
-2. Wikipedia, "Berkeley Group Holdings", accessed 2026-12-08
-3. Companies House / Annual Report 2023, accessed 2026-12-08
-4. Property Week, "Berkeley Kensington launch", 2024 (⚠️ press)
-5. St James London press kit, accessed 2026-12-08
+1. Official/context source, https://www.berkeleygroup.co.uk/; accessed 2026-12-11.
+2. Official/context source, https://www.berkeleygroup.co.uk/investors; accessed 2026-12-11.
+3. GB close-out register, `_regions/UK_PILOT.md`; decision recorded 2026-12-11.

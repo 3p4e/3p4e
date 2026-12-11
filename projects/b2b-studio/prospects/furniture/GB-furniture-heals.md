@@ -1,95 +1,111 @@
 ---
 # ===== MACHINE-READABLE HEADER =====
 id: GB-furniture-heals
-company: "Heal's"
-brand_for_film: "Heal's"
+company: "Heal's (1810) Limited"
+brand_for_film: "Heal's — The Owl Cabinet"
 country: "GB"
-markets: ["GB", "IE", "EU", "US", "AE"]
+markets: [GB]
 region_pricing: "west"
 sector: "furniture"
 bd_film_category: "furniture"
-growth_tier: "A"
-fit_score: 8
-priority: "P1"
-website: "https://www.heals.com"
+growth_tier: "C"
+fit_score: 6
+priority: "P2"
+website: "https://www.heals.com/"
 lang_pitch: "en"
 recommended_package: "knight"
-already_pitched_check: "grep clean 2026-12-08"
-research_date: 2026-12-08
-researched_by: "prospect_agent_uk"
+research_decision: "ACTIVE_RESEARCH"
+already_pitched_check: "repo-side clean 2026-12-11; private server-list and sent-log checks pending"
+research_date: 2026-12-11
+researched_by: "GB research reconstruction"
 film_status: research_done
+outreach_status: "draft_only_not_send_ready"
 ---
 
-# Heal's — prospect dossier
+# Heal's (1810) Limited — prospect dossier
 
-## 1. Snapshot
-- **What they do:** Iconic London furniture & homeware retailer (since 1810), flagship Tottenham Court Road. Curates premium British/European design — own-label Heal's Design + brands (Gubi, Fritz Hansen, Vitra, etc.). Strong D2C e-commerce.
-- **Why them, why now:** **⚠️ Inferred** — flagship refurbishment (2024), new Heal's Design collections, D2C push, international shipping expansion, heritage brand refresh for global audience.
-- **Growth tier & evidence:** A — heritage + innovation, D2C growth, premium positioning. Revenue ~£80–120M (⚠️ Companies House 2023 pending).
-- **One-line pitch:** "215 years of British design in 25 seconds — a film that makes the flagship a destination for global buyers."
+## 1. Snapshot (30-second read)
+- **What they do:** Heal's (1810) Limited, Companies House `12111617`, is a design-led furniture and homeware retailer with physical showrooms, e-commerce and a trade arm. FY2025 reporting identifies seven showrooms including Tottenham Court Road and says almost half of business was transacted online.
+- **Why them, why now (dated trigger):** the official Owl Cabinet page states that the strictly limited AW26 relaunch became available at Tottenham Court Road on **6 August** and at Redbrick Mill on **1 September** 2026. The £4,999 solid-oak cabinet gives a specific, current product story inside the six-month gate; it is not a P1 trigger within 90 days.
+- **Growth tier & evidence:** **C**, qualified by selected showroom expansion and improved profitability rather than revenue growth: FY2025 turnover fell about 3%, while operating profit and EBITDA increased. Westfield closed, a Bicester outlet opened and Bath opened after the period.
+- **The one-line pitch angle:** “A 1905 design, relearned through joinery — a quiet film about the cabinet’s roundels, heart-shaped recesses and return to the floor.”
+- **Decision:** `ACTIVE_RESEARCH`, score **6/P2**: trigger 2 + visual hero 2 + video gap 0 + budget signal 1 + reachability 1.
 
 ## 2. Business deep dive
-- Model: Retail (flagship + concessions), e-commerce (D2C UK/international), trade/contract division, own-label design (Heal's Design), brand partnerships.
-- Categories: Sofas, dining, bedroom, lighting, accessories, textiles, gifts.
-- Customers: UK affluent homeowners, interior designers, property developers, international D2C, trade specifiers.
-- Geography: Flagship Tottenham Court Road, London; concessions (Harrods, John Lewis); ship to 30+ countries.
-- Size: ~300–400 employees, revenue £80–120M (⚠️ pending), profitable.
-- Ownership: Private, family-owned (Heal family), not listed.
+- **Business model:** curated and own-design furniture, lighting, textiles and accessories through showrooms, e-commerce and trade customers. The Owl Cabinet is an own-heritage, limited-run hero rather than a generic catalogue item.
+- **Customers/channels:** design-led retail customers, online buyers and interior/trade specifiers. The accounts explicitly connect strategy with brand awareness, selected new stores, new customers and repeat purchase.
+- **Current collection context:** the official new-collection page presents AW26 upholstery, solid wood, hand-crafted textiles, lighting and artisan accessories. The Owl Cabinet supplies the dated trigger; the broader AW26 page remains otherwise undated.
+- **Size/ownership:** use only Heal's (1810) Limited FY2025 filed scope. Legacy estimates of £80–120M revenue and unverified concession counts are removed.
+- **Product facts:** official page describes solid American white oak, tongue-and-groove back panels, dovetail joinery, heart-shaped recessed handles, 112 cm width, 55 cm depth and 152 cm height. These are source facts, not performance claims.
 
 ## 3. Growth & financial signals
-| Metric | Value | Year | Source | Confidence |
-|---|---|---|---|---|
-| Revenue | ~£80–120M | 2023 | Companies House (pending) | ❓ estimate |
-| E-comm share | ~35% | 2023 | Press/annual report | ⚠️ press |
-| International ship | 30+ countries | 2024 | Website | ✅ official |
-| Flagship footfall | ~1M/yr | 2023 | Industry est. | ❓ estimate |
-| Heal's Design SKUs | 200+ | 2024 | Website | ✅ official |
+Figures are for **Heal's (1810) Limited**, full accounts to **13 September 2025**, filed **10 June 2026**. Confidence ✅ official filing; percentage change is calculated.
+
+| Metric | FY2025 | Prior comparator | Change | Confidence |
+|---|---:|---:|---:|---|
+| Turnover | £33.952M | £34.827M | approximately −3% | ✅ official inputs |
+| Operating profit | £406,000 | £230,000 | +£176,000 | ✅ official |
+| EBITDA | £1.035M | £801,000 | +£234,000 | ✅ official |
+| Gross margin | 50.8% | 51.5% | −0.7 percentage points | ✅ official |
+
+- **Expansion/change:** Westfield closure, Bicester opening and post-period Bath opening show an active but selective physical strategy. Do not describe this as uninterrupted store growth.
+- **Risks in filing:** discretionary-spending pressure, supplier/cost pressure and currency exposure remain material. Lower turnover and gross margin must be visible in any commercial assessment.
+- **Budget signal:** premium limited-run product and omnichannel operation support a modest pilot hypothesis, not an assumed large production budget.
 
 ## 4. Website & marketing audit
-- Site: heals.com — premium, fast, strong product imagery, AR view, design stories, trade login.
-- Video: YouTube (designer interviews, product films), Instagram Reels (regular), Pinterest. **Gap: no single cinematic brand film for international trade/D2C**.
-- Ad: Meta/Google — seasonal, product-led; limited brand video.
-- **Gap BIG DOGMA fills:** Heritage-meets-future film — Tottenham Court Road flagship, design archive, maker's hands, global living rooms — for trade shows and D2C landing pages.
+- **Site:** strong official product imagery and editorial collection pages; current new-collection, Heal's Discovers and Modern Heirlooms routes support design storytelling.
+- **Video presence:** no comprehensive current channel cadence was established. This is **not** a finding that Heal's lacks video. Video-gap score is **0**.
+- **Ad activity:** Meta/Google paid status **unknown**; inaccessible or empty search results cannot be treated as no ads.
+- **Gap BIG DOGMA can test:** a macro-craft and silhouette film dedicated to one limited object, with a 9:16 product-detail cut. The value is a focused format, not an unsupported claim of weak marketing.
 
-## 5. Buying committee
-- Decision makers: Creative Director, Marketing Director, E-commerce Director, Trade Director.
-- Gatekeeper: Interior design PR agencies.
-- Channel: https://www.heals.com/contact, press@heals.com, trade@heals.com.
+## 5. Buying committee (roles only)
+- **Decision-maker roles:** brand/marketing leadership; buying/design leadership; e-commerce lead; Tottenham Court Road retail lead.
+- **Likely stakeholders:** product/design team for historical accuracy; legal/brand for archive and trademark use; retail teams for location filming/reference approval.
+- **Public company channel:** `https://www.heals.com/pages/contact-us` or the current official contact route; role-based routing only.
+- **Duplicate gate:** repository-side clean 2026-12-11; private recipient inventory and sent log still unchecked.
 
 ## 6. Risks & objections
-- In-house creative team + agency relationships.
-- Brand guidelines strict (heritage).
-- IP: Own-label designs, archive imagery.
-- Objection: "We produce our own content." Answer: "This is for international trade decks — 25s, silent, localised. Complements your archive."
+- **Commercial:** turnover and gross-margin contraction argue for a contained pilot tied to one product, not a large brand-film assumption.
+- **IP/archive:** the cabinet design, archive photography, store interiors and brand marks require authorised references. Do not redraw the object from imagination.
+- **Availability:** “strictly limited” availability and store exclusivity must be rechecked immediately before use; do not imply continuing stock.
+- **People/text:** avoid close-up identifiable people, customer data, generated labels and invented historical captions.
+- **Expected objection:** “The existing photography already shows the product.” Response: offer a motion study of craft details and spatial presence designed to complement, not replace, the existing product assets.
 
-## 7. FILM BRIEF
-- **Concept title:** "The Archive & The Apartment"
-- **Hero:** A Heal's Design piece moving from 1810 archive drawer → modern London apartment → global living room.
-- **Visual language:** Brass drawer pulls, velvet swatches, maker's hands, morning light on Tottenham Court Road, slow transitions.
-- **Palette:** Heal's blue (#003366 approx), warm brass, cream, charcoal, oak — **verify hex**.
-- **Reference images:** Heal's Design collection (sofa, chair, lighting), flagship interior, archive drawers, designer sketches, lifestyle shots.
-- **Formats:** 16:9 25s (5×5s) + 9:16 + 6s bumper
+## 7. FILM BRIEF — handoff to keyframe & video agents
+> No production until owner brief approval and official image-use permission. Official image URLs are research references only. The cabinet’s geometry must come from approved imagery, never an improvised furniture model.
+
+- **Concept title:** **The Return of the Owl**
+- **Hero:** Heal's AW26 Owl Cabinet, strictly limited relaunch.
+- **Visual language:** shadowed silhouette → roundel discovery → heart-shaped handle detail → dovetail/joinery association → full cabinet in approved showroom context. One action per shot; no transformation into another product.
+- **Palette:** warm oak, neutral architectural background and lighting sampled from approved official images.
+- **Official reference images:**
+  - `https://cdn.shopify.com/s/files/1/0931/8871/8925/files/Owl_Detail_1.jpg?v=1785853327&width=1080`
+  - `https://cdn.shopify.com/s/files/1/0931/8871/8925/files/Owl_Detail_2.jpg?v=1785853752&width=1080`
+  - Product/page context: `https://www.heals.com/pages/the-owl-cabinet`
+- **Formats:** 16:9, 20 seconds (4 × 5 s); 9:16 detail cut; 6 s bumper.
 - **Shot list:**
-| # | Dur | Camera | Scene | Held → next | Model |
+
+| # | Duration | Camera | Scene / action | Held ending → next keyframe | Model |
 |---|---|---|---|---|---|
-| 1 | 5s | macro slide | archive drawer opening, velvet swatch, brass pull | pull lifts → flagship doors | LTX-2.5 dev |
-| 2 | 5s | slow dolly | flagship atrium, morning light, design pieces | piece rotates → apartment | distilled |
-| 3 | 5s | lateral track | London apartment, Heal's sofa, light shifting | shadow edge → global montage | LTX-2.5 dev |
-| 4 | 5s | orbit | designer chair in Dubai/NY/Singapore apartment | lamp glow → hands | distilled |
-| 5 | 5s | static | sketch to finished piece, brass pull close | glow hold → end card | LTX-2.5 dev |
-- **Sound:** Modern classical, piano + strings, 75–85 BPM.
-- **End card:** "Concept film · not commissioned by Heal's" + BIG DOGMA · AI STUDIO | MK
-- **Do-not-show:** Price tags, competitor brands, readable text, faces close-up, sale messaging.
+| 1 | 5 s | Slow lateral reveal | Approved full-cabinet reference emerges from partial shadow | Hold on left roundel | LTX-2.5 dev |
+| 2 | 5 s | Macro slider | Approved detail reference; travel across oak grain toward recessed handle | Hold on handle geometry | LTX-2.5 dev |
+| 3 | 5 s | Locked close-up | Light moves gently across door/drawer junction; no false construction demonstration | Hold on joinery | LTX-2.5 distilled |
+| 4 | 5 s | Slow pull-back | Return to approved full object and spatial context | Clean end-card plate | LTX-2.5 distilled |
+
+- **Sound/music:** warm room tone, soft wood/contact textures only if visually supported, sparse piano/ambient score.
+- **End card:** `Concept film · not commissioned by Heal's` + `BIG DOGMA · AI STUDIO | MK`; post-only authorised text/logos.
+- **Do-not-show list:** invented cabinet geometry; extra compartments; false historical captions; stock/availability promises; competitor furniture; identifiable customers/staff; readable generated text.
+- **Generic alternative:** an unbranded original craft-furniture previsualisation may be used for internal motion testing only, never presented as the Owl Cabinet or Heal's product.
 
 ## 8. Outreach plan
-- Channel: B2B e-mail (corporate subscriber) — PECR permitted; LinkedIn to Creative/Marketing Director; contact form.
-- Subject: "215 years in 25 seconds — Heal's for the world"
-- Opener: "Your flagship refresh and Heal's Design global push deserve a film that travels. We made one — 25s, silent-play, trade-ready. No cost to review."
-- Cadence: Day 3 LinkedIn, Day 7 e-mail, Day 14 final.
+- **Channel & basis:** draft only. Any corporate-subscriber email requires the UK register checks, private duplicate/sent-log clearance and owner approval.
+- **Draft subject:** `A motion study for the limited Owl Cabinet relaunch`
+- **Draft opener:** “The Owl Cabinet’s AW26 return gives Heal's a unusually concentrated story: roundels, recessed handles and solid-oak craft in one limited object. BIG DOGMA could prepare a short motion study using only approved Heal's imagery, designed for both the collection page and a vertical product-detail cut. We can begin with a private storyboard so the buying and brand teams can judge the treatment before any production.”
+- **Follow-up:** one optional follow-up after 5–7 business days only after approval; stop on objection. Nothing is authorised to send.
 
 ## 9. Sources
-1. Heal's website, accessed 2026-12-08
-2. Wikipedia, "Heal's", accessed 2026-12-08
-3. Companies House (pending)
-4. Retail Week, "Heal's flagship refurbishment", 2024 (⚠️ press)
-5. Heal's Design press kit, accessed 2026-12-08
+1. Heal's (1810) Limited filing history, Companies House, company `12111617`, `https://find-and-update.company-information.service.gov.uk/company/12111617/filing-history`, full accounts to 13 September 2025 filed 10 June 2026; accessed 2026-12-11.
+2. The Owl Cabinet, Heal's official page, `https://www.heals.com/pages/the-owl-cabinet`; availability dates, product facts and official image references; accessed 2026-12-11.
+3. New Collection, Heal's, `https://www.heals.com/collections/new-collection`; accessed 2026-12-11.
+4. Heal's Discovers, `https://www.heals.com/pages/heals-discovers`, and Modern Heirlooms, `https://www.heals.com/pages/modern-heirlooms`; accessed 2026-12-11.
+5. ICO direct-marketing guidance, `https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/`; accessed 2026-12-11.
