@@ -1,6 +1,6 @@
 {
  "generated_from": "prospects/*/*.md YAML headers",
- "count": 65,
+ "count": 70,
  "prospects": [
   {
    "id": "BE-consumer-cowboy",
@@ -27,7 +27,9 @@
    "already_pitched_check": "repo grep clean 2026-12-08; server-list check pending before send",
    "research_date": "2026-12-08",
    "researched_by": "orchestrator (Agent Zero) — BE pilot wave",
-   "film_status": "kf_in_progress",
+   "film_status": "video_in_progress",
+   "keyframe_approval": "Owner statement: Key frames approved. (2026-12-11)",
+   "keyframe_approval_scope": "Selected exact-reference and generic keyframes; blocked Ethias shot 1 excluded; alternates excluded from primary render",
    "path": "consumer/BE-consumer-cowboy.md"
   },
   {
@@ -57,7 +59,9 @@
    "already_pitched_check": "repo grep clean 2026-12-08; server-list check pending before send",
    "research_date": "2026-12-08",
    "researched_by": "orchestrator (Agent Zero) — BE pilot wave",
-   "film_status": "kf_in_progress",
+   "film_status": "video_in_progress",
+   "keyframe_approval": "Owner statement: Key frames approved. (2026-12-11)",
+   "keyframe_approval_scope": "Selected exact-reference and generic keyframes; blocked Ethias shot 1 excluded; alternates excluded from primary render",
    "path": "jewellery/BE-jewellery-baunat.md"
   },
   {
@@ -86,8 +90,151 @@
    "already_pitched_check": "repo grep clean 2026-12-08; server-list check pending before send",
    "research_date": "2026-12-08",
    "researched_by": "orchestrator (Agent Zero) — BE pilot wave",
-   "film_status": "kf_in_progress",
+   "film_status": "video_in_progress",
+   "keyframe_approval": "Owner statement: Key frames approved. (2026-12-11)",
+   "keyframe_approval_scope": "Selected exact-reference and generic keyframes; blocked Ethias shot 1 excluded; alternates excluded from primary render",
    "path": "furniture/BE-furniture-ethnicraft.md"
+  },
+  {
+   "id": "DK-consumer-lego",
+   "company": "LEGO A/S",
+   "brand_for_film": "LEGO Ideas Godzilla 21375",
+   "country": "DK",
+   "markets": [
+    "DK",
+    "EU",
+    "US",
+    "GLOBAL"
+   ],
+   "region_pricing": "west",
+   "sector": "consumer",
+   "bd_film_category": "licensed_collectible_product_launch",
+   "growth_tier": "B",
+   "fit_score": 8,
+   "priority": "P1",
+   "website": "https://www.lego.com/",
+   "lang_pitch": "da",
+   "recommended_package": "king",
+   "research_decision": "ACTIVE_RESEARCH",
+   "already_pitched_check": "repo-side clean 2026-12-11; private server-list check pending",
+   "research_date": "2026-12-11",
+   "researched_by": "Denmark research agent",
+   "film_status": "research_done",
+   "outreach_status": "disabled_pending_route_specific_review_and_owner_approval",
+   "path": "consumer/DK-consumer-lego.md"
+  },
+  {
+   "id": "DK-consumer-steelseries",
+   "company": "GN Store Nord A/S",
+   "brand_for_film": "SteelSeries Sensei Pro and Rival Pro",
+   "country": "DK",
+   "markets": [
+    "DK",
+    "EU",
+    "US",
+    "GLOBAL"
+   ],
+   "region_pricing": "west",
+   "sector": "consumer",
+   "bd_film_category": "premium_gaming_mouse_product_launch",
+   "growth_tier": "B",
+   "fit_score": 8,
+   "priority": "P1",
+   "website": "https://www.gn.com/",
+   "lang_pitch": "da",
+   "recommended_package": "king",
+   "research_decision": "ACTIVE_RESEARCH",
+   "already_pitched_check": "repo-side clean 2026-12-11; private server-list check pending",
+   "research_date": "2026-12-11",
+   "researched_by": "Denmark research agent",
+   "film_status": "research_done",
+   "outreach_status": "disabled_pending_route_specific_review_and_owner_approval",
+   "path": "consumer/DK-consumer-steelseries.md"
+  },
+  {
+   "id": "DK-manufacturing-demant",
+   "company": "Demant A/S",
+   "brand_for_film": "Oticon Reveal",
+   "country": "DK",
+   "markets": [
+    "DK",
+    "EU",
+    "US",
+    "GLOBAL"
+   ],
+   "region_pricing": "west",
+   "sector": "manufacturing",
+   "bd_film_category": "medical_device_flagship_product_launch",
+   "growth_tier": "B",
+   "fit_score": 8,
+   "priority": "P1",
+   "website": "https://www.demant.com/",
+   "lang_pitch": "da",
+   "recommended_package": "king",
+   "research_decision": "ACTIVE_RESEARCH",
+   "already_pitched_check": "repo-side clean 2026-12-11; private server-list check pending",
+   "research_date": "2026-12-11",
+   "researched_by": "Denmark research agent",
+   "film_status": "research_done",
+   "outreach_status": "disabled_pending_route_specific_review_and_owner_approval",
+   "path": "manufacturing/DK-manufacturing-demant.md"
+  },
+  {
+   "id": "DK-manufacturing-novo-nordisk",
+   "company": "Novo Nordisk A/S",
+   "brand_for_film": "Wegovy pill — Australia market introduction",
+   "country": "DK",
+   "markets": [
+    "DK",
+    "AU",
+    "EU",
+    "US",
+    "GLOBAL"
+   ],
+   "region_pricing": "west",
+   "sector": "manufacturing",
+   "bd_film_category": "regulated_medicine_market_launch_and_manufacturing",
+   "growth_tier": "B",
+   "fit_score": 8,
+   "priority": "P1",
+   "website": "https://www.novonordisk.com/",
+   "lang_pitch": "da",
+   "recommended_package": "king",
+   "research_decision": "ACTIVE_RESEARCH",
+   "already_pitched_check": "repo-side clean 2026-12-11; private server-list check pending",
+   "research_date": "2026-12-11",
+   "researched_by": "Denmark research agent",
+   "film_status": "research_done",
+   "outreach_status": "disabled_pending_route_specific_review_and_owner_approval",
+   "path": "manufacturing/DK-manufacturing-novo-nordisk.md"
+  },
+  {
+   "id": "DK-manufacturing-universal-robots",
+   "company": "Universal Robots A/S",
+   "brand_for_film": "Gen 7 with Inbolt Standard",
+   "country": "DK",
+   "markets": [
+    "DK",
+    "EU",
+    "US",
+    "GLOBAL"
+   ],
+   "region_pricing": "west",
+   "sector": "manufacturing",
+   "bd_film_category": "industrial_robotics_platform_integration_launch",
+   "growth_tier": "B",
+   "fit_score": 8,
+   "priority": "P1",
+   "website": "https://www.universal-robots.com/",
+   "lang_pitch": "da",
+   "recommended_package": "king",
+   "research_decision": "ACTIVE_RESEARCH",
+   "already_pitched_check": "repo-side clean 2026-12-11; private server-list check pending",
+   "research_date": "2026-12-11",
+   "researched_by": "Denmark research agent",
+   "film_status": "research_done",
+   "outreach_status": "disabled_pending_route_specific_review_and_owner_approval",
+   "path": "manufacturing/DK-manufacturing-universal-robots.md"
   },
   {
    "id": "ES-consumer-inditex",
@@ -696,7 +843,9 @@
    "already_pitched_check": "repo grep clean 2026-12-08; server-list check pending before send",
    "research_date": "2026-12-08",
    "researched_by": "orchestrator (Agent Zero) — BE pilot wave",
-   "film_status": "research_done",
+   "film_status": "video_in_progress",
+   "keyframe_approval": "Owner statement: Key frames approved. (2026-12-11)",
+   "keyframe_approval_scope": "Selected exact-reference and generic keyframes; blocked Ethias shot 1 excluded; alternates excluded from primary render",
    "path": "consumer/BE-consumer-renson.md"
   },
   {
@@ -724,7 +873,9 @@
    "already_pitched_check": "repo grep clean 2026-12-08 (dupcheck.py); server-list check pending before send",
    "research_date": "2026-12-08",
    "researched_by": "orchestrator (Agent Zero) — BE pilot wave 2",
-   "film_status": "research_done",
+   "film_status": "video_in_progress",
+   "keyframe_approval": "Owner statement: Key frames approved. (2026-12-11)",
+   "keyframe_approval_scope": "Selected exact-reference and generic keyframes; blocked Ethias shot 1 excluded; alternates excluded from primary render",
    "path": "furniture/BE-furniture-extremis.md"
   },
   {
@@ -751,7 +902,9 @@
    "already_pitched_check": "repo grep clean 2026-12-08; server-list check pending before send",
    "research_date": "2026-12-08",
    "researched_by": "orchestrator (Agent Zero) — BE pilot wave",
-   "film_status": "research_done",
+   "film_status": "video_in_progress",
+   "keyframe_approval": "Owner statement: Key frames approved. (2026-12-11)",
+   "keyframe_approval_scope": "Selected exact-reference and generic keyframes; blocked Ethias shot 1 excluded; alternates excluded from primary render",
    "path": "hotels/BE-hotels-martins.md"
   },
   {
@@ -774,7 +927,9 @@
    "already_pitched_check": "repo grep clean 2026-12-08 (dupcheck.py); server-list check pending before send",
    "research_date": "2026-12-08",
    "researched_by": "orchestrator (Agent Zero) — BE pilot wave 2",
-   "film_status": "research_done",
+   "film_status": "video_in_progress",
+   "keyframe_approval": "Owner statement: Key frames approved. (2026-12-11)",
+   "keyframe_approval_scope": "Selected exact-reference and generic keyframes; blocked Ethias shot 1 excluded; alternates excluded from primary render",
    "path": "insurance/BE-insurance-ethias.md"
   },
   {
@@ -801,7 +956,9 @@
    "already_pitched_check": "repo grep clean 2026-12-08; server-list check pending before send",
    "research_date": "2026-12-08",
    "researched_by": "orchestrator (Agent Zero) — BE pilot wave",
-   "film_status": "research_done",
+   "film_status": "video_in_progress",
+   "keyframe_approval": "Owner statement: Key frames approved. (2026-12-11)",
+   "keyframe_approval_scope": "Selected exact-reference and generic keyframes; blocked Ethias shot 1 excluded; alternates excluded from primary render",
    "path": "leisure/BE-leisure-plopsa.md"
   },
   {
@@ -824,7 +981,9 @@
    "already_pitched_check": "repo grep clean 2026-12-08; server-list check pending before send",
    "research_date": "2026-12-08",
    "researched_by": "orchestrator (Agent Zero) — BE pilot wave",
-   "film_status": "research_done",
+   "film_status": "video_in_progress",
+   "keyframe_approval": "Owner statement: Key frames approved. (2026-12-11)",
+   "keyframe_approval_scope": "Selected exact-reference and generic keyframes; blocked Ethias shot 1 excluded; alternates excluded from primary render",
    "path": "real_estate/BE-real_estate-home-invest.md"
   },
   {
@@ -852,7 +1011,9 @@
    "already_pitched_check": "repo grep clean 2026-12-08 (dupcheck.py); server-list check pending before send",
    "research_date": "2026-12-08",
    "researched_by": "orchestrator (Agent Zero) — BE pilot wave 2",
-   "film_status": "research_done",
+   "film_status": "video_in_progress",
+   "keyframe_approval": "Owner statement: Key frames approved. (2026-12-11)",
+   "keyframe_approval_scope": "Selected exact-reference and generic keyframes; blocked Ethias shot 1 excluded; alternates excluded from primary render",
    "path": "real_estate/BE-real_estate-xior.md"
   },
   {
@@ -1018,7 +1179,9 @@
    "already_pitched_check": "repo grep clean 2026-12-08; server-list check pending before send",
    "research_date": "2026-12-08",
    "researched_by": "orchestrator (Agent Zero) — BE pilot wave",
-   "film_status": "research_done",
+   "film_status": "video_in_progress",
+   "keyframe_approval": "Owner statement: Key frames approved. (2026-12-11)",
+   "keyframe_approval_scope": "Selected exact-reference and generic keyframes; blocked Ethias shot 1 excluded; alternates excluded from primary render",
    "path": "food_drink/BE-food_drink-duvel-moortgat.md"
   },
   {
@@ -1182,7 +1345,9 @@
    "already_pitched_check": "repo grep clean 2026-12-08 (dupcheck.py); server-list check pending before send",
    "research_date": "2026-12-08",
    "researched_by": "orchestrator (Agent Zero) — BE pilot wave 2",
-   "film_status": "research_done",
+   "film_status": "video_in_progress",
+   "keyframe_approval": "Owner statement: Key frames approved. (2026-12-11)",
+   "keyframe_approval_scope": "Selected exact-reference and generic keyframes; blocked Ethias shot 1 excluded; alternates excluded from primary render",
    "path": "consumer/BE-consumer-cime.md"
   },
   {
@@ -1208,7 +1373,9 @@
    "already_pitched_check": "repo grep clean 2026-12-08 (dupcheck.py); server-list check pending before send",
    "research_date": "2026-12-08",
    "researched_by": "orchestrator (Agent Zero) — BE pilot wave 2",
-   "film_status": "research_done",
+   "film_status": "video_in_progress",
+   "keyframe_approval": "Owner statement: Key frames approved. (2026-12-11)",
+   "keyframe_approval_scope": "Selected exact-reference and generic keyframes; blocked Ethias shot 1 excluded; alternates excluded from primary render",
    "path": "consumer/BE-consumer-rainpharma.md"
   },
   {
@@ -1233,7 +1400,9 @@
    "already_pitched_check": "repo grep clean 2026-12-08 (dupcheck.py); server-list check pending before send",
    "research_date": "2026-12-08",
    "researched_by": "orchestrator (Agent Zero) — BE pilot wave 2",
-   "film_status": "research_done",
+   "film_status": "video_in_progress",
+   "keyframe_approval": "Owner statement: Key frames approved. (2026-12-11)",
+   "keyframe_approval_scope": "Selected exact-reference and generic keyframes; blocked Ethias shot 1 excluded; alternates excluded from primary render",
    "path": "education/BE-education-my-sherpa.md"
   },
   {
@@ -1261,7 +1430,9 @@
    "already_pitched_check": "repo grep clean 2026-12-08; server-list check pending before send",
    "research_date": "2026-12-08",
    "researched_by": "orchestrator (Agent Zero) — BE pilot wave",
-   "film_status": "research_done",
+   "film_status": "video_in_progress",
+   "keyframe_approval": "Owner statement: Key frames approved. (2026-12-11)",
+   "keyframe_approval_scope": "Selected exact-reference and generic keyframes; blocked Ethias shot 1 excluded; alternates excluded from primary render",
    "path": "food_drink/BE-food_drink-neuhaus.md"
   },
   {
@@ -1286,7 +1457,9 @@
    "already_pitched_check": "repo grep clean 2026-12-08; server-list check pending before send",
    "research_date": "2026-12-08",
    "researched_by": "orchestrator (Agent Zero) — BE pilot wave",
-   "film_status": "research_done",
+   "film_status": "video_in_progress",
+   "keyframe_approval": "Owner statement: Key frames approved. (2026-12-11)",
+   "keyframe_approval_scope": "Selected exact-reference and generic keyframes; blocked Ethias shot 1 excluded; alternates excluded from primary render",
    "path": "hotels/BE-hotels-la-butte-aux-bois.md"
   },
   {
@@ -1313,7 +1486,9 @@
    "already_pitched_check": "repo grep clean 2026-12-08 (dupcheck.py); server-list check pending before send",
    "research_date": "2026-12-08",
    "researched_by": "orchestrator (Agent Zero) — BE pilot wave 2",
-   "film_status": "research_done",
+   "film_status": "video_in_progress",
+   "keyframe_approval": "Owner statement: Key frames approved. (2026-12-11)",
+   "keyframe_approval_scope": "Selected exact-reference and generic keyframes; blocked Ethias shot 1 excluded; alternates excluded from primary render",
    "path": "hotels/BE-hotels-thermae-palace.md"
   },
   {
@@ -1336,7 +1511,9 @@
    "already_pitched_check": "repo grep clean 2026-12-08 (dupcheck.py); server-list check pending before send",
    "research_date": "2026-12-08",
    "researched_by": "orchestrator (Agent Zero) — BE pilot wave 2",
-   "film_status": "research_done",
+   "film_status": "video_in_progress",
+   "keyframe_approval": "Owner statement: Key frames approved. (2026-12-11)",
+   "keyframe_approval_scope": "Selected exact-reference and generic keyframes; blocked Ethias shot 1 excluded; alternates excluded from primary render",
    "path": "insurance/BE-insurance-dvv.md"
   },
   {
@@ -1363,7 +1540,9 @@
    "already_pitched_check": "repo grep clean 2026-12-08; server-list check pending before send",
    "research_date": "2026-12-08",
    "researched_by": "orchestrator (Agent Zero) — BE pilot wave",
-   "film_status": "research_done",
+   "film_status": "video_in_progress",
+   "keyframe_approval": "Owner statement: Key frames approved. (2026-12-11)",
+   "keyframe_approval_scope": "Selected exact-reference and generic keyframes; blocked Ethias shot 1 excluded; alternates excluded from primary render",
    "path": "food_drink/BE-food_drink-filliers.md"
   },
   {
