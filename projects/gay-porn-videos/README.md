@@ -102,6 +102,10 @@ yet proven for this project, and no explicit-output success is claimed.
 - Subject count, identity, anatomy, scene and intended motion hold through the clip
 - Record cost per accepted clip, including setup, failed takes, retrieval and storage
 
+## Latest verified milestone (2026-12-12)
+
+- `projects/gay-porn-videos/LORA_UNIFIED_PLATE_PIPELINE_20261212.md` — **720p two-man identity lock PASSED** (DD 85/85 frames ≥0.557, AZ 85/85 frames ≥0.560; 0 frozen/black frames; zero skeleton lines or wall seam). Reusable scripts: `tools/vast/build_ddaz_unified_plate.py` + `tools/vast/run_ddaz_vace_720p.py`.
+
 ## Canonical paths
 
 - `projects/gay-porn-videos/REFERENCE_ANALYSIS_NON_EXPLICIT_20261210.md` — full-decode reference analysis and non-explicit shot plan
