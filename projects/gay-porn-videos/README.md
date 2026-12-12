@@ -104,6 +104,7 @@ yet proven for this project, and no explicit-output success is claimed.
 
 ## Latest verified milestone (2026-12-12)
 
+- `projects/gay-porn-videos/LESSONS_LEARNED_720P_IDENTITY_PIPELINE_20261212.md` — **full arc retrospective (2026-12-08 → 2026-12-12)**: every failed route and its measured cause, the verified solo-LoRA unified-plate recipe, identity/video/infrastructure gates, Vast.ai lifecycle rules, spend close-out, and open next actions.
 - `projects/gay-porn-videos/LORA_UNIFIED_PLATE_PIPELINE_20261212.md` — **720p two-man identity lock PASSED** (DD 85/85 frames ≥0.557, AZ 85/85 frames ≥0.560; 0 frozen/black frames; zero skeleton lines or wall seam). Reusable scripts: `tools/vast/build_ddaz_unified_plate.py` + `tools/vast/run_ddaz_vace_720p.py`.
 
 ## Canonical paths
