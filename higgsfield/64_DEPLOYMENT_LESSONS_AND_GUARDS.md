@@ -178,3 +178,7 @@ destroy-only guidance:
    pull ~49 GB (~$3+ at $0.353/h) — stop its bootstrap and swap to a ≥5 Gbps host.
 6. **Size VRAM for 1280×720 VACE.** 24 GB cards OOM/stall on 1280×720 14B VACE;
    rent ≥48 GB (RTX A6000 / A40 / RTX 4090-48GB / RTX 6000Ada) for 720p runs.
+
+## 12. Modal serverless free-allowance guard (2026-12-13)
+
+- **Modal free-allowance & no-card-charge guard (director, 2026-12-13):** After EVERY Modal render, report `modal billing summary` and `modal billing report --for today --show-resources` (free credits used, remaining free allowance, and `Billed Cost`). Never overstep the free allowance or cause credit-card charges: check free balance before each run, keep a hard timeout/cap inside the remaining free credits, halt immediately if `Billed Cost > $0.00` or free credits near exhaustion, and never add/change payment methods or enable paid overage.

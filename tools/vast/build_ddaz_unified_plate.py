@@ -83,7 +83,8 @@ def render_solo(who, cx, flip, lora, token, seed, strength):
     }
     t0 = time.time()
     pid = call('/prompt', {'prompt': g})['prompt_id']
-    while True:
+    deadline = time.time() + 1800
+    while time.time() < deadline:
         h = call('/history/' + pid)
         if pid in h:
             if h[pid]['status'].get('status_str') == 'error':
@@ -91,6 +92,8 @@ def render_solo(who, cx, flip, lora, token, seed, strength):
             if h[pid]['status']['completed']:
                 break
         time.sleep(1.5)
+    else:
+        raise RuntimeError(f"ComfyUI poll timeout for {pid}")
     out = sorted(glob.glob(f'{COMFY}/output/unified_{who}_*.png'))[-1]
     print(f'SOLO_DONE {who} {time.time() - t0:.1f}s {out}', flush=True)
     return cv2.imread(out)

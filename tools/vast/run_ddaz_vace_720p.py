@@ -28,7 +28,6 @@ import urllib.error
 import urllib.request
 
 import numpy as np
-from insightface.app import FaceAnalysis
 
 COMFY = os.environ.get('COMFY', '/opt/workspace-internal/ComfyUI')
 API = os.environ.get('COMFY_API', 'http://127.0.0.1:8188')
@@ -58,12 +57,16 @@ def wait_done(pid, label):
 
 
 def build_thin_driver(plate_path, out_path):
-    app = FaceAnalysis(name='antelopev2', root=f'{COMFY}/models/insightface', providers=['CPUExecutionProvider'])
-    app.prepare(ctx_id=-1, det_size=(640, 640))
+    yunet = os.environ.get('YUNET_MODEL', '/workspace/face_detection_yunet_2023mar.onnx')
+    if not os.path.exists(yunet):
+        yunet = 'tools/models/face_detection_yunet_2023mar.onnx'
+    det = cv2.FaceDetectorYN.create(yunet, '', (320, 320), 0.45, 0.3, 5000)
     img = cv2.imread(plate_path)
-    faces = sorted([f for f in app.get(img) if f.bbox[2] - f.bbox[0] < 250], key=lambda f: f.bbox[0])[:2]
+    det.setInputSize((img.shape[1], img.shape[0]))
+    _, dets = det.detect(img)
+    faces = sorted([f for f in (dets if dets is not None else []) if f[2] < 250], key=lambda f: f[0])[:2]
     assert len(faces) == 2, f'expected 2 plate faces, got {len(faces)}'
-    centers = [(int((f.bbox[0] + f.bbox[2]) / 2), int((f.bbox[1] + f.bbox[3]) / 2), int(f.bbox[2] - f.bbox[0])) for f in faces]
+    centers = [(int(f[0] + f[2] / 2), int(f[1] + f[3] / 2), int(f[2])) for f in faces]
     print('PLATE_FACE_CENTERS', centers, flush=True)
     vw = cv2.VideoWriter(out_path, cv2.VideoWriter_fourcc(*'mp4v'), 16, (1280, 720))
     for i in range(81):
@@ -99,10 +102,12 @@ def main():
     ap.add_argument('--driver-out', default='/workspace/out/drive_thin_720p.mp4')
     ap.add_argument('--prefix', default='vace_ddaz_720p')
     ap.add_argument('--seed', type=int, default=20261214)
+    ap.add_argument('--keep-driver', action='store_true', help='Use an existing driver at --driver-out without overwriting it')
     args = ap.parse_args()
 
     os.makedirs('/workspace/out', exist_ok=True)
-    build_thin_driver(os.path.join(COMFY, 'input', args.plate), args.driver_out)
+    if not args.keep_driver:
+        build_thin_driver(os.path.join(COMFY, 'input', args.plate), args.driver_out)
     shutil.copy2(args.driver_out, f'{COMFY}/input/{os.path.basename(args.driver_out)}')
 
     s2 = {

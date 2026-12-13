@@ -1,0 +1,50 @@
+{
+  "app": "vast-ddaz-az-v4-verify",
+  "volume": "vast-ddaz-assets",
+  "gpu": "L40S",
+  "base_model": "frankjoshua/juggernautXL_version6Rundiffusion",
+  "negative": "cartoon, anime, painting, deformed, extra limbs, oversized head, bobblehead, blurry, watermark, text, beard, stubble, moustache, facial hair, hair on head",
+  "width": 1024,
+  "height": 1024,
+  "steps": 30,
+  "cfg": 5.5,
+  "output_dir": "/vol/out_jugg_v4_verify",
+  "jobs": [
+    {
+      "id": "v4_AZ_front_s115",
+      "who": "AZ",
+      "lora": "/vol/loras/az_ohwx_v4.safetensors",
+      "scale": 1.15,
+      "pose": "front",
+      "prompt": "ohwx_az man, photorealistic full-body nude studio photograph of a clean-shaven bald fair-skinned adult man with completely hairless smooth shaved head, no beard, no moustache, no stubble standing naked, natural proportional head, visible soft hanging flaccid penis, natural pubic hair, detailed eyes, skin texture, warm beige studio wall, soft even lighting, facing camera front view",
+      "seed": 301
+    },
+    {
+      "id": "v4_AZ_front_s125",
+      "who": "AZ",
+      "lora": "/vol/loras/az_ohwx_v4.safetensors",
+      "scale": 1.25,
+      "pose": "front",
+      "prompt": "ohwx_az man, photorealistic full-body nude studio photograph of a clean-shaven bald fair-skinned adult man with completely hairless smooth shaved head, no beard, no moustache, no stubble standing naked, natural proportional head, visible soft hanging flaccid penis, natural pubic hair, detailed eyes, skin texture, warm beige studio wall, soft even lighting, facing camera front view",
+      "seed": 301
+    },
+    {
+      "id": "v4_AZ_three_quarter_s115",
+      "who": "AZ",
+      "lora": "/vol/loras/az_ohwx_v4.safetensors",
+      "scale": 1.15,
+      "pose": "three_quarter",
+      "prompt": "ohwx_az man, photorealistic full-body nude studio photograph of a clean-shaven bald fair-skinned adult man with completely hairless smooth shaved head, no beard, no moustache, no stubble standing naked, natural proportional head, visible soft hanging flaccid penis, natural pubic hair, detailed eyes, skin texture, warm beige studio wall, soft even lighting, three-quarter view turned slightly",
+      "seed": 302
+    },
+    {
+      "id": "v4_AZ_three_quarter_s125",
+      "who": "AZ",
+      "lora": "/vol/loras/az_ohwx_v4.safetensors",
+      "scale": 1.25,
+      "pose": "three_quarter",
+      "prompt": "ohwx_az man, photorealistic full-body nude studio photograph of a clean-shaven bald fair-skinned adult man with completely hairless smooth shaved head, no beard, no moustache, no stubble standing naked, natural proportional head, visible soft hanging flaccid penis, natural pubic hair, detailed eyes, skin texture, warm beige studio wall, soft even lighting, three-quarter view turned slightly",
+      "seed": 302
+    }
+  ]
+}

@@ -107,6 +107,13 @@ yet proven for this project, and no explicit-output success is claimed.
 - `projects/gay-porn-videos/LESSONS_LEARNED_720P_IDENTITY_PIPELINE_20261212.md` — **full arc retrospective (2026-12-08 → 2026-12-12)**: every failed route and its measured cause, the verified solo-LoRA unified-plate recipe, identity/video/infrastructure gates, Vast.ai lifecycle rules, spend close-out, and open next actions.
 - `projects/gay-porn-videos/LORA_UNIFIED_PLATE_PIPELINE_20261212.md` — **720p two-man identity lock PASSED** (DD 85/85 frames ≥0.557, AZ 85/85 frames ≥0.560; 0 frozen/black frames; zero skeleton lines or wall seam). Reusable scripts: `tools/vast/build_ddaz_unified_plate.py` + `tools/vast/run_ddaz_vace_720p.py`.
 
+## Modal JuggernautXL v3 milestone (2026-12-13)
+
+- `projects/gay-porn-videos/MODAL_SDXL_HANDOVER.md` — **agent handover** for the Modal `azu-sozon` SDXL + kohya LoRA route (cached L40S image `im-kwyiPNLRMvikp5qaGIb7v9`, volume `vast-ddaz-assets`, self-contained job rule, gates, and cleanup).
+- `projects/gay-porn-videos/JUGGERNAUT_V3_MODAL_PIPELINE_20261213.md` — **proportional-head fix + v3 LoRAs on Modal L40S**: native unblended JuggernautXL v6 plates (no oversized heads, no seams, clean-shaven bald AZ), `dd_ohwx_v3` / `az_ohwx_v3` (800 steps each, SHA-256 verified), 4 clean `DDp`/`AZp` cards, and native verification (`DD` three-quarter 0.6370).
+- `projects/gay-porn-videos/PROVISIONAL_GEN_KEYFRAMES_AND_V2_LORA_20261213.md` — earlier LUSTIFY v2 provisional keyframes + v2 LoRAs (Vast box `65529577`, $0.4525, destroyed). Superseded by JuggernautXL v3 on Modal.
+- `projects/gay-porn-videos/modal_jobs.json` — known-good 4-shot native v3 verification job; run via `/opt/venv/bin/modal run tools/modal/modal_ddaz_v3_verify.py` **only with explicit owner approval**.
+
 ## Canonical paths
 
 - `projects/gay-porn-videos/REFERENCE_ANALYSIS_NON_EXPLICIT_20261210.md` — full-decode reference analysis and non-explicit shot plan
