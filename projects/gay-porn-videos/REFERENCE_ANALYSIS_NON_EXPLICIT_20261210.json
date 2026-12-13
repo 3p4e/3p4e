@@ -1,0 +1,45 @@
+{
+  "analysis_date": "2026-12-10",
+  "scope": "non-explicit cinematography and motion analysis",
+  "source_file": "0-02-05-a5f.mp4",
+  "source_media_committed": false,
+  "container_duration_seconds": 61.3471,
+  "video": {
+    "codec": "hevc",
+    "width": 1280,
+    "height": 720,
+    "decoded_frames": 5243,
+    "average_fps": 86.96014099155382,
+    "variable_frame_rate": true
+  },
+  "audio": {
+    "codec": "aac",
+    "sample_rate": 44100,
+    "channels": 1
+  },
+  "frame_metrics": {
+    "working_resolution": [160, 90],
+    "mean_motion_0_to_255": 1.1606558936368645,
+    "p95_motion_0_to_255": 5.123989583333331,
+    "max_motion_0_to_255": 23.886458333333334,
+    "mean_consecutive_frame_correlation": 0.9973412760782532,
+    "minimum_consecutive_frame_correlation": 0.8217791992428353,
+    "hard_cut_candidates": []
+  },
+  "major_reframings_seconds": [18.424, 47.294, 56.286],
+  "coverage_motion": {
+    "opening_wide_0_to_18_seconds": 0.704,
+    "first_close_19_to_46_seconds": 1.437,
+    "return_wide_47_to_55_seconds": 0.956,
+    "final_close_56_to_60_seconds": 1.821
+  },
+  "comparison_warning": "These within-reference measurements are not directly comparable with the earlier 24 fps Kandinsky motion gate.",
+  "adaptation": {
+    "content_scope": "non-explicit romantic proof",
+    "shots": 3,
+    "seconds_per_shot": 5,
+    "separate_keyframe_per_shot": true,
+    "render_authorized": false,
+    "rental_authorized": false
+  }
+}

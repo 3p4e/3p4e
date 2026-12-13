@@ -149,3 +149,36 @@ First clean LTX-2.5 proof (`ltx25_proof_s01.mp4`, shot 01, Sunder):
 - Never claim "weights downloaded" without checking exact byte size + no `.lock`.
 - Never trust `template_hash_id` to run anything.
 - scp = `-P`; Python-over-SSH = local file piped via stdin.
+
+## 11. STANDING LIFECYCLE RULE — VALIDATE → DESTROY, WATCHDOG, STOP VS DESTROY (2026-12-12)
+
+Declared by the director 2026-12-12 17:39 CET; supersedes all earlier blanket
+destroy-only guidance:
+
+1. **Pull home first, then analyze every category, then destroy on PASS.** Pull all
+   deliverables + logs home to `/a0/usr/projects/vast/media/` (never to the public
+   `bigdogma.tech` web root). Run the full arrival analysis: ffprobe stream spec,
+   motion/frozen frames, luma/black-frame sweep, 5-frame contact strip saved to
+   `media/perseus_assets/analysis/` + visual beat check, and identity/SFace gates
+   where applicable. **If validated as successful → destroy the box immediately.**
+2. **Never destroy on a failed gate.** If validation fails, keep rendering on the
+   warm box until successful.
+3. **Watchdog / 15-minute rule.** Run a tracker/watchdog: if there is **>15 minutes
+   of inactivity** or the box sits idle mid-job, check it and unstick it. If all
+   jobs are finished and the box sits **idle for a prolonged time**, **STOP** the
+   box instead of destroying it and **alert the user** so it bleeds less money.
+4. **Stop vs destroy trade-off:** stopped boxes still bill disk storage (~$0.01–
+   0.03/h per 200 GB ≈ $0.25–0.70/day). On a **fast host (≥5 Gbps)**, re-pulling
+   ~49 GB of weights takes ~2–5 minutes (~$0.02 compute), so **destroy** between
+   sessions. Only **stop** to cache weights when continuing a multi-pass render on
+   a **proven fast 48 GB box** within the same working session, or when the director
+   explicitly wants that exact box kept warm.
+5. **Check host bandwidth before pulling 45+ GB.** Probe a real HF weight URL
+   (single + 8-way parallel Range). A host capped at ~1.5 MB/s takes ~8.7 hours to
+   pull ~49 GB (~$3+ at $0.353/h) — stop its bootstrap and swap to a ≥5 Gbps host.
+6. **Size VRAM for 1280×720 VACE.** 24 GB cards OOM/stall on 1280×720 14B VACE;
+   rent ≥48 GB (RTX A6000 / A40 / RTX 4090-48GB / RTX 6000Ada) for 720p runs.
+
+## 12. Modal serverless free-allowance guard (2026-12-13)
+
+- **Modal free-allowance & no-card-charge guard (director, 2026-12-13):** After EVERY Modal render, report `modal billing summary` and `modal billing report --for today --show-resources` (free credits used, remaining free allowance, and `Billed Cost`). Never overstep the free allowance or cause credit-card charges: check free balance before each run, keep a hard timeout/cap inside the remaining free credits, halt immediately if `Billed Cost > $0.00` or free credits near exhaustion, and never add/change payment methods or enable paid overage.
