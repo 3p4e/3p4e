@@ -1,4 +1,4 @@
-# Video standard practice (consolidated 2026-11-29, updated 2026-12-01)
+# Video standard practice (consolidated 2026-11-29, updated 2026-12-13)
 
 How BIG DOGMA · AI STUDIO | MK makes, checks, fixes and ships AI films. It replaces the scattered notes as the place to start;
 the detailed files are linked where they still matter. Owner rules come first, then the lessons the work has taught.
@@ -128,6 +128,19 @@ Motion prompt = **camera move + one clear action with physical cause + "X holds 
   6. **Scripts**: no apt in onstart; upload scripts as files (chunked base64 to the relay, then `cat | fvN.sh 'cat > f'`), compare md5
      on both ends; bracket patterns for every `pkill`/`pgrep`.
   7. **Dry run on the box first**: run the first step of the job by hand (one preprocess, one 2-step generation) before queueing the run.
+
+## 7b. Modal serverless LTX-2.5 (validated 2026-12-13)
+
+Modal is an approved alternative host for the **same ComfyUI LTX-2.5 distilled workflow**; it is not a new model or a bypass of owner render/spend gates. The reproducible entry point is `render/modal_ltx.py`, the known-good single job is `render/modal_jobs.json`, and the complete connection handover is `render/MODAL_LTX_HANDOVER.md`.
+
+- **Validated run:** one existing Foton start frame rendered on NVIDIA L40S (46,068 MiB) in **123.5 s**. First setup plus 38 GB model download took **555.8 s**. Output passed ffprobe: H.264, 1280×704, 121 frames, 24 fps, 5.042 s, 4,762,317 bytes.
+- **Connection:** workspace/profile `azu-sozon`, app `bigdogma-ltx-poc`, v2 volume `bigdogma-ltx-cache`. The successful ephemeral app stopped normally with zero running tasks.
+- **Authentication:** install `modal==1.7.0`, configure the owner-issued token through `modal token set --profile=azu-sozon --activate --verify`, and confirm `modal profile current`. Token values and `.modal.toml` never enter Git, logs or handovers.
+- **Billing gate:** Modal documents that GPU Functions require a valid payment method even when free credits exist. Do not add a card, buy credits or enable overage without explicit owner approval. Report actual credits from the dashboard; the CLI test did not expose exact consumption.
+- **Run from repo root:** `modal run projects/b2b-studio/render/modal_ltx.py`. Retrieve with `modal volume get bigdogma-ltx-cache outputs/modal_a01.mp4 ./modal_a01.mp4`.
+- **Persistent cache:** keep the existing volume and its `hf/` model files. `/workspace/hf` links to `/models/hf`; repeated full downloads indicate a mount/link fault. Do not delete stored models or outputs without owner approval.
+- **Rendering gate:** the committed job is a technical one-shot proof only. New jobs and batches need explicit approval, approved keyframes, unique output IDs, one writer per output path, full five-frame visual review and output checksum/pull. A coherent single frame is not acceptance.
+- **Environment:** preserve `pytorch/pytorch:2.8.0-cuda12.6-cudnn9-devel`, Torch `2.8.0+cu126`, and the constraints behavior in `render/setup_full.sh`. Confirm CUDA before inference and require a >100 KB valid MP4.
 
 ## 9. Real-person likeness (AZ, 30 Nov–1 Dec)
 What it took to put one real person's face on generated video, in order of what moved the needle:
