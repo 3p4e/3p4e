@@ -1,0 +1,18 @@
+{
+  "negative": "low quality, blurry, distorted vehicle, warped wheels, extra wheels, text, subtitles, logos, watermark, oversaturated, cartoon",
+  "fps": 24,
+  "steps": 8,
+  "cfg": 1.0,
+  "strength": 0.7,
+  "jobs": [
+    {
+      "id": "amd_a01",
+      "start": "a01.png",
+      "prompt": "Fast low drone shot flying backward in front of the pickup as it races toward the camera through the bends, trees whip past the frame, dust kicks up from the tyres. The pickup powering out of the bend straight at the camera holds on the final frame. Photorealistic commercial cinematography, crisp detail, dynamic energetic pacing. Natural engine and tyre sound, no music, no speech.",
+      "seed": 8101,
+      "w": 1280,
+      "h": 704,
+      "frames": 121
+    }
+  ]
+}
