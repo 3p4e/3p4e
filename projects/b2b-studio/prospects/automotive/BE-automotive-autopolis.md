@@ -17,9 +17,15 @@ already_pitched_check: "repo grep clean 2026-12-08; server-list check pending be
 research_date: 2026-12-08
 researched_by: "orchestrator (Agent Zero) — BE pilot wave"
 film_status: research_done
+research_decision: "HOLD"
+research_reconciled: 2026-12-12
+outreach_status: "disabled_pending_route_specific_review_and_owner_approval"
 ---
 
 # Autopolis (Kia Belgium) — prospect dossier
+
+> **Current-standard reconciliation (12 December 2026): HOLD.** The legacy dated trigger, financial capacity and video-gap claims below are not revalidated to the current evidence standard. Existing `film_status`, keyframe and other approval fields are preserved as historical workflow state only; this record is not an active research handoff or new production/outreach approval. Re-enter only through `_regions/BE_PILOT.md` with a dated official trigger, exact entity, scoped current financials, approved visual references and fresh video/paid-media review.
+
 
 ## 1. Snapshot (30-second read)
 - **What they do:** Importer of Kia for Belgium and Luxembourg, with a dealer network across the country.

@@ -1,0 +1,38 @@
+{
+  "research_date": "2026-12-14",
+  "country": "MK",
+  "status": "disabled_pending_route_specific_review_and_owner_approval",
+  "official_sources": [
+    {
+      "publisher": "Agency for Personal Data Protection",
+      "title": "Official regulator portal",
+      "url": "https://www.azlp.mk"
+    },
+    {
+      "publisher": "Agency for Electronic Communications",
+      "title": "Official regulator portal",
+      "url": "https://www.aek.mk"
+    }
+  ],
+  "secondary_sources": [
+    {
+      "publisher": "CMS",
+      "title": "Data protection and cybersecurity laws in North Macedonia",
+      "date": "2026-07-14",
+      "url": "https://cms.law/en/int/expert-guides/cms-expert-guide-to-data-protection-and-cyber-security-laws/north-macedonia"
+    }
+  ],
+  "findings": [
+    "LEC Official Gazette No. 135/2025 as amended and LPDP regulate relevant electronic direct marketing according to current secondary guidance.",
+    "Secondary guidance describes prior consent, a narrow existing-customer/own-similar-products exception, sender identification and objection requirements.",
+    "No completed official consolidated-text or exact recipient/channel review is claimed."
+  ],
+  "decision": [
+    "No outreach route opened.",
+    "No generic-address, contact-form, social-message, telephone, post or event workaround assumed.",
+    "Exact current law, recipient, channel, transparency, cessation and suppression require route-specific review and owner approval.",
+    "Binding private server-list and sent-log duplicate check required before any future send."
+  ],
+  "outreach_sent": false,
+  "drafts_created": false
+}

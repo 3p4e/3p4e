@@ -1,0 +1,121 @@
+{
+  "research_date": "2026-12-15",
+  "purpose": "Economic-power discovery queue layered onto the worldwide sovereign-country research programme; not a replacement for country, entity, trigger, legal or duplicate gates.",
+  "country_ranking": {
+    "source": "IMF World Economic Outlook database",
+    "indicator": "NGDPD",
+    "indicator_meaning": "Gross domestic product, current prices, US dollars",
+    "year": 2026,
+    "value_status": "forecast, not confirmed historical GDP",
+    "evidence_file": "imf_weo_ngdpd_2026.csv",
+    "filter": "INDICATOR == NGDPD exactly; NGDP and other indicators excluded",
+    "ranking": [
+      {
+        "rank": 1,
+        "country_code": "USA",
+        "country": "United States",
+        "ngdpd_2026_usd": 32642373375000,
+        "status": "IMF WEO forecast"
+      },
+      {
+        "rank": 2,
+        "country_code": "CHN",
+        "country": "China",
+        "ngdpd_2026_usd": 21546402944000,
+        "status": "IMF WEO forecast"
+      },
+      {
+        "rank": 3,
+        "country_code": "DEU",
+        "country": "Germany",
+        "ngdpd_2026_usd": 5471299305000,
+        "status": "IMF WEO forecast"
+      },
+      {
+        "rank": 4,
+        "country_code": "JPN",
+        "country": "Japan",
+        "ngdpd_2026_usd": 4341986161000,
+        "status": "IMF WEO forecast"
+      },
+      {
+        "rank": 5,
+        "country_code": "GBR",
+        "country": "United Kingdom",
+        "ngdpd_2026_usd": 4268446246000,
+        "status": "IMF WEO forecast"
+      },
+      {
+        "rank": 6,
+        "country_code": "IND",
+        "country": "India",
+        "ngdpd_2026_usd": 4060206756000,
+        "status": "IMF WEO forecast"
+      },
+      {
+        "rank": 7,
+        "country_code": "FRA",
+        "country": "France",
+        "ngdpd_2026_usd": 3554154979000,
+        "status": "IMF WEO forecast"
+      },
+      {
+        "rank": 8,
+        "country_code": "ITA",
+        "country": "Italy",
+        "ngdpd_2026_usd": 2701736687000,
+        "status": "IMF WEO forecast"
+      },
+      {
+        "rank": 9,
+        "country_code": "BRA",
+        "country": "Brazil",
+        "ngdpd_2026_usd": 2654760703000,
+        "status": "IMF WEO forecast"
+      },
+      {
+        "rank": 10,
+        "country_code": "CAN",
+        "country": "Canada",
+        "ngdpd_2026_usd": 2490255919000,
+        "status": "IMF WEO forecast"
+      }
+    ],
+    "opening_tier": [
+      "USA",
+      "CHN",
+      "DEU",
+      "JPN",
+      "GBR"
+    ],
+    "next_tier_lead": "IND",
+    "correction": "United Kingdom is fifth and India sixth; an earlier pre-data ordering naming India fifth was corrected before dossier writes."
+  },
+  "corporate_discovery": {
+    "primary_input": "Corporate revenue rankings and official company filings, each with reporting year and exact entity perimeter.",
+    "rule": "Revenue supports discovery and, where evidenced, a budget signal; it does not establish a film budget, procurement intention or buyer qualification.",
+    "us_listed_financial_facts": "SEC EDGAR preferred under installed-source routing.",
+    "non_us_financial_facts": "Official company filings preferred; Fortune ranking evidence must be labelled separately from statutory filings."
+  },
+  "separate_metrics": [
+    "sovereign debt",
+    "GDP per capita",
+    "market capitalisation",
+    "corporate revenue"
+  ],
+  "activation_gates": [
+    "exact legal or institutional entity",
+    "current official dated trigger",
+    "one visual-film opportunity",
+    "repository and private-server duplicate checks",
+    "current route-specific legal boundary",
+    "roles-only buying committee",
+    "research-only status"
+  ],
+  "no_quota": true,
+  "zero_active_country_outcomes_valid": true,
+  "economic_size_alone_does_not_activate": true,
+  "outreach": "disabled",
+  "production": "not_authorised",
+  "deployment": "not_authorised"
+}

@@ -1,0 +1,35 @@
+{
+  "research_date": "2026-12-13",
+  "scope": ["PL", "SK", "HU", "RO", "HR"],
+  "purpose": "Sanitised source and retrieval digest; no raw source pages, documents or personal-contact blocks included.",
+  "official_source_classes": [
+    "Issuer results hubs, financial reports and dated presentations",
+    "Company or technology-supplier project announcements",
+    "Public development-finance institution announcement",
+    "Official product, plant, education and institutional pages",
+    "Official legislation portals, regulator guidance and consolidated-law references"
+  ],
+  "primary_records": {
+    "PL": "Allegro Q3 2026 presentation/report and Brand Ads Manager product release; Polish Electronic Communications Law Dz.U. 2024 poz. 1221.",
+    "SK": "Primetals 2026-12-09 supplier-selection release; NSSK project page; Nippon Steel consolidated results; Act No. 452/2021 Coll. framework.",
+    "HU": "CATL 2026-09-22 Debrecen trial-production release; CATL official 2025 annual report; NMHH Act CVIII of 2001 English reference with consolidation limitation.",
+    "RO": "Bcomp 2026-11-18 Timisoara announcement; EIB 2026-11-24 financing announcement; Law No. 506/2004 Article 12.",
+    "HR": "LynxCraft 2026-11-10 Croatian launch and official product/channel pages; HAKOM guidance and Electronic Communications Act framework."
+  },
+  "retrieval_limitations": [
+    "Meta Ad Library access returned HTTP 403 for all five candidates.",
+    "Google Ads Transparency returned an HTTP 200 application shell without candidate-specific ad evidence.",
+    "No advertising-presence, advertising-absence, spend or performance inference was made.",
+    "Specific official launch-film coverage not established for the three industrial projects; status remains unknown.",
+    "Existing official general video resources were confirmed for Allegro and LynxCraft; no video-gap points were awarded.",
+    "Some official searches produced unrelated or incomplete results; empty results were not used as negative business evidence.",
+    "CATL current group Q3 figures were not used because a clean official extraction was not established; the official 2025 annual-report figure is retained instead.",
+    "Legal texts and amendments are not treated as interchangeable across countries or recipient classes.",
+    "Public pages containing named people or contact details were reviewed only for organisational facts and were not copied into dossiers or evidence payloads."
+  ],
+  "outreach_sent": false,
+  "drafts_created": false,
+  "production_authorized": false,
+  "deployment_authorized": false,
+  "repository_or_open_brain_write_authorized": false
+}

@@ -1,0 +1,49 @@
+{
+  "checked_at": "2026-12-15",
+  "baseline_preserved": true,
+  "paths": {
+    "US": {
+      "path": "technology/US-technology-amazon-reinvent-robotics.md",
+      "exists_before_write": false
+    },
+    "CN": {
+      "path": "energy/CN-energy-state-grid-uhvdc.md",
+      "exists_before_write": false
+    },
+    "DE": {
+      "path": "automotive/DE-automotive-volkswagen-lambda51-semiconductors.md",
+      "exists_before_write": false
+    },
+    "JP": {
+      "path": "automotive/JP-automotive-toyota-rav4-2026.md",
+      "exists_before_write": false
+    },
+    "GB_hypothesis_not_activated": {
+      "path": "energy/GB-energy-shell-lng-canada-phase2.md",
+      "exists_before_write": false
+    },
+    "prohibited_DE": {
+      "path": "automotive/DE-automotive-volkswagen-tayron-passat.md",
+      "exists_before_write": false
+    },
+    "prohibited_GB": {
+      "path": "energy/GB-energy-shell-bonga-south-west-aparo.md",
+      "exists_before_write": false
+    }
+  },
+  "entity_reconciliation": {
+    "exact_candidate_dossiers_found": [],
+    "generic_mentions_rule": "Generic mentions in unrelated dossiers do not establish exact-entity coverage.",
+    "existing_registers_preserved": [
+      "_regions/CN_EFON_HANDOFF.md",
+      "_regions/DE_PILOT.md"
+    ],
+    "existing_indexed_country_counts": {
+      "US": 0,
+      "CN": 1,
+      "DE": 1,
+      "JP": 0,
+      "GB": 17
+    }
+  }
+}

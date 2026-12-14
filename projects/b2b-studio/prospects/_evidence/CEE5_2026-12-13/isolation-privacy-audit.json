@@ -1,0 +1,42 @@
+{
+  "audit_date": "2026-12-13",
+  "batch": "CEE5_2026-12-13",
+  "index": {
+    "expected_count": 98,
+    "actual_count": 98,
+    "build_warnings": 0,
+    "index_check": "passed",
+    "duplicate_check": "98 companies checked; 0 duplicates; repository-side only"
+  },
+  "dossiers": [
+    "tools/PL-tools-allegro-brand-ads-manager.md",
+    "manufacturing/SK-manufacturing-nippon-steel-slovakia-eaf.md",
+    "manufacturing/HU-manufacturing-catl-debrecen-trial-production.md",
+    "manufacturing/RO-manufacturing-bcomp-timisoara.md",
+    "real_estate/HR-real-estate-lynxcraft-croatia.md"
+  ],
+  "nine_section_check": "passed for all five dossiers",
+  "controlled_metadata_check": "passed through index build and --check",
+  "baseline_isolation": {
+    "pre_batch_dossiers": 93,
+    "missing": 0,
+    "hash_changed": 0,
+    "result": "all 93 pre-batch canonical dossiers remain byte-identical"
+  },
+  "privacy_scan": {
+    "non_generic_email_like_strings": 0,
+    "international_phone_like_strings": 0,
+    "iso_dates_excluded_from_phone_pattern": true,
+    "raw_source_pages_or_pdfs_in_handoff": false,
+    "personal_names_emails_or_phone_numbers_in_package": false,
+    "roles_only": true
+  },
+  "country_isolation": "One dossier and one country register per handoff; shared evidence records contain no personal data and no cross-country dossier payloads.",
+  "binding_pre_send_boundary": "Repository duplicate check is not the private server-list check. No send is authorised. Before any separately authorised first send, run dupcheck.py --server-list with the private recipient list and sent log on the outreach machine.",
+  "outreach_status": "disabled_pending_route_specific_review_and_owner_approval",
+  "outreach_sent": false,
+  "drafts_created": false,
+  "production_authorized": false,
+  "deployment_authorized": false,
+  "repository_or_open_brain_write_authorized": false
+}

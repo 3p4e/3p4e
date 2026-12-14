@@ -1,0 +1,26 @@
+{
+  "research_date": "2026-12-13",
+  "country": "SK",
+  "status": "disabled_pending_route_specific_review_and_owner_approval",
+  "official_sources": [
+    {"publisher": "Office for Regulation of Electronic Communications and Postal Services", "title": "Regulator and Act 452/2021 Coll. framework", "url": "https://www.teleoff.gov.sk/"},
+    {"publisher": "Office for Regulation of Electronic Communications and Postal Services", "title": "Annual report: Act 452/2021 and direct-marketing do-not-contact infrastructure", "url": "https://www.teleoff.gov.sk/files/urad/vyrocne-spravy-vestniky/vyrocne-spravy/vs_ru_2023_eng.pdf"}
+  ],
+  "supporting_legal_analysis": [
+    {"publisher": "CMS", "title": "Changes to unsolicited communications effective 12 November 2025", "url": "https://www.cms.law/en/svk/legal-updates/changes-to-the-rules-for-unsolicited-communications-in-slovakia"}
+  ],
+  "findings": [
+    "Act 452/2021 Coll. replaced Act 351/2011; historical citations to the repealed Act are not used as current law.",
+    "Electronic mail, SMS/MMS and automated systems, human marketing calls, published business-contact exceptions, own-similar-product customer exceptions and objection regimes require separate cumulative analysis.",
+    "The 2025 amendment changed direct-marketing definitions, consent-request calling and objection/call rules; a future review must use the current consolidated Act and e-commerce rules.",
+    "A published business contact is not generalised into permission for every recipient or channel. GDPR remains separate."
+  ],
+  "decision": [
+    "No Slovak outreach route opened despite possible recipient-specific statutory exceptions.",
+    "No campaign-wide published-address exception assumed.",
+    "Exact legal/natural-person status, address provenance, channel, consent or cumulative exception, objections and suppression require specialist review and owner approval.",
+    "Binding private server-list and sent-log duplicate check required before any future send."
+  ],
+  "outreach_sent": false,
+  "drafts_created": false
+}

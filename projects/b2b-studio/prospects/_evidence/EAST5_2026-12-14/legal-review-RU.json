@@ -1,0 +1,37 @@
+{
+  "research_date": "2026-12-14",
+  "country": "RU",
+  "status": "disabled_pending_route_specific_review_and_owner_approval",
+  "official_sources": [
+    {
+      "publisher": "US Treasury OFAC",
+      "title": "Russian Harmful Foreign Activities Sanctions",
+      "url": "https://ofac.treasury.gov/sanctions-programs-and-country-information/russian-harmful-foreign-activities-sanctions"
+    },
+    {
+      "publisher": "European Council",
+      "title": "EU sanctions against Russia timeline",
+      "url": "https://www.consilium.europa.eu/en/policies/sanctions-against-russia/"
+    },
+    {
+      "publisher": "EU Sanctions Map",
+      "title": "Russia sanctions detail",
+      "url": "https://www.sanctionsmap.eu/#/main/details/26"
+    }
+  ],
+  "secondary_sources": [],
+  "findings": [
+    "Current sanctions, export-control, counterparty, ownership/control, payment and service review is mandatory before commercial activation.",
+    "No legal or sanctions clearance is claimed.",
+    "Electronic-marketing review cannot override sanctions and legal-risk gates."
+  ],
+  "decision": [
+    "Sanctions/export-control/payment/counterparty clearance precedes any commercial re-entry.",
+    "No outreach route opened.",
+    "No generic-address, contact-form, social-message, telephone, post or event workaround assumed.",
+    "Exact current law, recipient, channel, transparency, cessation and suppression require route-specific review and owner approval.",
+    "Binding private server-list and sent-log duplicate check required before any future send."
+  ],
+  "outreach_sent": false,
+  "drafts_created": false
+}

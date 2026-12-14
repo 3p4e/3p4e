@@ -1,0 +1,56 @@
+{
+  "research_date": "2026-12-14",
+  "scope": "research_only",
+  "all_routes_disabled": true,
+  "outreach_sent": false,
+  "drafts_created": false,
+  "personal_contacts_recorded": false,
+  "private_server_duplicate_check": "binding_before_any_first_send",
+  "owner_approval_required": true,
+  "legal_note": "Orientation only; current law and exact recipient/channel must be reviewed again before any separately authorised activity.",
+  "country_code": "BH",
+  "country": "Bahrain",
+  "instruments": [
+    "Law No. 30 of 2018 with Respect to Personal Data Protection"
+  ],
+  "natural_person_vs_legal_entity": "The law concerns identifiable natural persons. A company or role label does not establish that an address is non-personal; no generic B2B exemption is assumed.",
+  "requirements": [
+    "Lawful processing analysis for exact controller and recipient",
+    "Notice when personal data may be used for direct marketing",
+    "Free objection right and applicable not-begin/cease process",
+    "Suppression controls",
+    "Current-law and route-specific review"
+  ],
+  "regulator": "Personal Data Protection Authority framework",
+  "sources": [
+    "https://www.pdp.gov.bh/en/regulations.html",
+    "https://www.pdp.gov.bh/en/about-PDPA.html"
+  ],
+  "routes": [
+    {
+      "channel": "email",
+      "status": "disabled",
+      "reason": "no_exact_route_review_consent_or_owner_approval"
+    },
+    {
+      "channel": "social_direct_message",
+      "status": "disabled",
+      "reason": "no_exact_route_review_consent_or_owner_approval"
+    },
+    {
+      "channel": "contact_form",
+      "status": "disabled",
+      "reason": "no_exact_route_review_consent_or_owner_approval"
+    },
+    {
+      "channel": "telemarketing",
+      "status": "disabled",
+      "reason": "no_exact_route_review_consent_or_owner_approval"
+    },
+    {
+      "channel": "sms_or_messaging_app",
+      "status": "disabled",
+      "reason": "no_exact_route_review_consent_or_owner_approval"
+    }
+  ]
+}

@@ -37,6 +37,20 @@ Each regional research agent works as a small agency team and writes from all of
 
 The orchestrator (this session) sets the scope, removes duplicates, checks quality and builds `INDEX.md` and `index.json`.
 
+## 2.1. Learning, children’s stories and scientific visualisation (v1.1)
+
+Use `education/_OFFER_TAXONOMY.md` to choose the offer, `education/_BRIEF_INTAKE.md` to scope it,
+`education/_PRODUCTION_SOP.md` to route approvals and `education/_QC_CHECKLIST.md` before handoff. Keep one dossier per exact
+commercial opportunity: use `sector: education` for education providers/publishers/platforms and children’s learning IP; retain
+the commercial sector for an engineering or science company buying a simulation. Add the optional learning/science YAML block
+from `_TEMPLATE_COMPANY.md`; do not create a duplicate sector folder or duplicate company dossier.
+
+These offers are quote-only (`recommended_package: custom`) until curriculum, rights, expert-review, safeguarding, accessibility
+and localisation scope are known. Research can record unknowns. `brief_approved` cannot: all applicable rights and review gates
+must be cleared. No invented mechanisms, reactions, anatomy, learning outcomes, efficacy or safety claims. No identifiable child
+likeness or child personal data without explicit permission and safeguarding controls. The ordinary `explain` package remains for
+product/service explainers, not a shortcut around these gates.
+
 ## 3. Growth tiers (as requested: top growth plus the two levels below)
 
 | Tier | Who | Typical evidence | Why we want them |

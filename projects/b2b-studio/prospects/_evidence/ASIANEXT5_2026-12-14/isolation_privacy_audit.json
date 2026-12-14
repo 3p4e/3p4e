@@ -1,0 +1,35 @@
+{
+  "batch": "ASIANEXT5_2026-12-14",
+  "audited_on": "2026-12-14",
+  "status": "passed",
+  "scope": {
+    "new_dossiers": 5,
+    "new_registers": 5,
+    "country_evidence_records": 20,
+    "files_scanned": 30
+  },
+  "country_active": {
+    "AM": 1,
+    "AZ": 1,
+    "GE": 1,
+    "TR": 1,
+    "MN": 1
+  },
+  "checks": {
+    "email_like_strings": 0,
+    "international_phone_like_strings": 0,
+    "credential_like_strings": 0,
+    "personal_contact_sections": 0,
+    "honorific_personal_name_patterns_in_committee_sections": 0,
+    "direct_social_or_contact_channels_in_committee_sections": 0
+  },
+  "privacy_flags": 0,
+  "buying_committee_sections": "roles_only_institutional_channels",
+  "unexpected_new_dossiers": 0,
+  "removed_baseline_dossiers": 0,
+  "register_research_only_boundaries": 5,
+  "dossier_research_done_states": 5,
+  "dossier_outreach_disabled_states": 5,
+  "production": "not_authorised",
+  "outreach": "disabled"
+}

@@ -1,0 +1,54 @@
+{
+  "audit_date": "2026-12-14",
+  "scope": "Bounded discovery for the five active research dossiers; not an exhaustive advertising-library, social-platform or offline-media census.",
+  "scoring_rule": "No video-gap point is awarded without positive evidence of a gap. Empty searches, timeouts, access challenges and non-indexing are not evidence of no video or no advertising.",
+  "countries": [
+    {
+      "country": "OM",
+      "dossier": "education/OM-education-oman-makers-centre.md",
+      "finding": "Official centre-discovery and training-remit material supports the visual opportunity, but no sufficiently evidenced video gap was established.",
+      "video_gap_points": 0,
+      "access_limit": "The official inauguration page timed out during direct retrieval; a separate official training-remit page opened and secondary reports corroborated the launch.",
+      "route_state": "research_only"
+    },
+    {
+      "country": "JO",
+      "dossier": "infrastructure/JO-infrastructure-aqaba-amman-water.md",
+      "finding": "The groundbreaking and executive-works agreement support a future-project film opportunity. No positive evidence of a video gap was established; official funder and sponsor communications already exist.",
+      "video_gap_points": 0,
+      "future_state_control": "Do not depict completed operations or select one contested project figure as settled.",
+      "route_state": "research_only"
+    },
+    {
+      "country": "IQ",
+      "dossier": "manufacturing/IQ-manufacturing-diyala-fiber-optic.md",
+      "finding": "The dated inauguration supports a generic optical-cable visualisation, but no positive evidence of a video gap was established.",
+      "video_gap_points": 0,
+      "access_limit": "The official project page encountered a secure-gateway verification challenge. Indexed official material and accessible corroboration were used; no gateway identifiers or challenge data were retained.",
+      "route_state": "research_only"
+    },
+    {
+      "country": "LB",
+      "dossier": "hotels/LB-hotels-four-seasons-beirut.md",
+      "finding": "An existing third-party ATM interview video published on 2026-09-22 was identified. The official future-reopening material supports a film opportunity but not a no-video claim.",
+      "video_gap_points": 0,
+      "existing_media": [
+        "https://www.youtube.com/watch?v=UfBfMCwd8ZQ"
+      ],
+      "future_state_control": "Summer 2027 is a target, not a completed reopening or exact opening date.",
+      "route_state": "research_only"
+    },
+    {
+      "country": "PS",
+      "dossier": "manufacturing/PS-manufacturing-jericho-cement.md",
+      "finding": "An existing 141-second inauguration video attributed to Palestine Investment Fund was identified with publication date 2026-11-07. No video-gap point is supportable.",
+      "video_gap_points": 0,
+      "existing_media": [
+        "https://m.youtube.com/watch?v=tbc39Jxnb9o"
+      ],
+      "access_limit": "The JCIC site was identified in indexing but direct retrieval timed out; a fresh official PIF inauguration release was not located.",
+      "route_state": "research_only"
+    }
+  ],
+  "conclusion": "All five dossiers retain video_gap=0. Research completion does not authorise production, branded-asset use, deployment or outreach."
+}

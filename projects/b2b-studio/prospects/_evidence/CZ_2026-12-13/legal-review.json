@@ -1,0 +1,27 @@
+{
+  "research_date": "2026-12-13",
+  "country": "CZ",
+  "status": "disabled_pending_route_specific_review_and_owner_approval",
+  "official_sources": [
+    {
+      "publisher": "Czech Telecommunication Office",
+      "title": "Telemarketing interpretive guidance and FAQ",
+      "url": "https://ctu.gov.cz/sites/default/files/obsah/ctu-new/telekomunikace/telemarketing/vykladove-stanovisko-telemarketing-a-faq.pdf"
+    }
+  ],
+  "findings": [
+    "Act 480/2004 does not distinguish natural and legal persons for the commercial-communications rule described in CTU guidance.",
+    "Marketing consent must be provable.",
+    "An email/SMS requesting consent can itself be a commercial communication.",
+    "CTU guidance distinguishes UOOU supervision of section 7 of Act 480/2004 from CTU supervision of section 96 of the Electronic Communications Act."
+  ],
+  "decision": [
+    "No cold electronic B2B outreach route opened.",
+    "No generic-address exception assumed.",
+    "Contact forms, social/private messages, telephone, post and events are not automatically cleared workarounds.",
+    "Owner approval and route-specific legal review required.",
+    "Binding private server-list and sent-log duplicate check required before any future send."
+  ],
+  "outreach_sent": false,
+  "drafts_created": false
+}

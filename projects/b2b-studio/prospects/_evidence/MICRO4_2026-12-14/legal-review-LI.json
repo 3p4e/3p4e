@@ -1,0 +1,32 @@
+{
+  "research_date": "2026-12-14",
+  "country": "LI",
+  "status": "disabled_pending_route_specific_review_and_owner_approval",
+  "official_sources": [
+    {
+      "publisher": "Datenschutzstelle Liechtenstein",
+      "title": "Direktwerbung",
+      "url": "https://www.datenschutzstelle.li/datenschutz/themen-z/direktwerbung"
+    }
+  ],
+  "secondary_sources": [
+    {
+      "publisher": "Linklaters",
+      "title": "Data Protected Liechtenstein",
+      "url": "https://www.linklaters.com/en/insights/data-protected/data-protected---liechtenstein"
+    }
+  ],
+  "findings": [
+    "Official Art. 63 KomG guidance applies prior explicit consent for new-customer direct-marketing email to legal persons and business email addresses as well as individuals.",
+    "The official guidance describes a strictly conditioned one-time consent request and sender, content, objection and withdrawal requirements.",
+    "Existing-customer and non-email channel treatments require separate exact analysis; public website imprint details are not marketing permission."
+  ],
+  "decision": [
+    "No outreach route opened.",
+    "No generic-address, contact-form, social-message, telephone, post or event workaround assumed.",
+    "Exact recipient, channel, lawful basis, transparency, cessation and suppression require route-specific review and owner approval.",
+    "Binding private server-list and sent-log duplicate check required before any future send."
+  ],
+  "outreach_sent": false,
+  "drafts_created": false
+}

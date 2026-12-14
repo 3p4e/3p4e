@@ -1,0 +1,40 @@
+{
+  "audit_date": "2026-12-14",
+  "batch": "BALKANS5_2026-12-14",
+  "index": {
+    "expected_count": 101,
+    "actual_count": 101,
+    "build_warnings": 0,
+    "index_check": "passed",
+    "duplicate_check": "101 companies checked; 0 duplicates; repository-side only"
+  },
+  "dossiers": [
+    "tools/AL-tools-bank-of-albania-ipsa.md",
+    "manufacturing/BA-manufacturing-asta-bosnia-cazin.md",
+    "manufacturing/BG-manufacturing-tei-plovdiv.md"
+  ],
+  "nine_section_check": "passed for all three dossiers",
+  "controlled_metadata_check": "passed through index build and --check",
+  "baseline_isolation": {
+    "pre_batch_dossiers": 98,
+    "missing": 0,
+    "hash_changed": 0,
+    "result": "all 98 pre-batch canonical dossiers remain byte-identical"
+  },
+  "privacy_scan": {
+    "non_generic_email_like_strings": 0,
+    "international_phone_like_strings": 0,
+    "iso_dates_excluded_from_phone_pattern": true,
+    "raw_source_pages_or_pdfs_in_handoff": false,
+    "personal_names_emails_or_phone_numbers_in_package": false,
+    "roles_only": true
+  },
+  "country_isolation": "One country register per handoff; active countries include only their own dossier. Shared evidence is country-filtered and contains no cross-country dossier payloads.",
+  "binding_pre_send_boundary": "Repository duplicate check is not the private server-list check. No send is authorised. Before any separately authorised first send, run dupcheck.py --server-list with the private recipient list and sent log on the outreach machine.",
+  "outreach_status": "disabled_pending_route_specific_review_and_owner_approval",
+  "outreach_sent": false,
+  "drafts_created": false,
+  "production_authorized": false,
+  "deployment_authorized": false,
+  "repository_or_open_brain_write_authorized": false
+}

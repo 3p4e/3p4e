@@ -1,0 +1,65 @@
+{
+  "index_count": 129,
+  "build_warnings": 0,
+  "duplicate_count": 0,
+  "baseline_dossiers_unchanged": 125,
+  "new_active_dossiers": 4,
+  "zero_active_countries": [
+    "KM",
+    "SO"
+  ],
+  "countries": {
+    "KM": {
+      "country": "KM",
+      "active_count": 0,
+      "register": "_regions/KM_PILOT.md",
+      "dossiers": [],
+      "research_only": true,
+      "outreach": "disabled",
+      "production": "not_authorised"
+    },
+    "DJ": {
+      "country": "DJ",
+      "active_count": 1,
+      "register": "_regions/DJ_PILOT.md",
+      "dossiers": [
+        "infrastructure/DJ-infrastructure-red-sea-power-ghoubet.md"
+      ],
+      "research_only": true,
+      "outreach": "disabled",
+      "production": "not_authorised"
+    },
+    "MR": {
+      "country": "MR",
+      "active_count": 2,
+      "register": "_regions/MR_PILOT.md",
+      "dossiers": [
+        "hotels/MR-hotels-ghm-al-khaima-city-center.md",
+        "education/MR-education-emsi-nouakchott-campus.md"
+      ],
+      "research_only": true,
+      "outreach": "disabled",
+      "production": "not_authorised"
+    },
+    "SO": {
+      "country": "SO",
+      "active_count": 0,
+      "register": "_regions/SO_PILOT.md",
+      "dossiers": [],
+      "research_only": true,
+      "outreach": "disabled",
+      "production": "not_authorised"
+    },
+    "SD": {
+      "country": "SD",
+      "active_count": 1,
+      "register": "_regions/SD_PILOT.md",
+      "dossiers": [
+        "education/SD-education-unicef-digital-learning.md"
+      ],
+      "research_only": true,
+      "outreach": "disabled",
+      "production": "not_authorised"
+    }
+  }
+}

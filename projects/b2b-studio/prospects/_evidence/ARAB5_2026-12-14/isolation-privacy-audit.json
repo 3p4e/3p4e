@@ -1,0 +1,31 @@
+{
+  "batch": "ARAB5_2026-12-14",
+  "prebatch_dossiers": 110,
+  "prebatch_changed": [],
+  "canonical_index_count": 115,
+  "new_dossiers": [
+    "automotive/MA-automotive-opmobility-kenitra.md",
+    "manufacturing/DZ-manufacturing-ik-oil-ain-mlila.md",
+    "manufacturing/DZ-manufacturing-saidal-gue-de-constantine.md",
+    "automotive/TN-automotive-marquardt-tunis-expansion.md",
+    "automotive/EG-automotive-gm-egypt-groove.md"
+  ],
+  "zero_active_countries": ["LY"],
+  "active_counts": {"MA": 1, "DZ": 2, "TN": 1, "LY": 0, "EG": 1},
+  "nine_section_dossier_check": "passed_all_five_new_dossiers",
+  "learning_metadata_check": "passed_not_applicable_blocks_for_ordinary_commercial_dossiers",
+  "index_warnings": 0,
+  "duplicates": 0,
+  "privacy_findings": [],
+  "outreach_routes_opened": 0,
+  "outreach_sent": false,
+  "drafts_created": false,
+  "github_openbrain_writes": false,
+  "production_or_deployment": false,
+  "validation_commands": [
+    "python3 build_index.py",
+    "python3 build_index.py --check",
+    "python3 dupcheck.py"
+  ],
+  "binding_pre_send_note": "Repo-side duplicate check is not send authorisation. Run dupcheck.py --server-list with the private sent log before any separately authorised first send."
+}

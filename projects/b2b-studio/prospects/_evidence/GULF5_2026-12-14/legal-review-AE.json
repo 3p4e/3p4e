@@ -1,0 +1,59 @@
+{
+  "research_date": "2026-12-14",
+  "scope": "research_only",
+  "all_routes_disabled": true,
+  "outreach_sent": false,
+  "drafts_created": false,
+  "personal_contacts_recorded": false,
+  "private_server_duplicate_check": "binding_before_any_first_send",
+  "owner_approval_required": true,
+  "legal_note": "Orientation only; current law and exact recipient/channel must be reviewed again before any separately authorised activity.",
+  "country_code": "AE",
+  "country": "United Arab Emirates",
+  "instruments": [
+    "Federal Decree-Law No. 45 of 2021",
+    "Federal Law No. 15 of 2020 on Consumer Protection as amended",
+    "Cabinet Resolution No. 56 of 2024 on telemarketing",
+    "Exact free-zone/special-regime analysis where applicable"
+  ],
+  "natural_person_vs_legal_entity": "Federal personal-data rules concern personal data. No recipient was classified and no generic corporate-recipient exemption is assumed.",
+  "requirements": [
+    "Consent or a verified applicable legal exception before processing",
+    "Respect restriction/stop rights",
+    "Do not use consumer data for marketing contrary to consumer-protection rules",
+    "Separate telemarketing, licensing, do-not-call and channel analysis",
+    "Exact emirate/free-zone analysis"
+  ],
+  "regulator": "UAE Data Office at federal level; Ministry of Economy, telemarketing/licensing and special-zone authorities as applicable",
+  "sources": [
+    "https://u.ae/en/about-the-uae/digital-uae/data/data-protection-laws",
+    "https://u.ae/en/information-and-services/justice-safety-and-the-law/consumer-protection"
+  ],
+  "routes": [
+    {
+      "channel": "email",
+      "status": "disabled",
+      "reason": "no_exact_route_review_consent_or_owner_approval"
+    },
+    {
+      "channel": "social_direct_message",
+      "status": "disabled",
+      "reason": "no_exact_route_review_consent_or_owner_approval"
+    },
+    {
+      "channel": "contact_form",
+      "status": "disabled",
+      "reason": "no_exact_route_review_consent_or_owner_approval"
+    },
+    {
+      "channel": "telemarketing",
+      "status": "disabled",
+      "reason": "no_exact_route_review_consent_or_owner_approval"
+    },
+    {
+      "channel": "sms_or_messaging_app",
+      "status": "disabled",
+      "reason": "no_exact_route_review_consent_or_owner_approval"
+    }
+  ]
+}
