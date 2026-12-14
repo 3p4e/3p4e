@@ -1,0 +1,21 @@
+{
+  "film_id": "con_dyness_b",
+  "deployed_at_utc": "2026-12-14T18:32:46.333052+00:00",
+  "public_page": "https://bigdogma.tech/",
+  "content_bridge": "https://bigdogma.tech/classic.html?v=20261215dyness",
+  "site_root": "/opt/stacks/bigdogma-site/site",
+  "rollback_directory": "/opt/stacks/bigdogma-site/rollback/dyness-b-20261215T183234Z",
+  "deployed_sha256": {
+    "classic.html": "57427b9598968e8c227d7c45cd28afc56e3b9d6ddc6cefc4212108c6b40afff3",
+    "i18n.js": "9bf391509972d94a43217a10b83ed0ec2ed99ee3648ffed1a6a670261d012f0c",
+    "index.html": "ef5052c5efc1dd9b6806905dad8dccc385d4aa6e808fc75243f314c5097f5231",
+    "vplay.js": "9f57e6e549e043cedc5e627586681545bff6fa3375a5b86861e6751b5e8fc226",
+    "films/con_dyness_b.mp4": "82079c4d7fe6e9ceba6501e4b1a91e317abfb14052f5bd3a2caaee8007c5f8d0",
+    "films/con_dyness_b.jpg": "46bad2c244b798bfde44743dcc755d917b4428e2c487ff6c3eb3f0c1b4a8dc8d"
+  },
+  "source_precondition_verified_immediately_before_install": true,
+  "server_install_verified": true,
+  "browser_verification_complete": true,
+  "browser_release_pass": true,
+  "desktop_mobile_browser_qc": "browser-verification/browser-qc.json"
+}

@@ -26,6 +26,9 @@ PYI = "/workspace/venv_img/bin/python"; HD_REPO = "/workspace/HiDream-O1-Image";
 MING_REPO = "/workspace/Ming-Image"; MING = "/workspace/hf/ming"
 KEEP = ("Keep the product from image 1 exactly as it is: its shape, proportions, colours, materials and details. "
         "Remove any text or logo from its surfaces. Place it in this new scene: {p}")
+KEEP_BRAND = ("Keep the product from image 1 exactly as it is: its shape, proportions, colours, materials, details, "
+              "printed text, logos and brand marks. Do not remove, redesign, misspell or replace any branding. "
+              "Place it in this new scene: {p}")
 def log(*a): print(time.strftime("%H:%M:%S"), *a, flush=True)
 def gen_size(w, h): return (1664, 928) if w > h else (928, 1664)        # Qwen-Image native 16:9 / 9:16, scaled to the job size after
 def graph(k, img=None):
@@ -43,7 +46,7 @@ def graph(k, img=None):
          "13": {"class_type": "SaveImage", "inputs": {"images": ["12", 0], "filename_prefix": "sc_" + os.path.splitext(k["file"])[0]}}}
     if edit:
         g["1"] = {"class_type": "LoadImage", "inputs": {"image": img}}
-        g["7"] = {"class_type": "TextEncodeQwenImageEditPlus", "inputs": {"clip": ["5", 0], "prompt": KEEP.format(p=k["prompt"]), "vae": ["6", 0], "image1": ["1", 0]}}
+        g["7"] = {"class_type": "TextEncodeQwenImageEditPlus", "inputs": {"clip": ["5", 0], "prompt": (KEEP_BRAND if k.get("preserve_brand") else KEEP).format(p=k["prompt"]), "vae": ["6", 0], "image1": ["1", 0]}}
         g["8"] = {"class_type": "TextEncodeQwenImageEditPlus", "inputs": {"clip": ["5", 0], "prompt": "", "vae": ["6", 0], "image1": ["1", 0]}}
     else:
         g["7"] = {"class_type": "CLIPTextEncode", "inputs": {"text": k["prompt"], "clip": ["5", 0]}}
