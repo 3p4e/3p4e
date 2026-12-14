@@ -1,0 +1,25 @@
+{
+  "research_date": "2026-12-14",
+  "country": "IS",
+  "status": "disabled_pending_route_specific_review_and_owner_approval",
+  "official_sources": [
+    {
+      "publisher": "Icelandic Data Protection Authority",
+      "title": "Direct marketing guidance and current-law reference",
+      "url": "https://www.personuvernd.is/information-in-english/direct-marketing"
+    }
+  ],
+  "findings": [
+    "Iceland is an EEA state, not an EU member.",
+    "Electronic-communications and personal-data requirements remain applicable.",
+    "Exact current recipient/channel treatment was not fully established; no cold B2B permission inferred."
+  ],
+  "decision": [
+    "No outreach route opened.",
+    "No generic-address, contact-form, social-message, telephone, post or event workaround assumed.",
+    "Exact current law, recipient, channel, cessation and suppression require route-specific review and owner approval.",
+    "Binding private server-list and sent-log duplicate check required before any future send."
+  ],
+  "outreach_sent": false,
+  "drafts_created": false
+}

@@ -13,6 +13,24 @@ REQUIRED = ["id", "company", "country", "sector", "growth_tier", "fit_score", "p
             "recommended_package", "already_pitched_check", "film_status"]
 TIERS, PRIOS = {"A", "B", "C"}, {"P1", "P2", "P3", "HOLD"}  # HOLD = disqualified pending re-verification (sorts last)
 STATUSES = ["research_done", "brief_approved", "kf_in_progress", "kf_approved", "video_in_progress", "film_qc", "pitch_sent"]
+# Optional learning/science metadata: absent fields keep every legacy dossier valid. When an offer
+# is declared, controlled values and downstream review gates prevent silent clearance by omission.
+LEARNING_OFFERS = {"not_applicable", "curriculum_explainer", "childrens_story", "mechanical_simulation",
+                   "scientific_process", "chemistry_visualisation", "biological_interaction", "anatomy_visualisation",
+                   "teacher_training", "institutional_recruitment"}
+LEARNING_VALUES = {
+    "learner_age_band": {"not_applicable", "early_childhood", "primary", "lower_secondary", "upper_secondary",
+                         "higher_education", "adult", "all_ages"},
+    "story_rights_status": {"not_applicable", "not_required", "unknown", "pending", "cleared", "blocked"},
+    "scientific_review_status": {"not_applicable", "not_required", "required_unassigned", "reviewer_assigned",
+                                 "in_review", "approved_with_scope", "changes_required", "rejected"},
+    "safeguarding_status": {"not_applicable", "not_required", "required_unassessed", "in_review",
+                            "cleared_with_controls", "blocked"},
+    "accessibility_status": {"not_applicable", "required_unassessed", "in_review", "cleared_with_controls"},
+    "localisation_status": {"not_applicable", "not_required", "required_unassessed", "in_review", "cleared"},
+}
+LEARNING_REQUIRED = ["subject_domain", "learner_age_band", "learning_objective", "story_rights_status",
+                     "scientific_review_status", "safeguarding_status", "accessibility_status", "localisation_status"]
 # personal-data guard: e-mail addresses (other than generic role boxes) and phone-like numbers must not be in the repo
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+")
 GENERIC = re.compile(r"^(info|office|contact|hello|sales|marketing|press|media|pr|support|kontakt|inf\.unit)@", re.I)
@@ -37,6 +55,27 @@ def check(meta, text, path):
     if str(meta.get("priority")) not in PRIOS: errs.append(f"priority={meta.get('priority')!r}")
     if meta.get("film_status") not in STATUSES: errs.append(f"film_status={meta.get('film_status')!r}")
     if path.parent.name != meta.get("sector"): errs.append(f"folder {path.parent.name} != sector {meta.get('sector')}")
+    learning = meta.get("learning_offer", "not_applicable")
+    if learning not in LEARNING_OFFERS:
+        errs.append(f"learning_offer={learning!r}")
+    for key, values in LEARNING_VALUES.items():
+        value = meta.get(key)
+        if value not in (None, "") and value not in values:
+            errs.append(f"{key}={value!r}")
+    if learning != "not_applicable" and learning in LEARNING_OFFERS:
+        errs += [f"missing learning/science {k}" for k in LEARNING_REQUIRED if meta.get(k) in (None, "", [])]
+        downstream = meta.get("film_status") in STATUSES[1:]
+        if downstream and meta.get("story_rights_status") not in ("cleared", "not_required"):
+            errs.append("learning/science brief approval requires cleared/not_required story rights")
+        if downstream and meta.get("scientific_review_status") not in ("approved_with_scope", "not_required"):
+            errs.append("learning/science brief approval requires approved_with_scope/not_required scientific review")
+        if downstream and meta.get("safeguarding_status") not in ("cleared_with_controls", "not_required"):
+            errs.append("learning/science brief approval requires cleared_with_controls/not_required safeguarding")
+        if meta.get("film_status") in ("film_qc", "pitch_sent"):
+            if meta.get("accessibility_status") != "cleared_with_controls":
+                errs.append("learning/science final QC requires cleared_with_controls accessibility")
+            if meta.get("localisation_status") not in ("cleared", "not_required"):
+                errs.append("learning/science final QC requires cleared/not_required localisation")
     for e in EMAIL.findall(text):
         if not GENERIC.match(e) and not e.endswith((".png", ".jpg", ".webp")): errs.append(f"personal e-mail? {e}")
     for p in PHONE.findall(text): errs.append(f"phone number? {p}")

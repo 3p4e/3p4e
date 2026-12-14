@@ -1,6 +1,6 @@
 # Prospect research methodology: BIG DOGMA · AI STUDIO | MK
 
-Version 1.0, 7 Dec 2026. First applied to the Belgium pilot (`prospects/*/BE-*.md`, `_regions/BE_PILOT.md`).
+Version 1.1, 13 Dec 2026. First applied to the Belgium pilot (`prospects/*/BE-*.md`, `_regions/BE_PILOT.md`); expanded for learning, children’s storytelling and scientific visualisation.
 
 ## 0. Why a method, and what it fixes
 
@@ -20,8 +20,9 @@ company that fails a gate is dropped early, before deep research is spent on it.
 BIG DOGMA makes cinematic AI films **without a shoot**, 7–10 days after keyframe approval, at 1–5 % of a production-house price.
 That is valuable when **all three** of these are true:
 
-1. **Visual hero:** there is a product, a place or an idea that can carry a film: a car, a yacht, a building, a bottle, a device,
-   a resort, a food item. A pure B2B service with nothing to show is weak (exception: an explainer).
+1. **Visual hero:** there is a product, place, mechanism, system or idea that can carry a film: a car, yacht, building,
+   bottle, device, resort, food item, story world, curriculum concept, mechanical process or biological system. A pure B2B
+   service with nothing to show is weak (exception: a properly evidenced explainer).
 2. **Content demand outruns budget or time:** frequent launches, many SKUs or markets, seasonal campaigns, a lean marketing team,
    or a product that does not exist physically yet (off-plan property, a pre-launch device).
 3. **We can legally and credibly show it:** the claims stay out of regulated territory, product images are available, and the film
@@ -38,12 +39,42 @@ That is valuable when **all three** of these are true:
 | 5 | Hotels, spas and boutique hotel groups opening new sites | Seasonal, visual, booking-driven | Terme Olimia, Domes |
 | 6 | Premium food, drink and confectionery exporters | Hero product, gifting seasons | Tikveš, Amrut (watch the alcohol rules) |
 | 7 | LED/display makers and venues with screens | Need content for the screens they sell | LED package exists |
-| 8 | Private education and clinics (no claims) | Enrolment campaigns | Weaker triggers so far |
+| 8 | Education providers, publishers, curriculum platforms and children’s IP owners | Teaching sequences, story adaptations, programme launches and all-age learning | New offer taxonomy; commission and rights evidence required |
+| 9 | Engineering, science, chemistry, biology and anatomy communicators | Mechanisms and systems that are difficult to film or understand from static diagrams | New offer taxonomy; subject-matter review required |
+
+### 1.1a Expanded learning and scientific offer map
+
+Keep one dossier per exact commercial entity and opportunity. Do not duplicate a company merely because it could buy several
+offers. Use `sector: "education"` for schools, universities, tutoring, education publishers, curriculum platforms and children’s
+learning IP. Keep engineering or science companies in their commercial sector and add the optional learning/science metadata to
+the relevant opportunity. Full offer definitions and production controls are in `education/_OFFER_TAXONOMY.md` and
+`education/_PRODUCTION_SOP.md`.
+
+| Offer ID | Addressable buyer and deliverable | Non-negotiable gate |
+|---|---|---|
+| `curriculum_explainer` | A curriculum-aligned concept, process or worked explanation | Named learning objective and curriculum/source provenance |
+| `childrens_story` | Animated adaptation of a story for children | Story, character and illustration rights; safeguarding |
+| `mechanical_simulation` | Machine motion, assembly, forces or engineering sequence | Engineering source and qualified technical review |
+| `scientific_process` | Evidence-bound visual explanation of a scientific process | Scientific source and reviewer scoped to the subject |
+| `chemistry_visualisation` | Particles, reaction sequence or molecular interaction | No invented mechanism, stoichiometry, conditions or safety claim |
+| `biological_interaction` | Cells, organisms, ecosystems or physiological interactions | Scale/state distinctions and biological expert review |
+| `anatomy_visualisation` | Structures, spatial relationships or physiological motion | Anatomical expert review; no diagnosis, efficacy or treatment claim |
+| `teacher_training` | Classroom/training sequence, instructions or professional learning | Pedagogical review and accessibility |
+| `institutional_recruitment` | Programme, campus, course or institutional launch film | Dated commercial trigger; no learning-outcome guarantee |
+
+Age bands are `early_childhood`, `primary`, `lower_secondary`, `upper_secondary`, `higher_education`, `adult` and `all_ages`.
+An education/science dossier may begin with `unknown`, `pending` or `required_unassigned` review states, but it may not enter
+`brief_approved` until every applicable right, review and safeguarding gate is cleared. Scientific-looking imagery is not evidence:
+all mechanisms, labels, causal sequences and learning claims need cited sources and scoped review. Use `recommended_package:
+"custom"` with a quote-only brief for these offers until scope, reviewer effort, rights and localisation are known; the existing
+`explain` package remains for ordinary product/service explainers only.
 
 ### 1.2 Company types to exclude or deprioritise
 
 - **Prescription pharma and medical devices with efficacy messaging.** Directive 2001/83/EC Title VIII restricts advertising, and the
-  budget sits with global agencies. Allowed only for employer-branding or corporate films.
+  budget often sits with global agencies. Consumer promotion remains excluded. Separately scoped employer branding, corporate
+  communication or non-promotional education/scientific visualisation may be researched only with exact entity, audience,
+  jurisdiction, claims and expert-review gates; it is never authorised by this research category alone.
 - **Heavy industry, commodity, oil and B2B suppliers with no visual product** (steel, cement, wiring harnesses): low film demand.
 - **Global brands with in-house studios or retained global agencies** (tier A at the very top). Pitch only through a local
   subsidiary with its own budget, and only with a pilot offer.
@@ -74,12 +105,15 @@ Output: the `_regions/<COUNTRY>_PILOT.md` section "Market screen".
 ### Stage 2: long list (20–40 companies per country)
 Sources, in this order:
 1. **Growth rankings:** national "gazelle" lists, the Deloitte Technology Fast 50, FT1000 Europe's Fastest-Growing Companies.
-2. **Trigger news, last 6 months:** launches, new sites, funding rounds, M&A, rebrands, trade-fair premieres, new markets.
+2. **Trigger discovery:** prioritise dated launches and changes from the last 90 days. A precisely dated, confirmed future launch may
+   also qualify. Older news is background only, never a current P1 trigger.
 3. **Sector associations and trade fairs**, from the exhibitor lists of the next 6 months.
 4. **Filings** to confirm size and growth (Belgium: the National Bank's Central Balance Sheet Office; the KBO/BCE register for identity).
 
-Gate 1 (keep a company only if all are true): it is in a top sector; it has a dated trigger in the last 6 months or a launch in
-the next 6; it is not in the inventory (`INVENTORY_PITCHED_2026-12-07.md` plus the server list); it is not in an exclusion class (§1.2).
+Gate 1 (keep a company only if all are true): it is in a top sector or has a separately evidenced addressable new offer; it has
+a dated trigger in the last 90 days or a precisely dated confirmed future launch; it is not in the inventory
+(`INVENTORY_PITCHED_2026-12-07.md` plus the server list); it is not in an exclusion class (§1.2). Education/science candidates
+also need a plausible rights route and reviewer route; missing routes mean HOLD, not an invented clearance.
 
 ### Stage 3: short list and growth tier (10–16 companies)
 Assign the tier from evidence:

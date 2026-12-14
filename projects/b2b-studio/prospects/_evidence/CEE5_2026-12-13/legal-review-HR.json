@@ -1,0 +1,24 @@
+{
+  "research_date": "2026-12-13",
+  "country": "HR",
+  "status": "disabled_pending_route_specific_review_and_owner_approval",
+  "official_sources": [
+    {"publisher": "HAKOM", "title": "Malicious and unwanted electronic communications guidance", "url": "https://www.hakom.hr/hr/zlonamjerne-i-nezeljene-ek/11398"},
+    {"publisher": "HAKOM", "title": "Electronic Communications Act legal framework NN 76/22, 14/24 and 45/26", "url": "https://www.hakom.hr/hr/zakoni-2038/2038"},
+    {"publisher": "Narodne novine", "title": "2026 Electronic Communications Act amendments", "url": "https://narodne-novine.nn.hr/clanci/sluzbeni/2026_04_45_523.html"}
+  ],
+  "findings": [
+    "HAKOM guidance describes prior consent for direct marketing by telephone, email, SMS and MMS and requires non-hidden sender identity plus a clear free way to stop further content.",
+    "Article 50 contains recipient-category distinctions, including a legal-person route; it must not be extended automatically to natural persons, sole traders, named employees or social/private messages.",
+    "The 2026 amendments are identified in the current legal framework; any future send requires current consolidated Article 50 and recipient-specific review.",
+    "GDPR information, lawful-basis and absolute direct-marketing objection duties remain separate where personal data is used."
+  ],
+  "decision": [
+    "No Croatian outreach route opened for this research package.",
+    "No legal-person exception is generalised beyond an exactly verified recipient and channel.",
+    "Sender identity, cessation, objection/suppression, separate GDPR analysis, route-specific review and owner approval remain mandatory.",
+    "Binding private server-list and sent-log duplicate check required before any future send."
+  ],
+  "outreach_sent": false,
+  "drafts_created": false
+}

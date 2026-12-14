@@ -1,0 +1,47 @@
+{
+  "research_date": "2026-12-15",
+  "sealed_baseline_modified": false,
+  "records": [
+    {
+      "country": "US",
+      "candidate": "Amazon.com, Inc. / AWS",
+      "original_issue": "Earlier re:Invent URL/date descriptions were unreliable.",
+      "verified_replacement": "Official 2026 AWS re:Invent News Briefing, updated 2026-12-04.",
+      "status_rule": "Preview and gated-preview offerings are not generally available; partner/customer examples remain separate entities.",
+      "disposition": "ACTIVE_RESEARCH candidate, subject to completed country evidence."
+    },
+    {
+      "country": "CN",
+      "candidate": "State Grid Corporation of China",
+      "original_issue": "Earlier candidate date of 2026-12-09 was wrong.",
+      "verified_replacement": "Official search-index record dated 2026-06-25 describes a world-first ±800 kV hybrid multi-terminal UHVDC project entering operation.",
+      "access_limitation": "Direct retrieval failed by timeout and SSL EOF; later exact searches returned no result. Only title-level facts are used.",
+      "disposition": "P2 candidate; no route, capacity or project-location detail inferred."
+    },
+    {
+      "country": "DE",
+      "candidate": "Volkswagen AG",
+      "original_issue": "Proposed Tayron/Passat December premiere and URL were not verified.",
+      "verified_replacement": "Official Lambda 51° semiconductor programme release dated 2026-12-11.",
+      "status_rule": "Planned chip family and Dresden R&D hub; external manufacturing and first-half-of-2030s vehicle target are future plans, not achieved production or deployment.",
+      "disposition": "Revised concept and filename; original Tayron/Passat path prohibited."
+    },
+    {
+      "country": "JP",
+      "candidate": "Toyota Motor Corporation",
+      "original_issue": "Proposed 2026-12-04 US RAV4 dealership-arrival page was not found or corroborated; older official US material used expected-arrival language.",
+      "rejected_substitution": "An apparent 2026-12-09 Land Cruiser 250 Japan item had inconsistent search evidence and failed direct retrieval; it was not used.",
+      "verified_replacement": "Official global Toyota release dated 2026-02-19 announced the new RAV4 PHEV for Japan with a stated 2026-03-09 launch; current Toyota Japan product page separately confirms current PHEV product presence.",
+      "status_rule": "Do not assert the exact achieved launch date solely from forward-looking release wording.",
+      "disposition": "Revised parent-company Japan P2 candidate; original December US-arrival concept prohibited."
+    },
+    {
+      "country": "GB",
+      "candidate": "Shell plc / Shell Canada Energy / LNG Canada perimeter",
+      "original_issue": "Proposed Bonga South West Aparo FID was unsupported; available evidence described progress toward FID rather than an achieved Shell FID.",
+      "verified_replacement_hypothesis": "Official Shell search/newsroom evidence dated 2026-09-29 corroborates Shell Canada Energy’s LNG Canada Phase 2 FID announcement and Shell plc’s 40% LNG Canada interest.",
+      "unresolved": "Exact buyer, budget owner and commissioning perimeter across Shell plc, Shell Canada Energy, LNG Canada JV and LNG Canada Development Inc.",
+      "disposition": "HOLD; no Shell dossier activated. Original Bonga path prohibited."
+    }
+  ]
+}

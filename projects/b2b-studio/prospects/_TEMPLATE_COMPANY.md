@@ -13,43 +13,61 @@ fit_score: 0                        # 1-10, BIG DOGMA fit (see README scoring)
 priority: ""                        # P1 pitch this week | P2 this month | P3 nurture
 website: ""
 lang_pitch: ""                      # language of the pitch page/email (mk, sr, sq, en, de, ...)
-recommended_package: ""             # squire | herald | knight | baron | count | duke | prince | king | led | launch | explain | markets
+recommended_package: ""             # squire | herald | knight | baron | count | duke | prince | king | led | launch | explain | markets | custom
 already_pitched_check: ""           # "grep clean YYYY-MM-DD" or the file where it was found
-research_date: 2026-12-07
+research_date: 2026-12-13
 researched_by: ""                   # agent role / team name
 film_status: research_done          # research_done -> brief_approved -> kf_in_progress -> kf_approved -> video_in_progress -> film_qc -> pitch_sent
+research_decision: "ACTIVE_RESEARCH"  # ACTIVE_RESEARCH | HOLD | DROP
+research_reconciled: 2026-12-13
+outreach_status: "disabled_pending_route_specific_review_and_owner_approval"
+
+# Learning/science block. not_applicable is valid for ordinary commercial dossiers.
+# For any applicable offer, complete education/_BRIEF_INTAKE.md and clear all gates before brief_approved.
+learning_offer: "not_applicable"    # curriculum_explainer | childrens_story | mechanical_simulation | scientific_process | chemistry_visualisation | biological_interaction | anatomy_visualisation | teacher_training | institutional_recruitment
+subject_domain: "not_applicable"
+learner_age_band: "not_applicable"  # early_childhood | primary | lower_secondary | upper_secondary | higher_education | adult | all_ages
+curriculum_jurisdiction: "not_applicable"
+learning_objective: "not_applicable"
+source_curriculum: "not_applicable"
+story_rights_status: "not_applicable"  # not_required | unknown | pending | cleared | blocked
+scientific_review_status: "not_applicable"  # not_required | required_unassigned | reviewer_assigned | in_review | approved_with_scope | changes_required | rejected
+safeguarding_status: "not_applicable"  # not_required | required_unassessed | in_review | cleared_with_controls | blocked
+accessibility_status: "not_applicable"  # required_unassessed | in_review | cleared_with_controls
+localisation_status: "not_applicable"  # not_required | required_unassessed | in_review | cleared
+expert_reviewer_role: "not_applicable"  # role and subject scope only; no personal name
 ---
 
 # <Company> — prospect dossier
 
-## 1. Snapshot (30-second read)
+## 1. SNAPSHOT (30-second read)
 - **What they do:**
 - **Why them, why now (dated trigger):**
 - **Growth tier & evidence:**
 - **The one-line pitch angle:**
 
-## 2. Business deep dive (from their own website + filings)
+## 2. BUSINESS DEEP DIVE (from their own website + filings)
 - Business model, product/service lines, flagship products
 - Customers / segments, geography, channels (B2C, B2B, dealers, e-commerce)
 - Size: revenue, profit, employees, locations (with year + source)
 - Ownership / group / listing
 
-## 3. Growth & financial signals
+## 3. GROWTH AND FINANCIAL SIGNALS
 | Metric | Value | Year | Source | Confidence (✅ official / ⚠️ press / ❓ estimate) |
 |---|---|---|---|---|
 
-## 4. Website & marketing audit
+## 4. WEBSITE AND MARKETING AUDIT
 - Site: languages, quality of hero video/imagery, product pages, last news date
 - Video presence: YouTube / Instagram / TikTok / LinkedIn — what video they already publish, how often, how good
 - Ad activity (Meta Ad Library / Google Ads Transparency if checked)
 - **Gap BIG DOGMA fills:** (e.g. static product photos only; no vertical video; launch without film; no localisation)
 
-## 5. Buying committee (roles only — NO personal names, emails or phones in the repo)
+## 5. BUYING COMMITTEE, ROLES ONLY — NO personal names, emails or phones in the repo
 - Decision maker role(s):
 - Likely gatekeeper / agency of record (if public):
 - Public company channel: contact page URL / generic form (personal contacts go to the private server store only)
 
-## 6. Risks & objections
+## 6. RISKS AND OBJECTIONS
 - Regulatory (pharma/medical claims, alcohol ad bans, financial promotion rules, GDPR outreach basis)
 - In-house team / incumbent agency
 - Brand/IP permission needed (product photos, trademarks)
@@ -74,10 +92,21 @@ film_status: research_done          # research_done -> brief_approved -> kf_in_p
 - **End card:** "Concept film · not commissioned by <brand>" + BIG DOGMA · AI STUDIO | MK
 - **Do-not-show list:** (claims, competitor marks, people/faces close-up, text)
 
-## 8. Outreach plan
+### Learning/science specification and gates (complete when applicable)
+- **Offer / subject / learner age band:**
+- **Learning objective and curriculum/source provenance:**
+- **Story/character/illustration rights status and evidence:**
+- **Scientific source set, mechanism boundary and required reviewer role:**
+- **Safeguarding and child-likeness/data controls:**
+- **Accessibility:** captions, transcript, contrast, reduced motion, non-colour-only meaning, reading level
+- **Localisation:** languages, terminology owner and native/subject review
+- **Production state:** all applicable gates must be cleared before `brief_approved`; unknown/pending/blocked means HOLD
+- **Claims boundary:** no invented mechanism, reaction, anatomy, learning outcome, efficacy or safety claim
+
+## 8. OUTREACH PLAN
 - Channel & legal basis (B2B email where allowed / LinkedIn / contact form / dealer walk-in)
 - Subject line + 3-sentence opener in the pitch language
 - Follow-up cadence
 
-## 9. Sources
+## 9. SOURCES
 1. <Title>, <publisher>, <URL>, accessed 2026-12-07

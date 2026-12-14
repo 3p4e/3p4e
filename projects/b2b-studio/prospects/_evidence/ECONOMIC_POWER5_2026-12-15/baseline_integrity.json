@@ -1,0 +1,22 @@
+{
+  "research_date": "2026-12-15",
+  "baseline_file": "pre_batch_baseline.json",
+  "baseline_dossiers": 152,
+  "unchanged": 152,
+  "changed_or_missing": [],
+  "index_count": 156,
+  "index_records": 156,
+  "added_dossiers": [
+    "technology/US-technology-amazon-reinvent-robotics.md",
+    "energy/CN-energy-state-grid-uhvdc.md",
+    "automotive/DE-automotive-volkswagen-lambda51-semiconductors.md",
+    "automotive/JP-automotive-toyota-rav4-2026.md"
+  ],
+  "unexpected_dossiers": [],
+  "prohibited_paths_absent": [
+    "automotive/DE-automotive-volkswagen-tayron-passat.md",
+    "energy/GB-energy-shell-bonga-south-west-aparo.md",
+    "energy/GB-energy-shell-lng-canada-phase2.md"
+  ],
+  "result": "PASS"
+}

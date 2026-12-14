@@ -1,0 +1,59 @@
+{
+  "research_date": "2026-12-14",
+  "scope": "research_only",
+  "all_routes_disabled": true,
+  "outreach_sent": false,
+  "drafts_created": false,
+  "personal_contacts_recorded": false,
+  "private_server_duplicate_check": "binding_before_any_first_send",
+  "owner_approval_required": true,
+  "legal_note": "Orientation only; current law and exact recipient/channel must be reviewed again before any separately authorised activity.",
+  "country_code": "QA",
+  "country": "Qatar",
+  "instruments": [
+    "Law No. 13 of 2016 on Protecting Personal Data Privacy Article 22",
+    "NCSA/NCGAA Electronic Communications for Direct Marketing guideline"
+  ],
+  "natural_person_vs_legal_entity": "Article 22 protects individuals, defined as natural persons. No generic corporate-recipient exemption is assumed for an unclassified address.",
+  "requirements": [
+    "Prior affirmative channel-specific consent",
+    "Evidence of consent",
+    "Originator identity and explicit direct-marketing purpose",
+    "Valid easy address for stopping or withdrawal",
+    "Suppression and third-party sender controls",
+    "Avoid bought distribution lists"
+  ],
+  "regulator": "National Cyber Security Agency / National Cyber Governance and Assurance Affairs",
+  "sources": [
+    "https://hukoomi.gov.qa/en/laws/law-no-13-of-2016-on-protecting-personal-data-privacy",
+    "https://ncsa.gov.qa/shared/document_library/94787172324409/33000/2895/1.0~9c456709-128e-4095-9fc4-d0829aad9fc4?mimetype=application/pdf&filename=Law.pdf",
+    "https://www.ncsa.gov.qa/shared/document_library/94787172324409/33000/7749/1.0~97a974a1-b1bd-4bfe-9834-2dd91aa42e66?mimetype=application/pdf&filename=1%20(15).pdf"
+  ],
+  "routes": [
+    {
+      "channel": "email",
+      "status": "disabled",
+      "reason": "no_exact_route_review_consent_or_owner_approval"
+    },
+    {
+      "channel": "social_direct_message",
+      "status": "disabled",
+      "reason": "no_exact_route_review_consent_or_owner_approval"
+    },
+    {
+      "channel": "contact_form",
+      "status": "disabled",
+      "reason": "no_exact_route_review_consent_or_owner_approval"
+    },
+    {
+      "channel": "telemarketing",
+      "status": "disabled",
+      "reason": "no_exact_route_review_consent_or_owner_approval"
+    },
+    {
+      "channel": "sms_or_messaging_app",
+      "status": "disabled",
+      "reason": "no_exact_route_review_consent_or_owner_approval"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "research_date": "2026-12-13",
+  "country": "RO",
+  "status": "disabled_pending_route_specific_review_and_owner_approval",
+  "official_sources": [
+    {"publisher": "Romanian Legislative Portal", "title": "Law No. 506/2004, Article 12 unsolicited communications", "url": "https://legislatie.just.ro/Public/DetaliiDocument/172094"}
+  ],
+  "findings": [
+    "Article 12 restricts covered commercial communications using automated calling/communication systems without human intervention, fax and electronic mail absent prior explicit consent, subject to the statutory existing-customer route.",
+    "The unsolicited-communications protections extend to legal entities as well as natural persons; a corporate recipient is not a blanket exemption.",
+    "The own-similar-products/services customer route requires details obtained in the sale context and clear, explicit, free and easy objection at collection and each message.",
+    "Sender identity must not be hidden and a valid cessation address is required. GDPR analysis is separate."
+  ],
+  "decision": [
+    "No cold electronic Romanian B2B outreach route opened.",
+    "No published-address or generic corporate-recipient exception assumed.",
+    "Exact consent or every cumulative statutory exception, recipient/channel, cessation and suppression handling require review and owner approval.",
+    "Binding private server-list and sent-log duplicate check required before any future send."
+  ],
+  "outreach_sent": false,
+  "drafts_created": false
+}

@@ -1,0 +1,59 @@
+{
+  "research_date": "2026-12-14",
+  "scope": "research_only",
+  "all_routes_disabled": true,
+  "outreach_sent": false,
+  "drafts_created": false,
+  "personal_contacts_recorded": false,
+  "private_server_duplicate_check": "binding_before_any_first_send",
+  "owner_approval_required": true,
+  "legal_note": "Orientation only; current law and exact recipient/channel must be reviewed again before any separately authorised activity.",
+  "country_code": "SA",
+  "country": "Saudi Arabia",
+  "instruments": [
+    "Personal Data Protection Law Articles 25 and 26",
+    "Implementing Regulation Articles 11 and 29",
+    "Applicable telecom/channel rules require separate review"
+  ],
+  "natural_person_vs_legal_entity": "Personal-data protections concern identifiable natural persons. A corporate or role label is not treated as proof that an address is non-personal or exempt.",
+  "requirements": [
+    "Prior recipient consent for covered advertising/awareness communications",
+    "Marketing processing limited to directly collected non-sensitive data with consent",
+    "Clear sender identity",
+    "Easy cessation and cessation without undue delay after withdrawal",
+    "Suppression and current channel-law review"
+  ],
+  "regulator": "Saudi Data and AI Authority (SDAIA); other channel regulators may apply",
+  "sources": [
+    "https://dgp.sdaia.gov.sa/wps/wcm/connect/f579bc32-fda8-47bd-bc6f-66b8cb77985c/ENG-Guide+to+the+saudi+PDP+law+for+controllersprocessors.pdf?MOD=AJPERES",
+    "https://sdaia.gov.sa/en/SDAIA/about/Documents/ImplementingRegulationPersonalDataProtectionLaw.pdf",
+    "https://ksapdpl.com/ksa-saudi-pdpl-article-25-restrictions-on-direct-marketing-and-awareness-messages/"
+  ],
+  "routes": [
+    {
+      "channel": "email",
+      "status": "disabled",
+      "reason": "no_exact_route_review_consent_or_owner_approval"
+    },
+    {
+      "channel": "social_direct_message",
+      "status": "disabled",
+      "reason": "no_exact_route_review_consent_or_owner_approval"
+    },
+    {
+      "channel": "contact_form",
+      "status": "disabled",
+      "reason": "no_exact_route_review_consent_or_owner_approval"
+    },
+    {
+      "channel": "telemarketing",
+      "status": "disabled",
+      "reason": "no_exact_route_review_consent_or_owner_approval"
+    },
+    {
+      "channel": "sms_or_messaging_app",
+      "status": "disabled",
+      "reason": "no_exact_route_review_consent_or_owner_approval"
+    }
+  ]
+}

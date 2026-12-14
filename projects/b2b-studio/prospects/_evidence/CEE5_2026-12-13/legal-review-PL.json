@@ -1,0 +1,23 @@
+{
+  "research_date": "2026-12-13",
+  "country": "PL",
+  "status": "disabled_pending_route_specific_review_and_owner_approval",
+  "official_sources": [
+    {"publisher": "ISAP / Sejm", "title": "Prawo komunikacji elektronicznej, Dz.U. 2024 poz. 1221, current status and text", "url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20240001221"},
+    {"publisher": "Sejm", "title": "Official Act text including Article 398", "url": "https://api.sejm.gov.pl/eli/acts/DU/2024/1221/text.html"}
+  ],
+  "findings": [
+    "Article 398 requires prior consent for the covered use of automated calling systems and telecommunications terminal equipment, including interpersonal communications, for commercial information and direct marketing to a subscriber or end user.",
+    "Article 398(2) addresses making an electronic address available for the purpose of receiving commercial information; ordinary publication is not treated as proof of that purpose-specific consent.",
+    "The official ISAP record shows the Act in force from 10 November 2024 and identifies subsequent amendments; a future route must use the then-current consolidated text.",
+    "Electronic-marketing permission and GDPR/data-protection analysis are separate."
+  ],
+  "decision": [
+    "No cold electronic B2B outreach route opened.",
+    "No generic-address, contact-form, social-message, telephone, post or event workaround is assumed.",
+    "Exact recipient, channel, consent evidence, sender identity, cessation and suppression handling require route-specific review and owner approval.",
+    "Binding private server-list and sent-log duplicate check required before any future send."
+  ],
+  "outreach_sent": false,
+  "drafts_created": false
+}

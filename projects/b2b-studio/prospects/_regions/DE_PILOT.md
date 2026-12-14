@@ -1,6 +1,6 @@
-# Germany prospect research — closed register and production handoff
+# Germany prospect research register and production handoff
 
-> **State at 2026-12-10:** the 20 named company candidates from the discovery wave are closed as **1 ACTIVE_RESEARCH, 18 HOLD and 1 DROP**. No candidate is send-ready or brief-approved. Hermle has a complete nine-section film handoff; electronic outreach remains disabled for every German candidate without documented prior express consent. This register supersedes the earlier live-search/pending version.
+> **State at 2026-12-15:** the original 20 named company candidates remain closed as **1 ACTIVE_RESEARCH, 18 HOLD and 1 DROP**, and the economic-power wave adds Volkswagen AG as one separate ACTIVE_RESEARCH record. The reconciled total is **21 candidates: 2 ACTIVE_RESEARCH, 18 HOLD and 1 DROP**. No candidate is send-ready or brief-approved. HERMLE and Volkswagen have complete nine-section research handoffs; electronic outreach remains disabled for every German candidate without documented prior express consent. All original HOLD/DROP decisions are preserved.
 
 ## 1. Market and language
 
@@ -41,8 +41,11 @@ Scores are comparative research-screen scores, not company fit scores. Germany h
 | Candidate | Exact scope | Tier | Score | Trigger | Handoff | Contact state |
 |---|---|---:|---:|---|---|---|
 | [HERMLE](../manufacturing/DE-manufacturing-hermle.md) | Maschinenfabrik Berthold HERMLE AG; C 22 MT GEN2 | B | 7 / P2 | Official 8 Jul 2026 launch announcement; planned 2026–2027 rollout and dated 2027 events | Nine sections complete; official product-image research references; `research_done` | `disabled_no_prior_express_electronic_marketing_consent` |
+| [Volkswagen AG](../automotive/DE-automotive-volkswagen-lambda51-semiconductors.md) | Lambda 51° planned automotive semiconductor programme | B | 8 / P1 | Official 11 Dec 2026 Lambda 51° release; planned R&D hub and future vehicle target | Nine sections complete; corrected semiconductor concept; `research_done` | `disabled_no_prior_express_electronic_marketing_consent` |
 
 HERMLE's official 9M2026 group release reports €373.0M turnover (+14.0%) and €427.2M orders (+21.0%). The same release retains volatility, tariff, product-mix, one-off and profit-momentum qualifications; the dossier preserves them. Existing official product/application videos mean zero video-gap points.
+
+Volkswagen’s Lambda 51° record replaces an unverified Tayron/Passat hypothesis; no Tayron/Passat dossier was created. The 11 December release concerns plans, possible Dresden prototyping, external manufacturing and a first-half-of-2030s vehicle target—not achieved chip production or deployment. Existing Semiconductor Summit footage and corporate media mean zero video-gap points. Official FY2025 revenue scale supports budget signal 2 only, while the 53% operating-result decline remains explicit.
 
 Before production: owner brief approval, launch/event revalidation, exact variant/configuration lock, approved official imagery and technical/brand QC. The generic unbranded CNC keyframe is framing previsualisation only, never a HERMLE product depiction. Before any approach: direct registry refresh, exact lawful-route evidence, German page, private server/sent-log duplicate check, approved brief/page/assets and explicit owner approval.
 
@@ -108,3 +111,11 @@ python3 dupcheck.py --server-list /path/recipients.json --sent-log /path/sent.lo
 ```
 
 Private server results and any personal contact data stay outside repository research. No send occurs from this work. Any future electronic route needs documented prior express consent, sender identity, opt-out/suppression handling where applicable, exact legal review and explicit owner approval.
+
+## 10. Economic-power queue and bounded education/science discovery
+
+IMF WEO `NGDPD` places Germany third in the opening economic-power queue using a **2026 forecast**, not confirmed historical GDP. Economic size changed queue order only; Volkswagen passed the same entity, trigger, visual, financial, media and legal gates as any other candidate.
+
+The bounded Germany discovery covered children and learners of every age; digital animated education; rights-cleared children’s stories adapted to video; curriculum explanations; mechanical/engineering simulations; scientific processes; chemical reactions; biological interactions; anatomy/health; teacher development; higher/vocational and adult learning; and institutional recruitment. These are discovery lanes, not new dossiers or funded commissions.
+
+Volkswagen’s activated learning/science lane is a `custom` higher-education/professional semiconductor scientific-process explanation. Exact learner cohort, curriculum provenance, placement, technical scope, accessibility and German/English localisation remain unresolved. No children’s deployment is implied. Subject-matched engineering review and all other production gates remain open.

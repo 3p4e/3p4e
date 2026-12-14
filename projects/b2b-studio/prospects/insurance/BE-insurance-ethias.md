@@ -9,7 +9,7 @@ sector: "insurance"
 bd_film_category: "insurance"
 growth_tier: "A"
 fit_score: 7
-priority: "P2"
+priority: "HOLD"
 website: "https://www.ethias.be"
 lang_pitch: "fr"
 recommended_package: "knight"
@@ -19,9 +19,15 @@ researched_by: "orchestrator (Agent Zero) — BE pilot wave 2"
 film_status: video_in_progress
 keyframe_approval: "Owner statement: Key frames approved. (2026-12-11)"
 keyframe_approval_scope: "Selected exact-reference and generic keyframes; blocked Ethias shot 1 excluded; alternates excluded from primary render"
+research_decision: "HOLD"
+research_reconciled: 2026-12-12
+outreach_status: "disabled_pending_route_specific_review_and_owner_approval"
 ---
 
 # Ethias — prospect dossier
+
+> **Current-standard reconciliation (12 December 2026): HOLD.** The legacy dated trigger, financial capacity and video-gap claims below are not revalidated to the current evidence standard. Existing `film_status`, keyframe and other approval fields are preserved as historical workflow state only; this record is not an active research handoff or new production/outreach approval. Re-enter only through `_regions/BE_PILOT.md` with a dated official trigger, exact entity, scoped current financials, approved visual references and fresh video/paid-media review.
+
 
 ## 1. Snapshot (30-second read)
 - **What they do:** Major Belgian mutual insurer (general + life), cooperative structure, strong SME and retail presence; HQ Liège.

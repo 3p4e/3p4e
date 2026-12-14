@@ -1,0 +1,34 @@
+{
+  "batch": "ARAB5_2026-12-14",
+  "retrieval_date": "2026-12-14",
+  "source_policy": "Official company, government, multilateral and primary legal sources preferred; attributed press/digests retained with limitations; empty searches are not negative evidence.",
+  "countries": {
+    "MA": {
+      "primary_classes": ["OPmobility official opening release and annual results", "CNDP law and direct-marketing factsheet", "Ministry education portals"],
+      "commercial_decision": "OPmobility active; SEOIL hold; BENTELER stale",
+      "limitations": ["SEOIL October opening not verified by an official company source", "BENTELER official July date overrides later/index-inconsistent aggregation"]
+    },
+    "DZ": {
+      "primary_classes": ["Ministry-origin IK OIL project evidence", "APS Saidal inauguration", "Saidal official site", "Official Journal law", "ONEFD and higher-education sources"],
+      "commercial_decision": "IK OIL and Saidal active; Stellantis stale",
+      "limitations": ["Direct IK OIL ministry page timed out", "Saidal capacity/area/package details remain secondary digest evidence", "Empty Saidal site-restricted query was noisy and not negative evidence"]
+    },
+    "TN": {
+      "primary_classes": ["IFC official financing release", "Marquardt official financial release", "Official/statistical-institute-hosted law text", "Education/CNTE institutional sources"],
+      "commercial_decision": "Marquardt active; Novation Tech stale; GEFF programme folded",
+      "limitations": ["Novation Tech investment and area figures conflict across dated sources", "Reported reform bill not treated as enacted law"]
+    },
+    "LY": {
+      "primary_classes": ["Company-originated Business Wire franchise announcement", "The Sentry adverse-media report", "UNICEF education material", "Secondary Libyan legal analysis"],
+      "commercial_decision": "Zero active; Alushibe/MADO enhanced-integrity hold",
+      "limitations": ["Business Wire direct open timed out; company-originated search evidence retained", "Allegations are not adjudicated facts", "Direct-marketing/private-entity legal treatment remains incomplete"]
+    },
+    "EG": {
+      "primary_classes": ["Attributed contemporaneous Groove launch reporting", "GM/Chevrolet official operations and historical releases", "EKB and Ministry education sources", "Law translation and current specialist legal updates"],
+      "commercial_decision": "GM Egypt active; GAFI/Jushi plans folded; Ain Sokhna stale",
+      "limitations": ["Direct SIS Groove page not established", "Official facility-size wording differs by page", "Executive-regulation effective-date readings differ; no route authorised"]
+    }
+  },
+  "personal_contact_details_recorded": false,
+  "source_urls_with_personal_names_in_body_text": false
+}

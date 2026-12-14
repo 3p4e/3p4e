@@ -1,0 +1,13 @@
+{
+  "batch": "ARAB5_2026-12-14",
+  "method": "Bounded HTTP access attempts only; no authenticated advertiser search and no negative inference",
+  "records": [
+    {"country":"MA","query":"OPmobility","meta_http_status":403,"google_http_status":200,"interpretation":"access_attempt_only_not_negative_evidence"},
+    {"country":"DZ","query":"IK OIL Saidal","meta_http_status":403,"google_http_status":200,"interpretation":"access_attempt_only_not_negative_evidence"},
+    {"country":"TN","query":"Marquardt","meta_http_status":403,"google_http_status":200,"interpretation":"access_attempt_only_not_negative_evidence"},
+    {"country":"LY","query":"Alushibe MADO","meta_http_status":403,"google_http_status":200,"interpretation":"access_attempt_only_not_negative_evidence"},
+    {"country":"EG","query":"General Motors Egypt Chevrolet Groove","meta_http_status":403,"google_http_status":200,"interpretation":"access_attempt_only_not_negative_evidence"}
+  ],
+  "advertising_absence_inferred": false,
+  "spend_or_performance_inferred": false
+}

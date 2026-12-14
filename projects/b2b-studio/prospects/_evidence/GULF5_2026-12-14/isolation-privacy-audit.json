@@ -1,0 +1,46 @@
+{
+  "research_date": "2026-12-14",
+  "files_scanned": 19,
+  "privacy_findings": [],
+  "personal_names_or_contacts_intentionally_recorded": false,
+  "country_dossier_isolation": {
+    "SA": {
+      "dossiers": [
+        "manufacturing/SA-manufacturing-stats-dammam.md"
+      ],
+      "passed": true
+    },
+    "AE": {
+      "dossiers": [
+        "manufacturing/AE-manufacturing-vertiv-ras-al-khaimah.md"
+      ],
+      "passed": true
+    },
+    "QA": {
+      "dossiers": [
+        "hotels/QA-hotels-kimpton-al-rowda-doha.md"
+      ],
+      "passed": true
+    },
+    "KW": {
+      "dossiers": [],
+      "passed": true
+    },
+    "BH": {
+      "dossiers": [
+        "hotels/BH-hotels-nobu-bahrain.md",
+        "hotels/BH-hotels-taj-downtown-seef.md"
+      ],
+      "passed": true
+    }
+  },
+  "legal_routes_disabled": true,
+  "outreach_sent": false,
+  "drafts_created": false,
+  "github_openbrain_writes": false,
+  "production_or_deployment": false,
+  "notes": [
+    "Regex screen excludes unstructured numeric matching; ISO dates and hash substrings are not treated as phone numbers.",
+    "Manual review confirms company/brand names only, with roles rather than personal recipients."
+  ]
+}

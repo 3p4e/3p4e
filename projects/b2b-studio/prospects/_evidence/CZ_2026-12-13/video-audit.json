@@ -1,0 +1,29 @@
+{
+  "research_date": "2026-12-13",
+  "scoring_rule": "No video-gap points without positive evidence of a gap. Unknown or inaccessible coverage is not absence.",
+  "candidates": [
+    {
+      "id": "CZ-automotive-hyundai-hmmc-tucson",
+      "official_existing_video": true,
+      "evidence": "Official all-new TUCSON N Line press/B-roll material exists.",
+      "url": "https://www.hyundai.news/eu/articles/press-releases/tucson-n-line-paris-motor-show-2026.html",
+      "current_subject_coverage": "Nosovice-specific fifth-generation production film coverage unknown",
+      "video_gap_score": 0
+    },
+    {
+      "id": "CZ-automotive-skoda-kvasiny-five-million",
+      "official_existing_video": null,
+      "evidence": "No official film specifically covering the five-millionth-vehicle milestone was established in reviewed searches. Mature official communications are not proof of coverage or absence.",
+      "current_subject_coverage": "unknown",
+      "video_gap_score": 0
+    },
+    {
+      "id": "CZ-automotive-brm-aero-bristell-b23-ifr",
+      "official_existing_video": true,
+      "evidence": "Official B23 page explicitly contains existing videos.",
+      "url": "https://bristell.com/aircraft/b23/",
+      "current_subject_coverage": "Certification-specific deficit not established",
+      "video_gap_score": 0
+    }
+  ]
+}

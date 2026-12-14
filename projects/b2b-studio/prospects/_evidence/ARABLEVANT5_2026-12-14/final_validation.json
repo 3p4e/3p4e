@@ -1,0 +1,40 @@
+{
+  "validation_date": "2026-12-14",
+  "canonical_dossiers_before": 120,
+  "canonical_dossiers_after": 125,
+  "indexed_count": 125,
+  "index_entries": 125,
+  "scanner_build_result": "125 dossiers indexed, 0 with warnings",
+  "scanner_check_exit_code": 0,
+  "scanner_warnings": 0,
+  "repository_duplicate_count": 0,
+  "repository_duplicate_scope": "Repository-side only; the private server-list and sent-log check remains binding before any first send.",
+  "baseline_byte_integrity": {
+    "baseline_files": 120,
+    "changed": [],
+    "removed": [],
+    "status": "PASS"
+  },
+  "added_dossiers": [
+    "education/OM-education-oman-makers-centre.md",
+    "hotels/LB-hotels-four-seasons-beirut.md",
+    "infrastructure/JO-infrastructure-aqaba-amman-water.md",
+    "manufacturing/IQ-manufacturing-diyala-fiber-optic.md",
+    "manufacturing/PS-manufacturing-jericho-cement.md"
+  ],
+  "added_dossier_set_exact": true,
+  "nine_section_structure": "PASS for all five new dossiers",
+  "sector_folder_matching": "PASS for all five new dossiers, including JO infrastructure",
+  "learning_controlled_vocabulary": "PASS; OM mechanical_simulation with custom package; other four not_applicable",
+  "workflow_state": "PASS; all five research_done with outreach disabled",
+  "privacy_screen": {
+    "files_screened": 17,
+    "email_like_strings": 0,
+    "structured_international_phone_numbers": 0,
+    "credential_assignment_patterns": 0,
+    "status": "PASS"
+  },
+  "index_json_sha256": "3561171b1bf334b169ae96b12475d57347714c4678c3704f25fcb7642e3c0b4b",
+  "index_md_sha256": "601dd1753d171d3422ee4bdbdfbe013428723310179a87f7d5d1c4bb158ce759",
+  "authorisation_boundary": "Research completion only. No production, deployment, outreach draft or send, commit, merge, push or Open Brain write is authorised."
+}
