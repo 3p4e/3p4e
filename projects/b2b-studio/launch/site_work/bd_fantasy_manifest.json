@@ -1,0 +1,59 @@
+{
+  "change": "BD Fantasy Worlds deployment: six films into studio background rotation and BD gallery",
+  "date": "2026-12-15",
+  "public_url": "https://bigdogma.tech/",
+  "deployment": {
+    "region": "Mumbai",
+    "site_root": "/opt/stacks/bigdogma-site/site/",
+    "backup": "/opt/bd_work/bd_fantasy_pre_20261215152624",
+    "rotation": {
+      "file": "logo_fx/hero_bg.js",
+      "names_added": ["caldera", "geode", "hoard", "orrery", "rainforest", "triad"],
+      "cache_tag": "bd7",
+      "page_refs_bumped": {"classic.html": "20261215fw", "motion.html": "20261215fw"}
+    },
+    "gallery": {
+      "page": "classic.html",
+      "entries_added": ["bd_caldera_vault", "bd_geode_abyss", "bd_orrery_spire", "bd_rainforest_afterlight", "bd_wyrms_hoard", "bd_triad_window"],
+      "bd_films_total": 210,
+      "gallery_bd_entries": 47,
+      "chip_count": 65,
+      "heading_count": 66
+    },
+    "i18n": {
+      "file": "i18n.js",
+      "languages": ["mk", "en", "sq", "sr", "hr", "sl", "bg", "zh"]
+    },
+    "cache_versions": {"bd3-v": "20261215fw"}
+  },
+  "media": {
+    "bdbg": {
+      "dirs": ["media/bdbg/720/", "media/bdbg/480/"],
+      "files": ["bd_caldera.mp4", "bd_geode.mp4", "bd_orrery.mp4", "bd_rainforest.mp4", "bd_hoard.mp4", "bd_triad.mp4"]
+    },
+    "intro": {
+      "dir": "media/intro/",
+      "files": ["caldera_vault.mp4", "geode_abyss.mp4", "orrery_spire.mp4", "rainforest_afterlight.mp4", "wyrms_hoard.mp4", "triad_window.mp4", "caldera_vault.jpg", "geode_abyss.jpg", "orrery_spire.jpg", "rainforest_afterlight.jpg", "wyrms_hoard.jpg", "triad_window.jpg"]
+    }
+  },
+  "video_contract": {
+    "codec": "H.264",
+    "container": "MP4",
+    "audio": false,
+    "faststart": true,
+    "intro": {"width": 1536, "height": 864, "fps": 24, "duration_seconds": 6.625},
+    "bdbg_720": {"width": 1280, "height": 720, "maxrate": "1400k"},
+    "bdbg_480": {"width": 854, "height": 480, "maxrate": "700k"}
+  },
+  "qa": {
+    "upload_sha256_verified": true,
+    "public_http_range_requests": "206 on all sampled new URLs",
+    "hero_bg_public_check": "rotation names + bd7 tag served",
+    "classic_public_check": "new gallery ids + BD_FILMS entries served",
+    "i18n_public_check": "8-language keys served",
+    "bd_films_json": "parses; 210 entries",
+    "installer_byte_for_byte_match": ["logo_fx/hero_bg.js", "classic.html", "motion.html", "index.html", "v3.html", "i18n.js"],
+    "installer_idempotent_rerun": "passed"
+  },
+  "repository_media_policy": "MP4/JPEG site media remains on the deployment server and is not committed to git."
+}
