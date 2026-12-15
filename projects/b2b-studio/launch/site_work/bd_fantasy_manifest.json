@@ -20,10 +20,7 @@
       "chip_count": 65,
       "heading_count": 66
     },
-    "i18n": {
-      "file": "i18n.js",
-      "languages": ["mk", "en", "sq", "sr", "hr", "sl", "bg", "zh"]
-    },
+    "i18n": {"file": "i18n.js", "languages": ["mk", "en", "sq", "sr", "hr", "sl", "bg", "zh"]},
     "cache_versions": {"bd3-v": "20261215fw"}
   },
   "media": {
@@ -36,14 +33,43 @@
       "files": ["caldera_vault.mp4", "geode_abyss.mp4", "orrery_spire.mp4", "rainforest_afterlight.mp4", "wyrms_hoard.mp4", "triad_window.mp4", "caldera_vault.jpg", "geode_abyss.jpg", "orrery_spire.jpg", "rainforest_afterlight.jpg", "wyrms_hoard.jpg", "triad_window.jpg"]
     }
   },
+  "films": [
+    {"id": "bd_caldera_vault", "title": "Caldera Vault",
+     "video": {"path": "media/intro/caldera_vault.mp4", "sha256": "91f2b343fdebfcacee24c638cad013e26ff6b92cc11317d774330de84c0f27fd"},
+     "poster": {"path": "media/intro/caldera_vault.jpg", "sha256": "7721b3cf2c283576e8f44249511ca019b7f14debe7787f6bd8ca67baa8292849"},
+     "rotation": {"p720": "media/bdbg/720/bd_caldera.mp4", "p480": "media/bdbg/480/bd_caldera.mp4"},
+     "duration_seconds": 6.625},
+    {"id": "bd_geode_abyss", "title": "Geode Abyss",
+     "video": {"path": "media/intro/geode_abyss.mp4", "sha256": "2d33a6500ed9d13f2496a92e9984167ecfddabe89d50ed623cb2034044166071"},
+     "poster": {"path": "media/intro/geode_abyss.jpg", "sha256": "8d15aec9a54e265e37db02eb65c2c8dad67ba0da4a1c2d7db2fd49bd0b48389b"},
+     "rotation": {"p720": "media/bdbg/720/bd_geode.mp4", "p480": "media/bdbg/480/bd_geode.mp4"},
+     "duration_seconds": 6.625},
+    {"id": "bd_orrery_spire", "title": "Orrery Spire",
+     "video": {"path": "media/intro/orrery_spire.mp4", "sha256": "0dc26b1a1332077c907b4d7532d684c5235cb5c7d10d11b5d21ebcd2f9a0f918"},
+     "poster": {"path": "media/intro/orrery_spire.jpg", "sha256": "f999329e151510572d4eb6effd6b07c6a3c192ac2f9a5cab1e52020d42e1e311"},
+     "rotation": {"p720": "media/bdbg/720/bd_orrery.mp4", "p480": "media/bdbg/480/bd_orrery.mp4"},
+     "duration_seconds": 6.625},
+    {"id": "bd_rainforest_afterlight", "title": "Rainforest Afterlight",
+     "video": {"path": "media/intro/rainforest_afterlight.mp4", "sha256": "7f182801151fc538b099ee519f442ec8a91849af864a8d6a9e9bd5caa1a2aa81"},
+     "poster": {"path": "media/intro/rainforest_afterlight.jpg", "sha256": "52e23e56da5a95a04fc1316d6ff26d0cd50c4da0c47ad1bd75bf92d7414dd748"},
+     "rotation": {"p720": "media/bdbg/720/bd_rainforest.mp4", "p480": "media/bdbg/480/bd_rainforest.mp4"},
+     "duration_seconds": 6.625},
+    {"id": "bd_wyrms_hoard", "title": "Wyrm's Hoard",
+     "video": {"path": "media/intro/wyrms_hoard.mp4", "sha256": "00093914fa588f20434c1935c3e0b85f30e5a059e9a9463578fbabe6f37f4e3c"},
+     "poster": {"path": "media/intro/wyrms_hoard.jpg", "sha256": "2bfd7b1ac3257a8c8788fb209cfbf5db23d3260406bd6c76e48c112e35a2fce5"},
+     "rotation": {"p720": "media/bdbg/720/bd_hoard.mp4", "p480": "media/bdbg/480/bd_hoard.mp4"},
+     "duration_seconds": 6.625},
+    {"id": "bd_triad_window", "title": "Triad Window",
+     "video": {"path": "media/intro/triad_window.mp4", "sha256": "f206b25da3deea4950c6de81b4d4a56207484c0eb08d1b4c0095c4550134eebf"},
+     "poster": {"path": "media/intro/triad_window.jpg", "sha256": "0151d948f5b3bb94f28ce350468ee665ae0c375b7f472b8d03aa67c95119ad66"},
+     "rotation": {"p720": "media/bdbg/720/bd_triad.mp4", "p480": "media/bdbg/480/bd_triad.mp4"},
+     "duration_seconds": 6.625}
+  ],
   "video_contract": {
-    "codec": "H.264",
-    "container": "MP4",
-    "audio": false,
-    "faststart": true,
-    "intro": {"width": 1536, "height": 864, "fps": 24, "duration_seconds": 6.625},
-    "bdbg_720": {"width": 1280, "height": 720, "maxrate": "1400k"},
-    "bdbg_480": {"width": 854, "height": 480, "maxrate": "700k"}
+    "codec": "H.264", "container": "MP4", "audio": false, "faststart": true,
+    "intro": {"width": 1536, "height": 864},
+    "bdbg_720": {"width": 1280, "height": 720},
+    "bdbg_480": {"width": 854, "height": 480}
   },
   "qa": {
     "upload_sha256_verified": true,
