@@ -10,14 +10,28 @@
   var C = navigator.connection || {};
   if ((window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || C.saveData) { first.removeAttribute('autoplay'); first.pause(); return; }
   var LOW = Math.min(screen.width, screen.height) < 600 || innerWidth < 760 || /(^|-)2g|3g/.test(C.effectiveType || '') || (C.downlink && C.downlink < 1.5);
-  var vs = [first, first.cloneNode(false)], cur = 0, all = [], bag = [], curSrc = null, next = null, busy = false;
+  var vs = [first, first.cloneNode(false)], cur = 0, all = [], curSrc = null, next = null, busy = false;
   vs[1].innerHTML = ''; first.parentNode.insertBefore(vs[1], first.nextSibling);
   vs.forEach(function (v) { if (v !== first) v.removeAttribute('loop'); v.removeAttribute('autoplay'); v.removeAttribute('src'); v.muted = true; v.playsInline = true; v.preload = 'auto'; v.style.transition = 'opacity .9s'; });
   vs[1].style.opacity = 0; first.style.opacity = 1;   // the first video shows its poster until the first film is in memory
   function shuffle(a) { a = a.slice(); for (var k = a.length - 1; k > 0; k--) { var j = Math.floor(Math.random() * (k + 1)), t = a[k]; a[k] = a[j]; a[j] = t; } return a; }
   function variant(src) { return LOW ? src.replace('/lite/intro/', '/lite480/intro/') : src; }
   function play(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
-  function draw() { if (!bag.length) { bag = shuffle(all); if (bag[0] === curSrc && bag.length > 1) bag.push(bag.shift()); } return bag.shift(); }
+  // 15 Dec 2026 (owner correction): NOT a random draw every time. Build the full list of all BD logo
+  // background videos, make four separately-shuffled playlists of it, play them one after another in
+  // repeat (reshuffled again each time the fourth playlist finishes, so no two cycles feel the same).
+  var PL = [], pi = 0, qi = 0, lastDrawn = null;
+  function buildPL() {
+    PL = [0, 1, 2, 3].map(function () { return shuffle(all); });
+    PL.forEach(function (pl, i) { if (i > 0 && pl[0] === PL[i - 1][PL[i - 1].length - 1] && pl.length > 1) pl.push(pl.shift()); });
+    if (lastDrawn && PL[0][0] === lastDrawn && PL[0].length > 1) PL[0].push(PL[0].shift());
+  }
+  function draw() {
+    if (!PL.length) buildPL();
+    if (qi >= PL[pi].length) { qi = 0; pi = (pi + 1) % PL.length; if (pi === 0) buildPL(); }
+    lastDrawn = PL[pi][qi];
+    return PL[pi][qi++];
+  }
   function setSrc(v, url) { if (v._blob && v._blob !== url) URL.revokeObjectURL(v._blob); v._blob = url; v.src = url; v.load(); }
   // download the next film completely, then put it in the idle video; tries another film if one fails
   function prefetch(tries) {
@@ -36,7 +50,7 @@
     nv.addEventListener('playing', go); nv.currentTime = 0; play(nv);
   }
   vs.forEach(function (v) {
-    v.addEventListener('timeupdate', function () { if (v === vs[cur] && v.duration && v.duration - v.currentTime < 0.45 && next) swap(); });
+    v.addEventListener('timeupdate', function () { if (v === vs[cur] && v.duration && v.duration - v.currentTime < 1.0 && next) swap(); });
     v.addEventListener('ended', function () { if (v !== vs[cur]) return; if (next) swap(); else if (!document.hidden && !document.body.classList.contains('lb-open')) { v.currentTime = 0; play(v); } });   // not ready yet: loop
   });
   function vis() {
@@ -54,7 +68,7 @@
     var u = D.intro[0].replace(/[^\/]+$/, 'bd_projector.mp4?v=bd5'); first.loop = true; first.muted = true;
     fetch(variant(u), { mode: 'cors', credentials: 'omit' }).then(function (r) { if (!r.ok) throw r.status; return r.blob(); }).then(function (b) { setSrc(first, URL.createObjectURL(b)); curSrc = u; if (!document.hidden && !document.body.classList.contains('lb-open')) play(first); }).catch(function () {});
   }
-  // 6 Dec 2026 (owner: "include all videos that you created for the BD background rotation"): the 36 new BD films rotate at random behind
+  // 6 Dec 2026 (owner: "include all videos that you created for the BD background rotation"): the BD films rotate behind
   // the whole page again, using the prefetch/crossfade player above. 720p on desktop, 480p on phones and slow links. Any failure falls back
   // to the calm projector loop.
   // 15 Dec 2026 (owner): retire both encodings of the marked Star Destroyer shipyard scene from every rotation.
