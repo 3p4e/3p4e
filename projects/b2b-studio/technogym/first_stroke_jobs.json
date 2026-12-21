@@ -1,0 +1,40 @@
+{
+  "_note": "Technogym 'First Stroke' (owner-approved brief, 21 Dec 2026). Generic unbranded previz. Keyframes fs01.png..fs05.png must exist in technogym/kf/ and be visually approved by the owner before any render. Output ids are unique; never reuse an id for a re-roll (add fs04_r2 etc.).",
+  "negative": "watermark, text, logo",
+  "fps": 24,
+  "steps": 8,
+  "cfg": 1.0,
+  "strength": 0.7,
+  "jobs": [
+    {
+      "id": "fs01",
+      "start": "fs01.png",
+      "prompt": "Locked wide shot. Dust drifts slowly through the lamp's warm beam while cold blue light holds steady across the floor. The reformer rests still in the background. The frame holds on the quiet room. Photorealistic commercial cinematography, soft room tone only.",
+      "seed": 9101, "w": 1280, "h": 704, "frames": 121, "strength": 0.7
+    },
+    {
+      "id": "fs02",
+      "start": "fs02.png",
+      "prompt": "Slow macro slide to the right along the speckled stone-look surface. Small flecks catch the warm light one after another and fade as the angle changes. The slide ends on a soft-focus edge of the warm metal frame. Photorealistic commercial cinematography, soft room tone only.",
+      "seed": 9102, "w": 1280, "h": 704, "frames": 121, "strength": 0.7
+    },
+    {
+      "id": "fs03",
+      "start": "fs03.png",
+      "prompt": "Static low profile shot. The warm light creeps a few centimetres along the frame as the lamp flickers once and settles. The carriage stays at the start of the rail, ready. Photorealistic commercial cinematography, soft room tone only.",
+      "seed": 9103, "w": 1280, "h": 704, "frames": 121, "strength": 0.5
+    },
+    {
+      "id": "fs04",
+      "start": "fs04.png",
+      "prompt": "Low side tracking shot that keeps pace with the carriage. The hand pushes once and the carriage glides smoothly along the full rail in one unbroken movement, warm highlights sliding along the frame. The shot holds as the carriage nears the end of its travel. Photorealistic commercial cinematography, quiet smooth glide of the carriage.",
+      "seed": 9104, "w": 1280, "h": 704, "frames": 121, "strength": 0.85
+    },
+    {
+      "id": "fs05",
+      "start": "fs05.png",
+      "prompt": "Tight side shot. The carriage slows through its last inch of travel and comes to rest. The blue light at the window warms a little. The frame holds on the stopped carriage. Photorealistic commercial cinematography, soft room tone only.",
+      "seed": 9105, "w": 1280, "h": 704, "frames": 121, "strength": 0.5
+    }
+  ]
+}
