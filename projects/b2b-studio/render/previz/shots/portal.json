@@ -1,0 +1,163 @@
+{
+ "id": "portal",
+ "page": "portal.html",
+ "fps": 24,
+ "frames": 720,
+ "width": 960,
+ "height": 528,
+ "note": "Tutorial example: red explorer vehicle, alien desert, ancient portal activates blue, jungle with waterfalls. 10 shots x 3 s. Generic low-poly previz.",
+ "shots": [
+  {
+   "name": "01 aerial desert",
+   "from": [
+    0,
+    34,
+    30
+   ],
+   "to": [
+    0,
+    26,
+    12
+   ],
+   "look": "car"
+  },
+  {
+   "name": "02 low angle",
+   "from": [
+    -5,
+    0.6,
+    -2
+   ],
+   "to": [
+    -3,
+    0.9,
+    -8
+   ],
+   "look": "car"
+  },
+  {
+   "name": "03 side tracking",
+   "from": [
+    7,
+    1.6,
+    -12
+   ],
+   "to": [
+    7,
+    1.6,
+    -20
+   ],
+   "look": "car"
+  },
+  {
+   "name": "04 portal reveal",
+   "from": [
+    16,
+    4,
+    -20
+   ],
+   "to": [
+    12,
+    6,
+    -26
+   ],
+   "look": [
+    0,
+    5,
+    -40
+   ]
+  },
+  {
+   "name": "05 head-on rush",
+   "from": [
+    0,
+    1.5,
+    -37.5
+   ],
+   "to": [
+    0,
+    1.5,
+    -38.5
+   ],
+   "look": "car"
+  },
+  {
+   "name": "06 portal glow",
+   "from": [
+    5,
+    4,
+    -34
+   ],
+   "to": [
+    2,
+    5,
+    -35
+   ],
+   "look": [
+    0,
+    5,
+    -40
+   ]
+  },
+  {
+   "name": "07 aerial follow",
+   "from": [
+    8,
+    20,
+    -26
+   ],
+   "to": [
+    6,
+    16,
+    -38
+   ],
+   "look": "car"
+  },
+  {
+   "name": "08 crossing",
+   "from": [
+    3,
+    3.2,
+    -33
+   ],
+   "to": [
+    2,
+    3.4,
+    -41
+   ],
+   "look": "car"
+  },
+  {
+   "name": "09 jungle reveal",
+   "from": [
+    -6,
+    3,
+    -52
+   ],
+   "to": [
+    -2,
+    4,
+    -58
+   ],
+   "look": "car"
+  },
+  {
+   "name": "10 jungle pull-up",
+   "from": [
+    0,
+    6,
+    -66
+   ],
+   "to": [
+    0,
+    30,
+    -30
+   ],
+   "look": [
+    0,
+    4,
+    -70
+   ]
+  }
+ ]
+}

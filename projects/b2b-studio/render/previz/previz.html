@@ -1,0 +1,32 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#000">
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const q = new URLSearchParams(location.search), id = q.get('shot') || 'fs04';
+const S = await (await fetch(`/shots/${id}.json`)).json();
+const ease = (t, k) => { if (k === 'inout') return t*t*(3-2*t); if (k === 'glide') { const a = .12, v = 1/(1-a); return t < a ? v*t*t/(2*a) : t > 1-a ? 1 - v*(1-t)*(1-t)/(2*a) : v*(t - a/2); } return t; };
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+r.setSize(S.width, S.height); r.shadowMap.enabled = true; document.body.appendChild(r.domElement);
+const sc = new THREE.Scene(); sc.background = new THREE.Color('#0d1626'); sc.fog = new THREE.Fog('#0d1626', 6, 16);
+sc.add(new THREE.AmbientLight(S.light.ambient, 1.6));
+const lamp = new THREE.PointLight(S.light.lamp, 9, 14, 1.8); lamp.position.set(...S.light.lamp_pos); lamp.castShadow = true; sc.add(lamp);
+const M = (c, rough = .6, metal = 0) => new THREE.MeshStandardMaterial({ color: c, roughness: rough, metalness: metal });
+const box = (w, h, d, m, x, y, z) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); b.position.set(x, y, z); b.castShadow = b.receiveShadow = true; sc.add(b); return b; };
+box(40, .1, 12, M('#2b3550', .9), 0, -.05, 0);                        // floor
+box(S.rail_length + .4, .08, .55, M('#d9a679', .35, .6), S.rail_length/2, .26, 0); // rail frame, warm metal
+box(S.rail_length + .4, .22, .5, M('#c9c2b4', .8), S.rail_length/2, .11, 0);     // speckled casing block
+box(.12, .5, .5, M('#d9a679', .35, .6), -.1, .35, 0); box(.12, .5, .5, M('#d9a679', .35, .6), S.rail_length + .1, .35, 0);
+const car = box(.8, .1, .46, M('#e8dcc8', .5), 0, .35, 0);            // carriage
+const hand = box(.16, .1, .12, M('#c98f6b', .7), 0, .47, 0);          // hand block on the handle
+const cam = new THREE.PerspectiveCamera(S.camera.fov, S.width / S.height, .05, 60);
+window.setFrame = (i) => {
+  const c = S.carriage, t = Math.min(1, Math.max(0, (i - c.from_frame) / (c.to_frame - c.from_frame)));
+  const x = c.start + (c.end - c.start) * ease(t, c.ease);
+  car.position.x = x; hand.position.x = x + .1;
+  const f = S.camera.follow_x, cx = x - f.lag * 0 + f.lead * (t > 0 && t < 1 ? 1 : 0);
+  cam.position.set(x + f.lead, S.camera.pos[0][1], S.camera.pos[0][2]);
+  cam.lookAt(x + f.lead, S.camera.look_height, 0);
+  r.render(sc, cam);
+};
+window.S = S; window.ready = true; setFrame(0);
+</script>

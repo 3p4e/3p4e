@@ -1,0 +1,14 @@
+{
+  "id": "fs04", "note": "The stroke: low side tracking shot, carriage glides the full rail. Generic blocks, not Technogym geometry.",
+  "fps": 24, "frames": 121, "width": 1280, "height": 704,
+  "rail_length": 6.0,
+  "carriage": { "start": 0.3, "end": 5.6, "from_frame": 18, "to_frame": 100, "ease": "glide" },
+  "camera": {
+    "fov": 32,
+    "offset_from_carriage": [0.0, 0.0, 0.0],
+    "pos": [[0, 0.35, 3.2], [120, 0.35, 3.2]],
+    "follow_x": { "lag": 0.9, "lead": 0.5 },
+    "look_height": 0.32
+  },
+  "light": { "ambient": "#2a3f66", "lamp": "#ff9a4a", "lamp_pos": [1.0, 1.6, 1.8] }
+}
