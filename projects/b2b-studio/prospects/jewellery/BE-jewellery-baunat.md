@@ -135,3 +135,17 @@ outreach_status: "disabled_pending_route_specific_review_and_owner_approval"
 - Local master: `/mnt/agents/output/belgium-batch/final-films/con_be_baunat.mp4`; editorial decision list: `/mnt/agents/output/belgium-batch/editing/edit-decision-list.json`.
 - Delivered-file QC: 12.709 s; -14.2 LUFS integrated; -3.0 dBTP; full decode and fast-start passed. SHA-256: `35f08a23a7f2762834a8afba22d29d1f34725d4950845264f2d2301302fce58f`. The 19-film release gate passed 19/19.
 - Owner whole-film acceptance remains `false`; dossier `film_status` remains `video_in_progress`, not `film_qc` or `pitch_sent`. Studio display was explicitly owner-authorised. No email was sent and all financial, registry, legal, language and duplicate-check outreach gates remain open.
+
+<!-- BE-REENTRY-CHECK-2026-12-21 -->
+## Re-entry check — 2026-12-21
+
+**Verdict: PARTIAL — stays HOLD.** Read-only desk check against `_regions/BE_PILOT.md` §4 re-entry conditions. Evidence grade: aggregator/press only unless stated. CBSO (consult.cbso.nbb.be) and the KBO/BCE register were NOT queried; video, YouTube/Instagram and Meta Ad Library audits were NOT run. Video-gap score stays 0 (register §7).
+
+- Trigger: FAIL. Only dated 2026 item is a Shanghai showroom client preview (March 2026, own site; not Belgian, not a launch). Press page shows nothing in 2026; latest items are Dec 2025 (Princess Delphine 'Eternal Bloom' collaboration).
+- Entity: Baunat Group NV, BE0899.153.574, Antwerp, active (Companyweb, Busibee; CBSO unchecked).
+- Accounts (aggregator): FY2025 turnover EUR 10.48m, net result EUR -1.39m, equity EUR 4.16m, 14.9 FTE; FY2024 turnover 9.71m, net result -2.43m; net loss every year since 2008. Scope (statutory/consolidated) not found.
+- Video/paid media: unknown. An unverified Owler item lists a YouTube animation dated 17 Apr 2026, hinting at in-house animation.
+- Red flags: persistent losses (~13-26% of turnover), falling equity -> budget-capacity concern; board changes Dec 2025 (meaning unknown). The 'Valquere 1 Sept 2026' dateline is unreliable (Owler dates it 2023).
+- Gaps to close: dated 2026 collection/boutique trigger; CBSO filing and scope; manual channel audit; in-house studio check.
+
+No frontmatter, approval, keyframe or workflow field was changed by this check. Outreach remains disabled; no contact was made.

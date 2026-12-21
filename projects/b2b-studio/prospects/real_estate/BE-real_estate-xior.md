@@ -145,3 +145,18 @@ outreach_status: "disabled_pending_route_specific_review_and_owner_approval"
 - Local master: `/mnt/agents/output/belgium-batch/final-films/con_be_xior.mp4`; editorial decision list: `/mnt/agents/output/belgium-batch/editing/edit-decision-list.json`.
 - Delivered-file QC: 12.209 s; -14.1 LUFS integrated; -2.2 dBTP; full decode and fast-start passed. SHA-256: `ec4baac0552ce6ba4ba6f6e471fa5d69381bd43774c9cfe647afc64f9d1623c5`. The 19-film release gate passed 19/19.
 - Owner whole-film acceptance remains `false`; dossier `film_status` remains `video_in_progress`, not `film_qc` or `pitch_sent`. Studio display was explicitly owner-authorised. No email was sent and all financial, registry, legal, language and duplicate-check outreach gates remain open.
+
+<!-- BE-REENTRY-CHECK-2026-12-21 -->
+## Re-entry check — 2026-12-21
+
+**Verdict: PARTIAL, leaning FAIL for Belgium — stays HOLD.** Read-only desk check against `_regions/BE_PILOT.md` §4 re-entry conditions. Evidence grade: aggregator/press only unless stated. CBSO (consult.cbso.nbb.be) and the KBO/BCE register were NOT queried; video, YouTube/Instagram and Meta Ad Library audits were NOT run. Video-gap score stays 0 (register §7).
+
+- CORRECTION: the legacy Brinktoren trigger is Amsterdam (NL), split between Xior and a housing-association partner, not Antwerp/Belgium; it is fully let and delivers before end-2026. The legacy '1 Sept 2026' Boavista (Porto) opening is not confirmed.
+- Trigger: the only dated Belgian item is Trasenster (Seraing/Liege), 302 units, delivery 2027, rental agreement with Tio Business School (official Q3 2026 presentation, 23 Oct 2026). No 2026 Belgian opening found.
+- Entity: Xior Student Housing NV (GVV/SIR, Antwerp, Euronext Brussels XIOR); enterprise number NOT found; Belgian-only figures not found (group: 22,268 units, 42 cities, 8 countries).
+- Financials (group): 9M 2026 net rental result EUR 143.1m (129.5m prior), EPRA earnings 74.0m, IFRS net result 117.9m; H1 net profit flattered by a ~EUR 39.4m one-off per secondary source. Interim report not fetched.
+- Video/paid media: not found (xior.be returned 403 to automated fetch).
+- Red flags: LTV 51.31% vs a <50% target (leverage pressure); listed REIT promotion constraints unverified.
+- Gaps to close: dated Trasenster pre-letting announcement; KBO number; Belgian-entity scope; channel audit.
+
+No frontmatter, approval, keyframe or workflow field was changed by this check. Outreach remains disabled; no contact was made.

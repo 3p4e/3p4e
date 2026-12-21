@@ -140,3 +140,18 @@ outreach_status: "disabled_pending_route_specific_review_and_owner_approval"
 - Local master: `/mnt/agents/output/belgium-batch/final-films/con_be_extremis.mp4`; editorial decision list: `/mnt/agents/output/belgium-batch/editing/edit-decision-list.json`.
 - Delivered-file QC: 10.709 s; -14.2 LUFS integrated; -2.3 dBTP; full decode and fast-start passed. SHA-256: `7d0ebd3bc893eaaf1cc37dc2d58a3b16345416d2987b38c2c7f7e9da83d7c32c`. The 19-film release gate passed 19/19.
 - Owner whole-film acceptance remains `false`; dossier `film_status` remains `video_in_progress`, not `film_qc` or `pitch_sent`. Studio display was explicitly owner-authorised. No email was sent and all financial, registry, legal, language and duplicate-check outreach gates remain open.
+
+<!-- BE-REENTRY-CHECK-2026-12-21 -->
+## Re-entry check — 2026-12-21
+
+**Verdict: PARTIAL, leaning FAIL — stays HOLD.** Read-only desk check against `_regions/BE_PILOT.md` §4 re-entry conditions. Evidence grade: aggregator/press only unless stated. CBSO (consult.cbso.nbb.be) and the KBO/BCE register were NOT queried; video, YouTube/Instagram and Meta Ad Library audits were NOT run. Video-gap score stays 0 (register §7).
+
+- CORRECTION: this dossier places Extremis in Gits / Antwerp region. The registered office is Couthoflaan 20b, 8972 Poperinge (Companyweb); no Gits link found. Treat the legacy location text as unverified.
+- Trigger: undated. The official '2026 Collection Update' (pricelist.extremis.com/collection-update) announces the Cabrio two-seater, BYOS add-on seats, new Sunbrella fabrics and a pricing tool, with no precise date; a 2026 catalogue exists on Issuu (issue date not found). No showroom or campaign news found.
+- Entity: Extremis SA, BE0434.625.128, founded 1988, active (Companyweb; CBSO unchecked).
+- Accounts (aggregator): FY2025 (filed 2 Jul 2026) turnover EUR 10.91m (-15% vs 12.90m in 2024), profit EUR 326k (2024: 82k), 24.8 FTE (30.6). A second source shows the 2024 figure as 'latest' - confirm on CBSO. Scope not stated.
+- Video/paid media: not found.
+- Red flags: turnover -15% and headcount -19% (budget signal, direction ambiguous); officer changes published Sept 2025; Steelcase brand page suggests a distribution link; ownership not checked.
+- Gaps to close: precise launch date; CBSO filing; channel/ad-library audit; ownership and officer changes in the Official Gazette.
+
+No frontmatter, approval, keyframe or workflow field was changed by this check. Outreach remains disabled; no contact was made.
