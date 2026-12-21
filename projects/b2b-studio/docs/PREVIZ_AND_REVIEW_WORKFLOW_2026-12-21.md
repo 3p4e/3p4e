@@ -20,12 +20,17 @@ anything paid or product-specific. Owner decision: use LTX 2.5 / WAN 2.2 instead
 6. **Hardware-aware rendering.** Before any render, check the GPU/VRAM and pick settings; never default to CPU.
 7. **Templates.** A film style that was approved becomes a saved template (job file + prompt skeleton), upgraded after each film.
 
+## Cineabox / CineBox: adopted and installed (21 Dec, owner request)
+The tutorial's tool is CineBox (github.com/zubair-trabzada/CineBox, MIT). Code reviewed (local C++17 renderer, ffmpeg pipe, no network,
+whitelisted output paths), vendored at pinned commit bb80db7 in `tools/cinebox/`, built, upstream smoke tests pass, and a studio film
+`films/first_stroke/` (fs01..fs05 of the Technogym concept) renders. Skill: `.claude/skills/cinebox-previz/SKILL.md` (auto-use in CLAUDE.md).
+Two previz tools now: CineBox (fast, simple blocks, shot-table workflow) and render/previz (three.js, detailed models and shadows).
+
 ## Options (not adopted now, kept for later)
 - HyperFrames (HeyGen, HTML to video) for animated end cards and the AI label; the connector exists but its panel flow needs the owner present.
 - Earshot-style free sound library plus a sound-curation player: only if we ever add sound effects (films are music only).
 - Rough-cut tools (dead air, filler words, lip-sync, clap test): only for talking-head footage, which we do not make.
 - faster-whisper transcripts: only for the caption teasers (`captions` skill).
-- Cineabox (3D previz in C++): third-party, one-line install; read its code before any trial. Our three.js previz covers the need.
 - Seedance 2.6 and the Higgsfield MCP: excluded by the owner (paid credits, promo-code plan).
 - Recolor/hook variants of one film for A/B tests: possible for social teasers; needs owner approval per post.
 - WAN 2.2 as a second video model for shots LTX handles poorly (camera-guided motion); test on one shot after the LTX one-shot.

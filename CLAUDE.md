@@ -24,3 +24,4 @@ Invoke these automatically when the task matches, without waiting to be asked. D
 | brand-voice:brand-voice-enforcement | Writing or editing outreach emails, pitch-page copy and replies (check against the studio line and the standing rules). |
 | ffmpeg-llm:ffmpeg | Cutting, splicing, packing HLS, extracting frames or checking clips. |
 | antialgorithm | Open creative choices: concepts, titles, taglines (already listed above). |
+| cinebox-previz | Any film or shot where camera motion matters, and before writing LTX/WAN prompts for a new film: build the free local 3D previz first (tools/cinebox, render/previz). |
