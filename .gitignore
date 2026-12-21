@@ -74,3 +74,6 @@ higgsfield/lora_weights/
 .*_conn.json
 .ddaz_*.json
 tools/modal/__pycache__/
+
+# Large third-party skill installed by tools/install_skills.sh
+.claude/skills/visualize/
