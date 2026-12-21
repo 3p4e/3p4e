@@ -1,8 +1,10 @@
 # Film concept: "First Stroke" (Technogym Reform, Sand Stone context)
 
-Status: PROPOSED. Owner confirmed the subject (Technogym) on 21 Dec 2026. The brief itself is not yet approved:
-`brief_approved` is still required by prospects/consumer/IT-consumer-technogym.md section 7 before any keyframe is made.
-Nothing rendered, nothing sent. Outreach to this prospect stays disabled (no documented lawful electronic route).
+Status: BRIEF APPROVED by the owner on 21 Dec 2026 ("Approve First Stroke brief"), which clears the `brief_approved` gate in
+prospects/consumer/IT-consumer-technogym.md section 7. Owner chose the Modal GPU platform for rendering. Generic unbranded
+previz only; product-specific keyframes still need approved Technogym imagery. Each keyframe still needs owner visual approval
+before any render, and Modal spend follows render/MODAL_LTX_HANDOVER.md (one-shot test first, pull and checksum, confirm app stopped).
+Nothing rendered yet, nothing sent. Job file and Modal script prepared: technogym/first_stroke_jobs.json, render/modal_first_stroke.py. Outreach to this prospect stays disabled (no documented lawful electronic route).
 Made with the antialgorithm skill; its main move is logged in that skill's history.
 
 ## Relationship to the existing brief
@@ -48,6 +50,5 @@ Formats: 16:9 master first; 9:16 derivative only after master approval, keeping 
 End card and disclosure: approved BIG DOGMA concept-film end card plus the AI-generated label.
 
 ## Open points for the owner
-- Choose: "First Stroke" (25 s) or the handoff's "Precision, made tactile" (30-45 s).
-- Approve the brief (`brief_approved`) before keyframes.
+- DONE 21 Dec: owner chose First Stroke and approved the brief.
 - Generic previsualisation only, or request approved Technogym reference imagery for product-specific shots.
