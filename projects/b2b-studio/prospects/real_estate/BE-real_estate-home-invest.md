@@ -141,3 +141,18 @@ outreach_status: "disabled_pending_route_specific_review_and_owner_approval"
 - Local master: `/mnt/agents/output/belgium-batch/final-films/con_be_home_invest.mp4`; editorial decision list: `/mnt/agents/output/belgium-batch/editing/edit-decision-list.json`.
 - Delivered-file QC: 15.667 s; -14.2 LUFS integrated; -2.5 dBTP; full decode and fast-start passed. SHA-256: `327e9aaac80be667e353a9f64deba3949e71a673045e102e0ff70f5b39ae70d4`. The 19-film release gate passed 19/19.
 - Owner whole-film acceptance remains `false`; dossier `film_status` remains `video_in_progress`, not `film_qc` or `pitch_sent`. Studio display was explicitly owner-authorised. No email was sent and all financial, registry, legal, language and duplicate-check outreach gates remain open.
+
+<!-- BE-REENTRY-CHECK-2026-12-21 -->
+## Re-entry check — 2026-12-21
+
+**Verdict: PARTIAL, premise not supported — stays HOLD; RECOMMEND DROP for owner decision.** Read-only desk check against `_regions/BE_PILOT.md` §4 re-entry conditions. Evidence grade: aggregator/press only unless stated. CBSO (consult.cbso.nbb.be) and the KBO/BCE register were NOT queried; video, YouTube/Instagram and Meta Ad Library audits were NOT run. Video-gap score stays 0 (register §7).
+
+- CORRECTION: Home Invest Belgium is a listed rental landlord (GVV/SIR, Euronext Brussels HOMI), not an off-plan seller; the legacy 'off-plan pipeline' angle does not describe its business.
+- Trigger: none found for 2026. City Dox (Anderlecht, 163 rental homes) shows conflicting dates (delivery 25 Nov 2025 per press release vs 8 Jun 2026 on the corporate site; unreconciled). Dated 2026 corporate items are a UCL rights-in-rem agreement (8 Jun 2026) and an EPRA Gold award (9 Oct 2026) - neither is a filmable project launch.
+- Entity: Home Invest Belgium NV/SA, ISIN BE0003760742; enterprise number NOT found.
+- Financials (secondary, low confidence): portfolio ~EUR 979m (30 Sep 2026), 43 properties, 98.3% occupancy, 9M 2026 net rental income ~EUR 32.4m; H1 PDF unreadable. Primary report not read.
+- Video/paid media: not found.
+- Red flags: regulated REIT must avoid yield/occupancy/forward-looking claims in promotion (financial-promotion regime unverified); no takeover or restructuring found.
+- Recommendation: owner to decide DROP (wrong business model, no trigger, regulated claims). Not changed automatically.
+
+No frontmatter, approval, keyframe or workflow field was changed by this check. Outreach remains disabled; no contact was made.
