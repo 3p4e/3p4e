@@ -4,7 +4,7 @@
 import * as THREE from 'three';
 const q = new URLSearchParams(location.search), id = q.get('shot') || 'fs04';
 const S = await (await fetch(`/shots/${id}.json`)).json();
-const ease = (t, k) => k === 'inout' ? t*t*(3-2*t) : t;
+const ease = (t, k) => { if (k === 'inout') return t*t*(3-2*t); if (k === 'glide') { const a = .12, v = 1/(1-a); return t < a ? v*t*t/(2*a) : t > 1-a ? 1 - v*(1-t)*(1-t)/(2*a) : v*(t - a/2); } return t; };
 const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
 r.setSize(S.width, S.height); r.shadowMap.enabled = true; document.body.appendChild(r.domElement);
 const sc = new THREE.Scene(); sc.background = new THREE.Color('#0d1626'); sc.fog = new THREE.Fog('#0d1626', 6, 16);

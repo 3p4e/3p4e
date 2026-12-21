@@ -32,3 +32,13 @@ anything paid or product-specific. Owner decision: use LTX 2.5 / WAN 2.2 instead
 
 ## Guardrails
 Standing rules win: no outbound mail or spend without owner approval, positive prompt wording, films premium and non-slop.
+
+## Test results (21 Dec 2026)
+- **fs04 (First Stroke glide):** 121 frames, 1280x704 in about a minute, CPU only. A fresh reviewer flagged a hard slowdown at the
+  end of the glide; fixed with a constant-speed `glide` ease. (Its "black frame" was only the empty 12th cell of the contact sheet.)
+- **portal (second tutorial's own example):** 30 s, 10 shots, 720 frames at 960x528 in about 80 s, CPU only. First pass had a rock
+  blocking shots 3 and 4 and the camera inside the vehicle in shot 5; fixed, re-rendered, contact sheet checked. Shots 7 and 8
+  still clip through the portal ring (acceptable for previz). Stage two was prepared but NOT run: start frames
+  `out/portal/kf/p01..p10.png` and `render/previz/portal_ltx_jobs_DRAFT.json` for LTX 2.5 / WAN 2.2. The previz stills are flat low-poly,
+  so they must be restyled to photoreal keyframes (image model on a GPU box) and owner-approved before any render. No GPU spend yet.
+- Not tested: whether LTX/WAN follows the previz motion better than text alone. That needs one paid one-shot (owner approval).

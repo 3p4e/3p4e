@@ -8,13 +8,13 @@ const types = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'applic
 const srv = http.createServer((req, res) => { const p = path.join(root, decodeURIComponent(req.url.split('?')[0]).replace(/^\/$/, '/previz.html'));
   if (!p.startsWith(root) || !fs.existsSync(p)) { res.writeHead(404); return res.end(); }
   res.writeHead(200, { 'content-type': types[path.extname(p)] || 'application/octet-stream' }); fs.createReadStream(p).pipe(res); }).listen(0);
-const port = srv.address().port, out = path.join(root, 'out', id); fs.mkdirSync(out, { recursive: true });
+const PAGE = JSON.parse(fs.readFileSync(path.join(root, 'shots', id + '.json'))).page || 'previz.html'; const port = srv.address().port, out = path.join(root, 'out', id); fs.mkdirSync(out, { recursive: true });
 const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--no-sandbox'] });
 const pg = await b.newPage(); pg.on('pageerror', e => console.log('PAGEERROR', e.message));
-await pg.goto(`http://127.0.0.1:${port}/previz.html?shot=${id}`); await pg.waitForFunction('window.ready === true', null, { timeout: 60000 });
+await pg.goto(`http://127.0.0.1:${port}/${PAGE}?shot=${id}`); await pg.waitForFunction('window.ready === true', null, { timeout: 60000 });
 const S = await pg.evaluate('window.S');
 for (let i = 0; i < S.frames; i++) { await pg.evaluate(n => setFrame(n), i); await pg.locator('canvas').screenshot({ path: path.join(out, `frame_${String(i).padStart(4, '0')}.png`) }); }
 await b.close(); srv.close();
 execSync(`ffmpeg -y -loglevel error -framerate ${S.fps} -i ${out}/frame_%04d.png -c:v libx264 -pix_fmt yuv420p ${out}/${id}.mp4`);
-execSync(`ffmpeg -y -loglevel error -framerate ${S.fps} -i ${out}/frame_%04d.png -vf "select='not(mod(n,12))',scale=426:-1,tile=4x3" -frames:v 1 ${out}/${id}_sheet.jpg`);
+execSync(`ffmpeg -y -loglevel error -framerate ${S.fps} -i ${out}/frame_%04d.png -vf "select='not(mod(n,72))',scale=426:-1,tile=4x3" -frames:v 1 ${out}/${id}_sheet.jpg`);
 console.log('done', out);
