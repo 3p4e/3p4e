@@ -189,6 +189,9 @@ h1 .serif{font-size:1.06em}
 .word{display:block;white-space:nowrap;font-weight:800;letter-spacing:-.05em;line-height:.8;color:var(--text);margin:0 auto;max-width:1280px;overflow:visible}
 .word span{display:inline-block;visibility:hidden}
 .word.ready span{visibility:visible}
+.fine .more{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem}
+.fine .more a{text-decoration:none}
+.fine .more a:hover{color:var(--text)}
 .fine{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;font-family:var(--font-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:2.4rem auto 0;max-width:1280px}
 .fine a{text-decoration:none;border-bottom:1px solid var(--line)}
 
@@ -343,12 +346,18 @@ h1 .serif{font-size:1.06em}
   <div class="word" aria-hidden="true"><span>BIG DOGMA</span></div>
   <div class="fine">
     <span data-i="c.loc">AI film studio · Skopje, North Macedonia</span>
-    <span><a href="../v3.html" data-i="c.prev">Previous site (v3)</a></span>
+    <nav class="more" aria-label="More">
+      <a href="../v3.html#h-films" data-i="f.films">Films</a>
+      <a href="../v3.html#h-price" data-i="f.prices">Prices and order form</a>
+      <a href="../v3/slophunt.html">Slop Hunt</a>
+      <a href="../v3/account.html" data-i="f.acct">Account</a>
+      <a href="../v3/privacy.html" data-i="f.priv">Privacy</a>
+    </nav>
   </div>
 </footer>
 
 <script src="lenis.min.js"></script>
-<script src="i18n4.js"></script>
+<script src="i18n4.js?v=20261221b"></script>
 <script>
 (() => {
 'use strict';
@@ -377,7 +386,7 @@ const DICT={
   'k.3b':'Pilot and short clips','k.3t':'Everything in Herald, plus three 6–10 s variations in new angles.',
   'k.4b':'Monthly content','k.4t':'A steady run of short films, mobile cuts and variations each month.',
   'k.5b':'Build your own','k.5t':'Compose an offer from the full price list, at package discount.',
-  'k.cta':'See prices for your market','c.h1':'Let’s make your','c.h2':'first film.','c.loc':'AI film studio · Skopje, North Macedonia','c.prev':'Previous site (v3)'},
+  'k.cta':'See prices for your market','c.h1':'Let’s make your','c.h2':'first film.','c.loc':'AI film studio · Skopje, North Macedonia','c.prev':'Previous site (v3)','f.films':'Films','f.prices':'Prices and order form','f.acct':'Account','f.priv':'Privacy'},
  mk:{skip:'Прескокни го филмот','nav.make':'Што добивате','nav.sectors':'Сектори','nav.process':'Процес','nav.packages':'Пакети','nav.cta':'Нарачај пилот',
   h1a:'Секој кадар е',h1b:'генериран.',lede:'Скролај и пушти видео за винарија. Без камера, без екипа, без локација.',cue:'Скролај',
   finale:'Вашиот бриф може да е следен.','finale.cta':'Нарачај пилот филм',
@@ -394,7 +403,7 @@ const DICT={
   'k.3b':'Пилот и кратки клипови','k.3t':'Сè од Herald, плус три варијации од 6–10 сек. во нови агли.',
   'k.4b':'Месечна содржина','k.4t':'Редовна серија кратки филмови, мобилни верзии и варијации секој месец.',
   'k.5b':'Составете своја понуда','k.5t':'Составете понуда од целиот ценовник, со попуст за пакет.',
-  'k.cta':'Погледнете цени за вашиот пазар','c.h1':'Да го направиме вашиот','c.h2':'прв филм.','c.loc':'AI филмско студио · Скопје, Северна Македонија','c.prev':'Претходен сајт (v3)'}
+  'k.cta':'Погледнете цени за вашиот пазар','c.h1':'Да го направиме вашиот','c.h2':'прв филм.','c.loc':'AI филмско студио · Скопје, Северна Македонија','c.prev':'Претходен сајт (v3)','f.films':'Филмови','f.prices':'Цени и нарачка','f.acct':'Профил','f.priv':'Приватност'}
 };
 const SHOTS={
  en:[['Vineyard walk','No location was booked.'],['Grapes, close','No crew was on set.'],['Fermentation hall','No cellar exists.'],['First pour','No wine was poured.'],['Dusk toast','Every frame is AI.']],
