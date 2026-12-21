@@ -15,3 +15,12 @@ over any skill below.
 
 Rules for all of them: read a skill's SKILL.md before first use, run it only on the task asked for, never feed it private
 data, and ask the owner before any paid call or outbound message.
+
+## Auto-use skills (owner-approved 2026-12-21)
+Invoke these automatically when the task matches, without waiting to be asked. Draft only: they never send mail or spend money.
+| Skill | Invoke automatically when |
+|---|---|
+| video-shotcraft | Planning or writing shot lists, camera moves and LTX prompts for a film. |
+| brand-voice:brand-voice-enforcement | Writing or editing outreach emails, pitch-page copy and replies (check against the studio line and the standing rules). |
+| ffmpeg-llm:ffmpeg | Cutting, splicing, packing HLS, extracting frames or checking clips. |
+| antialgorithm | Open creative choices: concepts, titles, taglines (already listed above). |
