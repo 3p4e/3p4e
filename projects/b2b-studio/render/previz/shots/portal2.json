@@ -1,0 +1,180 @@
+{
+ "id": "portal2",
+ "page": "portal2.html",
+ "fps": 24,
+ "frames": 720,
+ "width": 1280,
+ "height": 704,
+ "note": "Detailed previz of the tutorial example. 10 shots x 3 s. rel=true: camera offsets follow the vehicle.",
+ "shots": [
+  {
+   "name": "01 aerial desert",
+   "from": [
+    -6,
+    46,
+    34
+   ],
+   "to": [
+    -2,
+    30,
+    14
+   ],
+   "look": "car",
+   "fov": 46,
+   "rel": true
+  },
+  {
+   "name": "02 low angle",
+   "from": [
+    -6.5,
+    1.1,
+    6
+   ],
+   "to": [
+    -5,
+    1.4,
+    -6
+   ],
+   "look": "car",
+   "fov": 40,
+   "rel": true
+  },
+  {
+   "name": "03 side tracking",
+   "from": [
+    10,
+    2.2,
+    2
+   ],
+   "to": [
+    9,
+    2.4,
+    -4
+   ],
+   "look": "car",
+   "fov": 42,
+   "rel": true
+  },
+  {
+   "name": "04 portal reveal",
+   "from": [
+    26,
+    5,
+    -18
+   ],
+   "to": [
+    18,
+    9,
+    -24
+   ],
+   "look": [
+    0,
+    8,
+    -40
+   ],
+   "fov": 50
+  },
+  {
+   "name": "05 head-on rush",
+   "from": [
+    0,
+    1.8,
+    -36
+   ],
+   "to": [
+    0,
+    1.9,
+    -37
+   ],
+   "look": "car",
+   "fov": 38
+  },
+  {
+   "name": "06 portal glow",
+   "from": [
+    9,
+    5.5,
+    -30
+   ],
+   "to": [
+    4,
+    7,
+    -31
+   ],
+   "look": [
+    0,
+    7.6,
+    -40
+   ],
+   "fov": 44
+  },
+  {
+   "name": "07 aerial follow",
+   "from": [
+    9,
+    22,
+    16
+   ],
+   "to": [
+    6,
+    14,
+    8
+   ],
+   "look": "car",
+   "fov": 46,
+   "rel": true
+  },
+  {
+   "name": "08 crossing",
+   "from": [
+    3.5,
+    2.8,
+    12
+   ],
+   "to": [
+    3,
+    2.6,
+    8
+   ],
+   "look": "car",
+   "fov": 42,
+   "rel": true
+  },
+  {
+   "name": "09 jungle reveal",
+   "from": [
+    -9,
+    3.2,
+    10
+   ],
+   "to": [
+    -6,
+    3.8,
+    6
+   ],
+   "look": "car",
+   "fov": 44,
+   "rel": true
+  },
+  {
+   "name": "10 jungle pull-up",
+   "from": [
+    0,
+    7,
+    -52
+   ],
+   "to": [
+    0,
+    38,
+    -34
+   ],
+   "look": [
+    0,
+    10,
+    -105
+   ],
+   "fov": 52,
+   "fov2": 58
+  }
+ ]
+}

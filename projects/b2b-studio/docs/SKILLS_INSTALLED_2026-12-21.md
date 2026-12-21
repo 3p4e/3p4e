@@ -19,3 +19,6 @@ patterns found. The reviews are targeted, not a full audit of every file (Visual
   and is not relevant to the studio.
 - Nothing has been run yet. First real use happens on an owner-approved task.
 - To update a pin, re-clone, re-read SKILL.md and the scripts, then change the commit.
+
+## Added later on 21 Dec: cinebox-previz
+CineBox vendored in tools/cinebox (pinned bb80db7, MIT, reviewed). Skill: .claude/skills/cinebox-previz/SKILL.md. See PREVIZ_AND_REVIEW_WORKFLOW_2026-12-21.md.
