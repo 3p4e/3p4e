@@ -15,12 +15,14 @@ Object.assign(sun.shadow.camera, { left: -45, right: 45, top: 45, bottom: -45, n
 const W = buildWorld(sc, r); const car = makeCar(); sc.add(car);
 const carZ = t => t < 17 ? lerp(0, -37, t/17) : t < 22.5 ? lerp(-37, -44, (t-17)/5.5) : lerp(-44, -78, (t-22.5)/7.5);
 const cam = new THREE.PerspectiveCamera(50, S.width / S.height, .1, 900);
+const DEPTH = new URLSearchParams(location.search).get('depth') === '1';
+if (DEPTH) { sc.overrideMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.BasicDepthPacking }); sc.background = new THREE.Color('#000'); }
 window.setFrame = i => {
   const t = i / S.fps, k = Math.min(S.shots.length - 1, Math.floor(t / 3)), u = sm((t - k*3) / 3), sh = S.shots[k];
   const z = carZ(t), dz = (carZ(t + .05) - carZ(t - .05)) / .1, bob = Math.sin(t * 9) * .02 * (t < 24 ? 1 : .4);
   car.position.set(0, W.groundY(0, z) + bob, z); car.rotation.x = -Math.sin(t * 5) * .006;
   const spin = (z / .68); for (const w of car.userData.wheels) w.rotation.z = w.rotation.y ? spin : -spin;
-  cam.fov = lerp(sh.fov || 50, sh.fov2 || sh.fov || 50, u); cam.updateProjectionMatrix();
+  cam.fov = lerp(sh.fov || 50, sh.fov2 || sh.fov || 50, u); if (DEPTH) { cam.near = 1; cam.far = 140; } cam.updateProjectionMatrix();
   cam.position.set(...sh.from.map((a, j) => lerp(a, sh.to[j], u)));
   if (sh.rel) { cam.position.x += car.position.x; cam.position.z += z; }               // rel: offsets follow the car
   cam.position.y += Math.sin(t * 7.3) * .02; cam.position.x += Math.sin(t * 5.1) * .02;  // subtle handheld

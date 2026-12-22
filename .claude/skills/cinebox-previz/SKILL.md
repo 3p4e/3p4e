@@ -9,6 +9,10 @@ Tool: `tools/cinebox/` (vendored, MIT, pinned commit in `tools/cinebox/UPSTREAM.
 renderer: you write a shot table and a `draw()` function, it renders silent MP4s or single frames. No network, no GPU, no cost.
 Richer alternative for hero shots: `projects/b2b-studio/render/previz/` (three.js, detailed models, shadows, portal example).
 
+## Update 22 Dec
+See projects/b2b-studio/docs/VIDEO_PIPELINE_REVIEW_2026-12-22.md. CineBox is for fast blocking only. The standard previz is render/previz (three.js), which now exports a grey depth guide (`node render.mjs <shot> depth`).
+Use previz only for camera-critical shots (decision rule, section 6 of that file). A depth guide for a client product carries camera motion only, never product shape.
+
 ## Where it sits in the pipeline
 1. Concept approved (owner) -> shot table with durations and lenses (matches the job file, e.g. fs01..fs05).
 2. **Previz here**: `cd tools/cinebox && sh cinebox <film> --preview` (640x360, seconds) -> review contact sheet -> `--full` for 1080p.

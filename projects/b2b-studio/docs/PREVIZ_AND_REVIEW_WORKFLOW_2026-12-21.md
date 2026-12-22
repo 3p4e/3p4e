@@ -47,3 +47,5 @@ Standing rules win: no outbound mail or spend without owner approval, positive p
   `out/portal/kf/p01..p10.png` and `render/previz/portal_ltx_jobs_DRAFT.json` for LTX 2.5 / WAN 2.2. The previz stills are flat low-poly,
   so they must be restyled to photoreal keyframes (image model on a GPU box) and owner-approved before any render. No GPU spend yet.
 - Not tested: whether LTX/WAN follows the previz motion better than text alone. That needs one paid one-shot (owner approval).
+
+Update 22 Dec: see VIDEO_PIPELINE_REVIEW_2026-12-22.md for the sanity check, the corrected role of each tool, the v2 workflow and the A/B test plan.
