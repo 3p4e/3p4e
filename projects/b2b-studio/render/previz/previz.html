@@ -19,6 +19,7 @@ box(.12, .5, .5, M('#d9a679', .35, .6), -.1, .35, 0); box(.12, .5, .5, M('#d9a67
 const car = box(.8, .1, .46, M('#e8dcc8', .5), 0, .35, 0);            // carriage
 const hand = box(.16, .1, .12, M('#c98f6b', .7), 0, .47, 0);          // hand block on the handle
 const cam = new THREE.PerspectiveCamera(S.camera.fov, S.width / S.height, .05, 60);
+if (q.get('depth') === '1') { sc.overrideMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.BasicDepthPacking }); sc.background = new THREE.Color('#000'); sc.fog = null; cam.near = S.depth_near || .8; cam.far = S.depth_far || 14; cam.updateProjectionMatrix(); }   // grey depth guide: near = bright
 window.setFrame = (i) => {
   const c = S.carriage, t = Math.min(1, Math.max(0, (i - c.from_frame) / (c.to_frame - c.from_frame)));
   const x = c.start + (c.end - c.start) * ease(t, c.ease);
