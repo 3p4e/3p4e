@@ -1,0 +1,29 @@
+# Video stock on the Mumbai server vs. what is on bigdogma.tech (2026-12-22)
+
+Method: every video file (mp4/webm/mov/m4v/mkv) under /opt, /root, /home, /srv, /var/www, /data, /mnt on the server. Hard links collapsed by inode, then a content
+fingerprint (size + first/last 64 KB) to find byte-identical files. "On the site" = identical to a file inside /opt/stacks/bigdogma-site/site. Read-only; nothing moved or deleted.
+Full list of everything not byte-identical to a site file: `VIDEO_STOCK_NOT_ON_SITE_2026-12-22.csv` (2,451 files).
+
+| | files |
+|---|---|
+| Video paths found | 10,683 (the 7,369 under ai-studio-pitch are mostly hard-linked copies of the same clips per prospect page) |
+| Distinct files after dedupe | 3,622 (23.8 GB) |
+| Byte-identical to something on the site | 1,171 (3.6 GB) |
+| Not identical to any site file | 2,451 (20.2 GB) |
+| ...of which same filename as a site film (re-encode / other bitrate) | 308 |
+| ...of which name never appears on the site | 2,143 (includes shot-level clips `*_sN_h/v`, watermarked copies in /opt/h3/marked, per-prospect copies in ai-studio-pitch, backups and rejects) |
+
+Largest "not on the site" collections (distinct files): /opt/h3/marked 411 (watermarked copies of the H3 parts), ai-studio-pitch 751 (per-prospect pitch pages), bd_masters/showcase_20261207 220,
+/opt/h3/BIG_DOGMA_H3_part1 126, part3 117, part5_new_contact 88, part4 48, showcase_20261205 79, showcase_o1_20261206 78, leads10 60, web_hold 69 / web_unmarked 42, japan_films 24, foton_v2_r1 22,
+sector_films_w3 16, bakeoff_20261205 14.
+
+## Winery videos
+On the site now: cf_wine_1_social, cf_wine_2_story, cf_wine_3_commercial, cf_wine_4_commercial, cf_wine_5_explainer, cf_wine_6_story (+ 3 short "hunt" cuts for Slop Hunt), gallery loops x_wine_x1 and x_wine_x2.
+In stock, not on the site:
+- sector_wine_H3 (the H3 sector film): films 16:9 and 9:16, feed 1:1 and 4:5, pitch 16:9 and 9:16 (/opt/h3/BIG_DOGMA_H3_part1/...), plus pitch versions in part5_new_contact, plus watermarked copies of all of them in /opt/h3/marked.
+- cf_wine_3_commercial and cf_wine_4_commercial: higher-bitrate masters in /opt/bd_masters/catfilms_v3 (7.3 and 5.2 MB; the site has 6.5 and 4.6 MB encodes).
+- /opt/h3/web_hold/_site/sector_wine.mp4 (10.3 MB, 2 copies) and one differing per-prospect sector_wine_film.mp4 in ai-studio-pitch/site/lQJvR6-OjLuI8AXl.
+
+## Wine-adjacent finished films (usable for a winery or wine-tourism pitch), not on the site
+whisky, perfume, yacht, hotel (showcase 20261205 and showcase_o1_20261206 "cut/" 16:9 + 9:16 each; 8 + 8 films), food and real estate (sec11 final, v11/web, H3 sector_food / sector_real_estate in 6 formats),
+cf_beverages_4_explainer_xx (/opt/bd_work/cardtest). The `*_sN_h/v` files are single shots, not finished films.
