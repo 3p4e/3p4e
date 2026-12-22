@@ -132,3 +132,17 @@ outreach_status: "disabled_pending_route_specific_review_and_owner_approval"
 - Local master: `/mnt/agents/output/belgium-batch/final-films/con_be_ethnicraft.mp4`; editorial decision list: `/mnt/agents/output/belgium-batch/editing/edit-decision-list.json`.
 - Delivered-file QC: 22.709 s; -14.2 LUFS integrated; -5.8 dBTP; full decode and fast-start passed. SHA-256: `da64c9b7cf501885e62beb7d623a593a0a4d4aa88c654fbc76f850a67ef70380`. The 19-film release gate passed 19/19.
 - Owner whole-film acceptance remains `false`; dossier `film_status` remains `video_in_progress`, not `film_qc` or `pitch_sent`. Studio display was explicitly owner-authorised. No email was sent and all financial, registry, legal, language and duplicate-check outreach gates remain open.
+
+<!-- BE-REENTRY-CHECK-2026-12-21 -->
+## Re-entry check — 2026-12-21
+
+**Verdict: PARTIAL, leaning FAIL — stays HOLD.** Read-only desk check against `_regions/BE_PILOT.md` §4 re-entry conditions. Evidence grade: aggregator/press only unless stated. CBSO (consult.cbso.nbb.be) and the KBO/BCE register were NOT queried; video, YouTube/Instagram and Meta Ad Library audits were NOT run. Video-gap score stays 0 (register §7).
+
+- Trigger: possible but unconfirmed. 'Outdoor 2026 / Under Belgian Skies' press release (availability Jan 2026, Maison&Objet preview 15-19 Jan 2026); the PDF text could not be read and its header year conflicts with the stated date. A 'Flow' indoor collection (~Apr 2026) appears only on a retailer blog. ICFF (Mar 2026) says the 30th anniversary was low-key.
+- Entity: Ethnicraft SA, Boom, BE0458.213.251, active since 1996 (Companyweb/Busibee). A separate company, Studio Ethnicraft (BE0846.804.654), shares the address. Parent/group not found.
+- Accounts (aggregator): FY2025 (filed 18 Jul 2026) revenue EUR 38.8m (-2%), result EUR -8.53m, 82.6 FTE; 2024 revenue 39.76m; 2023 40.89m; 2022 48.89m. Scope not stated; cause of the loss not found.
+- Video/paid media: not found.
+- Red flags: FY2025 loss of ~EUR 8.5m is a budget-capacity concern (could equally mean cost pressure). No insolvency/takeover news found (one search; weak).
+- Gaps to close: read the Jan 2026 press PDF/official news page; CBSO FY2025 filing and loss cause; YouTube + Meta Ad Library audit.
+
+No frontmatter, approval, keyframe or workflow field was changed by this check. Outreach remains disabled; no contact was made.
