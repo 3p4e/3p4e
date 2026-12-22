@@ -22,3 +22,9 @@ patterns found. The reviews are targeted, not a full audit of every file (Visual
 
 ## Added later on 21 Dec: cinebox-previz
 CineBox vendored in tools/cinebox (pinned bb80db7, MIT, reviewed). Skill: .claude/skills/cinebox-previz/SKILL.md. See PREVIZ_AND_REVIEW_WORKFLOW_2026-12-21.md.
+
+## Added 22 Dec: youtube-to-agent
+JensHeitmann/youtube-to-agent vendored in .claude/skills/youtube-to-agent (pinned 218d3c7, v1.0.1, MIT, reviewed). Tool home ~/.yt2agent (yt-dlp, no Whisper by default;
+`yt2agent setup --whisper none`, rerun `yt2agent doctor` in a new container). Not used: upstream install.sh and --bootstrap-uv (curl | sh). Auto-use row in CLAUDE.md.
+Work folders go to yt2agent-work/ (git-ignored); never commit transcripts.
+Tested 22 Dec: setup and doctor pass; fetching from this cloud container is blocked by YouTube (bot_check, sign-in). Works on a normal machine or with owner-approved cookies (YT2AGENT_COOKIES_FROM_BROWSER); not set up here.
