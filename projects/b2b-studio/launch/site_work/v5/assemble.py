@@ -13,7 +13,7 @@ s = re.sub(r'<link rel="preload" href="frames/d/f001.webp"[^\n]*\n', '', s)
 
 # ---------- CSS: replace the film block with hero + background player ----------
 CSS_NEW = r'''/* ---------- background film player: every clip, shuffled, independent of the scroll ---------- */
-#bg{position:fixed;inset:0;z-index:0;background:var(--ground);overflow:hidden}
+#bg{position:fixed;inset:0;z-index:0;background:var(--ground) url(/media/hero.jpg) center/cover no-repeat;overflow:hidden}
 #bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.1s ease}
 #bg video.on{opacity:1}
 #bg::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgb(8 9 11 / .9) 0%,rgb(8 9 11 / .35) 45%,rgb(8 9 11 / .5) 100%)}
