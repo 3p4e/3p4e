@@ -28,6 +28,10 @@ seo = f'''<title>BIG DOGMA · AI STUDIO | MK</title>
 <meta property="og:locale:alternate" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{{"@context":"https://schema.org","@graph":[{{"@type":"Organization","@id":"https://bigdogma.tech/#org","name":"BIG DOGMA · AI STUDIO | MK","url":"https://bigdogma.tech/","logo":"https://bigdogma.tech/media/logo.png","email":"inf.unit@bigdogma.tech","description":"Online AI video studio: ads and branded films with no filming."}},{{"@type":"WebSite","@id":"https://bigdogma.tech/#site","url":"https://bigdogma.tech/","name":"BIG DOGMA","publisher":{{"@id":"https://bigdogma.tech/#org"}},"inLanguage":["mk","en","sq","sr","hr","sl","bg","zh"]}}]}}</script>'''
+import json
+_t = json.load(open(h / 'data' / 'i18n_mk.json', encoding='utf-8'))
+_faq = [{"@type": "Question", "name": _t['q%d' % i], "acceptedAnswer": {"@type": "Answer", "text": _t['a%d' % i]}} for i in range(1, 7) if _t.get('q%d' % i)]
+seo += '\n<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "mk", "mainEntity": _faq}, ensure_ascii=False) + '</script>'
 s = re.sub(r'<title>.*?</title>\n<meta name="description"[^\n]*\n<meta name="robots"[^\n]*\n', seo + '\n', s, count=1, flags=re.S)
 s = s.replace('<html lang="en" class="no-js">', '<html lang="mk" class="no-js">')
 assert 'noindex' not in s and 'canonical' in s

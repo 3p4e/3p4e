@@ -118,7 +118,7 @@ function renderBuild(keep){
 const bvid=$('#bvid'), bkf=$('#bkf');
 function showStage(i,fresh){
   const b=curBuild(), st=b.stages; BU.i=(i+st.length)%st.length; const s=st[BU.i];
-  bkf.src=abs(s.kf); $('#bnum').textContent=String(BU.i+1).padStart(2,'0')+' / '+String(st.length).padStart(2,'0'); $('#blab').textContent=tr(s.i);
+  bkf.style.opacity='.35'; bkf.onload=()=>{bkf.style.opacity=''}; bkf.src=abs(s.kf); $('#bnum').textContent=String(BU.i+1).padStart(2,'0')+' / '+String(st.length).padStart(2,'0'); $('#blab').textContent=tr(s.i);
   bvid.classList.remove('on'); bvid.src=abs(s.clip); bvid.load();
   document.querySelectorAll('#bsteps button').forEach((x,k)=>{if(k===BU.i) x.setAttribute('aria-current','step'); else x.removeAttribute('aria-current')});
   $('#bprog').style.transform='scaleX(0)';

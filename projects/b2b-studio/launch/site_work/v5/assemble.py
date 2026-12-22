@@ -234,6 +234,7 @@ cut('/* ================= film ================= */', '/* ================= reel
 s = s.replace("  shotIdx=-1; stepIdx=-1; // force caption refresh\n}\nlet shotIdx=-1, stepIdx=-1;", "  stepIdx=-1; // force caption refresh\n  window.dispatchEvent(new CustomEvent('bd-lang',{detail:l}));\n}\nlet stepIdx=-1;")
 # .want must not trigger the smooth-scroll handler
 s = s.replace("const a=e.target.closest('a[href^=\"#\"]'); if(!a) return;", "const a=e.target.closest('a[href^=\"#\"]:not(.want)'); if(!a||a.getAttribute('href')==='#') return;")
+s = s.replace('<a class="btn sm" href="#contact" data-i="nav.cta">','<a class="btn sm" href="#packages" data-i="nav.cta">')
 s = s.replace('/*__BG_AND_SECTIONS__*/', (h / 'app5.js').read_text(encoding='utf-8'))
 (h / 'index.html').write_text(s, encoding='utf-8')
 print('index.html', len(s))
