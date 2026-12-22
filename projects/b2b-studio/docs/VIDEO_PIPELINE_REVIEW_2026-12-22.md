@@ -64,7 +64,15 @@ are involved; the move has failed or drifted in text-only tests. Skip it for cal
 beauty clips). Expected share: under 10 % of clips.
 
 ## 7. What is free to do now, and what waits
-Free now: more depth guides (portal example, car crossing), a camera-only guide variant for product shots, a job-file field for guides, the A/B protocol script.
+DONE 22 Dec (free, local):
+- Camera-only guide for product shots: `node render.mjs fs04 camera` (out/fs04_depthcam). Product parts hidden, neutral columns give camera parallax, so the guide carries
+  the camera move and no product shape. Per-shot range `depth_far_cam`. Tested: product gone, columns visible, 121 frames at 1280x704.
+- A/B test script `render/ab_test.py`: `plan` (checks frame count 8n+1, size, keyframe, cost estimate), `build` (bundle with 4 variants: text-only, camera guide 0.6 and 0.9,
+  diagnostic full-depth guide; same keyframe, seed and prompt), `discover` (run on the box: lists the real guide / IC-LoRA nodes and control-LoRA files in ComfyUI),
+  `score` (contact sheet vs previz, ffprobe, checksums, rough camera-motion correlation, report template). Tested locally on real previz files and stand-in outputs:
+  identical clip scores +1.00, reversed clip +0.09. The correlation is a coarse hint, the owner's eyes decide.
+STILL OPEN (needs the box): wiring the guided ComfyUI graph. I deliberately did not guess node names; `discover` + the runbook in the bundle say how, and LoRA/base-model match must be checked.
+More free work possible: depth guides for the portal example and the car crossing, Wan 2.2 Fun Camera variant of the bundle.
 Waits for the GPU (AMD credits pending): the A/B test, restyled keyframes, any render. Nothing here spends money or sends anything.
 
 Sources: LTX IC-LoRA and Union Control docs (docs.ltx.io, open-source-model), ComfyUI LTX-2 and Wan 2.2 Fun Control / Fun Camera tutorials (docs.comfy.org), AMD ROCm ComfyUI on Instinct guides.
