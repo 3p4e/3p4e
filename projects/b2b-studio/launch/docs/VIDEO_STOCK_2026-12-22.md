@@ -34,3 +34,10 @@ Two sources, matched to the stock by file name (not by content):
 2. The studio's own AI video QA of 5-6 Dec (/opt/bd_work/vqa/qa_summary.json, 379 flagged rows, all grade D or F): winery rows: sector_wine F (severity 2: hands blend into crate/grapes; fingers merge with glass stem; action rerender), cf_wine_4_commercial F (action rerender),
    cf_wine_5_explainer F (ghost double image of hands and stave in a crossfade), cf_wine_6_story F (hands holding shears and grapes fused). cf_wine_1, 2, 3 have no D/F row. sector_wine_H3 (not on the site) and x_wine_x1/x2 were never graded.
    The Slop Hunt catalogue (hunt_films.json) also holds the original defective versions of cf_wine_1, 3, 4, 5 and sector_wine (films/hunt/).
+
+## Ranked lists for clean-up (built 2026-12-23, nothing deleted)
+Sizes count real copies only (hard links counted once). Columns: status, QA grade/action/defect (matched by file name), MB per copy, path count, real copies, MB on disk, MB reclaimable by de-duplication.
+- `VIDEO_RANK_DUPLICATES_2026-12-23.csv`: 367 videos with more than one real copy, 2.21 GB reclaimable (mostly the Dongfeng films duplicated in two pitch folders).
+- `VIDEO_RANK_GRADE_F_NEVER_ON_SITE_2026-12-23.csv`: 227 films graded F, never on bigdogma.tech, 2.40 GB (200 "rerender", 27 "trim"). About 2 GB of it is under `/opt/stacks/ai-studio-pitch`, where old links may still use the files.
+- `VIDEO_RANK_GRADE_F_RENAMED_SITE_2026-12-23.csv`: 214 films that share a name with a site film (re-encodes), 0.73 GB. The grade belongs to the site film, so check before removing.
+- Excluded: 177 Slop Hunt originals (0.96 GB), which the game needs.
