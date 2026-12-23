@@ -44,3 +44,6 @@ Sizes count real copies only (hard links counted once). Columns: status, QA grad
 
 ## De-duplication done (2026-12-23)
 30 identical Dongfeng pitch films (checked byte for byte) were merged into hard links across the pitch folders OxP3uZTb98rdN6jr/CegvDyepwY9S_SVi and Db8BWFqb61qUsaV0/86Am30u5AEc41QYR. 902 MB freed (free space 336 MB -> 1.3 GB). Record with checksums: /opt/bd_work/dedupe_dongfeng_20261223.tsv on the Mumbai server. The pitch container still serves the files (HTTP 200).
+
+## QA of the stock winery films (finished 2026-12-23)
+`tools/vqa/vqa_wine.py` graded six films that are in stock but not on the site: `sector_wine_H3` (16:9 and 9:16), the `cf_wine_3` and `cf_wine_4` masters, the older `sector_wine` (web_hold) and the per-prospect `sector_wine_film`. Result for all six: status "clean", no confirmed defect at any timestamp, grade D. The D is the grading rule's default for films that carry no completed critique (no shot prompts exist for these), not a defect finding. Read it as "nothing found by the frame checks", not as "approved".
