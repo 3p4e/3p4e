@@ -17,6 +17,9 @@ LY = dict(logo="lockup_mark_stack_vertical_1600.png", logo_w=520, oy=280, btn_h=
      dict(logo="lockup_mark_stack_3000.png", logo_w=980, oy=112, btn_h=118, web_f=66, mail_f=48, TEXT_K=0.88, OFF=(40, 140, 226, 384, 488))
 # TEXT_K: the BIG / DOGMA / AI STUDIO | MK block is drawn a little smaller than the BD mark (16:9: block height = 88% of mark height; 9:16: block width = 92% of mark width)
 BG, GOLD, WHITE, GREY = (13, 13, 15), (242, 193, 78), (242, 240, 234), (150, 150, 155)
+# Brand disclaimer (owner request 2026-12-23, English only): films may show branded cars, luxury items, wine. Wording is a studio statement, not legal advice.
+DISCLAIMER = ("Studio demonstration. AI-generated; not an advertisement for any brand.",
+              "Not commissioned, sponsored or endorsed by any brand shown. All names belong to their owners.")
 WEB, MAIL = "bigdogma.tech", "inf.unit@bigdogma.tech"
 F = lambda n, s: ImageFont.truetype(os.path.join(B, "fonts", n), s)
 cl = lambda v, a=0.0, b=1.0: max(a, min(b, v))
@@ -69,9 +72,11 @@ def static_layers(line):
     c = layer(); ctext(c, LY["cta"], "Your brand deserves a film like this.", F("Oswald-400.ttf", 38 if not PORTRAIT else 36), (200, 200, 205)); L["cta"] = c
     e = layer(); bt = button(WEB, LY["btn_h"], LY["web_f"]); e.alpha_composite(bt, ((W - bt.width) // 2, LY["btn"])); L["web"] = e
     m = layer(); ctext(m, LY["mail"], MAIL, F("Oswald-600.ttf", LY["mail_f"]), WHITE, spacing=1.5); L["mail"] = m
-    n = layer(); ctext(n, LY["note"], "Demo film. All shots are AI-generated.", F("Oswald-400.ttf", 24), GREY); L["note"] = n
+    n = layer(); fn = F("Oswald-400.ttf", 24)
+    for i, tx in enumerate(DISCLAIMER): ctext(n, LY["note"] + i * 32, tx, fn, GREY)
+    L["note"] = n
     return L
-T_ST = {"line": (1.9, .6), "cta": (2.7, .5), "web": (3.0, .6), "mail": (3.6, .6), "note": (.8, .6)}
+T_ST = {"line": (1.9, .6), "cta": (2.7, .5), "web": (3.0, .6), "mail": (3.6, .6), "note": (.8, .6)}   # the disclaimer is on screen from 0.8 s to the end
 
 def shx(a, dx):
     """horizontal shift without wrap-around (no pixels leak to the other side of the frame)"""

@@ -18,7 +18,10 @@ over any skill below.
    with English speech stay as they are. Speech in any other language is removed (music-only audio from stock) before the film is deployed or
    sent. A version in the customer's native language is an option offered on request, never the default.
 4. **Silent gaps.** A film whose audio has silent stretches where speech used to be gets clean stock audio before it goes out.
-5. Back up the file before any change, as with every update. Never overwrite the only copy.
+5. **Brand disclaimer.** Every outro carries, from 0.8 s to the last frame, in English: "Studio demonstration. AI-generated; not an advertisement for any brand." /
+   "Not commissioned, sponsored or endorsed by any brand shown. All names belong to their owners." (`DISCLAIMER` in `make_outro.py`). It states the facts; it does not
+   clear trademark or likeness rights. Films with clearly legible third-party logos or real people's likenesses still need a legal check before they are published.
+6. Back up the file before any change, as with every update. Never overwrite the only copy.
 
 ## Third-party skills in routine use (reviewed 2026-12-21, pinned; details in projects/b2b-studio/docs/SKILLS_INSTALLED_2026-12-21.md)
 | Skill | Use it for | Do not use it for |
