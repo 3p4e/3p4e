@@ -5,11 +5,14 @@ never print secrets, private data stays out of the repo, positive prompt wording
 over any skill below.
 
 ## Film delivery rules (owner, 2026-12-23; they apply to every film from now on)
-1. **Outro.** Every film ends with the studio outro: the current, owner-approved BD logo (`projects/b2b-studio/brand/`, `mark_gold.png` and
-   the `logo.png` lockup text from `brand.json`), then the studio website and the studio email (`inf.unit@bigdogma.tech`, from `brand.json`)
-   as the very last frames, large, high-contrast and inviting. A video file cannot hold a live link, so the website is shown as text in the
-   film and made a real clickable link wherever the film is played in a page, email or player. The outro template is pending owner
-   approval; until it is approved, do not apply it to deployed films.
+1. **Outro.** Every film ends with the studio outro, built by `projects/b2b-studio/tools/make_outro.py`. The logo is the owner-approved **stacked lockup**
+   (owner, 5 Dec 2026): BD mark, then BIG on row 1, DOGMA on row 2, AI STUDIO | MK on row 3. Landscape: `brand/lockup_mark_stack_3000.png` (mark beside the
+   text); 9:16: `brand/lockup_mark_stack_vertical_1600.png` (mark above). Never use the old one-row `brand/logo.png` on a film. The studio website and the studio
+   email (`inf.unit@bigdogma.tech`, from `brand.json`) are the last frames. Layout rules: everything inside the inner 80% of the frame (10% margin on every side);
+   one priority: the website is a gold button (dark text on `#f2c14e`, text about 6-7% of the frame height), the email sits below it in white (about 4.4%);
+   on 9:16 keep all content above 80% of the frame height (social player controls); hold the final frame for at least 1.5 s. A video file cannot hold a live link,
+   so the website is shown as text in the film and made a real clickable link wherever the film is played in a page, email or player. The outro template is
+   pending owner approval; until it is approved, do not apply it to deployed films.
 2. **Outro text is English only.** Any other outro text about the film (title, line, offer) is in English, whatever the film's market.
 3. **Speech is English only.** A film deployed on the studio site or sent in a pitch email has either no speech or English speech. Films
    with English speech stay as they are. Speech in any other language is removed (music-only audio from stock) before the film is deployed or

@@ -1,15 +1,21 @@
 #!/usr/bin/env python3
 """BIG DOGMA studio outro (owner rule 2026-12-23, see CLAUDE.md "Film delivery rules"). PROPOSAL pending owner approval.
-5 s, 1920x1080, 24 fps. The approved lockup (brand/logo.png: BD mark + BIG DOGMA + AI STUDIO | MK) lands with the same kind of per-letter 3D flip
+6 s, 1920x1080, 24 fps. The approved stacked lockup (owner 5 Dec 2026: BD mark + BIG / DOGMA / AI STUDIO | MK on three rows; brand/lockup_mark_stack_3000.png, 9:16: lockup_mark_stack_vertical_1600.png) lands with the same kind of per-letter 3D flip
 the studio page uses on its headings (perspective, rotateY/rotateX, drop-in), then a short RGB-split glitch burst and settles to the exact logo.
 Then an English film line, and as the very last frames the studio website and email. All outro text is English.
-  make_outro.py "<film line in English>" <out.mp4> [--still out.png] [--sheet out.png]
+  make_outro.py "<film line in English>" <out.mp4> [--portrait] [--still out.png] [--sheet out.png]   (--portrait: 1080x1920 for 9:16 films)
 A video file cannot hold a live link: the website is shown as text; wherever the film plays in a page or email, wrap it in a real link."""
 import sys, os, math, random, subprocess
 from PIL import Image, ImageDraw, ImageFont
 import numpy as np
-HERE = os.path.dirname(os.path.abspath(__file__)); B = os.path.join(HERE, "..", "brand"); W, H, FPS, DUR = 1920, 1080, 24, 5.0
-BG, GOLD, WHITE, GREY = (13, 13, 15), (242, 193, 78), (245, 245, 245), (150, 150, 155)
+HERE = os.path.dirname(os.path.abspath(__file__)); B = os.path.join(HERE, "..", "brand"); PORTRAIT = "--portrait" in sys.argv
+W, H, FPS, DUR = (1080, 1920, 24, 6.0) if PORTRAIT else (1920, 1080, 24, 6.0)
+# Layout rules (research, see CLAUDE.md): keep everything inside the inner 80% of the frame (10% margin each side), one clear priority (the website,
+# as a gold button), email second, phone-legible sizes: button text ~6-7% of frame height, email ~4.4%. 9:16 keeps all content above ~80% height
+# (social player controls). Logo = the owner-approved stacked lockup (BIG / DOGMA / AI STUDIO | MK beside the mark; 9:16: mark above).
+LY = dict(logo="lockup_mark_stack_vertical_1600.png", logo_w=520, oy=280, line=1070, dash=0, cta=1176, btn=1250, btn_h=124, web_f=70, mail=1420, mail_f=46, note=1544) if PORTRAIT else \
+     dict(logo="lockup_mark_stack_3000.png", logo_w=980, oy=112, line=468, dash=0, cta=568, btn=654, btn_h=118, web_f=66, mail=812, mail_f=48, note=916)
+BG, GOLD, WHITE, GREY = (13, 13, 15), (242, 193, 78), (242, 240, 234), (150, 150, 155)
 WEB, MAIL = "bigdogma.tech", "inf.unit@bigdogma.tech"
 F = lambda n, s: ImageFont.truetype(os.path.join(B, "fonts", n), s)
 cl = lambda v, a=0.0, b=1.0: max(a, min(b, v))
@@ -24,48 +30,45 @@ def ctext(im, y, t, font, fill, spacing=0):
 def fade(img, a):
     if a >= 1: return img
     r, g, b, al = img.split(); return Image.merge("RGBA", (r, g, b, al.point(lambda v: int(v * a))))
-
-def logo_parts():
-    lg = Image.open(os.path.join(B, "logo.png")).convert("RGBA"); lg = lg.crop(lg.getbbox()); k = 1150 / lg.width
-    lg = lg.resize((1150, int(lg.height * k)), Image.LANCZOS); al = np.array(lg)[:, :, 3] > 20
-    cols = al.any(axis=0); runs, s = [], None
-    for x, v in enumerate(cols):                      # connected column runs = mark parts and letters
-        if v and s is None: s = x
-        if not v and s is not None: runs.append((s, x)); s = None
-    if s is not None: runs.append((s, len(cols)))
-    # the wordmark row ("BIG DOGMA") is the tall white text; the mark is the leftmost runs before the big gap; the subline is below the wordmark
-    rows = al.any(axis=1); H0 = lg.height
-    return lg, al, runs
-def split_logo():
-    lg, al, runs = logo_parts(); arr = np.array(lg); gold = (arr[:, :, 0] > 200) & (arr[:, :, 1] > 150) & (arr[:, :, 2] < 140) & (arr[:, :, 3] > 20)
-    white = (arr[:, :, 3] > 20) & ~gold
-    # wordmark = white pixels; letters = column runs of the white mask
-    wcols = white.any(axis=0); runs, s = [], None
-    for x, v in enumerate(wcols):
+def runs_of(mask1d, minw=4):
+    runs, s = [], None
+    for x, v in enumerate(mask1d):
         if v and s is None: s = x
         if not v and s is not None:
-            runs.append((s, x)); s = None
-    if s is not None: runs.append((s, len(wcols)))
+            if x - s >= minw: runs.append((s, x))
+            s = None
+    if s is not None: runs.append((s, len(mask1d)))
+    return runs
+def split_logo():
+    """lockup -> (resized lockup, white letters [(x, y, RGBA image)], gold layer (mark + AI STUDIO | MK), white bbox rows). Letters = connected column runs per text row."""
+    lg = Image.open(os.path.join(B, LY["logo"])).convert("RGBA"); lg = lg.crop(lg.getbbox()); lg = lg.resize((LY["logo_w"], int(lg.height * LY["logo_w"] / lg.width)), Image.LANCZOS)
+    arr = np.array(lg); al = arr[:, :, 3] > 20; gold = (arr[:, :, 0] > 190) & (arr[:, :, 1] > 140) & (arr[:, :, 2] < 150) & al; white = al & ~gold
     letters = []
-    for a, b in runs:
-        if b - a < 6: continue
-        part = arr.copy(); m = np.zeros(arr.shape[:2], bool); m[:, a:b] = white[:, a:b]; part[~m] = 0; letters.append((a, Image.fromarray(part)))
-    mx = np.where(white.any(axis=1))[0]; wy0, wy1 = mx.min(), mx.max()
-    # mark+subline = gold pixels
+    for y0, y1 in runs_of(white.any(axis=1), 6):                       # BIG row, DOGMA row
+        band = white[y0:y1]
+        for a, b in runs_of(band.any(axis=0), 4):
+            part = np.zeros_like(arr); m = np.zeros(white.shape, bool); m[y0:y1, a:b] = white[y0:y1, a:b]; part[m] = arr[m]
+            letters.append((0, 0, Image.fromarray(part)))
     gp = arr.copy(); gp[~gold] = 0
-    # subline = gold pixels below the wordmark's top-third boundary and right of the mark
-    return lg, letters, Image.fromarray(gp), (wy0, wy1)
+    ys = np.where(white.any(axis=1))[0]
+    return lg, letters, Image.fromarray(gp), (int(ys.min()), int(ys.max()))
+
+def button(text, h, fsize):
+    f = F("RussoOne-400.ttf", fsize); d0 = ImageDraw.Draw(Image.new("RGBA", (4, 4))); tw = d0.textlength(text, font=f); tri = int(h * .30); pad = int(h * .62); gap = int(h * .26)
+    w = int(pad + tri + gap + tw + pad); im = Image.new("RGBA", (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle([0, 0, w - 1, h - 1], radius=int(h * .2), fill=GOLD)
+    cx, cy = pad, h // 2; d.polygon([(cx, cy - tri * .62), (cx, cy + tri * .62), (cx + tri, cy)], fill=BG)   # play triangle, the studio mark's own shape
+    d.text((pad + tri + gap, h / 2), text, font=f, fill=BG, anchor="lm"); return im
 
 def static_layers(line):
     L = {}
-    b = layer(); ctext(b, 520, line, F("Oswald-600.ttf", 58), WHITE); ImageDraw.Draw(b).rectangle([W // 2 - 60, 626, W // 2 + 60, 629], fill=GOLD); L["line"] = b
-    c = layer(); ctext(c, 665, "Your brand deserves a film like this.", F("Oswald-400.ttf", 44), (205, 205, 210)); L["cta"] = c
-    e = layer(); f = F("RussoOne-400.ttf", 116); ctext(e, 725, WEB, f, GOLD); d = ImageDraw.Draw(e); w = d.textlength(WEB, font=f)
-    d.rectangle([(W - w) / 2, 865, (W + w) / 2, 870], fill=GOLD); L["web"] = e
-    m = layer(); ctext(m, 905, MAIL, F("Oswald-600.ttf", 62), WHITE, spacing=2); L["mail"] = m
-    n = layer(); ctext(n, 1015, "Demo film. All shots are AI-generated.", F("Oswald-400.ttf", 26), GREY); L["note"] = n
+    b = layer(); ctext(b, LY["line"], line, F("Oswald-600.ttf", 54 if not PORTRAIT else 50), WHITE); L["line"] = b
+    c = layer(); ctext(c, LY["cta"], "Your brand deserves a film like this.", F("Oswald-400.ttf", 38 if not PORTRAIT else 36), (200, 200, 205)); L["cta"] = c
+    e = layer(); bt = button(WEB, LY["btn_h"], LY["web_f"]); e.alpha_composite(bt, ((W - bt.width) // 2, LY["btn"])); L["web"] = e
+    m = layer(); ctext(m, LY["mail"], MAIL, F("Oswald-600.ttf", LY["mail_f"]), WHITE, spacing=1.5); L["mail"] = m
+    n = layer(); ctext(n, LY["note"], "Demo film. All shots are AI-generated.", F("Oswald-400.ttf", 24), GREY); L["note"] = n
     return L
-T_ST = {"line": (1.9, .6), "cta": (2.8, .5), "web": (3.1, .6), "mail": (3.6, .6), "note": (.8, .6)}
+T_ST = {"line": (1.9, .6), "cta": (2.7, .5), "web": (3.0, .6), "mail": (3.6, .6), "note": (.8, .6)}
 
 def flip_letter(img, p, rng):
     """one letter landing: rotateY 75 deg -> 0 with perspective-like keystone, rotateX tilt, drop-in from above and back; p in 0..1"""
@@ -77,16 +80,16 @@ def flip_letter(img, p, rng):
     cv = cv.transform((w, h), Image.PERSPECTIVE, (1, k / h * 0 + 0, 0, 0, 1, 0, 0.00018 * (1 - e), 0), Image.BICUBIC)
     return cv, e
 def render_frame(t, lg, letters, gold, wy, L, rng_seed):
-    fr = Image.new("RGBA", (W, H), BG + (255,)); ox, oy = (W - lg.width) // 2, 150
+    fr = Image.new("RGBA", (W, H), BG + (255,)); ox, oy = (W - lg.width) // 2, LY["oy"]
     # mark + subline (gold): fade in 0.2-0.9
     fr.alpha_composite(fade(gold, ss(prog(t, .2, .7))), (ox, oy))
     # wordmark letters: staggered 3D flip + drop, then glitch burst, then rest
     word = layer(); n = len(letters)
-    for i, (x0, im) in enumerate(letters):
+    for i, (_x, _y, im) in enumerate(letters):
         p = prog(t, .45 + .065 * i, .5); rng = random.Random(i)
         li, e = flip_letter(im, p, rng)
         dy = int(-70 * (1 - ss(p))); a = ss(cl(p * 1.6))
-        word.alpha_composite(fade(li, a), (ox + (0 if i >= 0 else 0), oy + dy)) if True else None
+        word.alpha_composite(fade(li, a), (ox, oy + dy))
     # glitch burst 1.45-1.85 s (and a tiny echo at 2.0 s): RGB split + horizontal slice jitter, exact rest pose outside the burst
     gb = (1.45 <= t < 1.85) or (2.0 <= t < 2.12)
     if gb:
@@ -109,8 +112,8 @@ def main():
     n = int(DUR * FPS)
     if "--still" in sys.argv: render_frame(4.9, lg, letters, gold, wy, L, 1).convert("RGB").save(sys.argv[sys.argv.index("--still") + 1])
     if "--sheet" in sys.argv:
-        ts = [.6, .85, 1.1, 1.5, 1.6, 1.75, 2.0, 2.4]; tiles = [render_frame(t, lg, letters, gold, wy, L, 1).convert("RGB").crop((300, 120, 1620, 460)).resize((660, 170)) for t in ts]
-        sh = Image.new("RGB", (1320, 170 * 4)); [sh.paste(im, ((i % 2) * 660, (i // 2) * 170)) for i, im in enumerate(tiles)]; sh.save(sys.argv[sys.argv.index("--sheet") + 1])
+        ts = [.6, .85, 1.1, 1.5, 1.6, 1.75, 2.0, 2.4]; tiles = [render_frame(t, lg, letters, gold, wy, L, 1).convert("RGB").crop((W // 2 - 560, LY["oy"] - 20, W // 2 + 560, LY["oy"] + 380)).resize((660, 236)) for t in ts]
+        sh = Image.new("RGB", (1320, 236 * 4)); [sh.paste(im, ((i % 2) * 660, (i // 2) * 236)) for i, im in enumerate(tiles)]; sh.save(sys.argv[sys.argv.index("--sheet") + 1])
     p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-crf", "16", "-preset", "medium", "-pix_fmt", "yuv420p", "-an", out], stdin=subprocess.PIPE)
     for i in range(n): p.stdin.write(render_frame(i / FPS, lg, letters, gold, wy, L, 1).convert("RGB").tobytes())
     p.stdin.close(); p.wait()
