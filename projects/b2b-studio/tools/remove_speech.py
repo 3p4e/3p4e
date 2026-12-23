@@ -81,7 +81,7 @@ def lag(a, b):
 
 def lag_ok(a, b):
     r = lag(a, b)
-    return r is None or (abs(r[0]) <= 0.01 and r[1] >= 0.2), r
+    return r is None or (abs(r[0]) <= 0.01 and r[1] >= float(os.environ.get("MIN_CORR", "0.2"))), r
 
 
 def load(p, d):
