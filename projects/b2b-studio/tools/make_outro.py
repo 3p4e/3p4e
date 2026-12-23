@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """BIG DOGMA studio outro (owner rule 2026-12-23, see CLAUDE.md "Film delivery rules"). PROPOSAL pending owner approval.
 6 s, 1920x1080, 24 fps. The approved stacked lockup (owner 5 Dec 2026: BD mark + BIG / DOGMA / AI STUDIO | MK on three rows; brand/lockup_mark_stack_3000.png, 9:16: lockup_mark_stack_vertical_1600.png) is revealed by two different glitches:
-(1) a block-tear reveal (mosaic blocks snap in, displaced and colour-tinted, with scanline flicker), then (2) a short RGB-split slice burst; it settles to the exact logo.
+(1) a block-tear reveal (mosaic blocks snap in, displaced and colour-tinted, with scanline flicker), then (2) a gold scan-bar tear with flicker; it settles to the exact logo.
 Then an English film line, and as the very last frames the studio website and email. All outro text is English.
   make_outro.py "<film line in English>" <out.mp4> [--portrait] [--still out.png] [--sheet out.png]   (--portrait: 1080x1920 for 9:16 films)
 A video file cannot hold a live link: the website is shown as text; wherever the film plays in a page or email, wrap it in a real link."""
@@ -91,22 +91,27 @@ def glitch_a(T, t, seed=3):
     full = np.kron(r, np.ones((bs, bs)))[:h, :w]; rev = full < thr; fresh = rev & (full > thr - 0.17)
     rr = random.Random(int(t * FPS) * 131 + seed); dx = rr.choice([-1, 1]) * rr.randint(18, 44)
     out = arr.copy(); out[~rev] = 0
-    sh = shx(arr, dx); tint = sh.copy(); c = rr.choice([0, 1])
-    tint[:, :, 0] = tint[:, :, 0] * (0.25 if c == 0 else 1.0); tint[:, :, 1] = np.where(c == 0, 255, tint[:, :, 1] * 0.35); tint[:, :, 2] = 255 if c == 0 else tint[:, :, 2]
+    sh = shx(arr, dx); tint = sh.copy(); gold = (242, 193, 78) if rr.random() < .6 else (255, 228, 160); m = tint[:, :, 3] > 0
+    tint[m, 0], tint[m, 1], tint[m, 2] = gold                      # freshly snapped blocks flash studio gold (brand colours only)
     out[fresh] = tint[fresh]
     sl = np.ones(h); sl[::4] = 0.55; out[:, :, 3] = (out[:, :, 3] * sl[:, None] * (0.8 + 0.2 * rr.random())).astype(np.uint8)
     return Image.fromarray(out)
 def glitch_b(word, rows, t, seed):
-    """Glitch 2, RGB-split slice burst (1.45-1.85 s, echo 2.0-2.12 s): horizontal slabs jump sideways, red and blue channels split apart."""
-    if not ((1.45 <= t < 1.85) or (2.0 <= t < 2.12)): return word
-    rr = random.Random(int(t * FPS) * 7919 + seed); amp = 14 if t < 1.85 else 7
-    arr = np.array(word); y0, y1 = rows; slabs = 7; hh = max(1, (y1 - y0) // slabs); sh = arr.copy()
-    for s_ in range(slabs):
-        if rr.random() < .55:
-            dx = rr.randint(-amp, amp) * 2; a0 = y0 + s_ * hh; a1 = min(arr.shape[0], a0 + hh); sh[a0:a1] = shx(arr[a0:a1], dx)
-    R = shx(sh, -rr.randint(6, amp)); Bc = shx(sh, rr.randint(6, amp))
-    out = np.zeros_like(sh); out[:, :, 0] = R[:, :, 0]; out[:, :, 1] = sh[:, :, 1]; out[:, :, 2] = Bc[:, :, 2]
-    out[:, :, 3] = np.maximum(np.maximum(R[:, :, 3], Bc[:, :, 3]), sh[:, :, 3]); return Image.fromarray(out)
+    """Glitch 2, gold scan-bar tear (1.45-1.95 s) + flicker echo (2.0-2.12 s): a bright gold bar sweeps down the text; inside the bar the text is torn sideways and
+    turned gold, with a short vertical-hold jump and alpha flicker. Brand colours only (gold / warm white)."""
+    if 2.0 <= t < 2.12:
+        rr = random.Random(int(t * FPS) * 31 + seed); arr = np.array(word); arr[:, :, 3] = (arr[:, :, 3] * rr.choice([0.35, 0.7, 0.5])).astype(np.uint8); return Image.fromarray(arr)
+    if not (1.45 <= t < 1.95): return word
+    rr = random.Random(int(t * FPS) * 7919 + seed); arr = np.array(word); y0, y1 = rows; p = (t - 1.45) / 0.5
+    bh = max(40, (y1 - y0) // 4); by = int(y0 - bh + (y1 - y0 + bh) * ss(p)); a0, a1 = max(0, by), min(arr.shape[0], by + bh)
+    out = arr.copy()
+    if a1 > a0:
+        band = shx(arr[a0:a1], rr.choice([-1, 1]) * rr.randint(26, 60)); m = band[:, :, 3] > 0
+        band[m, 0], band[m, 1], band[m, 2] = 242, 193, 78; out[a0:a1] = band
+        ghost = shx(arr[a0:a1], rr.randint(-14, 14)); g = (ghost[:, :, 3] > 0) & ~m; out[a0:a1][g] = ghost[g]
+    if rr.random() < .3: out = np.roll(out, rr.choice([-12, 12]), axis=0)                 # vertical-hold jump
+    out[:, :, 3] = (out[:, :, 3] * (0.55 if rr.random() < .22 else 1.0)).astype(np.uint8)
+    return Image.fromarray(out)
 def render_frame(t, P, L, seed):
     fr = Image.new("RGBA", (W, H), BG + (255,)); ox, oy = (W - P["w"]) // 2, LY["oy"]
     fr.alpha_composite(fade(P["mark"], ss(prog(t, .2, .7))), (ox, oy))
