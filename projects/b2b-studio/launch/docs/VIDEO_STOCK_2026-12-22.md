@@ -41,3 +41,6 @@ Sizes count real copies only (hard links counted once). Columns: status, QA grad
 - `VIDEO_RANK_GRADE_F_NEVER_ON_SITE_2026-12-23.csv`: 227 films graded F, never on bigdogma.tech, 2.40 GB (200 "rerender", 27 "trim"). About 2 GB of it is under `/opt/stacks/ai-studio-pitch`, where old links may still use the files.
 - `VIDEO_RANK_GRADE_F_RENAMED_SITE_2026-12-23.csv`: 214 films that share a name with a site film (re-encodes), 0.73 GB. The grade belongs to the site film, so check before removing.
 - Excluded: 177 Slop Hunt originals (0.96 GB), which the game needs.
+
+## De-duplication done (2026-12-23)
+30 identical Dongfeng pitch films (checked byte for byte) were merged into hard links across the pitch folders OxP3uZTb98rdN6jr/CegvDyepwY9S_SVi and Db8BWFqb61qUsaV0/86Am30u5AEc41QYR. 902 MB freed (free space 336 MB -> 1.3 GB). Record with checksums: /opt/bd_work/dedupe_dongfeng_20261223.tsv on the Mumbai server. The pitch container still serves the files (HTTP 200).
