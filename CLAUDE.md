@@ -22,6 +22,10 @@ over any skill below.
    "Not commissioned, sponsored or endorsed by any brand shown. All names belong to their owners." (`DISCLAIMER` in `make_outro.py`). It states the facts; it does not
    clear trademark or likeness rights. Films with clearly legible third-party logos or real people's likenesses still need a legal check before they are published.
 6. Back up the file before any change, as with every update. Never overwrite the only copy.
+7. **QA gate (owner, 2026-12-23, after cf_wine_6_story was delivered although graded F).** No film is built into a deliverable, linked to the owner, deployed, pitched or emailed unless
+   `projects/b2b-studio/tools/qa_gate.py check <file> --id <id>` passes (`--stage publish` for the site, pitch pages and email; that also needs the owner's approval recorded). Unknown is not clean: no grade
+   = blocked until a detail-review sign-off exists for that exact file (sha256). An F grade blocks until the fix is named and re-graded. Films in `qa/RETIRED.json` are never used again. Say "clean" only for a film that passed the
+   gate; a check that could not fail is reported as "not checked". Review checklist and details: `launch/docs/QA_POSTMORTEM_cf_wine_6_2026-12-23.md`.
 
 ## Third-party skills in routine use (reviewed 2026-12-21, pinned; details in projects/b2b-studio/docs/SKILLS_INSTALLED_2026-12-21.md)
 | Skill | Use it for | Do not use it for |

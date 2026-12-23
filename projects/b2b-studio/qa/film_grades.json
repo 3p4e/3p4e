@@ -1,0 +1,3635 @@
+{
+ "source": "/opt/bd_work/vqa/qa_summary.json, 2026-12-06",
+ "grades": {
+  "sec_water_film": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 8.0,
+     "type": "physics",
+     "what": "Water flow lacks volume and appears to slide over stones rather than wrapping around them hydrodynamically."
+    }
+   ]
+  },
+  "sec_outdoor_film": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": []
+  },
+  "smokva2_film_9x16": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 3.6,
+     "type": "morph",
+     "what": "The halved fig in the bottom-left corner loses its exposed red interior and becomes a whole purple fig between"
+    }
+   ]
+  },
+  "sector_product_launch": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 1.8,
+     "type": "morph",
+     "what": "Covered object transforms into a seated human figure; cloth merges into the body"
+    }
+   ]
+  },
+  "sector_real_estate": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.5,
+     "type": "object",
+     "what": "A large yellow crane lattice structure suddenly appears outside the window where there was previously only ope"
+    }
+   ]
+  },
+  "sec_furniture_film_9x16": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": []
+  },
+  "sec_furniture_film": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.0,
+     "type": "product",
+     "what": "Stone island front displays an unnatural cellular or bubbly pattern instead of realistic veined stone"
+    }
+   ]
+  },
+  "sec_spa_film_9x16": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 2.6,
+     "type": "morph",
+     "what": "The rectangular pool with ladder and surrounding snow-covered pine forest abruptly changes into a different po"
+    }
+   ]
+  },
+  "clonakilty_film_9x16": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": []
+  },
+  "clonakilty_film": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.0,
+     "type": "physics",
+     "what": "The pouring stream from the bottle is unnaturally coherent and rope-like, lacking natural fluid breakup, turbu"
+    }
+   ]
+  },
+  "clonakilty_c_film_9x16": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 3.0,
+     "type": "morph",
+     "what": "Rocks transform into a vertical waterfall structure, changing object identity from stone to flowing water"
+    }
+   ]
+  },
+  "timelapse_solar": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 5.6,
+     "type": "morph",
+     "what": "workers appear to multiply and change positions inconsistently across the frame"
+    }
+   ]
+  },
+  "sec_industrial_film": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 10.0,
+     "type": "object",
+     "what": "The gripper jaws appear to fuse with or distort around the held metal part inconsistently."
+    }
+   ]
+  },
+  "timelapse_developer": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.16,
+     "type": "morph",
+     "what": "A vertical column of white noise and mist suddenly appears in the center of the dirt lot and rapidly grows upw"
+    }
+   ]
+  },
+  "sec_ebike_film": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 6.1,
+     "type": "product",
+     "what": "rear hub motor housing appears slightly misshapen and inconsistent with adjacent frames"
+    }
+   ]
+  },
+  "sector_automotive": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 3.0,
+     "type": "geometry",
+     "what": "parking lot arrows and lines are wavy, broken, and geometrically impossible"
+    }
+   ]
+  },
+  "sector_wine": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 10.1,
+     "type": "morph",
+     "what": "hands continue to blend into the crate and grapes, lacking clear separation between fingers, box, and fruit"
+    },
+    {
+     "t": 18.01,
+     "type": "anatomy",
+     "what": "The man's fingers gripping the wine glass stem appear to merge with the glass or grip an impossibly thin, wire"
+    }
+   ]
+  },
+  "hero": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 2.1,
+     "type": "morph",
+     "what": "group of people suddenly appears at the entrance where none were before"
+    },
+    {
+     "t": 1.6,
+     "type": "morph",
+     "what": "solar panel arrays continue to multiply and shift"
+    },
+    {
+     "t": 1.1,
+     "type": "morph",
+     "what": "staircase railing stretches and transforms into a twisted red column"
+    }
+   ]
+  },
+  "sec_agri_film": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 16.0,
+     "type": "product",
+     "what": "Tractor displays visible branding/markings despite prompt specifying 'no markings'"
+    }
+   ]
+  },
+  "sector_recruitment": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 2.5,
+     "type": "anatomy",
+     "what": "Cyclist's front wheel and fork area look distorted and merge unnaturally with the ground shadow"
+    }
+   ]
+  },
+  "sec_packaging_film_9x16": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 16.1,
+     "type": "texture",
+     "what": "boxes and trays appear semi-transparent with ghosting artifacts"
+    }
+   ]
+  },
+  "quick_c_film_9x16": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.0,
+     "type": "texture",
+     "what": "The wet road surface shows a repetitive, artificial pattern of droplets that looks generated rather than organ"
+    }
+   ]
+  },
+  "quick_c_film": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.0,
+     "type": "physics",
+     "what": "Wet leaves under the tyre do not compress, crumple, or displace as the tyre rolls over them; they remain flat "
+    }
+   ]
+  },
+  "eldrive_b_film_9x16": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": []
+  },
+  "eldrive_b_film": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 15.1,
+     "type": "product",
+     "what": "The car has a visible badge/logo on the front hood, contradicting the prompt requirement of 'no badges'."
+    }
+   ]
+  },
+  "eldrive_c_film": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.0,
+     "type": "text",
+     "what": "Garbled, illegible scribble logos on the front face of the blue charging stations"
+    }
+   ]
+  },
+  "eldrive_c_film_9x16": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.0,
+     "type": "text",
+     "what": "The logo on the front of the charging station is garbled and illegible nonsense shapes."
+    }
+   ]
+  },
+  "sector_product_launch_film": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 16.13,
+     "type": "morph",
+     "what": "The grey product changes shape from a flat slab to a puffy 3D pouch as it is lifted"
+    }
+   ]
+  },
+  "swissarabian_film": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 6.5,
+     "type": "physics",
+     "what": "The golden dune surface flows and ripples like liquid water rather than settling into stable solid sand shapes"
+    }
+   ]
+  },
+  "swissarabian_film_9x16": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 3.1,
+     "type": "object",
+     "what": "No teal rectangular perfume bottle with faceted gold cap is visible; only smoke is present"
+    }
+   ]
+  },
+  "riviera_c_film_9x16": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.0,
+     "type": "texture",
+     "what": "Water surface has a repetitive, swimming pattern lacking natural randomness"
+    }
+   ]
+  },
+  "riviera_film_9x16": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.5,
+     "type": "product",
+     "what": "The motor yacht is solid white/grey, inconsistent with the prompt's requirement for a clear sparkling water hu"
+    }
+   ]
+  },
+  "sec_clinic_film": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": []
+  },
+  "sec_clinic_film_9x16": {
+   "grade": "F",
+   "action": "trim",
+   "defects": [
+    {
+     "t": 8.6,
+     "type": "object",
+     "what": "tray gains wheels/casters that were not present in previous frames"
+    }
+   ]
+  },
+  "sec_tech_film": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.0,
+     "type": "text",
+     "what": "Small white square logo mark visible on the speaker grille"
+    }
+   ]
+  },
+  "sec_tech_film_9x16": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": []
+  },
+  "quick2_film": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.0,
+     "type": "object",
+     "what": "A headlight assembly is the central subject where the prompt describes a paint surface and water drop."
+    }
+   ]
+  },
+  "quick2_film_9x16": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.0,
+     "type": "texture",
+     "what": "The red paint appears glossy and clean, lacking the described faded, dusty surface and fine swirl scratches."
+    }
+   ]
+  },
+  "sector_real_estate_film": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.3,
+     "type": "object",
+     "what": "A large yellow crane structure suddenly appears outside the window where there was none in the previous frames"
+    }
+   ]
+  },
+  "sector_food_film": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 1.6,
+     "type": "physics",
+     "what": "Milk now pours from the scoop into the small jug instead of grain, with no cause for the substance change"
+    }
+   ]
+  },
+  "sector_pharma": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 10.1,
+     "type": "morph",
+     "what": "fingers remain fused and distorted, vial shape shifts slightly"
+    }
+   ]
+  },
+  "logo_loop": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.0,
+     "type": "texture",
+     "what": "Logo lines exhibit boiling/crawling flicker and temporal instability throughout the clip"
+    }
+   ]
+  },
+  "sector_recruitment_film": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 8.16,
+     "type": "anatomy",
+     "what": "Fingers on the circuit board are indistinct and merge with the object surface"
+    }
+   ]
+  },
+  "swissarabian_b_film_9x16": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 3.0,
+     "type": "physics",
+     "what": "Golden liquid inside the bottle maintains a rigid, fractal-like spiral structure rather than natural fluid tur"
+    }
+   ]
+  },
+  "quick_b_film_9x16": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.0,
+     "type": "physics",
+     "what": "Rain drops bead but do not roll slowly as prompted; they mostly shimmer in place or shift only due to camera m"
+    }
+   ]
+  },
+  "sec_gear_film": {
+   "grade": "F",
+   "action": "trim",
+   "defects": [
+    {
+     "t": 5.6,
+     "type": "object",
+     "what": "Ski tip has a circular target-like logo on the base, contradicting the 'no logo' requirement"
+    }
+   ]
+  },
+  "sec_gear_film_9x16": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 5.3,
+     "type": "physics",
+     "what": "The snow spray forms a solid, opaque white cloud rather than granular powder particles spraying in slow motion"
+    }
+   ]
+  },
+  "sec_tiles_film_9x16": {
+   "grade": "F",
+   "action": "trim",
+   "defects": [
+    {
+     "t": 10.1,
+     "type": "physics",
+     "what": "water drop rebounds upward from the surface instead of merging, defying gravity"
+    }
+   ]
+  },
+  "shot": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.5,
+     "type": "anatomy",
+     "what": "The woman's fingers inside the snack bag appear fused and lack distinct definition."
+    },
+    {
+     "t": 0.5,
+     "type": "anatomy",
+     "what": "Female worker's right hand is fused with the green vegetables she is holding, fingers indistinguishable."
+    },
+    {
+     "t": 1.1,
+     "type": "object",
+     "what": "A red forklift is visible on the left side, but its position and orientation change inconsistently compared to"
+    }
+   ]
+  },
+  "foton_tunland_v9_specs": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": []
+  },
+  "foton_showreel_v2_9x16": {
+   "grade": "F",
+   "action": "trim",
+   "defects": [
+    {
+     "t": 20.68,
+     "type": "physics",
+     "what": "Vehicle remains effectively stationary in the frame despite wheel spin and mud displacement, lacking realistic"
+    }
+   ]
+  },
+  "foton_showreel_v2": {
+   "grade": "F",
+   "action": "trim",
+   "defects": [
+    {
+     "t": 23.35,
+     "type": "physics",
+     "what": "Dust particles clip through and intersect with the front left tire rubber instead of emerging from behind it"
+    }
+   ]
+  },
+  "dongfeng_c_film_9x16": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 19.1,
+     "type": "product",
+     "what": "The white SUV has a black front number plate area instead of the blank plate specified in the prompt."
+    }
+   ]
+  },
+  "dongfeng_g_film": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.0,
+     "type": "physics",
+     "what": "Sun reflection on the water surface stretches and shifts like a sliding texture map rather than behaving as li"
+    }
+   ]
+  },
+  "dongfeng_e_film": {
+   "grade": "D",
+   "action": "trim",
+   "defects": [
+    {
+     "t": 10.0,
+     "type": "geometry",
+     "what": "Building facades and street perspective warp and wobble during the tracking shot"
+    }
+   ]
+  },
+  "dongfeng_k_film_9x16": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 15.92,
+     "type": "object",
+     "what": "A white SUV is present in the scene, contradicting the prompt requirement for 'nobody present' and a landscape"
+    }
+   ]
+  },
+  "dongfeng_f_film_9x16": {
+   "grade": "D",
+   "action": "trim",
+   "defects": [
+    {
+     "t": 12.6,
+     "type": "object",
+     "what": "The silver-blue SUV from the previous shot vanishes completely; the scene cuts to an empty mountain road with "
+    }
+   ]
+  },
+  "timelapse_developer_film": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.0,
+     "type": "morph",
+     "what": "A house-like structure materializes out of white mist/smoke in the center of the dirt lot, changing from nothi"
+    }
+   ]
+  },
+  "atara_a_film": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.0,
+     "type": "physics",
+     "what": "Wave foam and the water's edge on the beach slide unnaturally like a scrolling texture rather than breaking an"
+    }
+   ]
+  },
+  "atara_a_film_9x16": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 2.0,
+     "type": "texture",
+     "what": "Water surface texture exhibits a crawling/swimming noise pattern instead of natural fluid motion"
+    }
+   ]
+  },
+  "atara_c_film_9x16": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.0,
+     "type": "object",
+     "what": "A boat is visible in the water despite the prompt explicitly specifying 'no boats'"
+    }
+   ]
+  },
+  "gener2_commercial_9x16": {
+   "grade": "D",
+   "action": "trim",
+   "defects": [
+    {
+     "t": 2.84,
+     "type": "morph",
+     "what": "Blueprints morph instantly from a rolled tube into flat sheets"
+    }
+   ]
+  },
+  "gener2_builder_film_9x16": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 9.04,
+     "type": "object",
+     "what": "A suspended crane load/cage suddenly appears at the top of the frame without a smooth entry."
+    }
+   ]
+  },
+  "gener2_commercial": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 4.1,
+     "type": "object",
+     "what": "A large white sheet of paper suddenly appears between the man and the blueprint tube, replacing part of the tu"
+    }
+   ]
+  },
+  "led_aoto_maker": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.1,
+     "type": "anatomy",
+     "what": "worker's right hand appears fused to the machine/tool with missing fingers"
+    }
+   ]
+  },
+  "led_aoto_show": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 9.1,
+     "type": "anatomy",
+     "what": "person on far left has missing lower legs and feet, appearing to merge into the floor"
+    }
+   ]
+  },
+  "vincinni_family_ad_9x16": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 3.01,
+     "type": "morph",
+     "what": "Biscuit boxes on the table shift position, shape, and branding visibility rapidly between frames"
+    }
+   ]
+  },
+  "vincinni_factory_ad_9x16": {
+   "grade": "F",
+   "action": "trim",
+   "defects": [
+    {
+     "t": 2.71,
+     "type": "anatomy",
+     "what": "blue gloves appear stiff with fused or indistinct fingers, lacking natural articulation"
+    }
+   ]
+  },
+  "vincinni_factory_ad": {
+   "grade": "D",
+   "action": "trim",
+   "defects": [
+    {
+     "t": 20.19,
+     "type": "object",
+     "what": "Forklift operator's limbs look distorted and appear to merge with the vehicle controls."
+    }
+   ]
+  },
+  "vincinni_family_ad": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 8.53,
+     "type": "anatomy",
+     "what": "Girl's hands holding the biscuit appear fused and claw-like with indistinct fingers"
+    }
+   ]
+  },
+  "andermatt_a_film_9x16": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.1,
+     "type": "texture",
+     "what": "caustic light patterns on the water surface appear to crawl and shift unnaturally"
+    }
+   ]
+  },
+  "andermatt_a_film": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 5.6,
+     "type": "geometry",
+     "what": "terrain undulates unnaturally with impossible slopes and merged sand traps"
+    }
+   ]
+  },
+  "pearl_c_film": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 10.1,
+     "type": "object",
+     "what": "A red flag or object appears on the stern railing in this frame but is absent or differently positioned in nei"
+    }
+   ]
+  },
+  "alliance_film_b": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 5.1,
+     "type": "geometry",
+     "what": "The leaning skyscraper remains structurally impossible"
+    }
+   ]
+  },
+  "how": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 12.6,
+     "type": "morph",
+     "what": "The bread loaves from the previous shot dissolve into the supermarket scene, creating ghostly overlapping shap"
+    },
+    {
+     "t": 7.89,
+     "type": "object",
+     "what": "Man walks away empty-handed but the box he was holding vanishes; a different box remains stationary on the con"
+    },
+    {
+     "t": 9.52,
+     "type": "anatomy",
+     "what": "right hand/fingers blur and merge into an indistinct shape while gesturing"
+    }
+   ]
+  },
+  "zito_commercial": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 22.1,
+     "type": "morph",
+     "what": "apple appears suddenly in cashier's hand between frames, replacing handshake"
+    }
+   ]
+  },
+  "zito_commercial_9x16": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 7.51,
+     "type": "anatomy",
+     "what": "right arm extends with no visible elbow joint or natural bend"
+    }
+   ]
+  },
+  "zito_opening_film_9x16": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 5.01,
+     "type": "anatomy",
+     "what": "Man in suit's hands appear fused and lack distinct fingers as he walks"
+    }
+   ]
+  },
+  "autonesi_discovery_9x16": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 2.1,
+     "type": "text",
+     "what": "The hood badge reads \"DIACCVERY\" with garbled lettering."
+    }
+   ]
+  },
+  "autonesi_jaguar": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 3.1,
+     "type": "text",
+     "what": "Neon sign reads \"Toni PNE ROLAT\" instead of coherent brand text"
+    }
+   ]
+  },
+  "zunder_b_film_9x16": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 2.8,
+     "type": "object",
+     "what": "A white car suddenly appears on the road"
+    }
+   ]
+  },
+  "zunder_a_film_9x16": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.1,
+     "type": "object",
+     "what": "A white car appears in the bay although the shot description says no cars"
+    }
+   ]
+  },
+  "zunder_a_film": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.0,
+     "type": "object",
+     "what": "A white electric car is present in the scene, contradicting the prompt's requirement for an empty bay."
+    }
+   ]
+  },
+  "zunder_c_film": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 10.1,
+     "type": "object",
+     "what": "A white car is present in the shot, but the prompt specifies no cars"
+    }
+   ]
+  },
+  "chargego_c_film": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 3.1,
+     "type": "object",
+     "what": "A green and black car appears in the parking lot where the prompt specifies an empty paved area with no cars"
+    }
+   ]
+  },
+  "chargego_a_film_9x16": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 9.6,
+     "type": "text",
+     "what": "garbled mirrored text appears on the charger instead of plain panels as described"
+    }
+   ]
+  },
+  "chargego_c_film_9x16": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.0,
+     "type": "object",
+     "what": "A car appears and remains stationary in the frame, violating the 'empty paved parking area' requirement."
+    }
+   ]
+  },
+  "chargego_a_film": {
+   "grade": "F",
+   "action": "trim",
+   "defects": [
+    {
+     "t": 11.1,
+     "type": "product",
+     "what": "The charger is white with teal side panels and visible lettering/logos, not plain without lettering as describ"
+    }
+   ]
+  },
+  "nelt_commercial": {
+   "grade": "D",
+   "action": "trim",
+   "defects": [
+    {
+     "t": 2.84,
+     "type": "object",
+     "what": "Black scanning device appears in the man's hands suddenly without him picking it up"
+    }
+   ]
+  },
+  "nelt_logistics_film": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 3.81,
+     "type": "anatomy",
+     "what": "Worker in foreground left has legs that appear fused or merged with the conveyor belt structure."
+    }
+   ]
+  },
+  "galeon_a_film_9x16": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 6.6,
+     "type": "physics",
+     "what": "White water and turbulence suddenly erupt at the base of the hull and platform, contradicting the prompt's req"
+    }
+   ]
+  },
+  "speeex_commercial": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 16.21,
+     "type": "morph",
+     "what": "The agent's right hand transitions from resting on the mouse to a raised position via a blurred, shapeless int"
+    }
+   ]
+  },
+  "speeex_recruitment_film_9x16": {
+   "grade": "F",
+   "action": "trim",
+   "defects": [
+    {
+     "t": 2.76,
+     "type": "morph",
+     "what": "Clear plastic bag in woman's left hand morphs into a blue folder"
+    }
+   ]
+  },
+  "speeex_commercial_9x16": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 3.99,
+     "type": "morph",
+     "what": "Semi-transparent circular glitch artifact floats above head/hair"
+    }
+   ]
+  },
+  "speeex_recruitment_film": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 13.85,
+     "type": "object",
+     "what": "A man in a bright green shirt appears standing on the left side near the glass wall, seemingly fading in or mo"
+    }
+   ]
+  },
+  "balfin_film_b": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.1,
+     "type": "morph",
+     "what": "crane jib angle changes abruptly between frames"
+    }
+   ]
+  },
+  "numarine_b_film_9x16": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 19.6,
+     "type": "object",
+     "what": "A bright starburst light appears on the yacht superstructure where no light source existed in the previous fra"
+    }
+   ]
+  },
+  "numarine_a_film_9x16": {
+   "grade": "D",
+   "action": "trim",
+   "defects": [
+    {
+     "t": 14.1,
+     "type": "object",
+     "what": "The yacht vanishes completely from the frame without cause"
+    }
+   ]
+  },
+  "numarine_c_film": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.0,
+     "type": "texture",
+     "what": "White streaks running down the hull look like thick white ropes or drying paint rather than sea water; they cr"
+    }
+   ]
+  },
+  "numarine_a_film": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 7.0,
+     "type": "physics",
+     "what": "Mist expands laterally and billows like smoke rather than behaving as water spray dissipating under gravity"
+    }
+   ]
+  },
+  "concord_offplan_film_9x16": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 4.1,
+     "type": "object",
+     "what": "A potted plant appears on the right side of the frame where none existed before"
+    }
+   ]
+  },
+  "concord_offplan_film": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 3.13,
+     "type": "object",
+     "what": "Sofa and armchairs spontaneously appear in an previously empty room"
+    }
+   ]
+  },
+  "concord_commercial": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 3.01,
+     "type": "anatomy",
+     "what": "Right hand fingers appear fused and indistinct while gesturing"
+    }
+   ]
+  },
+  "bw_riverside_film": {
+   "grade": "F",
+   "action": "trim",
+   "defects": []
+  },
+  "bw_commercial_9x16": {
+   "grade": "D",
+   "action": "trim",
+   "defects": [
+    {
+     "t": 8.5,
+     "type": "object",
+     "what": "A large potted plant suddenly appears on the right edge of the frame where none existed previously."
+    }
+   ]
+  },
+  "maktur_a_film_9x16": {
+   "grade": "D",
+   "action": "trim",
+   "defects": [
+    {
+     "t": 20.38,
+     "type": "object",
+     "what": "Rows of white-covered chairs appear in the foreground, which are not described in the prompt"
+    }
+   ]
+  },
+  "replek_export_film": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 5.6,
+     "type": "morph",
+     "what": "worker's body and arm appear to merge into the tank/control panel structure"
+    }
+   ]
+  },
+  "replek_commercial": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 3.17,
+     "type": "anatomy",
+     "what": "Right hand fingers appear fused and lack distinct joints while touching the screen"
+    }
+   ]
+  },
+  "replek_commercial_9x16": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 3.1,
+     "type": "anatomy",
+     "what": "hand is blurred and lacks clear fingers, appearing as a pink smudge"
+    }
+   ]
+  },
+  "amrut_a_film": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 6.5,
+     "type": "texture",
+     "what": "The liquid surface appears waxy and static with unnatural highlight locking, lacking fluid volume"
+    }
+   ]
+  },
+  "amrut_b_film": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 12.0,
+     "type": "physics",
+     "what": "Smoke thickens abruptly into a dense plume on the right edge instead of maintaining a thin, slow curl"
+    }
+   ]
+  },
+  "alkaloid_employer_film_9x16": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 4.1,
+     "type": "anatomy",
+     "what": "cyclist's hands still appear merged with the handlebars"
+    }
+   ]
+  },
+  "alkaloid_employer_film": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 3.1,
+     "type": "face",
+     "what": "pedestrians' faces are blurred and featureless, lacking eyes or mouths"
+    }
+   ]
+  },
+  "alkaloid_commercial": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 14.51,
+     "type": "anatomy",
+     "what": "Hands holding the smartphone have fused, indistinct fingers without clear separation or individual digits."
+    }
+   ]
+  },
+  "alkaloid_commercial_9x16": {
+   "grade": "D",
+   "action": "trim",
+   "defects": [
+    {
+     "t": 10.59,
+     "type": "anatomy",
+     "what": "Fingers on the right hand holding the pipette appear fused and lack distinct joints or individual definition."
+    }
+   ]
+  },
+  "domes_b_film": {
+   "grade": "F",
+   "action": "trim",
+   "defects": [
+    {
+     "t": 5.5,
+     "type": "physics",
+     "what": "The pool water is unnaturally still and acts as a perfect mirror, lacking the ripples and sparkles described i"
+    }
+   ]
+  },
+  "viva_expansion_film_9x16": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 7.46,
+     "type": "texture",
+     "what": "Surface of the bread boils and crawls with unnatural shifting patterns"
+    }
+   ]
+  },
+  "viva_commercial": {
+   "grade": "F",
+   "action": "trim",
+   "defects": [
+    {
+     "t": 14.51,
+     "type": "morph",
+     "what": "The bread loaf instantly changes shape and material from a baguette to a shiny, round loaf during the handover"
+    }
+   ]
+  },
+  "viva_expansion_film": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 9.51,
+     "type": "anatomy",
+     "what": "Baker's lower body and apron blend indistinguishably with the counter and bread"
+    }
+   ]
+  },
+  "galens_film_b": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 1.8,
+     "type": "object",
+     "what": "The construction crane vanishes again."
+    }
+   ]
+  },
+  "bingo_film_b": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 5.55,
+     "type": "anatomy",
+     "what": "Cashier's fingers appear fused and melted into the customer's hand during the handshake/clasp, lacking distinc"
+    }
+   ]
+  },
+  "bingo_film_a": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.2,
+     "type": "anatomy",
+     "what": "Right hand fingers holding the tomatoes are fused and indistinct, lacking clear separation between digits."
+    }
+   ]
+  },
+  "timelapse_solar_film": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.6,
+     "type": "morph",
+     "what": "Solar panels appear on the roof between frames without any installation process shown"
+    }
+   ]
+  },
+  "dongfeng_i_film": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 10.5,
+     "type": "texture",
+     "what": "Cracked salt ground texture crawls and shifts shape unnaturally as the camera moves"
+    }
+   ]
+  },
+  "led_ledman_maker": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.0,
+     "type": "anatomy",
+     "what": "Right hand holding the tool shows merged fingers and an unclear grip, appearing slightly melted"
+    }
+   ]
+  },
+  "nishane_b_film": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.5,
+     "type": "object",
+     "what": "Small rowboat visible in foreground water"
+    }
+   ]
+  },
+  "nishane_c_film_9x16": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.0,
+     "type": "texture",
+     "what": "The pineapple flesh texture appears waxy and overly smooth, lacking the fine fibrous detail expected in an ext"
+    }
+   ]
+  },
+  "led_gloshine_show": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 5.97,
+     "type": "geometry",
+     "what": "Grid lines and panel seams on the LED wall wobble and bend unnaturally instead of remaining straight"
+    }
+   ]
+  },
+  "led_gloshine_maker": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 5.47,
+     "type": "anatomy",
+     "what": "Left worker's hands appear fused and indistinct, lacking clear finger separation or natural grip."
+    }
+   ]
+  },
+  "vitaminka_film_a": {
+   "grade": "F",
+   "action": "trim",
+   "defects": [
+    {
+     "t": 10.37,
+     "type": "anatomy",
+     "what": "Hands of the foreground worker appear fused and melted into the plastic bags she is touching"
+    }
+   ]
+  },
+  "drugitir_gradnja_9x16": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.0,
+     "type": "geometry",
+     "what": "Yellow hydraulic arms and joints exhibit slight warping and impossible flexing, lacking rigid structural stabi"
+    }
+   ]
+  },
+  "led_sostron_maker": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 2.5,
+     "type": "anatomy",
+     "what": "Worker's hands resting on the machine edge lack distinct fingers and appear as merged white blobs."
+    }
+   ]
+  },
+  "led_esdlumen_maker": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 1.0,
+     "type": "anatomy",
+     "what": "Worker's left hand is fused with the metal edge of the machine, missing distinct fingers"
+    }
+   ]
+  },
+  "led_esdlumen_show": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 5.1,
+     "type": "text",
+     "what": "LED pixel grid shows garbled, shifting alphanumeric characters instead of stable pattern"
+    }
+   ]
+  },
+  "evn_a_film": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.0,
+     "type": "geometry",
+     "what": "Foreground trees on left and right edges remain static in scale and position while background mountains approa"
+    }
+   ]
+  },
+  "led_nexnovo_maker": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.5,
+     "type": "anatomy",
+     "what": "Worker's right hand (viewer's left) appears as a fused stump with missing or merged fingers; left hand holding"
+    }
+   ]
+  },
+  "led_nexnovo_show": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 8.84,
+     "type": "object",
+     "what": "Pedestrian appears semi-transparent and merges visually with the light streaks, lacking proper occlusion"
+    }
+   ]
+  },
+  "led_muxwave_maker": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.5,
+     "type": "anatomy",
+     "what": "Worker's left hand has fused, missing, or indistinct fingers; looks like a paddle rather than a hand."
+    }
+   ]
+  },
+  "sec_logistics_film_9x16": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.4,
+     "type": "object",
+     "what": "A dark sedan suddenly appears in the center driving lane"
+    }
+   ]
+  },
+  "led_yestech_show": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 9.57,
+     "type": "duplicate",
+     "what": "The same male face is repeated across multiple adjacent screen panels"
+    }
+   ]
+  },
+  "led_yestech_maker": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 11.1,
+     "type": "morph",
+     "what": "LED panel colors and patterns change between frames without cause"
+    }
+   ]
+  },
+  "omniyat_a_film_9x16": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.0,
+     "type": "object",
+     "what": "A white boat appears in the lower-left waterway despite the prompt specifying no boats"
+    }
+   ]
+  },
+  "telekom_network_9x16": {
+   "grade": "D",
+   "action": "trim",
+   "defects": [
+    {
+     "t": 7.8,
+     "type": "anatomy",
+     "what": "Right hand fingers are fused and indistinct, appearing to merge with the small tool being held."
+    }
+   ]
+  },
+  "telekom_magenta1": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 10.14,
+     "type": "anatomy",
+     "what": "Hand remains elongated with indistinct finger structure while waving"
+    }
+   ]
+  },
+  "marigona_film_b": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.6,
+     "type": "object",
+     "what": "A construction worker appears suddenly at ground level inside the building frame, not present in the previous "
+    }
+   ]
+  },
+  "led_qiangli_maker": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 4.97,
+     "type": "anatomy",
+     "what": "Hands on the foreground left worker show distorted finger structure and merge unnaturally with the unit edge."
+    }
+   ]
+  },
+  "led_qiangli_show": {
+   "grade": "D",
+   "action": "trim",
+   "defects": [
+    {
+     "t": 13.05,
+     "type": "duplicate",
+     "what": "The male model in the grey suit is repeated across the screen panels, appearing multiple times side-by-side in"
+    }
+   ]
+  },
+  "millennium_commercial_9x16": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 4.81,
+     "type": "anatomy",
+     "what": "Left hand fingers are merged into a single blob-like shape"
+    }
+   ]
+  },
+  "millennium_commercial": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 9.24,
+     "type": "object",
+     "what": "Second worker appears suddenly on the left edge without entering the frame"
+    }
+   ]
+  },
+  "millennium_capability_film_9x16": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 7.84,
+     "type": "anatomy",
+     "what": "Hands holding the blueprint merge into the paper and each other, lacking distinct fingers."
+    }
+   ]
+  },
+  "cf_beauty_3_social": {
+   "grade": "F",
+   "action": "removed",
+   "defects": [
+    {
+     "t": 2.2,
+     "type": "object",
+     "what": "A second bottle appears without cause and passes through the original bottle."
+    }
+   ]
+  },
+  "cf_apartment_staging_1_transform": {
+   "grade": "F",
+   "action": "removed",
+   "defects": [
+    {
+     "t": 9.7,
+     "type": "object",
+     "what": "A bed suddenly appears in the center of the room without cause"
+    }
+   ]
+  },
+  "cf_store_fitout_1_transform": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.9,
+     "type": "morph",
+     "what": "The concrete floor abruptly transforms into wood flooring via a sharp, expanding central strip rather than a s"
+    }
+   ]
+  },
+  "timelapse_road": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 6.1,
+     "type": "object",
+     "what": "multiple trucks appear and disappear along the dirt road between frames"
+    }
+   ]
+  },
+  "cf_furniture_2_commercial": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.5,
+     "type": "physics",
+     "what": "A thick cloud of sawdust erupts suddenly from under the table instead of gentle dust motes dancing"
+    }
+   ]
+  },
+  "cf_steel_cement_6_explainer": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.6,
+     "type": "anatomy",
+     "what": "The worker's right hand appears suddenly near his shoulder and is severely distorted, looking like a melted gl"
+    }
+   ]
+  },
+  "cf_road_4_commercial": {
+   "grade": "F",
+   "action": "removed",
+   "defects": [
+    {
+     "t": 11.3,
+     "type": "product",
+     "what": "A clear Mercedes-Benz logo is visible on the grille of the vehicle, contradicting the prompt requirement for a"
+    }
+   ]
+  },
+  "sec_bank": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": []
+  },
+  "cf_banking_7_explainer": {
+   "grade": "D",
+   "action": "trim",
+   "defects": [
+    {
+     "t": 19.6,
+     "type": "anatomy",
+     "what": "leg position appears physically impossible while mounting bicycle"
+    }
+   ]
+  },
+  "cf_steel_cement_5_story": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 2.5,
+     "type": "anatomy",
+     "what": "The woman's left arm extends sideways with an open palm and splayed fingers instead of gripping the ladder, br"
+    }
+   ]
+  },
+  "cf_pharma_1_explainer": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 4.1,
+     "type": "object",
+     "what": "one vial glows bright green while all others remain clear"
+    }
+   ]
+  },
+  "timelapse_apartment_staging": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 3.6,
+     "type": "object",
+     "what": "coffee table appears suddenly on rug"
+    }
+   ]
+  },
+  "cf_education_1_commercial": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.5,
+     "type": "anatomy",
+     "what": "Fingers on the hand resting on the window sill are fused together and lack distinct digits, appearing as a sin"
+    }
+   ]
+  },
+  "cf_tourism_3_explainer": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 19.0,
+     "type": "physics",
+     "what": "The wine stream maintains an unnaturally consistent thickness and stability, resembling a solid rod rather tha"
+    }
+   ]
+  },
+  "con_riviera": {
+   "grade": "F",
+   "action": "removed",
+   "defects": [
+    {
+     "t": 0.82,
+     "type": "morph",
+     "what": "The water does not rise and sculpt into a clear sparkling water yacht with light refraction; instead a solid w"
+    }
+   ]
+  },
+  "cf_road_6_social": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.0,
+     "type": "texture",
+     "what": "The white painted line has a boiling, crawling texture and wavy, unstable edges resembling wet foam rather tha"
+    }
+   ]
+  },
+  "cf_recruitment_4_commercial": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.0,
+     "type": "anatomy",
+     "what": "Hands clasped at the waist appear fused together with no distinct fingers, resembling a single mass or stump."
+    }
+   ]
+  },
+  "sec_heatpump": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 11.0,
+     "type": "geometry",
+     "what": "Mirror reflection of the towel rail is misaligned with the physical rail on the side wall"
+    }
+   ]
+  },
+  "cf_apartment_staging_3_commercial": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 2.5,
+     "type": "anatomy",
+     "what": "Fingers appear fused and indistinct when hands are clasped over the chest"
+    }
+   ]
+  },
+  "cf_it_3_explainer": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.1,
+     "type": "anatomy",
+     "what": "index finger appears unnaturally elongated and thin, with an odd joint/bend as it touches the page"
+    }
+   ]
+  },
+  "cf_furniture_6_story": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 2.0,
+     "type": "object",
+     "what": "The long wood curl hanging from the plane loses structural integrity and appears as a fuzzy, disintegrating te"
+    }
+   ]
+  },
+  "cf_beverages_1_commercial": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 1.0,
+     "type": "texture",
+     "what": "The air above the bridge exhibits a crawling, boiling noise texture instead of a coherent heat shimmer or mira"
+    }
+   ]
+  },
+  "timelapse_office_fitout": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.25,
+     "type": "object",
+     "what": "Room instantly populates with furniture and a crowd of workers without gradual transition"
+    }
+   ]
+  },
+  "cf_energy_3_social": {
+   "grade": "F",
+   "action": "trim",
+   "defects": [
+    {
+     "t": 6.56,
+     "type": "texture",
+     "what": "Crawling/boiling noise on the surface of the solar cells"
+    }
+   ]
+  },
+  "cf_agro_3_social": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 8.1,
+     "type": "morph",
+     "what": "The man's body and clothing distort and merge into the hanging tobacco leaves as he moves behind them"
+    }
+   ]
+  },
+  "cf_landscaping_2_story": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 6.0,
+     "type": "texture",
+     "what": "Foreground ornamental grasses exhibit a swimming/crawling texture where individual blades appear to merge and "
+    }
+   ]
+  },
+  "cf_food_3_commercial": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.0,
+     "type": "physics",
+     "what": "Linen shirt does not ripple in the breeze; fabric remains static and moves only due to camera push"
+    }
+   ]
+  },
+  "cf_expo_stand_3_commercial": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 4.1,
+     "type": "face",
+     "what": "eyes appear closed or squinting unnaturally, breaking the determined expression"
+    }
+   ]
+  },
+  "cf_expo_stand_5_story": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 1.2,
+     "type": "anatomy",
+     "what": "Gloved fingers appear fused and lack individual digit separation, looking like a single mass rather than disti"
+    }
+   ]
+  },
+  "cf_expo_stand_1_transform": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.8,
+     "type": "object",
+     "what": "A tape measure appears as a perfectly straight, thin white line spanning the entire width of the warehouse at "
+    }
+   ]
+  },
+  "cf_apartment_staging_6_explainer": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 5.5,
+     "type": "anatomy",
+     "what": "Hands appear fused and distorted while gripping the tape measure case and the tape end"
+    }
+   ]
+  },
+  "cf_expo_stand_6_explainer": {
+   "grade": "F",
+   "action": "trim",
+   "defects": [
+    {
+     "t": 18.9,
+     "type": "morph",
+     "what": "The man's torso and arm warp and stretch unnaturally as he turns away from the vehicle."
+    }
+   ]
+  },
+  "cf_automotive_4_commercial": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 6.6,
+     "type": "morph",
+     "what": "The robotic claw's lower jaw/hook changes shape and size between frames, appearing to melt and reform"
+    }
+   ]
+  },
+  "cf_interior_design_1_transform": {
+   "grade": "F",
+   "action": "removed",
+   "defects": [
+    {
+     "t": 1.9,
+     "type": "object",
+     "what": "A wooden coffee table suddenly appears in the center of the room"
+    }
+   ]
+  },
+  "cf_industry_showreel_1_story": {
+   "grade": "F",
+   "action": "removed",
+   "defects": [
+    {
+     "t": 6.6,
+     "type": "morph",
+     "what": "The large red thread spool collapses and transforms into a thin wooden post with flying strands"
+    }
+   ]
+  },
+  "cf_health_4_commercial": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 12.0,
+     "type": "object",
+     "what": "A silver trophy appears on the background shelf on the left, resolving from an indistinct blurry shape seen ea"
+    }
+   ]
+  },
+  "cf_landscaping_6_social": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 3.6,
+     "type": "anatomy",
+     "what": "the right hand has fused, missing fingers and the forearm appears to pass through the left arm"
+    }
+   ]
+  },
+  "cf_landscaping_3_commercial": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.0,
+     "type": "anatomy",
+     "what": "left hand appears fused into the hip/belt area with missing or merged fingers"
+    }
+   ]
+  },
+  "cf_product_launch_1_social": {
+   "grade": "D",
+   "action": "trim",
+   "defects": [
+    {
+     "t": 9.1,
+     "type": "product",
+     "what": "Sneaker is black with orange sole, not the silver/orange shoe described for shot 2"
+    }
+   ]
+  },
+  "cf_horeca_2_story": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 2.5,
+     "type": "object",
+     "what": "Bowl of fruit and beer taps suddenly appear on the counter"
+    }
+   ]
+  },
+  "cf_industry_showreel_5_explainer": {
+   "grade": "F",
+   "action": "removed",
+   "defects": [
+    {
+     "t": 8.1,
+     "type": "object",
+     "what": "The press die remains lowered and no square tile appears on the belt; only powder is present, so the described"
+    }
+   ]
+  },
+  "cf_solar_1_explainer": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.0,
+     "type": "duplicate",
+     "what": "Houses appear as near-identical copies repeated down the street with minimal variation in design or orientatio"
+    }
+   ]
+  },
+  "cf_logistics_2_commercial": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.0,
+     "type": "anatomy",
+     "what": "Right hand fingers appear fused into the side of the cardboard box, lacking distinct digits"
+    }
+   ]
+  },
+  "con_swissarabian": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 8.5,
+     "type": "object",
+     "what": "Small yellow flower-like shapes appear on the dune surface without cause or transition."
+    }
+   ]
+  },
+  "cf_steel_cement_4_commercial": {
+   "grade": "F",
+   "action": "trim",
+   "defects": [
+    {
+     "t": 20.5,
+     "type": "object",
+     "what": "The beam appears to be floating in the worker's hands rather than being structurally interlocked in the concre"
+    }
+   ]
+  },
+  "cf_it_6_story": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": []
+  },
+  "sec_furniture": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": []
+  },
+  "cf_agro_7_explainer": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 10.0,
+     "type": "anatomy",
+     "what": "Hands and fingers are fused and melting into the crank handle, lacking distinct digits or natural grip."
+    }
+   ]
+  },
+  "cf_beverages_5_story": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.0,
+     "type": "physics",
+     "what": "Morning mist does not roll over the terrain; it behaves like a static fog layer or uniform drift without volum"
+    }
+   ]
+  },
+  "cf_horeca_3_transform": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.6,
+     "type": "object",
+     "what": "A small glass shaker or container appears on the table near the chef's right hand without being present in the"
+    }
+   ]
+  },
+  "cf_events_6_story": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 12.6,
+     "type": "anatomy",
+     "what": "hand on accordion keys appears fused and indistinct, fingers not clearly separated"
+    }
+   ]
+  },
+  "cf_insurance_4_explainer": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.3,
+     "type": "anatomy",
+     "what": "Woman's hands are severely distorted; fingers are fused, extra, and bent unnaturally as she touches the car"
+    }
+   ]
+  },
+  "timelapse_expo_stand": {
+   "grade": "F",
+   "action": "removed",
+   "defects": [
+    {
+     "t": 0.1,
+     "type": "morph",
+     "what": "blurred, unidentifiable shapes hang from the ceiling and dissolve into the air"
+    }
+   ]
+  },
+  "cf_logistics_6_story": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 5.55,
+     "type": "anatomy",
+     "what": "Driver's right hand fingers appear fused and indistinct on the steering wheel, lacking individual definition a"
+    }
+   ]
+  },
+  "showreel_macedonian_industry": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.9,
+     "type": "anatomy",
+     "what": "Gloved hands holding a small vial appear fused with indistinct, merged fingers"
+    }
+   ]
+  },
+  "cf_banking_6_story": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.5,
+     "type": "anatomy",
+     "what": "Right hand fingers are fused and lack distinct definition, appearing as a melted mass while interacting with t"
+    }
+   ]
+  },
+  "cf_horeca_5_commercial": {
+   "grade": "F",
+   "action": "removed",
+   "defects": [
+    {
+     "t": 8.1,
+     "type": "morph",
+     "what": "The foreground pot continues to show a human face"
+    }
+   ]
+  },
+  "cf_automotive_3_commercial": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 3.5,
+     "type": "product",
+     "what": "Coverall develops a large white rectangular patch on the left chest not described in prompt, inconsistent with"
+    }
+   ]
+  },
+  "cf_energy_2_commercial": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 1.2,
+     "type": "anatomy",
+     "what": "Fingers on the window sill appear fused and melted, lacking distinct individual digits or joints."
+    }
+   ]
+  },
+  "cf_interior_design_4_commercial": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 1.5,
+     "type": "anatomy",
+     "what": "Fingers on the clasped hands appear fused and lack individual definition, resembling a single mass or mitten."
+    }
+   ]
+  },
+  "sec_logistics": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.0,
+     "type": "object",
+     "what": "Dock doors along the warehouse facade are dark voids with no visible door structure, tracks, or seals; some ap"
+    }
+   ]
+  },
+  "cf_beverages_4_explainer": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 11.5,
+     "type": "object",
+     "what": "Glass bottles on the conveyor belt stretch, wobble, and partially merge with the black holding clamps, losing "
+    }
+   ]
+  },
+  "cf_construction_1_transform": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 1.8,
+     "type": "morph",
+     "what": "Concrete foundation edges melt softly into the dirt instead of forming distinct construction boundaries."
+    }
+   ]
+  },
+  "cf_beauty_5_transform": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.87,
+     "type": "object",
+     "what": "The microfiber cloth appears suddenly in the stylist's hand between frames without a clear retrieval action fr"
+    }
+   ]
+  },
+  "cf_agro_5_commercial": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 1.2,
+     "type": "anatomy",
+     "what": "Right hand fingers appear fused and melted into the foliage while touching vines"
+    }
+   ]
+  },
+  "cf_real_estate_6_transform": {
+   "grade": "F",
+   "action": "removed",
+   "defects": [
+    {
+     "t": 15.1,
+     "type": "object",
+     "what": "stack of white towels appears on the wooden shelf"
+    }
+   ]
+  },
+  "cf_horeca_7_story": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 10.5,
+     "type": "physics",
+     "what": "Coffee stream pours as a thick, rope-like mass rather than flowing liquid, lacking natural fluid dynamics and "
+    }
+   ]
+  },
+  "cf_horeca_4_commercial": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 1.4,
+     "type": "object",
+     "what": "Cleaning cloth merges into the wooden counter surface, losing physical separation and appearing to melt into t"
+    }
+   ]
+  },
+  "cf_industry_showreel_6_story": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 5.5,
+     "type": "anatomy",
+     "what": "Right hand fingers are fused and distorted, merging unnaturally into the sewing machine bed."
+    }
+   ]
+  },
+  "cf_health_5_commercial": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.0,
+     "type": "anatomy",
+     "what": "Right hand holding silver object has fused, indistinct fingers that merge into the object."
+    }
+   ]
+  },
+  "cf_real_estate_4_commercial": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.5,
+     "type": "anatomy",
+     "what": "Right hand fingers appear fused and indistinct while holding the key"
+    }
+   ]
+  },
+  "cf_retail_4_explainer": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 10.5,
+     "type": "physics",
+     "what": "Van wheels do not rotate; vehicle appears to slide along the road surface"
+    }
+   ]
+  },
+  "cf_fitness_5_story": {
+   "grade": "F",
+   "action": "removed",
+   "defects": [
+    {
+     "t": 0.2,
+     "type": "object",
+     "what": "A group of people suddenly appears on the court from the left side, contradicting the prompt requirement for a"
+    }
+   ]
+  },
+  "cf_automotive_2_explainer": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.0,
+     "type": "text",
+     "what": "Illegible text lines visible on machine HMI screen"
+    }
+   ]
+  },
+  "timelapse_store_fitout": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 1.6,
+     "type": "object",
+     "what": "A white counter/cabinet appears suddenly in the center of the room"
+    }
+   ]
+  },
+  "cf_health_6_story": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.0,
+     "type": "anatomy",
+     "what": "Hands are fused together with no distinct fingers, appearing as a single merged mass or mittens."
+    }
+   ]
+  },
+  "cf_fitness_2_commercial": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 6.6,
+     "type": "anatomy",
+     "what": "right hand appears blurred and partially fused with the sleeve cuff, lacking clear finger separation"
+    }
+   ]
+  },
+  "cf_food_2_social": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 1.0,
+     "type": "physics",
+     "what": "Unexplained white liquid drips down the pastry defying material properties of baked dough"
+    }
+   ]
+  },
+  "cf_product_launch_4_commercial": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 15.5,
+     "type": "anatomy",
+     "what": "Fingers appear fused together and merged with the mug handle/body as she lifts it"
+    }
+   ]
+  },
+  "cf_store_fitout_2_social": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 1.6,
+     "type": "morph",
+     "what": "dark curved object intrudes into frame and distorts counter edge"
+    }
+   ]
+  },
+  "cf_store_fitout_4_commercial": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 14.6,
+     "type": "anatomy",
+     "what": "right hand fingers appear fused and unnaturally bent against the stone block"
+    }
+   ]
+  },
+  "cf_banking_4_explainer": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.0,
+     "type": "object",
+     "what": "Pedestrians outside on the sidewalk slide and glide unnaturally instead of walking with natural foot contact."
+    }
+   ]
+  },
+  "cf_textile_1_explainer": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 14.25,
+     "type": "object",
+     "what": "A dark, twisted rope-like line appears around the mannequin's neck, resembling a necklace or fused material no"
+    }
+   ]
+  },
+  "cf_retail_3_social": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 1.1,
+     "type": "anatomy",
+     "what": "Fingers on both hands appear fused and indistinct while manipulating the top opening of the bag."
+    }
+   ]
+  },
+  "cf_events_4_explainer": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 7.01,
+     "type": "anatomy",
+     "what": "Both hands holding the truss are distorted with merged fingers and unnatural shapes."
+    }
+   ]
+  },
+  "cf_landscaping_1_transform": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.5,
+     "type": "texture",
+     "what": "Ground surface texture boils and shifts unnaturally as dry earth is replaced by grass, lacking a smooth organi"
+    },
+    {
+     "t": 0.5,
+     "type": "morph",
+     "what": "Ground texture changes abruptly from cracked earth to green grass in the center foreground without a smooth tr"
+    }
+   ]
+  },
+  "cf_agro_4_commercial": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.5,
+     "type": "anatomy",
+     "what": "Right hand holding the stick appears fused or distorted with the tool handle"
+    }
+   ]
+  },
+  "cf_textile_5_commercial": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 4.2,
+     "type": "face",
+     "what": "Facial features appear soft, smudged, and slightly distorted in profile view"
+    }
+   ]
+  },
+  "sec_coffee": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 11.6,
+     "type": "morph",
+     "what": "central coffee cherries lose their round shape and merge into an irregular blob"
+    }
+   ]
+  },
+  "cf_furniture_7_explainer": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 3.3,
+     "type": "anatomy",
+     "what": "Right hand fingers fuse and distort into the green cloth and chair surface"
+    }
+   ]
+  },
+  "cf_fitness_7_explainer": {
+   "grade": "F",
+   "action": "removed",
+   "defects": [
+    {
+     "t": 0.0,
+     "type": "object",
+     "what": "Goggles are held by the coach but never appear on the swimmer's face or are adjusted by him."
+    }
+   ]
+  },
+  "cf_insurance_2_commercial": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 3.0,
+     "type": "anatomy",
+     "what": "The driver's left hand fingers appear elongated and merged while gripping the wheel."
+    }
+   ]
+  },
+  "cf_office_fitout_6_social": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 6.6,
+     "type": "anatomy",
+     "what": "The man's right hand holding the lamp arm has distorted, merged fingers and an unnatural grip."
+    }
+   ]
+  },
+  "cf_education_6_story": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 6.1,
+     "type": "anatomy",
+     "what": "index finger appears unnaturally elongated and bent backward while touching the screen"
+    }
+   ]
+  },
+  "cf_office_fitout_4_commercial": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 8.6,
+     "type": "object",
+     "what": "white grid runner shrinks to a tiny fragment in the hero's hands, inconsistent with the full-length piece show"
+    }
+   ]
+  },
+  "sec_water": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 12.1,
+     "type": "physics",
+     "what": "Water forms a solid crown-shaped splash rising from the sand mound instead of grains dancing in a gentle flow"
+    }
+   ]
+  },
+  "cf_food_5_explainer": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 2.6,
+     "type": "anatomy",
+     "what": "right knee bends backward and the leg merges into the grass with no clear foot or shoe"
+    }
+   ]
+  },
+  "cf_pharma_2_transform": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.0,
+     "type": "text",
+     "what": "Garbled, nonsensical scribbles instead of legible labels on amber glass bottles"
+    }
+   ]
+  },
+  "cf_industry_showreel_4_commercial": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.6,
+     "type": "anatomy",
+     "what": "Right hand fingers are fused and indistinct while gripping the fabric roll"
+    }
+   ]
+  },
+  "cf_textile_6_story": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 8.0,
+     "type": "face",
+     "what": "The young woman's face remains completely unseen throughout the clip, so the requested smile cannot be verifie"
+    }
+   ]
+  },
+  "cf_logistics_3_social": {
+   "grade": "F",
+   "action": "removed",
+   "defects": [
+    {
+     "t": 4.6,
+     "type": "object",
+     "what": "A dark, human-like figure with outstretched arms appears inside the mist between the open doors, which was not"
+    }
+   ]
+  },
+  "cf_agro_2_explainer": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 10.1,
+     "type": "physics",
+     "what": "Water elongates into a long, unnatural vertical thread stretching from the nozzle instead of a discrete drop f"
+    }
+   ]
+  },
+  "cf_pharma_4_commercial": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.0,
+     "type": "product",
+     "what": "The insulated case features large black rectangular patches on the side/top instead of a small digital tempera"
+    },
+    {
+     "t": 0.43,
+     "type": "object",
+     "what": "A white sheet or lid appears on top of the insulated case between frames 1 and 2, then vanishes by frame 4"
+    }
+   ]
+  },
+  "cf_telecom_3_social": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 2.6,
+     "type": "morph",
+     "what": "a dark vertical streak appears on the right leg of the tower that was not present in previous frames"
+    }
+   ]
+  },
+  "cf_steel_cement_3_commercial": {
+   "grade": "D",
+   "action": "trim",
+   "defects": [
+    {
+     "t": 22.1,
+     "type": "morph",
+     "what": "The central figure still lacks the described foreman appearance (dark blue jacket, yellow hard hat) and appear"
+    }
+   ]
+  },
+  "cf_wine_4_commercial": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": []
+  },
+  "cf_events_7_explainer": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.2,
+     "type": "anatomy",
+     "what": "Hands appear fused or clipping into the stake handle while pushing"
+    }
+   ]
+  },
+  "cf_it_7_explainer": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.4,
+     "type": "object",
+     "what": "A small blue notebook suddenly appears on the table in the woman's hands without any preceding action"
+    }
+   ]
+  },
+  "cf_automotive_6_explainer": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 10.1,
+     "type": "morph",
+     "what": "the right hand's fingers look fused together and blend into the tyre surface, with no distinct knuckles"
+    }
+   ]
+  },
+  "timelapse_construction": {
+   "grade": "F",
+   "action": "removed",
+   "defects": [
+    {
+     "t": 4.1,
+     "type": "morph",
+     "what": "yellow excavator arm melts into a vertical yellow-orange column while a dark vehicle shape appears beside it"
+    }
+   ]
+  },
+  "cf_furniture_5_transform": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 5.6,
+     "type": "object",
+     "what": "sofa appears on the right without any preceding placement action"
+    }
+   ]
+  },
+  "cf_events_5_transform": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 2.0,
+     "type": "texture",
+     "what": "String lights and ceiling surfaces crawl and shimmer unnaturally"
+    }
+   ]
+  },
+  "cf_product_launch_6_explainer": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 8.6,
+     "type": "object",
+     "what": "The bike's front wheel appears to pass through the woman's leg or body as she maneuvers it, violating physical"
+    }
+   ]
+  },
+  "cf_events_3_social": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 4.6,
+     "type": "morph",
+     "what": "The gold vase base changes shape and loses its defined pedestal structure as the camera pushes in."
+    }
+   ]
+  },
+  "cf_oled_4_commercial": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 8.05,
+     "type": "morph",
+     "what": "abrupt cut from dancer to crowd tunnel; people and walls shift identity and form between shots"
+    }
+   ]
+  },
+  "cf_road_2_story": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 2.0,
+     "type": "texture",
+     "what": "Foliage and trees on the right side of the highway exhibit crawling/swimming pixel artifacts."
+    }
+   ]
+  },
+  "cf_fitness_3_social": {
+   "grade": "F",
+   "action": "removed",
+   "defects": [
+    {
+     "t": 0.0,
+     "type": "physics",
+     "what": "The boot contacts the ball but transfers no momentum; the ball does not roll, bounce, or deform upon impact."
+    }
+   ]
+  },
+  "cf_construction_4_commercial": {
+   "grade": "F",
+   "action": "removed",
+   "defects": [
+    {
+     "t": 8.6,
+     "type": "object",
+     "what": "the site manager vanishes completely, leaving only the rebar structure"
+    }
+   ]
+  },
+  "cf_expo_stand_2_social": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 5.5,
+     "type": "geometry",
+     "what": "The edge of the matte black vinyl curves into the room instead of running as a clean straight seam along the w"
+    }
+   ]
+  },
+  "cf_retail_2_commercial": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.0,
+     "type": "product",
+     "what": "Tomatoes are irregular, lumpy, and inconsistent in size rather than perfectly round as prompted"
+    }
+   ]
+  },
+  "cf_textile_7_explainer": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.35,
+     "type": "anatomy",
+     "what": "Fingers fuse and stretch during the glitch"
+    }
+   ]
+  },
+  "cf_office_fitout_1_transform": {
+   "grade": "F",
+   "action": "removed",
+   "defects": [
+    {
+     "t": 7.0,
+     "type": "object",
+     "what": "Yellow armchairs and a coffee table spontaneously appear in the room"
+    }
+   ]
+  },
+  "cf_insurance_3_social": {
+   "grade": "D",
+   "action": "trim",
+   "defects": [
+    {
+     "t": 9.1,
+     "type": "object",
+     "what": "The laptop keyboard is not visibly wet with dark coffee as described in shot 2; instead the scene shows only t"
+    }
+   ]
+  },
+  "sec_packaging": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 12.1,
+     "type": "object",
+     "what": "The bottle contains a glowing orange liquid at its base, contradicting the prompt which describes an empty coo"
+    }
+   ]
+  },
+  "cf_fitness_6_story": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 1.6,
+     "type": "anatomy",
+     "what": "right hand hovers above the saddle without touching it, inconsistent with wiping dust"
+    }
+   ]
+  },
+  "cf_recruitment_2_social": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 1.9,
+     "type": "anatomy",
+     "what": "Right hand fingers appear fused and indistinct when touching the door frame, lacking distinct knuckles or sepa"
+    }
+   ]
+  },
+  "cf_telecom_6_story": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 7.1,
+     "type": "anatomy",
+     "what": "woman's left hand fingers are fused and misshapen as she adjusts the sleeve"
+    }
+   ]
+  },
+  "cf_it_5_commercial": {
+   "grade": "F",
+   "action": "trim",
+   "defects": [
+    {
+     "t": 12.5,
+     "type": "object",
+     "what": "Drone becomes an indistinct horizontal orange light streak with no definable object structure; product has van"
+    }
+   ]
+  },
+  "cf_store_fitout_6_explainer": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 4.5,
+     "type": "object",
+     "what": "Yellow tape measure appears suddenly in her hands without a smooth transition"
+    }
+   ]
+  },
+  "cf_industry_showreel_3_commercial": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.0,
+     "type": "anatomy",
+     "what": "Hand resting on the steel beam has fused or unnaturally positioned fingers, resembling a claw"
+    }
+   ]
+  },
+  "cf_health_7_explainer": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 3.5,
+     "type": "object",
+     "what": "A painting with red flowers appears on the wall behind the receptionist, replacing the green door/wall panel v"
+    }
+   ]
+  },
+  "cf_real_estate_2_explainer": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 17.0,
+     "type": "morph",
+     "what": "A gold picture frame appears in the mirror reflection on the right side towards the end of the clip, inconsist"
+    }
+   ]
+  },
+  "cf_insurance_7_explainer": {
+   "grade": "F",
+   "action": "removed",
+   "defects": [
+    {
+     "t": 9.1,
+     "type": "face",
+     "what": "a ghostly double face of the same man appears overlaid on his own face"
+    }
+   ]
+  },
+  "cf_landscaping_4_commercial": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.0,
+     "type": "anatomy",
+     "what": "Fingers on both hands appear fused or indistinct, particularly the left hand holding papers and the right hand"
+    }
+   ]
+  },
+  "cf_energy_6_story": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 5.6,
+     "type": "physics",
+     "what": "Tire spray behaves like thick smoke, billowing vertically and engulfing the front bumper instead of scattering"
+    }
+   ]
+  },
+  "cf_telecom_2_commercial": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.2,
+     "type": "anatomy",
+     "what": "Fingers fuse and multiply as the hands unclasp and separate"
+    }
+   ]
+  },
+  "cf_real_estate_3_commercial": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 10.0,
+     "type": "anatomy",
+     "what": "Fingers on both hands are fused together and merge indistinctly with the ceramic mug, lacking distinct joints "
+    }
+   ]
+  },
+  "cf_steel_cement_2_social": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 2.5,
+     "type": "geometry",
+     "what": "Vertical architectural lines and the external metal ladder structure warp and bend slightly, lacking rigid str"
+    }
+   ]
+  },
+  "cf_beverages_7_explainer": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 11.0,
+     "type": "texture",
+     "what": "The surface of the falling green material exhibits a boiling, crawling texture rather than discrete particles."
+    }
+   ]
+  },
+  "cf_interior_design_2_story": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 14.8,
+     "type": "anatomy",
+     "what": "The woman's hands holding the cup appear fused and melted together, lacking distinct fingers"
+    }
+   ]
+  },
+  "cf_banking_2_commercial": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 1.3,
+     "type": "anatomy",
+     "what": "Left hand appears fused and lacks distinct finger definition"
+    }
+   ]
+  },
+  "cf_telecom_4_explainer": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 14.2,
+     "type": "anatomy",
+     "what": "Right hand fingers appear fused and claw-like while gripping the strap"
+    }
+   ]
+  },
+  "cf_beauty_7_explainer": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.4,
+     "type": "anatomy",
+     "what": "Fingers of the left hand holding the grape cluster appear fused with the fruit, lacking distinct separation"
+    }
+   ]
+  },
+  "cf_textile_2_social": {
+   "grade": "F",
+   "action": "trim",
+   "defects": [
+    {
+     "t": 7.0,
+     "type": "physics",
+     "what": "Cloth behaves with liquid-like fluidity rather than weighted synthetic garment material; folds pass through th"
+    }
+   ]
+  },
+  "cf_automotive_1_social": {
+   "grade": "F",
+   "action": "removed",
+   "defects": [
+    {
+     "t": 5.5,
+     "type": "product",
+     "what": "The cable harness is a chaotic, deforming tangle of wires unlike a manufactured, organized automotive harness."
+    }
+   ]
+  },
+  "cf_horeca_6_explainer": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 5.25,
+     "type": "object",
+     "what": "Knife suddenly appears in the woman's right hand without a pickup motion"
+    }
+   ]
+  },
+  "cf_solar_2_transform": {
+   "grade": "F",
+   "action": "removed",
+   "defects": [
+    {
+     "t": 14.2,
+     "type": "object",
+     "what": "A large solar panel canopy structure suddenly appears floating in mid-air above the house roof without any tra"
+    }
+   ]
+  },
+  "cf_energy_4_explainer": {
+   "grade": "F",
+   "action": "removed",
+   "defects": [
+    {
+     "t": 4.0,
+     "type": "product",
+     "what": "Solar panel loses structural integrity and opacity, becoming white and featureless"
+    }
+   ]
+  },
+  "cf_store_fitout_5_story": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.0,
+     "type": "anatomy",
+     "what": "Hand on the door latch has fused, indistinct fingers that merge into the handle."
+    }
+   ]
+  },
+  "cf_fitness_4_explainer": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.5,
+     "type": "anatomy",
+     "what": "Left hand fingers appear fused and lack individual definition, resting on the calf"
+    }
+   ]
+  },
+  "con_clonakilty": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.0,
+     "type": "physics",
+     "what": "The whiskey exhibits excessive, continuous bubbling and fizzing, behaving like a carbonated beverage rather th"
+    }
+   ]
+  },
+  "cf_logistics_1_commercial": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 2.0,
+     "type": "text",
+     "what": "License plate with alphanumeric characters"
+    }
+   ]
+  },
+  "cf_wine_6_story": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.0,
+     "type": "anatomy",
+     "what": "The assistant's hands on the left edge holding the shears and grapes appear fused and indistinct, lacking dist"
+    }
+   ]
+  },
+  "cf_furniture_4_explainer": {
+   "grade": "F",
+   "action": "removed",
+   "defects": [
+    {
+     "t": 6.1,
+     "type": "product",
+     "what": "Tablet shows a 3D face model instead of the described clean 3D wardrobe model with compartments and sliding do"
+    }
+   ]
+  },
+  "cf_horeca_1_social": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 3.5,
+     "type": "morph",
+     "what": "The bottom edge of the patty softens and appears to merge indistinctly with the flames and grill below, lackin"
+    }
+   ]
+  },
+  "cf_developer_2_transform": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 2.2,
+     "type": "texture",
+     "what": "Foreground ground develops an unnatural shiny, wet-looking reflective patch during the transition that swims a"
+    }
+   ]
+  },
+  "cf_solar_6_social": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 4.1,
+     "type": "morph",
+     "what": "panel grid lines and cell pattern shift and distort between frames as camera rises"
+    }
+   ]
+  },
+  "cf_interior_design_5_explainer": {
+   "grade": "F",
+   "action": "removed",
+   "defects": [
+    {
+     "t": 2.6,
+     "type": "object",
+     "what": "Tape measure vanishes completely without cause as the subject presses hands to the wall"
+    }
+   ]
+  },
+  "cf_logistics_7_explainer": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.0,
+     "type": "anatomy",
+     "what": "Fingers and gloves fuse with the plastic wrap; hands lack distinct finger separation when gripping"
+    }
+   ]
+  },
+  "cf_health_2_social": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 5.6,
+     "type": "anatomy",
+     "what": "gloved hand fingers look merged and lack individual separation"
+    }
+   ]
+  },
+  "cf_tourism_6_story": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 5.5,
+     "type": "morph",
+     "what": "The bread deforms and stretches like clay rather than tearing into distinct pieces"
+    }
+   ]
+  },
+  "cf_banking_3_social": {
+   "grade": "F",
+   "action": "trim",
+   "defects": [
+    {
+     "t": 11.6,
+     "type": "morph",
+     "what": "white coffee cup held in right hand appears to merge with hand/fingers, fingers indistinct"
+    }
+   ]
+  },
+  "cf_road_1_transform": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.6,
+     "type": "morph",
+     "what": "White lane markings appear abruptly on the road surface rather than being painted or constructed gradually, br"
+    }
+   ]
+  },
+  "cf_office_fitout_5_story": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 10.7,
+     "type": "anatomy",
+     "what": "Her left hand fingers appear to fuse or melt into the plant leaves as she touches them, lacking distinct finge"
+    }
+   ]
+  },
+  "cf_education_4_explainer": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 2.6,
+     "type": "other",
+     "what": "A second person in red appears in the distance, breaking the single-hero continuity"
+    }
+   ]
+  },
+  "cf_wine_5_explainer": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 4.6,
+     "type": "morph",
+     "what": "ghostly double image of hands and stave appears during crossfade"
+    }
+   ]
+  },
+  "cf_fitness_1_commercial": {
+   "grade": "F",
+   "action": "removed",
+   "defects": [
+    {
+     "t": 5.3,
+     "type": "object",
+     "what": "Kettlebell vanishes completely from the frame while the arm remains extended"
+    }
+   ]
+  },
+  "cf_education_3_social": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 9.1,
+     "type": "object",
+     "what": "The traveler holds a book-like object instead of the small paper map described in the prompt"
+    }
+   ]
+  },
+  "cf_beverages_6_story": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.0,
+     "type": "anatomy",
+     "what": "Rider's hands appear fused with the handlebar grips, lacking distinct fingers"
+    }
+   ]
+  },
+  "cf_solar_5_story": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 14.5,
+     "type": "anatomy",
+     "what": "Fingers on both hands are fused together and lack distinct knuckles or joints while gripping the phone, appear"
+    }
+   ]
+  },
+  "cf_telecom_7_explainer": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.0,
+     "type": "object",
+     "what": "The van door is open at the start but the man is not shown closing it; the door remains open throughout the cl"
+    }
+   ]
+  },
+  "cf_events_1_commercial": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.2,
+     "type": "anatomy",
+     "what": "Fingers on both hands appear fused or indistinct, lacking individual definition, particularly on the hand hold"
+    }
+   ]
+  },
+  "cf_construction_6_explainer": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 6.0,
+     "type": "anatomy",
+     "what": "Left hand holding the chisel has fused, claw-like fingers with no distinct digits, appearing to melt into the "
+    }
+   ]
+  },
+  "cf_health_3_story": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 1.0,
+     "type": "anatomy",
+     "what": "Right hand fingers are fused and melted together while gripping the bag strap, lacking distinct digits and app"
+    }
+   ]
+  },
+  "cf_construction_3_commercial": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 6.7,
+     "type": "anatomy",
+     "what": "Right hand fingers appear fused and malformed while gripping the paper"
+    }
+   ]
+  },
+  "cf_real_estate_1_social": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 2.0,
+     "type": "geometry",
+     "what": "The machine's chassis and top panel warp and bend unnaturally during the camera push-in; straight lines wobble"
+    }
+   ]
+  },
+  "cf_developer_3_commercial": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 1.5,
+     "type": "anatomy",
+     "what": "Fingers are fused and indistinct in the clasped hands, appearing as a single mass"
+    }
+   ]
+  },
+  "cf_education_2_commercial": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 15.0,
+     "type": "anatomy",
+     "what": "The rim of the mug and the lower lip merge without a clear boundary as he drinks, creating a soft, melted tran"
+    }
+   ]
+  },
+  "cf_oled_6_commercial": {
+   "grade": "F",
+   "action": "trim",
+   "defects": [
+    {
+     "t": 9.1,
+     "type": "geometry",
+     "what": "vertical frame bars wobble and shift position relative to each other"
+    }
+   ]
+  },
+  "cf_education_7_explainer": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 2.1,
+     "type": "object",
+     "what": "Pencil rests horizontally across the forehead appearing to float or pass through the flat hand rather than bei"
+    }
+   ]
+  },
+  "cf_insurance_6_story": {
+   "grade": "F",
+   "action": "rerender",
+   "defects": [
+    {
+     "t": 0.2,
+     "type": "anatomy",
+     "what": "Fingers and hands holding the net rope appear fused and indistinct"
+    }
+   ]
+  },
+  "sec_heatpump_film_9x16": {
+   "grade": "D",
+   "action": "keep",
+   "defects": [
+    {
+     "t": 11.46,
+     "type": "morph",
+     "what": "The steam shapes on the mirror shift and merge unnaturally, resembling a morphing liquid form rather than vapo"
+    }
+   ]
+  },
+  "atara_b_film_9x16": {
+   "grade": "D",
+   "action": "keep",
+   "defects": []
+  }
+ }
+}
