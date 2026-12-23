@@ -11,8 +11,8 @@ over any skill below.
    email (`inf.unit@bigdogma.tech`, from `brand.json`) are the last frames. Layout rules: everything inside the inner 80% of the frame (10% margin on every side);
    one priority: the website is a gold button (dark text on `#f2c14e`, text about 6-7% of the frame height), the email sits below it in white (about 4.4%);
    on 9:16 keep all content above 80% of the frame height (social player controls); hold the final frame for at least 1.5 s. A video file cannot hold a live link,
-   so the website is shown as text in the film and made a real clickable link wherever the film is played in a page, email or player. The outro template is
-   pending owner approval; until it is approved, do not apply it to deployed films.
+   so the website is shown as text in the film and made a real clickable link wherever the film is played in a page, email or player. The outro template
+   (including the disclaimer in rule 5) is **approved by the owner, 2026-12-23**.
 2. **Outro text is English only.** Any other outro text about the film (title, line, offer) is in English, whatever the film's market.
 3. **Speech is English only.** A film deployed on the studio site or sent in a pitch email has either no speech or English speech. Films
    with English speech stay as they are. Speech in any other language is removed (music-only audio from stock) before the film is deployed or
