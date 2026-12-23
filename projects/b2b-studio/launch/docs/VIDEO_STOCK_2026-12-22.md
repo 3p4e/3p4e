@@ -27,3 +27,10 @@ In stock, not on the site:
 ## Wine-adjacent finished films (usable for a winery or wine-tourism pitch), not on the site
 whisky, perfume, yacht, hotel (showcase 20261205 and showcase_o1_20261206 "cut/" 16:9 + 9:16 each; 8 + 8 films), food and real estate (sec11 final, v11/web, H3 sector_food / sector_real_estate in 6 formats),
 cf_beverages_4_explainer_xx (/opt/bd_work/cardtest). The `*_sN_h/v` files are single shots, not finished films.
+
+## Slop flags (checked 2026-12-23)
+Two sources, matched to the stock by file name (not by content):
+1. Slop Hunt player finds (offers.db, per film, no personal data read): 7 finds on 5 films, from one account: cf_agro_7_explainer, cf_expo_stand_5_story, cf_fitness_7_explainer, cf_horeca_5_commercial, cf_store_fitout_2_social. No winery film. 0 misses, 0 AI-referee targets.
+2. The studio's own AI video QA of 5-6 Dec (/opt/bd_work/vqa/qa_summary.json, 379 flagged rows, all grade D or F): winery rows: sector_wine F (severity 2: hands blend into crate/grapes; fingers merge with glass stem; action rerender), cf_wine_4_commercial F (action rerender),
+   cf_wine_5_explainer F (ghost double image of hands and stave in a crossfade), cf_wine_6_story F (hands holding shears and grapes fused). cf_wine_1, 2, 3 have no D/F row. sector_wine_H3 (not on the site) and x_wine_x1/x2 were never graded.
+   The Slop Hunt catalogue (hunt_films.json) also holds the original defective versions of cf_wine_1, 3, 4, 5 and sector_wine (films/hunt/).
