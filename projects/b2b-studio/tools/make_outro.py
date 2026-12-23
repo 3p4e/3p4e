@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """BIG DOGMA studio outro (owner rule 2026-12-23, see CLAUDE.md "Film delivery rules"). PROPOSAL pending owner approval.
-6 s, 1920x1080, 24 fps. The approved stacked lockup (owner 5 Dec 2026: BD mark + BIG / DOGMA / AI STUDIO | MK on three rows; brand/lockup_mark_stack_3000.png, 9:16: lockup_mark_stack_vertical_1600.png) lands with the same kind of per-letter 3D flip
-the studio page uses on its headings (perspective, rotateY/rotateX, drop-in), then a short RGB-split glitch burst and settles to the exact logo.
+6 s, 1920x1080, 24 fps. The approved stacked lockup (owner 5 Dec 2026: BD mark + BIG / DOGMA / AI STUDIO | MK on three rows; brand/lockup_mark_stack_3000.png, 9:16: lockup_mark_stack_vertical_1600.png) is revealed by two different glitches:
+(1) a block-tear reveal (mosaic blocks snap in, displaced and colour-tinted, with scanline flicker), then (2) a short RGB-split slice burst; it settles to the exact logo.
 Then an English film line, and as the very last frames the studio website and email. All outro text is English.
   make_outro.py "<film line in English>" <out.mp4> [--portrait] [--still out.png] [--sheet out.png]   (--portrait: 1080x1920 for 9:16 films)
 A video file cannot hold a live link: the website is shown as text; wherever the film plays in a page or email, wrap it in a real link."""
@@ -13,8 +13,9 @@ W, H, FPS, DUR = (1080, 1920, 24, 6.0) if PORTRAIT else (1920, 1080, 24, 6.0)
 # Layout rules (research, see CLAUDE.md): keep everything inside the inner 80% of the frame (10% margin each side), one clear priority (the website,
 # as a gold button), email second, phone-legible sizes: button text ~6-7% of frame height, email ~4.4%. 9:16 keeps all content above ~80% height
 # (social player controls). Logo = the owner-approved stacked lockup (BIG / DOGMA / AI STUDIO | MK beside the mark; 9:16: mark above).
-LY = dict(logo="lockup_mark_stack_vertical_1600.png", logo_w=520, oy=280, line=1070, dash=0, cta=1176, btn=1250, btn_h=124, web_f=70, mail=1420, mail_f=46, note=1544) if PORTRAIT else \
-     dict(logo="lockup_mark_stack_3000.png", logo_w=980, oy=112, line=468, dash=0, cta=568, btn=654, btn_h=118, web_f=66, mail=812, mail_f=48, note=916)
+LY = dict(logo="lockup_mark_stack_vertical_1600.png", logo_w=520, oy=280, btn_h=124, web_f=70, mail_f=46, TEXT_K=0.92, OFF=(60, 166, 240, 410, 534)) if PORTRAIT else \
+     dict(logo="lockup_mark_stack_3000.png", logo_w=980, oy=112, btn_h=118, web_f=66, mail_f=48, TEXT_K=0.88, OFF=(40, 140, 226, 384, 488))
+# TEXT_K: the BIG / DOGMA / AI STUDIO | MK block is drawn a little smaller than the BD mark (16:9: block height = 88% of mark height; 9:16: block width = 92% of mark width)
 BG, GOLD, WHITE, GREY = (13, 13, 15), (242, 193, 78), (242, 240, 234), (150, 150, 155)
 WEB, MAIL = "bigdogma.tech", "inf.unit@bigdogma.tech"
 F = lambda n, s: ImageFont.truetype(os.path.join(B, "fonts", n), s)
@@ -40,18 +41,20 @@ def runs_of(mask1d, minw=4):
     if s is not None: runs.append((s, len(mask1d)))
     return runs
 def split_logo():
-    """lockup -> (resized lockup, white letters [(x, y, RGBA image)], gold layer (mark + AI STUDIO | MK), white bbox rows). Letters = connected column runs per text row."""
+    """-> dict(mark, text, w, h, rows): RGBA layers of one composed lockup (gold BD mark; text block = BIG, DOGMA, AI STUDIO | MK scaled to TEXT_K of the mark) and the text's row range."""
     lg = Image.open(os.path.join(B, LY["logo"])).convert("RGBA"); lg = lg.crop(lg.getbbox()); lg = lg.resize((LY["logo_w"], int(lg.height * LY["logo_w"] / lg.width)), Image.LANCZOS)
     arr = np.array(lg); al = arr[:, :, 3] > 20; gold = (arr[:, :, 0] > 190) & (arr[:, :, 1] > 140) & (arr[:, :, 2] < 150) & al; white = al & ~gold
-    letters = []
-    for y0, y1 in runs_of(white.any(axis=1), 6):                       # BIG row, DOGMA row
-        band = white[y0:y1]
-        for a, b in runs_of(band.any(axis=0), 4):
-            part = np.zeros_like(arr); m = np.zeros(white.shape, bool); m[y0:y1, a:b] = white[y0:y1, a:b]; part[m] = arr[m]
-            letters.append((0, 0, Image.fromarray(part)))
-    gp = arr.copy(); gp[~gold] = 0
-    ys = np.where(white.any(axis=1))[0]
-    return lg, letters, Image.fromarray(gp), (int(ys.min()), int(ys.max()))
+    if PORTRAIT: cut = int(np.where(white.any(axis=1))[0].min()) - 6; mk, tx = lg.crop((0, 0, lg.width, cut)), lg.crop((0, cut, lg.width, lg.height))
+    else: cut = int(np.where(white.any(axis=0))[0].min()) - 6; mk, tx = lg.crop((0, 0, cut, lg.height)), lg.crop((cut, 0, lg.width, lg.height))
+    mk, tx = mk.crop(mk.getbbox()), tx.crop(tx.getbbox())
+    k = LY["TEXT_K"] * (mk.width / tx.width if PORTRAIT else mk.height / tx.height); tx = tx.resize((int(tx.width * k), int(tx.height * k)), Image.LANCZOS)
+    gap = int(LY["logo_w"] * (0.075 if PORTRAIT else 0.06))
+    if PORTRAIT:
+        w, h = max(mk.width, tx.width), mk.height + gap + tx.height; mx, my, tx_, ty_ = (w - mk.width) // 2, 0, (w - tx.width) // 2, mk.height + gap
+    else:
+        w, h = mk.width + gap + tx.width, max(mk.height, tx.height); mx, my, tx_, ty_ = 0, (h - mk.height) // 2, mk.width + gap, (h - tx.height) // 2
+    M = Image.new("RGBA", (w, h), (0, 0, 0, 0)); M.alpha_composite(mk, (mx, my)); T = Image.new("RGBA", (w, h), (0, 0, 0, 0)); T.alpha_composite(tx, (tx_, ty_))
+    return dict(mark=M, text=T, w=w, h=h, rows=(ty_, ty_ + tx.height))
 
 def button(text, h, fsize):
     f = F("RussoOne-400.ttf", fsize); d0 = ImageDraw.Draw(Image.new("RGBA", (4, 4))); tw = d0.textlength(text, font=f); tri = int(h * .30); pad = int(h * .62); gap = int(h * .26)
@@ -70,51 +73,59 @@ def static_layers(line):
     return L
 T_ST = {"line": (1.9, .6), "cta": (2.7, .5), "web": (3.0, .6), "mail": (3.6, .6), "note": (.8, .6)}
 
-def flip_letter(img, p, rng):
-    """one letter landing: rotateY 75 deg -> 0 with perspective-like keystone, rotateX tilt, drop-in from above and back; p in 0..1"""
-    if p >= 1: return img, 1.0
-    e = ss(p); ang = math.radians(78 * (1 - e)); sx = max(0.04, math.cos(ang)); w, h = img.size
-    nw = max(2, int(w * sx)); out = img.resize((nw, h), Image.BICUBIC)
-    cv = Image.new("RGBA", (w, h), (0, 0, 0, 0)); cv.alpha_composite(out, ((w - nw) // 2, 0))
-    k = 0.00045 * (1 - e) * w                          # keystone: far edge shorter
-    cv = cv.transform((w, h), Image.PERSPECTIVE, (1, k / h * 0 + 0, 0, 0, 1, 0, 0.00018 * (1 - e), 0), Image.BICUBIC)
-    return cv, e
-def render_frame(t, lg, letters, gold, wy, L, rng_seed):
-    fr = Image.new("RGBA", (W, H), BG + (255,)); ox, oy = (W - lg.width) // 2, LY["oy"]
-    # mark + subline (gold): fade in 0.2-0.9
-    fr.alpha_composite(fade(gold, ss(prog(t, .2, .7))), (ox, oy))
-    # wordmark letters: staggered 3D flip + drop, then glitch burst, then rest
-    word = layer(); n = len(letters)
-    for i, (_x, _y, im) in enumerate(letters):
-        p = prog(t, .45 + .065 * i, .5); rng = random.Random(i)
-        li, e = flip_letter(im, p, rng)
-        dy = int(-70 * (1 - ss(p))); a = ss(cl(p * 1.6))
-        word.alpha_composite(fade(li, a), (ox, oy + dy))
-    # glitch burst 1.45-1.85 s (and a tiny echo at 2.0 s): RGB split + horizontal slice jitter, exact rest pose outside the burst
-    gb = (1.45 <= t < 1.85) or (2.0 <= t < 2.12)
-    if gb:
-        rr = random.Random(int(t * FPS) * 7919 + rng_seed); amp = 14 if t < 1.85 else 7
-        arr = np.array(word); y0 = oy + wy[0]; y1 = oy + wy[1]; slabs = 7; hh = max(1, (y1 - y0) // slabs)
-        sh = arr.copy()
-        for s_ in range(slabs):
-            if rr.random() < .55:
-                dx = rr.randint(-amp, amp) * 2; a0 = y0 + s_ * hh; a1 = min(H, a0 + hh); sh[a0:a1] = np.roll(arr[a0:a1], dx, axis=1)
-        R = np.roll(sh, -rr.randint(6, amp), axis=1); Bc = np.roll(sh, rr.randint(6, amp), axis=1)
-        out = np.zeros_like(sh); out[:, :, 0] = R[:, :, 0]; out[:, :, 1] = sh[:, :, 1]; out[:, :, 2] = Bc[:, :, 2]
-        out[:, :, 3] = np.maximum(np.maximum(R[:, :, 3], Bc[:, :, 3]), sh[:, :, 3]); word = Image.fromarray(out)
-        # tint the split edges toward gold/cyan like a monitor fault
-    fr.alpha_composite(word)
+def shx(a, dx):
+    """horizontal shift without wrap-around (no pixels leak to the other side of the frame)"""
+    o = np.zeros_like(a)
+    if dx > 0: o[:, dx:] = a[:, :-dx]
+    elif dx < 0: o[:, :dx] = a[:, -dx:]
+    else: o = a.copy()
+    return o
+def glitch_a(T, t, seed=3):
+    """Glitch 1, block-tear reveal 0.5-1.35 s: mosaic blocks of the text snap in at random; freshly snapped blocks are displaced sideways and colour-tinted
+    (cyan / magenta), with scanline flicker until the reveal completes. Exact logo afterwards."""
+    p = prog(t, .5, .85)
+    if p <= 0: return Image.new("RGBA", T.size, (0, 0, 0, 0))
+    if p >= 1: return T
+    arr = np.array(T); h, w = arr.shape[:2]; bs = 20; gy, gx = -(-h // bs), -(-w // bs)
+    r = np.random.RandomState(seed).rand(gy, gx); thr = ss(p) * 1.18
+    full = np.kron(r, np.ones((bs, bs)))[:h, :w]; rev = full < thr; fresh = rev & (full > thr - 0.17)
+    rr = random.Random(int(t * FPS) * 131 + seed); dx = rr.choice([-1, 1]) * rr.randint(18, 44)
+    out = arr.copy(); out[~rev] = 0
+    sh = shx(arr, dx); tint = sh.copy(); c = rr.choice([0, 1])
+    tint[:, :, 0] = tint[:, :, 0] * (0.25 if c == 0 else 1.0); tint[:, :, 1] = np.where(c == 0, 255, tint[:, :, 1] * 0.35); tint[:, :, 2] = 255 if c == 0 else tint[:, :, 2]
+    out[fresh] = tint[fresh]
+    sl = np.ones(h); sl[::4] = 0.55; out[:, :, 3] = (out[:, :, 3] * sl[:, None] * (0.8 + 0.2 * rr.random())).astype(np.uint8)
+    return Image.fromarray(out)
+def glitch_b(word, rows, t, seed):
+    """Glitch 2, RGB-split slice burst (1.45-1.85 s, echo 2.0-2.12 s): horizontal slabs jump sideways, red and blue channels split apart."""
+    if not ((1.45 <= t < 1.85) or (2.0 <= t < 2.12)): return word
+    rr = random.Random(int(t * FPS) * 7919 + seed); amp = 14 if t < 1.85 else 7
+    arr = np.array(word); y0, y1 = rows; slabs = 7; hh = max(1, (y1 - y0) // slabs); sh = arr.copy()
+    for s_ in range(slabs):
+        if rr.random() < .55:
+            dx = rr.randint(-amp, amp) * 2; a0 = y0 + s_ * hh; a1 = min(arr.shape[0], a0 + hh); sh[a0:a1] = shx(arr[a0:a1], dx)
+    R = shx(sh, -rr.randint(6, amp)); Bc = shx(sh, rr.randint(6, amp))
+    out = np.zeros_like(sh); out[:, :, 0] = R[:, :, 0]; out[:, :, 1] = sh[:, :, 1]; out[:, :, 2] = Bc[:, :, 2]
+    out[:, :, 3] = np.maximum(np.maximum(R[:, :, 3], Bc[:, :, 3]), sh[:, :, 3]); return Image.fromarray(out)
+def render_frame(t, P, L, seed):
+    fr = Image.new("RGBA", (W, H), BG + (255,)); ox, oy = (W - P["w"]) // 2, LY["oy"]
+    fr.alpha_composite(fade(P["mark"], ss(prog(t, .2, .7))), (ox, oy))
+    word = glitch_a(P["text"], t) if t < 1.35 else P["text"]
+    word = glitch_b(word, P["rows"], t, seed)
+    fr.alpha_composite(word, (ox, oy))
     for k_, (s, d) in T_ST.items(): fr.alpha_composite(fade(L[k_], ss(prog(t, s, d))))
-    f = ss(prog(t, 0, .35)); 
+    f = ss(prog(t, 0, .35))
     return Image.blend(Image.new("RGBA", (W, H), (0, 0, 0, 255)), fr, f) if f < 1 else fr
 def main():
-    line, out = sys.argv[1], sys.argv[2]; lg, letters, gold, wy = split_logo(); L = static_layers(line)
-    n = int(DUR * FPS)
-    if "--still" in sys.argv: render_frame(4.9, lg, letters, gold, wy, L, 1).convert("RGB").save(sys.argv[sys.argv.index("--still") + 1])
+    line, out = sys.argv[1], sys.argv[2]; P = split_logo(); bot = LY["oy"] + P["h"]
+    if PORTRAIT: LY["oy"] = max(180, int((H - (P["h"] + LY["OFF"][4] + 40)) / 2) - 30); bot = LY["oy"] + P["h"]
+    LY["line"], LY["cta"], LY["btn"], LY["mail"], LY["note"] = [bot + o for o in LY["OFF"][:1] + LY["OFF"][1:2] + LY["OFF"][2:5]]
+    L = static_layers(line); n = int(DUR * FPS)
+    if "--still" in sys.argv: render_frame(5.9, P, L, 1).convert("RGB").save(sys.argv[sys.argv.index("--still") + 1])
     if "--sheet" in sys.argv:
-        ts = [.6, .85, 1.1, 1.5, 1.6, 1.75, 2.0, 2.4]; tiles = [render_frame(t, lg, letters, gold, wy, L, 1).convert("RGB").crop((W // 2 - 560, LY["oy"] - 20, W // 2 + 560, LY["oy"] + 380)).resize((660, 236)) for t in ts]
-        sh = Image.new("RGB", (1320, 236 * 4)); [sh.paste(im, ((i % 2) * 660, (i // 2) * 236)) for i, im in enumerate(tiles)]; sh.save(sys.argv[sys.argv.index("--sheet") + 1])
+        ts = [.55, .75, .95, 1.2, 1.5, 1.65, 2.0, 2.4]; ch = P["h"] + 40; tiles = [render_frame(t, P, L, 1).convert("RGB").crop((W // 2 - 560, LY["oy"] - 20, W // 2 + 560, LY["oy"] + ch - 20)).resize((660, int(ch * 660 / 1120))) for t in ts]
+        th = tiles[0].height; sh = Image.new("RGB", (1320, th * 4)); [sh.paste(im, ((i % 2) * 660, (i // 2) * th)) for i, im in enumerate(tiles)]; sh.save(sys.argv[sys.argv.index("--sheet") + 1])
     p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-crf", "16", "-preset", "medium", "-pix_fmt", "yuv420p", "-an", out], stdin=subprocess.PIPE)
-    for i in range(n): p.stdin.write(render_frame(i / FPS, lg, letters, gold, wy, L, 1).convert("RGB").tobytes())
+    for i in range(n): p.stdin.write(render_frame(i / FPS, P, L, 1).convert("RGB").tobytes())
     p.stdin.close(); p.wait()
 main()
