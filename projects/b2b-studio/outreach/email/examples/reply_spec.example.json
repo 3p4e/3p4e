@@ -1,0 +1,73 @@
+{
+ "lang": "en",
+ "mail": {
+  "from": "Blagoj N. | BIG DOGMA <inf.unit@bigdogma.tech>",
+  "to": [
+   "recipient@example.com"
+  ],
+  "cc": [],
+  "subject": "Re: Example Co: AI films for your sector",
+  "in_reply_to": "<message-id-of-their-mail@example.com>"
+ },
+ "subject": "Re: Example Co: AI films for your sector",
+ "preheader": "Tri filma su u prilogu, bez ijednog linka. Prvi film za Vas pravimo za 7 dana.",
+ "hero": {
+  "title": "Films for Example Co",
+  "alt": "BIG DOGMA · AI STUDIO | MK: films for Example Co"
+ },
+ "greeting": "Dear Ms Example,",
+ "paras": [
+  "thank you for your quick reply. So you do not have to open any link, the films are attached to this message.",
+  "If one of them fits, we make your first film from your photos, renders or product in 7 days from your yes, in 16:9 and vertical 9:16. A 15-minute call is enough to start."
+ ],
+ "headings": [
+  {
+   "text": "Films attached",
+   "size": 34
+  }
+ ],
+ "films": [
+  {
+   "title": "Film one",
+   "meta": "Social, 9:16",
+   "thumb": "th1.jpg",
+   "file": "1_film_one.mp4"
+  },
+  {
+   "title": "Film two",
+   "meta": "16:9",
+   "thumb": "th2.jpg",
+   "file": "2_film_two.mp4"
+  },
+  {
+   "title": "Film three",
+   "meta": "16:9",
+   "thumb": "th3.jpg",
+   "file": "3_film_three.mp4"
+  }
+ ],
+ "facts": [
+  [
+   "7 days",
+   "to the first film"
+  ],
+  [
+   "16:9 + 9:16",
+   "both formats"
+  ],
+  [
+   "15 min",
+   "call to start"
+  ]
+ ],
+ "cta": {
+  "label": "Book a 15-minute call",
+  "href": "mailto:inf.unit@bigdogma.tech?subject=15-minute%20call"
+ },
+ "closing": "Kind regards,",
+ "sign": {
+  "name": "Blagoj N.",
+  "role": "Founder and creative director"
+ },
+ "optout": "All our films are made with AI and labelled as AI content, in line with Article 50 of the EU AI Act. This message was sent only to you. If you do not want more messages from us, reply \"no thanks\" and we will not write again."
+}
