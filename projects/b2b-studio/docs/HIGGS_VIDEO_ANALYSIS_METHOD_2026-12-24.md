@@ -33,3 +33,20 @@ Run `precision` on the 5 shots of one known-bad film (the pouring film, cf_wine_
 - Credits per analysis (unknown until the first call; balance 485.49 now).
 - Whether YouTube links work in precision mode (the doc says no: MP4 upload only).
 - Whether results are stable enough to rank severity (check on the pilot).
+
+## Pilot result (24 Dec 2026, run with the owner's approval)
+Setup: 5 clips cut with ffmpeg in the cloud container (no audio, 540-720p, 4.5-5 s, public winery films only), uploaded with `media_upload` + PUT + `media_confirm`, analysed with `mode=precision` and the fixed defect question above. Each finished in about 10 s.
+
+Cost: the ledger shows about **1 credit per analysis** (1.11, 0.96, 1.01, 1.20, 1.21 = 5.49 credits for five). The balance briefly dropped by 15 after the first call and came back (a hold, not a charge): trust `transactions`, not `balance`, for cost.
+
+| Clip | What we know (our review) | Tool said | Verdict |
+|---|---|---|---|
+| p1 pouring film 0-5 s | known slop (owner flagged) | 4 defects: wine passes through the glass, bead-like strands, rope-like splashes, merging blobs (sev 2,2,3,3) | caught |
+| p2 pouring film 5-10 s | looked fine to us | CLEAN | agrees |
+| p3 cellar bottle, cf_wine_4 4.5-9 s | bottle rises with no visible hand (our sev 2) | CLEAN | **missed** |
+| p4 pour into glass, cf_wine_4 9-13.5 s | beaded ring at the rim, odd level (our concern) | level barely changes while pouring (sev 2); fingers fused at 4.3-4.5 s (sev 1, likely the crossfade) | caught (plus one probable false positive) |
+| p5 control, cf_wine_3 0-4.5 s | clean | CLEAN | agrees |
+
+Reading: strong on liquids/physics, blind to "who is holding the object" reasoning (missing hand). It recognises crossfades. Treat as a cheap, fast second pass that raises candidates; a CLEAN does not clear a shot.
+
+Adopted procedure: every new render and every film headed for a pitch or the site gets (1) our frame-sheet review and (2) per-shot `precision` analysis (about 1 credit per shot); a defect from either source goes to the owner for a decision; nothing is removed or re-rendered automatically. Standing exclusions: H3 files and any private/client material never leave our servers.
