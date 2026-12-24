@@ -16,6 +16,11 @@ over any skill below.
 Rules for all of them: read a skill's SKILL.md before first use, run it only on the task asked for, never feed it private
 data, and ask the owner before any paid call or outbound message.
 
+## Email standard (owner-approved 2026-12-23)
+All replies and pitch emails use the "v3 motion" design: animated logo banner (GIF), 3D gold headings, film cards, light-mode twins. Build with
+`projects/b2b-studio/outreach/email/build_email.py` (replies, cid mode, films attached) or `rebuild_drafts.py` (pitches, hosted mode). Spec and rules:
+projects/b2b-studio/docs/EMAIL_STANDARD_2026-12-23.md. Never send without the owner's approval of the exact message.
+
 ## Auto-use skills (owner-approved 2026-12-21)
 Invoke these automatically when the task matches, without waiting to be asked. Draft only: they never send mail or spend money.
 | Skill | Invoke automatically when |

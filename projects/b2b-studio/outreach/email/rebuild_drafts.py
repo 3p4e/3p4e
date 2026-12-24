@@ -5,13 +5,14 @@ offer catalogue (SQUIRE in the page's market):
   leads_more/build_sector_pages.py  EM / EM_LED  -> pages with studio example films for a sector, and the Chinese flexible-LED pages
   leads10/build_pages.py            TX           -> pages with two concept films made for the company
 Nothing is sent here. Private data (addresses, tokens) stays out of the repo: inputs and outputs are paths given on the command line.
+  (design v3 motion: hosted banner + 3D headings from https://bigdogma.tech/email/motion/ , built by motion/make_standard_assets.py)
   rebuild_drafts.py <pages.json> <contacts.json> <out dir>
   -> <out>/<key>.html, <key>.txt (subject on line 1), <key>.json (to, cc, subject, page, lang), and <out>/index.json
 """
 import os, re, sys, json, html as H
 P = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, f"{P}/outreach/email"); sys.path.insert(0, f"{P}/cut")
-import bd_email as M
+import bd_email_v3 as M3
 def grab(path, start, end):
     s = open(path, encoding="utf-8").read(); a = s.index(start); b = s.index(end, a); return s[a:b]
 NS = {}
@@ -34,6 +35,7 @@ CYR = dict(zip("абвгдѓеѐжзѕијклљмнњопрстќуфхцчџш
 def key(name):
     n = "".join(CYR.get(ch, ch) for ch in name.lower()).translate(str.maketrans("čćšžđëçðıíöóúáéýþæø", "ccszdecdiiooaaeyþao")).replace("þ", "th")
     return re.sub(r"[^a-z0-9]+", "_", n).strip("_") or "x"
+films_word = {"en": "Your films", "mk": "Вашите филмови", "sr": "Vaši filmovi", "sq": "Filmat tuaj", "hr": "Vaši filmovi", "sl": "Vaši filmi"}
 index = []
 for tok, pg in sorted(pages.items(), key=lambda x: x[1]["name"].lower()):
     name, lang, url = pg["name"], pg["lang"], pg["url"]
@@ -70,7 +72,10 @@ for tok, pg in sorted(pages.items(), key=lambda x: x[1]["name"].lower()):
         items.append(dict(title=titles.get(fid, name), meta=meta, img=f"{url}email/{img}", href=url + "#films"))
     content = dict(lang=lang, subject=subject, preheader=pre, greeting=(EM.get(lang) or TX[lang])["greeting"], paras=paras, films=items,
                    cta=dict(label=cta, href=url), note=note, sign=dict(name="Blagoj N.", role=role), closing=closing, optout=optout, video_word=vw)
-    h, txt = M.render(content); k = key(name)
+    hl = lang if lang in ("en", "mk", "sr", "sq", "hr", "sl") else ("sr" if lang.startswith("sr") else "en"); hk = "concept" if kind in ("concept", "foton") else "sector"
+    content["hero"] = dict(file=f"hero_{hk}_{hl}.gif", alt=f"BIG DOGMA · AI STUDIO | MK: {name}", href=url)
+    content["headings"] = [dict(file=f"h_films_{hk}_{hl}.png", file_light=f"h_films_{hk}_{hl}_light.png", alt=films_word.get(hl, "Your films"), w=536)]
+    h, txt, _ = M3.render(content, assets="hosted"); k = key(name)
     to = c.get("to") or "NOT FOUND"; cc = [x for x in [c.get("cc")] if x and x != to]
     open(f"{OUT}/{k}.html", "w", encoding="utf-8").write(h); open(f"{OUT}/{k}.txt", "w", encoding="utf-8").write(subject + "\n\n" + txt + "\n")
     rec = dict(key=k, name=name, lang=lang, kind=kind, to=to, cc=cc, subject=subject, page=url, zh=url + "zh.html" if pg.get("zh") else "",
