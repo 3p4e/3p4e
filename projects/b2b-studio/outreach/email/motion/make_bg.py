@@ -5,8 +5,8 @@ usage: make_bg.py --out bg.gif --cuts 21.2,22.4 [--seg 0.6] [--fade 0.4] [--w 48
 import argparse, os, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 a = argparse.ArgumentParser(); a.add_argument("--out", required=True); a.add_argument("--cuts", required=True); a.add_argument("--seg", type=float, default=0.6)
-a.add_argument("--fade", type=float, default=0.4); a.add_argument("--w", type=int, default=480); a.add_argument("--h", type=int, default=900)
-a.add_argument("--fps", type=int, default=5); a.add_argument("--colors", type=int, default=40); a.add_argument("--src", default=os.path.join(HERE, ".cache", "showreel.mp4"))
+a.add_argument("--fade", type=float, default=0.4); a.add_argument("--w", type=int, default=420); a.add_argument("--h", type=int, default=800)
+a.add_argument("--fps", type=int, default=4); a.add_argument("--colors", type=int, default=32); a.add_argument("--src", default=os.path.join(HERE, ".cache", "showreel.mp4"))
 o = a.parse_args(); cuts = [float(x) for x in o.cuts.split(",")]; n = len(cuts); dur = o.seg + o.fade
 inp, fc = [], []
 for i, t in enumerate(cuts):

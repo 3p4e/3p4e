@@ -84,6 +84,22 @@ def facts(F):
     return f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:6px 0 26px"><tr>{cells}</tr></table>'
 
 
+def bundles(items):
+    """Offer cards: [{name, price, lines:[...], tag?}] (3 per row). Prices come from offer/catalog.json for the recipient's market."""
+    n = max(1, min(len(items), 3)); cw = f"{100 // n}%"; cells = []
+    for b in items:
+        hot = bool(b.get("tag")); bd = T["gold"] if hot else T["line"]
+        tag = (f'<p style="margin:0 0 6px;font:700 11px/1 {T["font"]};letter-spacing:1px;color:{T["gold"]}" class="xgd">{E(b["tag"]).upper()}</p>' if hot else "")
+        lines = "".join(f'<p class="xmu" style="margin:0 0 4px;font:13px/1.4 {T["font"]};color:{T["mu"]}">{E(x)}</p>' for x in b.get("lines", []))
+        cells.append(f'<td class="col" width="{cw}" valign="top" style="padding:0 6px 12px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" '
+                     f'style="border:1px solid {bd};border-radius:10px"><tr><td class="xov2" style="padding:14px 12px;background-color:rgba(255,255,255,0.04);border-radius:10px">{tag}'
+                     f'<p class="xmu" style="margin:0;font:700 12px/1.2 {T["font"]};letter-spacing:1px;color:{T["mu"]}">{E(b["name"]).upper()}</p>'
+                     f'<p style="margin:4px 0 10px;font:700 24px/1.1 {T["font"]};color:{T["gold"]}" class="xgd">{E(b["price"])}</p>{lines}</td></tr></table></td>')
+    cells += [f'<td class="col" width="{cw}" style="padding:0 6px"></td>'] * (-len(cells) % n)
+    rows = "".join(f"<tr>{''.join(cells[i:i + n])}</tr>" for i in range(0, len(cells), n))
+    return f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:4px 0 20px">{rows}</table>'
+
+
 def render(c, assets="hosted"):
     A = Assets(assets)
     link = c["cta"]["href"]
@@ -92,6 +108,10 @@ def render(c, assets="hosted"):
     if H:
         inner += heading(H[0], A)
     inner += film_cards(c.get("films"), A) + "".join(B.para(p, link) for p in c["paras"][1:])
+    if c.get("bundles"):
+        if len(H) > 1:
+            inner += heading(H[1], A)
+        inner += bundles(c["bundles"])
     if c.get("facts"):
         inner += facts(c["facts"])
     inner += B.button(c["cta"]["label"], link)
