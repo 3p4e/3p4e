@@ -1,6 +1,5 @@
 file_names,surface,status,review,note,failed_auto_checks,sha256_of_rebuilt_file
 archi_film_a.mp4,pitch,HELD_AUTO_CHECK,CLEAN,no visible defect,no frozen stretch > 1.6 s before the final hold,
-cf_telecom_5_story.mp4,studio,HELD_AUTO_CHECK,CLEAN,no visible defect,audio not clipped (peak <= -0.3 dB),
 con_be_baunat.mp4,studio,HELD_AUTO_CHECK,CLEAN,no visible defect,no frozen stretch > 1.6 s before the final hold,
 con_be_ethias.mp4,studio,HELD_AUTO_CHECK,CLEAN,"5s trophy and crowd arrive as a one-frame hard cut (checked at 8 fps), not a morph",no frozen stretch > 1.6 s before the final hold,
 con_be_extremis.mp4,studio,HELD_AUTO_CHECK,CLEAN,"no clear defects (short, 7s)",no frozen stretch > 1.6 s before the final hold,
@@ -11,233 +10,234 @@ flexled_curves.mp4,pitch,HELD_AUTO_CHECK,CLEAN,no visible defect,no frozen stret
 led_maker.mp4,pitch,HELD_AUTO_CHECK,CLEAN,no visible defect,no frozen stretch > 1.6 s before the final hold,
 led_showreel.mp4,pitch,HELD_AUTO_CHECK,CLEAN,no visible defect; end card is English,no frozen stretch > 1.6 s before the final hold,
 oled_glass.mp4,pitch,HELD_AUTO_CHECK,CUT,same footage as reviewed films; 2 s bad or unmatched (0 unmatched),no frozen stretch > 1.6 s before the final hold,
-absolute_a_film.mp4,pitch,READY,CLEAN,no visible defect,,6c2ada76828e869dd6dd4d059c6d1dbd138d1acb49d0bf59aac27e28cca816b4
-absolute_a_film_9x16.mp4,pitch,READY,CUT,19-20s fake-looking CGI milky way,,93e8fb12985aad0c32c5021bbcc48b7c09c0b6789bb4238cbd44cee37d8d5688
-alliance_film_a.mp4,pitch,READY,CUT,12-15s leftover old end card (says not published without written approval); 16s fragment of old neon logo,,ab95a87234feed7095cbc8dbe4901ae02902f608cf7b6060345406b1db9dd1e9
-atara_b_film.mp4,pitch,READY,CUT,10-11s green roof appears on canopy (shot 7-11); 12-15s a flame floats over the sea beyond the railing,,b7515c432d628012770dc23838b4cc48c685b8c108a4ee43236515d04b700142
-atara_c_film.mp4,pitch,READY,CUT,14-16s sun disc renders in front of the tower (16s),,036701549ef53d1fc6fbd3688328abb1d636912d2a5fa5793ce199d57cc649af
-autonesi_evoque.mp4,pitch,READY,CUT,12-15s Cyrillic text card burned in; 16s old logo sting,,9480186f9e841e171148be7f6d35e31d918e6ba16c419eb8610146eb412ad280
-autonesi_evoque_9x16.mp4,pitch,READY,CUT,12-15s card has burned-in Cyrillic; 16-18s is logo only,,27fef71c273df66eb302e60a2ff1d89b60647bfb4b2899548f4a8618fbf36be3
-autonesi_jaguar_9x16.mp4,pitch,READY,CUT,12-15s Cyrillic title/address card burned in (then logo 16-18s),,27851a2dfad1a68c73e3671f624af07a4a221275afe57832aba59c9ecb45f719
-celebic_film_a.mp4,pitch,READY,CUT,12-15s non-English end card burned in; 16s old logo fragment,,a936d016743eeb50bf0f9bae848c897818904532af0526f3985814312a3d0675
-celebic_film_b.mp4,pitch,READY,CUT,"12-15s non-English caption card (Montenegrin), 16s logo frame",,3b5d78f2c135ffde3960f05de174d5fe123e8b8809b59f2eee637ee82ff5418e
-cf_agro_1_story.mp4,studio,READY,CLEAN,no visible defect,,07019edc0e15af9244725f76fc11c712e18c3bdf414fecdb33c3e8f83d686620
-cf_apartment_staging_2_social.mp4,studio,READY,CLEAN,no visible defect,,52d8c6d8e15970bbe6d2ec1063abd1c540f0bf69f7b29659a73066fe0abc195e
-cf_apartment_staging_4_commercial.mp4,studio,READY,CUT,"18-21s balcony: railing/plant/hand geometry breaks, red blob at hand 21s",,2c6b642151e3e2099a782bb3676a33f126750f8765a5b862674888a5c90d5a7d
-cf_apartment_staging_5_story.mp4,studio,READY,CUT,quinces morph in number/shape 9-13; cabinet stands across the doorway 18-21,,ab30206fae852b91a603a84e3d07a00d62a02e33aeb9bf1d4c551cd1ed3ce029
-cf_automotive_5_story.mp4,studio,READY,CUT,5-8s polishing close-up shows a different car (other headlamp and fender shape),,b1449f542d89667388b995a178400751a87f17c11a03a65108d2c1204364c931
-cf_banking_1_commercial.mp4,studio,READY,CUT,0-4s dough ball turns into a loose flour pile within the shot,,6778f4cd474315e78dddbcd50d380401d6f854456d48b2fa84c499ed07b55d45
-cf_banking_5_story.mp4,studio,READY,CUT,18-22s dark fin-like object stays fixed in the middle of the water ripples,,663607e24b4611e2d21279030a81b26893aacd874e9d7638a7ff18cf6bc075da
-cf_beauty_1_commercial.mp4,studio,READY,CLEAN,no visible defect,,a5c6785425984bcdedb04f188e5aab7291b2142bbdeec05a1effd849f6499349
-cf_beauty_2_commercial.mp4,studio,READY,CUT,5-8s mirror reflection does not match the man (wrong angle and face),,91133905f5e2ec11d01a1555318047f007328ee1bc1e4e2a9465c8eefe791e2a
-cf_beauty_4_explainer.mp4,studio,READY,CUT,14-17s mirror reflection wrong: foreground hand does not match reflected hand with spatula,,472a346c4bc3e220d2618d366fb9087d5fb51776b22d58f4293674d48c066cb7
-cf_beverages_2_commercial.mp4,studio,READY,CLEAN,no visible defect,,0578708a5bd79648ad6ba5f8f5315dcabeb8a9a0bc8fa378d366bd46274efb6e
-cf_construction_2_social.mp4,studio,READY,CUT,0-4s hook rigging morphs into malformed rings and a broken hook hanging loose,,d5bf66507bd6c84e6b8be40a695f7362e4cff928a1554b156ff68529b4e5b25a
-cf_construction_5_story.mp4,studio,READY,CUT,"14-17s stone block floats and overlaps an already complete arch, hands detached from it",,81e92dfd05c074a45073dbc8ea1699e30e407fd075868bd4dbfd66de13bda815
-cf_developer_1_explainer.mp4,studio,READY,CUT,"18-22s curtain detaches and floats mid-air, sofa back warps",,3c5377d3784d0204f3c3a6529353ebbe18d0a6484f448e213164853b01f62cda
-cf_developer_4_commercial.mp4,studio,READY,CLEAN,no visible defect,,d7ea23bf23516999d7fb0092cca123c6cc816aa09b928c2a917e7a4801bc274d
-cf_developer_5_story.mp4,studio,READY,CLEAN,no visible defect (18s is a transition blend),,016659297a54fa104f2e690da7030602ab3eeff1a880cb05b1469fd30cdee230
-cf_developer_6_social.mp4,studio,READY,CUT,"crane shot 0-4: load chain runs near horizontal to the hook (impossible rigging, clearest at 4)",,52873ed94936f84bc780331fe057bffc3e9c60e6a77a4369a9fdecfdc5128680
-cf_energy_1_commercial.mp4,studio,READY,CLEAN,no visible defect,,5685a57669a74be683dd03adde3cfd53fe5862edeb3cac556379016794f6c2b7
-cf_energy_5_story.mp4,studio,READY,CLEAN,no visible defect,,fbd61ee0e3197103336624347866f4f7616c793ffc230726b921e48074adbc7b
-cf_events_2_commercial.mp4,studio,READY,CLEAN,no clear defects (motion-blurred hand at 9s),,04c323187428a9d783d21598014d1a8d26707b5efa631b6782ba856d9ea48c6f
-cf_expo_stand_4_commercial.mp4,studio,READY,CUT,5-8s shelf unit shrinks relative to man; 9-13s shelf unit collapses/morphs,,322665bdf7d882826d3e4b70bde1ae2d1e1c49bcd74a580452ffa61b10b915bb
-cf_food_1_story.mp4,studio,READY,CUT,23-26s chairs materialise semi-transparent on the left of the table and replace the basket,,01fad0d55fc1e27c8886f286cd458061f916bfd0e442bd00cf89754e8ab72ef5
-cf_food_4_commercial.mp4,studio,READY,CLEAN,no visible defect,,c4e087f5c009ec4794c4b815838949b1902ee8e5012d478d00f903ade243ab9e
-cf_furniture_1_commercial.mp4,studio,READY,CUT,18-21s steam artefact washes out face/eyes (19s),,e514d83e5c697ab637afd3d847b1e6689658551c3756b13d54c4945583ffc6cd
-cf_furniture_3_social.mp4,studio,READY,CUT,0-4s cushion rotates and settles by itself on the sofa,,cd33248a6bc70a770465b1426442efe249e793527fb413a8c1e573de10375a8b
-cf_health_1_explainer.mp4,studio,READY,CLEAN,no clear defect seen,,0289364c53a87ef97b13e940ae0c9099124421c3ffe01e23a6903af737fb2ca8
-cf_industry_showreel_2_social.mp4,studio,READY,CLEAN,no visible defect,,7eaae35bf239a0c2a3bb05f9ecada0d3f6e7706743e9096f18ea27b2e90471dd
-cf_insurance_1_commercial.mp4,studio,READY,CUT,"9-13s blank glowing phone, and a glowing orb on the man's nose at 13s",,c4406ac331fe07fc4fe970bbb090079cbbc5c6c5f257ea9189d8b9675bad9c65
-cf_insurance_5_story.mp4,studio,READY,CLEAN,no visible defect,,7758c1c6f1ec4a48691b49bda61562755c291edae923dbd81de665655a1a7019
-cf_interior_design_3_commercial.mp4,studio,READY,CUT,"14-17s: watch face changes from light to dark within shot (16-17s), face differs from earlier shots",,86044f27426820ed6b8ee9c3585304a0f107909cb2a38e8cfb101408da6ee0a7
-cf_it_1_story.mp4,studio,READY,CUT,5-9s door frame materialises in the glass and swings out from a high-rise window,,bb295c529ca6b5dd7b891a5000ea2ad3fe8cfd288b23c55303c316d2519217ce
-cf_it_4_commercial.mp4,studio,READY,CUT,0-4s: lead is visibly a different woman from the same character in later shots,,113c5d6d796444069eb6e540251f56b9cff6eceb09228415fdd1f6413a6dd289
-cf_logistics_4_explainer.mp4,studio,READY,CLEAN,no clear defect seen,,023f249d72457b61ca07edb4a0896eaef4ce9a2699ff3dd2232a1963b8bb9933
-cf_logistics_5_story.mp4,studio,READY,CUT,9-13s unsupported red-white barrier arcs across the sky; 23-26s highway sign appears at 25s and vanishes at 26s,,eac0c0624a249ecd05439df49016f9ca027087cc0a1a376eca806bffeadade5a
-cf_office_fitout_2_explainer.mp4,studio,READY,CLEAN,no visible defect,,07b3784c128d3357a09f8e1498fd97986b9279c9999b138148b3a270a44c1abb
-cf_office_fitout_3_commercial.mp4,studio,READY,CLEAN,no clear defects,,5784fc9413ad4a2d7f2567ff3def687809a3512960f43d361afdc2b597dedc46
-cf_oled_1_commercial.mp4,studio,READY,CLEAN,no visible defect,,06742ec319085503943510e4085799ac163c91837553568d778a486909c1ca20
-cf_oled_2_commercial.mp4,studio,READY,CLEAN,no visible defect,,555f6e50590cf8ba953e900cbcc6d5d3080bcdefed692424b81d23a9af32dab2
-cf_oled_3_commercial.mp4,studio,READY,CLEAN,no visible defect,,d11e44b733e81c3ea5686d27cf570f697538e35cf48d647686885453a0c308a4
-cf_oled_5_commercial.mp4,studio,READY,CLEAN,no visible defect,,e97ff644cf0a23cc0a8b1dcf1d20e122e47e3c731c6b286f2d93896a4d27a1a4
-cf_pharma_3_commercial.mp4,studio,READY,CLEAN,no clear defects,,2d28329ce2263f33811e8fbde3958726c0af3998fb17806a771409145b23afff
-cf_pharma_5_story.mp4,studio,READY,CUT,9-13s an extra man in plaid appears in the foreground mid-shot,,694eda26bf3a15d47d416cfcbaa4f8db09c2c391bddd0d18a4270f4ea80396b6
-cf_product_launch_1_social.mp4,studio,READY,CLEAN,no visible defect,,359c49a0a0045d5969c4734cc5fa781d8b67a11378ae402658945419137e70f7
-cf_product_launch_2_explainer.mp4,studio,READY,CUT,5-8s beans stream from under the closed hopper lid; 9-13s deformed looped steam wand ending in whiteout,,07b63e59636e8dbc6c4a49ba2c5bab4b6ff1b1c6b28e3bfa540cd7a252c92bc5
-cf_product_launch_3_commercial.mp4,studio,READY,CLEAN,minor only: small green lens-flare dot on sweater 16-17s,,e73f69603def413a679f00db27123ed94e2dc03951e106b63c29153c570bfd38
-cf_product_launch_5_story.mp4,studio,READY,CLEAN,no visible defect,,caf1edb326409c1962fc1654d97f14f63ed89ea30c16d8d56347633b59a9c9bb
-cf_recruitment_1_story.mp4,studio,READY,CUT,5-8s two robot arms fused into one shared wrist/linkage,,c7d6cc366425781b6712397679ca505619b7b5b3b57ad848dfa0f19c15cf3969
-cf_recruitment_5_explainer.mp4,studio,READY,CLEAN,no clear defects,,777e46896ec90e52b92eff8aeec9af0900350380112183d902b7017d1c31aa9a
-cf_recruitment_6_story.mp4,studio,READY,CUT,9-13s laptop on table flattens and vanishes,,19e173bf0dc3dfa73bfa680329787fee16a6db0b3c7d59653a50bd7c39ca0592
-cf_retail_1_commercial.mp4,studio,READY,CLEAN,no visible defect,,1d926a44f3de5d247caaa62c776e7bbf412ce6421983aeb56130ed1490b94859
-cf_retail_5_story.mp4,studio,READY,CLEAN,no visible defect,,2cd61d46c256adcda758bd10edf40ec8a39d70b2bde4bad068b32eba2a1d0655
-cf_retail_7_explainer.mp4,studio,READY,CUT,"14-17s: jar count changes, one jar gone by 17s",,a8ed4f3aacf5db48db7aadd6750ea044c78c882c681885a6a0902f26ef77c9f7
-cf_road_3_commercial.mp4,studio,READY,CLEAN,no visible defect,,da4070ea795066ce3ebc65ba592c52a814a1a3c037903682296b812a8465400c
-cf_road_5_explainer.mp4,studio,READY,CUT,"road roller machine deformed, blade/body morphs 14-17",,f5dabf26c4c343d61265a76669275bef3c26e3ec6c6f9870b6e8c769f640c881
-cf_steel_cement_1_explainer.mp4,studio,READY,CUT,18-22s concrete turns into dry gravel lumps; 23-26s rebar bends like rubber,,8cec219c5fde6eb6132a782d4a30cd49418a39cb7fd3bb1d43559150496d0646
-cf_steel_cement_3_commercial.mp4,studio,READY,CUT,9-13s rebar bundle warps as it turns; 14-17s hand peels an odd flap and shadow out of the concrete wall,,9148e75ae04325fabbeefd527f086f83eb19f840adbf9a92ed9b996900cce6df
-cf_store_fitout_3_commercial.mp4,studio,READY,CLEAN,no visible defect,,510b7581d36beee4a26a77e063ce8943cec56d9b4d30133e515a82af63ff869c
-cf_telecom_1_commercial.mp4,studio,READY,CUT,9-13s cable light on rock: brackets appear and change shape within the shot,,9c2a1593bec642e74f8ed82976eec60e74c0b61cdf1901f2355cb391e1397b01
-cf_textile_3_story.mp4,studio,READY,CLEAN,no visible defect,,ba098e1c71f2b097496a76a26883d97fabbb2ff5da67d1141486f26cf8338f9e
-cf_textile_4_commercial.mp4,studio,READY,CUT,5-8s mirrored-edge padding artifact at both frame sides; face also differs from other shots,,65dde44820383579ed0cd25f45d605e0718fbb27aa094ba2a43e2acf1ec28341
-cf_tourism_1_social.mp4,studio,READY,CUT,0-4s nonsensical gold tube with white lid stuck in the mug,,0a92bb60e1c55388464a063392b5b4cbe93af10199170c444350f662b17bcf38
-cf_tourism_2_story.mp4,studio,READY,CLEAN,no visible defect,,b9cc603e5d69e820eb4af58619238a4a93a87ec7a32f0bf96ae56a17b8b263ad
-cf_tourism_4_commercial.mp4,studio,READY,CLEAN,no visible defect,,c7b93345a9cb8268a1ffa417bfcc1168019ca6c8f66d21513a2d586b2c340ee4
-cf_tourism_5_commercial.mp4,studio,READY,CLEAN,no clear defect seen,,2933263b5d88c3f66018d3849f934c6fafd38e76ad31e630783838b38f2c67b8
-cf_tourism_7_explainer.mp4,studio,READY,CLEAN,no visible defect,,0c00400fe783a08451b806165a6e13b0745b672a471f720b990ea8a1f3a016ed
-cf_wine_2_story.mp4,studio,READY,CUT,"9-13s: grapes and stems hang as a floating column over the crate, unreal physics",,7275988f9436176f83ebf9f82692cb4fa9eac66e657e43f9e5a52d9b8b33245d
-cf_wine_3_commercial.mp4,studio,READY,CLEAN,no visible defect,,9f6c580694d87055ca5d95a63339e08268c35a645cd03a589f24d78993f8c47c
-chargego_b_film_9x16.mp4,pitch,READY,CLEAN,no clear defect; carport design at 9-11s and 17-20s is odd but stable,,352c93cda719d069c8237317c2816d7fdc1c2c7076ca6e57eaff8acdb214ab83
-clonakilty_b_film.mp4,pitch,READY,CLEAN,no visible defect,,f40d348ff34f0a4ddd5a4844494050404c4ffd1ae68765f740cd7ea0322a79f0
-clonakilty_b_film_9x16.mp4,pitch,READY,CLEAN,no visible defect (stylised drip 14-18s),,4f58f00289a3f25c20dc81d36bda6cb61046d7b7c9cc579c324993d5c375b6f3
-cn_byd_shark6.mp4,pitch,READY,CLEAN,no visible defect,,2f34e4198e823549757723f67df18b40ab403e0928198d92322c595af172b5b1
-cn_byd_shark6_bumper.mp4,pitch,READY,CLEAN,same footage as reviewed films,,7809413334c00bf12704deafe39415901a5afd607ae4eb6e9570075e9792370b
-cn_gwm_tank300.mp4,pitch,READY,CLEAN,no visible defect (5 s film),,69140c318826fe83fad159f0c4bdc2d39483599ed9e38ae64845a5a30d150594
-cn_gwm_tank300_bumper.mp4,pitch,READY,CLEAN,same footage as reviewed films,,386f97fcb39f41736dc469789a8372437ba63ec8c2c92cf63eafc8e0e8149e07
-con_be_filliers.mp4,studio,READY,CLEAN,no clear defect seen,,ca887b735b7060616d9e71af4eb9f75bb933fbe7d15e00820c629fe8718e9213
-con_be_my_sherpa.mp4,studio,READY,CLEAN,no visible defect,,cd53d76b60edc7a909d30114c3111e4f2b283deaf1cfb8694e3fea76f6dd65bf
-con_be_renson.mp4,studio,READY,CLEAN,no visible defect,,38b5774e17394fd318355b0fbad9ed587ada364fa1650a67ceada7f6e08570c7
-con_dyness_b.mp4,studio,READY,CLEAN,"no clear defect; charge-flap icon goes dark at 14s, reads as an indicator switching off",,a0a2368463fef3d99972c7b695aebf2b38446f91d0077676d295e59873bacc82
-domes_c_film.mp4,pitch,READY,CUT,5-8s and 12-15s: umbrella reflections appear as detached discs out in the pool,,0a08b073fe75fe1334b718bf7f8e6296f4c564c76038762aab0bdb41f0669f2d
-domes_c_film_9x16.mp4,pitch,READY,CUT,5-8s and 12-15s: umbrella reflections detached/misplaced in the pool,,2202d6056ca359086b9f2043a1f052598ad64492c72dbd6d63c9c3b189b32a28
-dongfeng_a_film.mp4,pitch,READY,CUT,5-8s: garbled pink neon sign text,,a28e9eed8ac7e29a021aec030c02863197a09285d57336d97e1fe2d5ab8557d4
-dongfeng_a_film_9x16.mp4,pitch,READY,CLEAN,no clear defect seen (background neon signs are indistinct blocks),,35f6898e9755fe0a12632b8c524bfad13ec00379e4728f983f46f68194d0f8c1
-dongfeng_b_film.mp4,pitch,READY,CUT,19-22s wrong reflection: a bright '1' shape that does not match the car's lights,,5265d534ba0ac2807dfaee082622ade51865ec038f12f25b12aad00fd28f53c7
-dongfeng_b_film_9x16.mp4,pitch,READY,CLEAN,no visible defect,,46b9fe6111cae72cb247f14c3ffd6cfefd9479dedf22987b6a856816da74869f
-dongfeng_c_film.mp4,pitch,READY,CUT,19-22s garbled pseudo-lettering badge on car grille,,94260b8f3685bd09d57bf08ba0a6c60a915286012f94ccb3df0306330398b7a1
-dongfeng_d_film_9x16.mp4,pitch,READY,CUT,14-18s huge chimney-like steam column from a mug on a pole table,,b16e2954f8726f37638533a1629605fe41af86669eb89079e23fde12849afc10
-dongfeng_e_film.mp4,pitch,READY,CUT,0-5s garbled lettering on shop signs and obvious 3D-render look,,a7ca7fd2d71b3bf75ec2b583b718373535bd911cc0a84bfb79097c4f7c002d30
-dongfeng_e_film_9x16.mp4,pitch,READY,CLEAN,no visible defect,,6b5ba30e489b5e2a0693f789bd0c813260647c39f1f536ac39ae8ab69af9290c
-dongfeng_f_film.mp4,pitch,READY,CUT,5-13s and 19-22s garbled pseudo-logo on car grille,,f1128d0c154073b753ceb56c4d053d426bd10e7da4bcd75bff94ec16757db789
-dongfeng_g_film_9x16.mp4,pitch,READY,CUT,19-22s parked car turns and emblem changes; lamp post appears 22s,,30cbea163e1e98e32d44d93499526bcea4368a4b71a18435c0a0c61b1486e33d
-dongfeng_h_film.mp4,pitch,READY,CUT,19s night car shot: grille badge is a pseudo-logo unlike the badge in earlier shots,,3da12ec09a7e616c889b901755c1d88a70267e20e548de6dd5ccd78fd48a756b
-dongfeng_h_film_9x16.mp4,pitch,READY,CUT,19-22s night car shot: semi-transparent pole ghosts across the car around 22s,,216bf1940c487d083569971127859a544a199fa9e499730d876a65b5587853d6
-drugitir_povezava.mp4,pitch,READY,CUT,32-35s Slovenian title card burned in (then studio logo at 36s),,a44bb3937f6aac81a9ca7c73546bd15d44a039201614389048b0ee10a0221fa9
-drugitir_povezava_9x16.mp4,pitch,READY,CUT,16-19s impossible viaduct geometry; 20-23s pasted-in hikers with clipped second person; 32-38s Slovenian caption card and end logo,,c65c39e7eaf3623b7bc5abb42272d34ef0def221306f93d07984dbd14bd4f3ca
-dyness2_film.mp4,pitch,READY,CLEAN,no clear defect,,974f5311cee73c653f25ce05b64078cd6630228e9d2004cff03e8ff3cd4c7cbd
-dyness2_film_9x16.mp4,pitch,READY,CLEAN,no visible defect,,ecc081c3f40b5a4346a1f8dc0d1aaa9db18ed195a5bc6d1baa2c2e997ef14e05
-dyness_b_film.mp4,pitch,READY,CLEAN,minor only: small generic car badge 12-14s,,48989976f65398111a345689be2d8124970bb4a857b202acd518e430ee910bc4
-dyness_b_film_9x16.mp4,pitch,READY,CLEAN,no visible defect,,fa51be805ea90b88b63c8efb9b899a8399d6825d71a320e4573cdd2fb8872d79
-dyness_c_film.mp4,pitch,READY,CLEAN,no clear defects,,29f479fde209a58ea1cbec5a519ea2306f69df6d2a24f85feaeb8d74e75a2df1
-evn_a_film_9x16.mp4,pitch,READY,CUT,12-15s garbled flat plate-like object/marking on the road beside the car,,31826e1377d7707c170171dad73753a6f4842883faf542892eeb23f14adf76e0
-evn_b_film.mp4,pitch,READY,CUT,9-15s: implausible roadside post with holes used as a charger; car parked on verge beside the road,,bec886b4cab1381bf4b423d9d0eb379feef29d471141d1b9dca188ad5eb62c36
-evn_b_film_9x16.mp4,pitch,READY,CUT,"0-4s malformed curled coffee stream at spout; 9-14s car appears beside charger, odd cable/charger",,caf055901f94b4398d35f45daff25af0468309f5cd8afa6693b53fa408704bc2
-fairline_a_film.mp4,pitch,READY,CLEAN,no visible defect,,f99a1f9c56090794f341e48287a5be1f9413520df19e3ede3636d3e0dc6142eb
-fairline_a_film_9x16.mp4,pitch,READY,CLEAN,no visible defect,,4121e6a8e4b966794738fc43706eb561128f19d389d1419a88458a8dee58dfc5
-flexled_d_film.mp4,pitch,READY,CLEAN,no visible defect,,1876fe17142210b839a7375f1b71dd27daa3588d5b6bcda6ab915f6c954b2124
-flexled_d_film_9x16.mp4,pitch,READY,CLEAN,no visible defect,,901b81e6f7fd48546eebeed409ce6c286210415c084de0e9f7924311d77e8296
-flexled_e_film.mp4,pitch,READY,CLEAN,no visible defect,,31a6aff7d555e01abb57b0e00c9422a914c034fa7d4e41e8a227335bfffd68f2
-flexled_motion.mp4,pitch,READY,CLEAN,same footage as reviewed films,,e5a1c7e4dd70754a2c28a782cf83af645b1c39c6787a35c178ae4176b16cd2ed
-flexled_shape.mp4,pitch,READY,CLEAN,same footage as reviewed films,,3ac8bf10db30a52108f14cf0cbf0d8a5a224316a1be93c9af9b467786be9582e
-flexled_shapes.mp4,pitch,READY,CUT,12-17s leftover title card with burned-in 'Not published without written approval' and logo sting; footage 0-12s clean,,e59e217b3031ae20c4b2da2e17a37002eac20ac1fe9652f54c5305b0d6e42b86
-flexled_wraps.mp4,pitch,READY,CUT,same footage as reviewed films; 4 s bad or unmatched (0 unmatched),,5cf608a04f08491bb8385a6a72c10c7420d8d12ce177721be3c1978e10c408ed
-fountainepajot_a_film.mp4,pitch,READY,CLEAN,no visible defect,,889924e78bbae28c9ef8682cc8d2e5a621281aa190033cb61ee3f2f17b77c1ed
-fountainepajot_a_film_9x16.mp4,pitch,READY,CUT,5-6s: white cushions/towels float above the trampoline net,,2414010238e0bce5e06de824b5b6f28a82d754073494905a35cac37d1dabe5f1
-fv01_probij_en.mp4,pitch,READY,CUT,garbled plate and hazy lettering 12-14; note: small plate text at 0-5 is slightly malformed,,fa88f8355db8b7a2a9339be7519439c5f3a640c90e331e396691ffb175c50de8
-fv01_probij_en_9x16.mp4,pitch,READY,CUT,garbled plate 0-2; malformed plate and truncated lettering 12-14,,5c25d25eb37e7dfb8abfcfaff9cd82a5d74cd5db3c35291d3d2881d5fb878201
-fv02_nokjen_grad_en.mp4,pitch,READY,CUT,"3-5s water bursts around a stationary truck, fake CGI look, garbled bumper/plate lettering. Minor: plate reads TUMLAND-like at 12-15s",,3871debd643eaae52ac733ad68a0a8a54d4cabf2dea267fc9cc513d4e53f0e2f
-fv03_reka_en.mp4,pitch,READY,CUT,0-2s truck sinks into river; 10-12s truck sails down a deep river like a boat,,d76d461536b3fb77cc428962183681472f330bbfb57fa7f7ce9cf0a4af593dc4
-fv04_nevreme_en.mp4,pitch,READY,CUT,4-7s steering wheel reads ROTON; 14-17s gibberish number plate,,f5d0c34cd663a5110eb430eebbb3b3ed93b79fc281e504fd00b17a9576d900d4
-fv05_zima.mp4,pitch,READY,CUT,same footage as reviewed films; 7 s bad or unmatched (0 unmatched),,d6874b9951cf15477ae93b04775ef229936e7aa3fab0b6720352cd011e17ff17
-fv05_zima_en.mp4,pitch,READY,CUT,garbled plate text 12-15; 0-2 garbled plate/badge and truck turns blue,,d6874b9951cf15477ae93b04775ef229936e7aa3fab0b6720352cd011e17ff17
-fv07_molnja.mp4,pitch,READY,CLEAN,same footage as reviewed films,,86894cb004da0e78748e151d672cfd35da5ca0067f8a922c8d9de564cdaa3ce1
-fv07_molnja_en.mp4,pitch,READY,CLEAN,no visible defect,,d40f35322b3d481a1fd82dbd4ac82f97f292d40f4e5c662f881180b7e74b7b90
-fv08_vlecna_sila.mp4,pitch,READY,CLEAN,same footage as reviewed films,,4e2bc6b6f487a4b60b4049f0530c0a05ae28c356d4ae2c3638b8a17257222c55
-fv08_vlecna_sila_en.mp4,pitch,READY,CLEAN,no visible defect,,a070104a326d186a9819f00f9f1b411287262f32836d3865d93d29e8f109fe54
-fv09_raboten_den_en.mp4,pitch,READY,CUT,6-8s deformed clear blob at the tailgate corner,,03e815c53452b3168c9d2fbac6cd3b3e8716ffd28ec7d00961e4152261a934dd
-fv10_osum_boi_en.mp4,pitch,READY,CUT,6-7s garbled hood lettering and hazy see-through look; 8-11s plates misread TUNLAND VG/VS. Minor small pseudo-glyphs remain on bumpers in kept shots,,256f569aa923c9bba2de7d6291e6e6e537c3d0eabf77c3aecd2fb17253188a4e
-fv11_pelisterski_oci_en.mp4,pitch,READY,CUT,ridge-road shot 7-9: truck oversized/blurred then shrinks to a speck; note: tiny plate text is pseudo-lettering in 0-6 and 10-13,,9f16d3929aa2d683d2a6ba4383dcda4bf2791f65c51ab882e88e07a9454bd4be
-fv12_patuvanje.mp4,pitch,READY,CLEAN,same footage as reviewed films,,4c1543c87cb74c8035d4679c276adafaa0222bbbd29d294cdf36a52607fc062f
-fv12_patuvanje_en.mp4,pitch,READY,CLEAN,minor only: slightly deformed plate lettering (TUNLAND V7); truck front design differs between shots,,bce13e426e6f2224f20fd4187968db8af4651b38bbadd4a5f6622b404cbcef85
-fv13_sumrak_en.mp4,pitch,READY,CUT,3-9s: garbled lettering on lower bumper (and on hood 8-9s),,6cbbc5f40ca9b0656120a294c3be7eb770ad92795c4d662de468e9cadb8d1f04
-fv15_nosivost.mp4,pitch,READY,CUT,same footage as reviewed films; 6 s bad or unmatched (0 unmatched),,a631fb5e06baf737ca77d14f451be271ce46d2e5153e2faae923f55a0fa9bba6
-galens_film_a.mp4,pitch,READY,CUT,12-15s card has burned-in non-English (Serbian) title text and disclaimer,,8a4294e9f08dfcd70b6b14b54f6cbbb96b2cb249476a2537963855a7f566315a
-gulfcraft_a_film.mp4,pitch,READY,CLEAN,no visible defects,,6d42b5f3dddfa3c243df96b1690f1c783cee254acbde09ff13cf0b8ad86d550a
-gulfcraft_a_film_9x16.mp4,pitch,READY,CUT,garbled name lettering on hull 14-18,,bf193a6a60fb974c4b6131c29285c9fff22573d61877276dd1720eb69f2ff9d0
-lanserhof_a_film.mp4,pitch,READY,CLEAN,no visible defect,,7bbb75efb2557d01e45db4bddb4110f8b378026d15eadb7cfbb57385fe6ec136
-lanserhof_a_film_9x16.mp4,pitch,READY,CUT,9-13s bed doubles and the glazed door turns into curtain within the shot,,906d1d8ad35b81b3ff1c23f13f6067cb8d5628c32295086dc25f1c336accdf85
-led_muxwave_show.mp4,pitch,READY,CLEAN,no visible defect,,e5f10c7f2bd8cbaefbb56e212708dde241f460e4ed9e6b5892c36cce7e2a5581
-liquid-blueprint-16x9.mp4,pitch,READY,CUT,5-9s chassis with no mounted wheels and a lone detached wheel beside it,,771b6e4dadcae462484ed451b1bea2585650fc16115b41ea69bc1a950a8b7bcf
-liquid-blueprint-bumper-16x9.mp4,pitch,READY,CLEAN,same footage as reviewed films,,4031df9e794757bdad79f6b72066b0d95f9a33f65878dbccc90403180b10899f
-makpetrol_film_a.mp4,pitch,READY,CUT,12-15s card has burned-in Cyrillic (Macedonian) text,,1d6603904821dc77720788ff0821c084ebf8b98cf87f226b9b4ced9d6cbe731e
-makpetrol_film_b.mp4,pitch,READY,CUT,12-15s card has burned-in Macedonian Cyrillic; 16s logo only,,bc12c30f5750eef8f4c912b303a8207bae715bd033931a0b856c24dad3bb5ae0
-maktur_a_film_9x16.mp4,pitch,READY,CLEAN,no clear defects,,4888b340e8ea1ae98e01d276e8047e6607425d232cff07b766d948dc5d598f81
-maktur_b_film.mp4,pitch,READY,CUT,19-22s hotel geometry morphs (roof and curved front change shape) during pull-back,,428026aefc43db629a7297601e087db6b36434ac1068ad5eaa89d7032b000ef6
-maktur_b_film_9x16.mp4,pitch,READY,CLEAN,no visible defect,,c329506776c13fda02d7cfcca0e88bd88d4a4b20ddbda5a67f8677ed7c3380f2
-maktur_c_film.mp4,pitch,READY,CLEAN,no clear defect seen,,2d9388979139a51c23e6d86d6d9a7261aa0b5fe37c2079d76208e1c2ab3a7b9d
-maktur_c_film_9x16.mp4,pitch,READY,CLEAN,no visible defect,,aedb1180ece4d65d43df0d381564d689f0ff19376b79b34aa9dda4830b4573aa
-mammotion_a_film.mp4,pitch,READY,CLEAN,no clear defects,,c8f066f42b853ee7f111997b42edb52950cbf5da3757a7f32145002a47b29494
-mammotion_a_film_9x16.mp4,pitch,READY,CUT,19-22s mower wheels and body melt into blank shapes by 22s,,8cf62fa614ad588d0f5b262425d552d509d113d4adc3202da7802594ca3fd90d
-marigona_film_a.mp4,pitch,READY,CUT,12-15s Albanian title card burned in (then logo at 16s),,a67b16935f3d586e0ba65be42ea286fb02874a9df839a0996f33927e4b973809
-nishane_a_film.mp4,pitch,READY,CLEAN,no visible defect,,8193c90910005fc2583db52fa7cce2af99a9150e480154b6d8f47b01771ccea8
-nishane_a_film_9x16.mp4,pitch,READY,CLEAN,no visible defects,,8ef2c748cb840136f6bf83f7b2c2f4b145bd1f8effffcae738976cbdf10b8194
-oled_living.mp4,pitch,READY,CUT,same footage as reviewed films; 5 s bad or unmatched (0 unmatched),,22d810a36a8927b4ac70df71c70c2a0391b37cf6254d7cff9d3ae5ec18b53b43
-oled_public.mp4,pitch,READY,CUT,same footage as reviewed films; 5 s bad or unmatched (0 unmatched),,c965b78b47c9e67659432310359a6b828fddc707b1c77de7f78071b44a4aece2
-omniyat_a_film.mp4,pitch,READY,CLEAN,no visible defects,,45405863468aea0f069287bf027eda4df3cb49aaa46813b350dd50ef75acc4fc
-onedrop_film.mp4,pitch,READY,CLEAN,no clear defect seen,,551721c42bb88109aa510542841220daaff5a6781c86d8fee9e728f7bb8afff8
-onedrop_film_9x16.mp4,pitch,READY,CLEAN,no defect beyond a very faint vertical band 16-18,,1c0b08a45b584080d3483b96141a169db177ecbb827bb281449945e2e39e69cd
-pearl_a_film.mp4,pitch,READY,CLEAN,no visible defect,,ae5060257485ba52c0399f814456579533fb5b7497b512eef9f4b8adc42463d4
-pearl_a_film_9x16.mp4,pitch,READY,CLEAN,no visible defect,,c78c6a5f2cc8090c7595f0e232c8d589fca02eb809017d6022911bbbb5621640
-pearl_b_film.mp4,pitch,READY,CLEAN,no visible defect,,3453fde938d5fb10910ecc51f15b2b9e8894f53c1962c81bc1ea563fac699757
-pearl_b_film_9x16.mp4,pitch,READY,CLEAN,no visible defect,,237a9d60e56dc9e8e286ce901077fc06e56de2584ef131465d4daf70b1b07718
-pearl_c_film_9x16.mp4,pitch,READY,CLEAN,no visible defect,,0999258394ef93abe3e1bb81ea925992f1264023d20414926d61f6219889e9db
-precision-routes-16x9.mp4,pitch,READY,CUT,15-19s containers collapse/morph into flat slabs; 23-24s leftover end-card text over the map,,be06e1ac669995661646737f953e692de65bb077d7a5cd9eb5ac0ada359d83b5
-riviera_b_film_9x16.mp4,pitch,READY,CLEAN,no clear defect seen,,65c5c405440894bfb1156b3606d2ba0667af7a0b3b4690451923a0f8b01242f0
-riviera_c_film.mp4,pitch,READY,CLEAN,no clear defect seen,,044aaf843192c595c97e7807f670b75d773b313bc161a314c4d3617d3c7c2dda
-riviera_film.mp4,pitch,READY,CUT,0-8s: yacht materialises out of empty sea at 0-1s,,40ee4a813ad0ae8b4b54efdad6b5e37c140624315ba94b1b6d1331b706706aae
-sec_agri_film_9x16.mp4,pitch,READY,CUT,9-13s fake looped caterpillar-like wheat heads; 14-18s sprayer boom sits in front of tractor while its tank trails behind,,e991018a8ffcb44de789537ef1912debda94a407894156c107e32c791f078294
-sec_bank_film.mp4,pitch,READY,CLEAN,no visible defects,,5b9e041ac736860c565c95df030fd2cb2bc527b937e8640d879a549c0947c7ff
-sec_bank_film_9x16.mp4,pitch,READY,CLEAN,no visible defect,,5554d8db0bf3ce47dba3d43b1386e93df18a20759058882c8b3f50f3e5ebbd9b
-sec_education.mp4,studio,READY,CLEAN,no clear defect seen,,837ae2a5fcbc891f15fe03a22ed74394c5bd62f4a483ab5e01a5c456e3d71fea
-sec_education_film.mp4,pitch,READY,CLEAN,same footage as reviewed films,,e9d9986fd8b831bbed30c8356a8c0fae1902b76cbbe3006ea5eddf37cb966840
-sec_education_film_9x16.mp4,pitch,READY,CUT,19-22s distant group of walkers is a cloned copy of the near group,,9806cb07cbfe849a6c96491ef7f1d4ce0f3a77ff64617e67872c4122ec572c4c
-sec_evcharge.mp4,studio,READY,CLEAN,no visible defect,,c4a7d0992cf7ccba41a298f31961032677faca9c0547587176109a895128e8dc
-sec_fashion.mp4,studio,READY,CUT,"thread-spool shot 9-11: smoke cloud from nowhere, spool colours wash and change",,b3396709c67ac32d00c7f8fdfc1284ff4e04ff40e4ad960baa8cf64c027591a9
-sec_fashion_film.mp4,pitch,READY,CUT,same footage as reviewed films; 3 s bad or unmatched (0 unmatched),,5d40cbd1ffa9f6ead978ffbdd21b43bbffe4ac73eb8b0681ca71456abf705bd7
-sec_fashion_film_9x16.mp4,pitch,READY,CLEAN,no visible defect,,bed57bd3bfeb63bdd5c7b608ac35c065876dd858591bb96598e863120884da42
-sec_food_a.mp4,studio,READY,CLEAN,no visible defect,,216527304f038b51dd9797c4e52c654db8c3fe78dd0bb31e5cf2a241876c5439
-sec_furniture_a_9x16.mp4,pitch,READY,CLEAN,no visible defect,,0cb5a08342a0021a9b488cd2d0f6256a1ded77c5db9d183e76a1772e924624e7
-sec_furniture_b.mp4,studio,READY,CLEAN,no visible defect,,e289ef37b9044dc905faa7cc753bf9e3fe61d4bad8ece78c6390d3c0fd46c4b2
-sec_hotel.mp4,studio,READY,CLEAN,no visible defect,,2cdeb73fc32e568a9ae648405299fe61b8017b7888ef653b40d1c112236648fa
-sec_industrial.mp4,studio,READY,CUT,12-15s stacked parts morph (column count and hole detail change within shot),,e8b79cb92c0cdf11ff4f104d17221c31b786e6bb38ea49aafae46bcfeb06038d
-sec_industrial_film_9x16.mp4,pitch,READY,CUT,0-4s foreground machine/console morphs and vanishes,,e284a073513fcd7e40ac5278d912fc64d5a685bdbe3399e56c8b0db400349089
-sec_insurance.mp4,studio,READY,CLEAN,no visible defect,,57328d815beec10ea6769df3120ba3571aa9273dfe269a0984c52e677234546a
-sec_it.mp4,studio,READY,CLEAN,no visible defects,,7602e31b9b589a0b45083eed3ce38fa126d13a9a63af398aced19f68d1b67576
-sec_it_film.mp4,pitch,READY,CLEAN,same footage as reviewed films,,d3a7a334e24174eb8000eca7392697ca1c6d6812f7f6211e16a1229415c25f3d
-sec_it_film_9x16.mp4,pitch,READY,CLEAN,no visible defect,,06919d9b8c21db8d54e183e8810b59dcd8fae62081830878d5cf6ee0b876fd2b
-sec_jewellery.mp4,studio,READY,CLEAN,no visible defect,,69c4c60702510734ac53a29649dec9ec02bae1d25362c8c987fcfe4f4def4cf5
-sec_jewellery_film.mp4,pitch,READY,CLEAN,same footage as reviewed films,,6d71f1b734365fbea0f6d806b7254d6aa3033868086be58caff3048341985014
-sec_logistics_film.mp4,pitch,READY,CLEAN,no visible defect,,25473f89ab2e798c5085c2687f4e41e24f6d809707149e512855532b65b91363
-sec_origin_film.mp4,pitch,READY,CUT,olives fly and cling to upright crate lid 9-13,,5b65f3914d6f6ecb1fce2ca35e06b4a10f27c488091cf927ba4a25514e6b7576
-sec_outdoor.mp4,studio,READY,CUT,pergola roof bends from flat to curved 0-4,,aced5e4cc760eb00263d785421b1407fab6a2aa8ec663d8fef4492d4392733a1
-sec_outdoor_film_9x16.mp4,pitch,READY,CLEAN,no visible defect,,c53861c1f8009860809e8dc36f55715096f862e5a8f22d6bb66f0cd79753d7f8
-sec_paint.mp4,studio,READY,CLEAN,no visible defect,,08c2302f13896cbcdc69dcdc2de86de8b85175e9478e04c3c0e4a7fc3759ee2b
-sec_pharma_b.mp4,studio,READY,CUT,pharmacy shot 14-18: shelves smear and double (16-18),,9767788af6e0a92c228a0f752b37e48b42128cd3ba70fc41de8cf7f4a35a23c0
-sec_realestate_a.mp4,studio,READY,CLEAN,no visible defect,,805b171535a2d9723c6f27da95a84b308263c88e6d01b506e6a026987cc7564d
-sec_spa.mp4,studio,READY,CLEAN,no visible defect,,2b09011d764748b3123f296dea548c172de21d9e9b7395481a3b74fa60d5f52f
-sec_spa_film.mp4,pitch,READY,CLEAN,same footage as reviewed films,,ad1d4ec14535282d8f497d769fead3c5429c82d51c4278b95dda5b564c9fa4f9
-sec_tech.mp4,studio,READY,CLEAN,no clear defect seen,,a3dbb4af1ce672b01766503df79e7821f778e7c9e6de7d651eb3af88d224360d
-sec_tiles.mp4,studio,READY,CUT,19-22s shower: overhead rain head is gone by 22s,,44d8e38a6757c5fc5a2eb8f0b84aec692bdbd1860a002a1721da9cea6d76a162
-sec_tiles_film.mp4,pitch,READY,CUT,same footage as reviewed films; 4 s bad or unmatched (0 unmatched),,7e601dc1f0e1ba1fa6bad6ae8275c0a12e8d28e93ec4a4871831a00cdb97beef
-sec_university_a.mp4,studio,READY,CUT,14-17s: benches vanish and lawn reshapes at 17s,,cf95445972068562a086322bae91d09b47823165976d1fe6de309c17972bc916
-sec_yacht.mp4,studio,READY,CLEAN,no visible defect,,8126f58d3d1a2156503fa1330a19af7378563002d7b6cc8cd41296b45f678645
-sector_steel_cement.mp4,studio,READY,CLEAN,no visible defect,,34814965ae0b237373a6a22b06a71dd559ba2fa24ca196e834446854f88c97cf
-sector_wine_film.mp4,pitch,READY,CUT,10-13s oversized fake-looking grape crate slides into the foreground; 19-22s pseudo-text paper label across bottles,,c41c830b46c016206f11299f37834896e898aca79f821e5bfd73336dd018b78f
-smokva2_film.mp4,pitch,READY,CLEAN,no visible defect,,1abf1f9afb4c42a9df2fe839c968c4ebe6de6206dc4f34623af2bfa96f94cf6b
-smokva_b_film.mp4,pitch,READY,CLEAN,no visible defect,,40da79b2d9616b7545095ac531241e61f3e0c70cd04cef13e09840f1b0600bc8
-smokva_b_film_9x16.mp4,pitch,READY,CLEAN,no visible defect,,eb986e25a9ba00f3bc7c35159a1c7129881fbbc0806985f5757d2c7b12ec3464
-smokva_c_film.mp4,pitch,READY,CUT,14-18s lantern vanishes within the terrace shot (two central lanterns become one by 17s),,3d8f846cada1b901281f15cd31f92edc1a0d068d210d814eb3533f2400f0402b
-smokva_c_film_9x16.mp4,pitch,READY,CLEAN,no visible defect,,389d0da0b9ec565b7d58f55ff98e05b7561d731849cccf319a47c37b99177b49
-swissarabian_c_film.mp4,pitch,READY,CLEAN,no visible defect,,070d59fa3ae5d49f4f7d637f598ebb6cdc532347234b1e0aa711acb89fb12d51
-swissarabian_c_film_9x16.mp4,pitch,READY,CLEAN,no visible defect,,0ef3eb256658cbb6039cd35463149f1d6f3b40a567fa1679482aaca211c796a3
-tinex_film_a.mp4,pitch,READY,CUT,12-15s Cyrillic end card burned in; 16s old logo fragment,,3726176261c36e7ba0e37b67ec8ed0175ba9fa82a7f5862e86146dffa707ce3b
-tinex_film_b.mp4,pitch,READY,CUT,"12-15s Cyrillic caption card, 16s logo frame",,06a255aeb73ac2b4a60b1492cbeecd53f78f977e160d233f0ad7e4e5c4bb0b8c
-vitaminka_film_b.mp4,pitch,READY,CUT,12-15s Cyrillic end card burned in; 16s old logo fragment,,b37019b34ee6f610cb4bde0dd8f09521cff35af04700ebacc48d4626be4929aa
-cf_energy_3_social.mp4,studio,READY_CHECK_OLD_F,CLEAN,no visible defect,,6d45eb40ec52fafe08e9d26552601aecb332d6f6570ff40f2c6ff88cffdbd7ff
-cf_it_5_commercial.mp4,studio,READY_CHECK_OLD_F,CLEAN,no visible defect,,fe32f3b5513bb3dd3a31f0fbc3e66082b59fb734fb3664140d68e91b601bc626
-cf_oled_6_commercial.mp4,studio,READY_CHECK_OLD_F,CLEAN,same footage as reviewed films,,48fd2ee105741dbe4845517d2c2e0693c19fa47d56a442938107539e9c8ce3f7
-cf_steel_cement_4_commercial.mp4,studio,READY_CHECK_OLD_F,CUT,14-17s hook sling passes through the beam flange and the man's grip on the beam is implausible,,3c151b22331b21b1f7c9e7a63d85e3bdfe575d121d6db94a5f1644eded26b234
+absolute_a_film.mp4,pitch,READY,CLEAN,no visible defect,,35e68e97ea5242a1eb625538ab658700cde200c5bf549e003f12b1be54a4e913
+absolute_a_film_9x16.mp4,pitch,READY,CUT,19-20s fake-looking CGI milky way,,b6a1c3c1e76108b474da8c7dd69fc9e7529703cf0fbf0cb458dfa0fbb6976cd3
+alliance_film_a.mp4,pitch,READY,CUT,12-15s leftover old end card (says not published without written approval); 16s fragment of old neon logo,,500e325d3454f28c1d1ad0cf5b94eac92f5799a8f37e9f71c7922e1fef724a65
+atara_b_film.mp4,pitch,READY,CUT,10-11s green roof appears on canopy (shot 7-11); 12-15s a flame floats over the sea beyond the railing,,77d33b56951a2c2aaff520a01dd0ad20d44d533ebbde933ddb59958cac40cc09
+atara_c_film.mp4,pitch,READY,CUT,14-16s sun disc renders in front of the tower (16s),,ab87705241bc5bc296379e8ec7cdfc2c284ad5bd9dc6a359690f31a5dd69ae10
+autonesi_evoque.mp4,pitch,READY,CUT,12-15s Cyrillic text card burned in; 16s old logo sting,,9641f3c6a7275a5b03253771f9fff926039a39c85fa64e782dec1ff95edf5607
+autonesi_evoque_9x16.mp4,pitch,READY,CUT,12-15s card has burned-in Cyrillic; 16-18s is logo only,,c6ab7af01fdb31332c3452e611bb5fe7754bacc81ef1dec614f443c044de2b00
+autonesi_jaguar_9x16.mp4,pitch,READY,CUT,12-15s Cyrillic title/address card burned in (then logo 16-18s),,e04b827d95875c0ccee381e9ed86e14bdf74db3d1f9a092775fa8dffcc63f157
+celebic_film_a.mp4,pitch,READY,CUT,12-15s non-English end card burned in; 16s old logo fragment,,0a723e0ecf8530980ce2a88376b82fa802fda2f06c48f61ac08d7636f1da801f
+celebic_film_b.mp4,pitch,READY,CUT,"12-15s non-English caption card (Montenegrin), 16s logo frame",,ac99a0a62e1c64b3cd925614bf67667aef2d96482824aa828f7059fbee804988
+cf_agro_1_story.mp4,studio,READY,CLEAN,no visible defect,,aee324f4834d9c2f7e01b6d13522c8090d0fe0475966446ac7d79554d3e031d8
+cf_apartment_staging_2_social.mp4,studio,READY,CLEAN,no visible defect,,f33e4946189a3262bc6753ea0e2cb7e0316c0fb683d9a2bba6bec2a19e99b1aa
+cf_apartment_staging_4_commercial.mp4,studio,READY,CUT,"18-21s balcony: railing/plant/hand geometry breaks, red blob at hand 21s",,aaa9b52cdecf1cb2dbbfb32061de90d01b26208534c333fb08d5af9845a2ab41
+cf_apartment_staging_5_story.mp4,studio,READY,CUT,quinces morph in number/shape 9-13; cabinet stands across the doorway 18-21,,12f114e44a41a998d9ab78bf4c15bd9a2e5f489ef00cef3d0f42e66f828cb758
+cf_automotive_5_story.mp4,studio,READY,CUT,5-8s polishing close-up shows a different car (other headlamp and fender shape),,d06855c87e5b143b2f3d36b30fb622967305bd7e249a84e67d968748744a014e
+cf_banking_1_commercial.mp4,studio,READY,CUT,0-4s dough ball turns into a loose flour pile within the shot,,ee69e35e5d39db85746466babee3a57014020a6480caf9dece46af9c22a48b30
+cf_banking_5_story.mp4,studio,READY,CUT,18-22s dark fin-like object stays fixed in the middle of the water ripples,,d8cfb8432293f44d7f255fb28ecbd01be4d7f0f250937aaf11bdbcc88661fd11
+cf_beauty_1_commercial.mp4,studio,READY,CLEAN,no visible defect,,973d429d5a717559c36aa771ae690324504b9b17218087edf58f6dc4c7b09c81
+cf_beauty_2_commercial.mp4,studio,READY,CUT,5-8s mirror reflection does not match the man (wrong angle and face),,b1c5c85787439553debf80a942b96830cc744a5c8e2a234eedd4c765c3744f6b
+cf_beauty_4_explainer.mp4,studio,READY,CUT,14-17s mirror reflection wrong: foreground hand does not match reflected hand with spatula,,ec18a6a4f4e2004732b93a8639f840b59de8df9051394d9f937f7a79b1fea6f1
+cf_beverages_2_commercial.mp4,studio,READY,CLEAN,no visible defect,,f6494dd3633c9cb78831fad551391bd65a5c9e471b8a1a03ae3be6b771c4576f
+cf_construction_2_social.mp4,studio,READY,CUT,0-4s hook rigging morphs into malformed rings and a broken hook hanging loose,,9a1dd089502850c6669b00c07b7f3606671911ad927c6253a6785cbe2c7dfc6c
+cf_construction_5_story.mp4,studio,READY,CUT,"14-17s stone block floats and overlaps an already complete arch, hands detached from it",,785c3d5549520d939c6cb4fd659682755dcd645cd9978de927da71aa10d68509
+cf_developer_1_explainer.mp4,studio,READY,CUT,"18-22s curtain detaches and floats mid-air, sofa back warps",,3a6c2188329471e019b9ff119bc4834a33105de372650acee563d89e0911100d
+cf_developer_4_commercial.mp4,studio,READY,CLEAN,no visible defect,,04424f9ed3c200feb3e53dc1affd8c73dfcd670ed131a878cf4775fdd9c36e5f
+cf_developer_5_story.mp4,studio,READY,CLEAN,no visible defect (18s is a transition blend),,fd8a485c983e83992a6cff28dcc2fa38007561977d3709a9f4054574ecf12e08
+cf_developer_6_social.mp4,studio,READY,CUT,"crane shot 0-4: load chain runs near horizontal to the hook (impossible rigging, clearest at 4)",,894020302a226d74a2b7a6aafa1bf0d5f40c0fcde2851f3289c1387597136aea
+cf_energy_1_commercial.mp4,studio,READY,CLEAN,no visible defect,,32a5172182af0e67d9fd94cbaea87c4d8382b2bd1c7fea526b02801736f1c68f
+cf_energy_5_story.mp4,studio,READY,CLEAN,no visible defect,,9eb60740fd47043054a5c40060cad08373d4eff2fc94a50b1789d9292d4e698b
+cf_events_2_commercial.mp4,studio,READY,CLEAN,no clear defects (motion-blurred hand at 9s),,e6b798ec523c7e162689010e0c21585f6d219be414592f311d9b9961d72f5d5f
+cf_expo_stand_4_commercial.mp4,studio,READY,CUT,5-8s shelf unit shrinks relative to man; 9-13s shelf unit collapses/morphs,,3e4a6cdb12184294aa8de76f7835f178676d31380e69fcfc034944577b2d02a6
+cf_food_1_story.mp4,studio,READY,CUT,23-26s chairs materialise semi-transparent on the left of the table and replace the basket,,8666bb734b0e89ce1e217fe931603cb611178784712ce8e07b9a0cada871628c
+cf_food_4_commercial.mp4,studio,READY,CLEAN,no visible defect,,978d24e02c8ff9247675330d928747307f9734915eb0beb6d7d72a942341314c
+cf_furniture_1_commercial.mp4,studio,READY,CUT,18-21s steam artefact washes out face/eyes (19s),,a7debc4b395127f7350438670d4062d1afe02f5446470446203617451f61aba2
+cf_furniture_3_social.mp4,studio,READY,CUT,0-4s cushion rotates and settles by itself on the sofa,,54011dff5f4adcfe4abca330a26cdbf05056eeb32eecaa0cb333b1183a624f01
+cf_health_1_explainer.mp4,studio,READY,CLEAN,no clear defect seen,,f66fdfc3955e2886839cd6a0d2784d5113a265fa702b1e27d5eeae4c340b4f5e
+cf_industry_showreel_2_social.mp4,studio,READY,CLEAN,no visible defect,,a1588c87e63da53b1bcc4f672dd150d3c1f069eda3609e5cb3f975efac49c526
+cf_insurance_1_commercial.mp4,studio,READY,CUT,"9-13s blank glowing phone, and a glowing orb on the man's nose at 13s",,3e028dce7aec191040db424e8152f22ee0996f8df36b6e69f9b72b2db1dd515f
+cf_insurance_5_story.mp4,studio,READY,CLEAN,no visible defect,,b62433dc82bbf544fc6a532db52febf206df709868f37cbe0051bf7d8477a24f
+cf_interior_design_3_commercial.mp4,studio,READY,CUT,"14-17s: watch face changes from light to dark within shot (16-17s), face differs from earlier shots",,9fc16ca40e3d3b7dd6f7b461e7504009c3e5cc0d25f1c43d0bc22aead6332187
+cf_it_1_story.mp4,studio,READY,CUT,5-9s door frame materialises in the glass and swings out from a high-rise window,,72474efb94d6b2c2272df87373878dd6424f185b6fdc2fe749c080c65b856a1c
+cf_it_4_commercial.mp4,studio,READY,CUT,0-4s: lead is visibly a different woman from the same character in later shots,,4518daf8e142e7bbe48001a0232b7a8e254762bd443e0ffaa549a14501a3f127
+cf_logistics_4_explainer.mp4,studio,READY,CLEAN,no clear defect seen,,56601d99fda27be91e7137837aa2b6d6246bf87f5a9548e5bd94248be5f64139
+cf_logistics_5_story.mp4,studio,READY,CUT,9-13s unsupported red-white barrier arcs across the sky; 23-26s highway sign appears at 25s and vanishes at 26s,,5c7515fd77c52145c51236a649ff4699223ff3f96b900a4ef6ec1a5e972cbe70
+cf_office_fitout_2_explainer.mp4,studio,READY,CLEAN,no visible defect,,c31d54bfd3ecc2e434f56c5feb4f22242e27dd00fb27d84f3f3c794ee070c01a
+cf_office_fitout_3_commercial.mp4,studio,READY,CLEAN,no clear defects,,b452c74a51aaa7e16c937b639a0c2a062f7cef895ac75dc177bc2f26d2dfa1ee
+cf_oled_1_commercial.mp4,studio,READY,CLEAN,no visible defect,,aff3f77ad581becad17b7402aa1fc88e3b7bfebc12f8056d52917c5d04d71cbb
+cf_oled_2_commercial.mp4,studio,READY,CLEAN,no visible defect,,b88446e05ccd88d2ba92d4aae228945d6dae4122c5c38b00e450905de9cc43fd
+cf_oled_3_commercial.mp4,studio,READY,CLEAN,no visible defect,,fb86a7a247414e30037fb5facaf030d821d3a62657d69d765ec7226cac259799
+cf_oled_5_commercial.mp4,studio,READY,CLEAN,no visible defect,,7e7b93adbec6f121f308d91898fe8595f1d159b6952a4074b17e596ba39f6b50
+cf_pharma_3_commercial.mp4,studio,READY,CLEAN,no clear defects,,7a4a425c25df12f1233fd4865a41d87b9a1f470740fb097091a1b52e56f9721b
+cf_pharma_5_story.mp4,studio,READY,CUT,9-13s an extra man in plaid appears in the foreground mid-shot,,d283a77c2005b9bb7bf295b2cf22203c98a0da3e4b7467460ed72ace190c2f9a
+cf_product_launch_1_social.mp4,studio,READY,CLEAN,no visible defect,,757ebe48ea17693d5b7932f41ef515eb98f103bb3ecca23e8daea253e67eda57
+cf_product_launch_2_explainer.mp4,studio,READY,CUT,5-8s beans stream from under the closed hopper lid; 9-13s deformed looped steam wand ending in whiteout,,c2e8c5661a4ca9f4290516bc9ddd62bf9005902f96832af1e992438dabdcfd14
+cf_product_launch_3_commercial.mp4,studio,READY,CLEAN,minor only: small green lens-flare dot on sweater 16-17s,,c9f00dbe33752a9e01226ba7397877dff41c86b6309f22462964db2a3f291f6a
+cf_product_launch_5_story.mp4,studio,READY,CLEAN,no visible defect,,633cff9a5b3bab739f10d8039e8e1e3d0ad5dd1975d843ca3661ac69ce42cfa8
+cf_recruitment_1_story.mp4,studio,READY,CUT,5-8s two robot arms fused into one shared wrist/linkage,,d3bf41e72464abd1b09dec2026a166c7ab8a82db20e903ae49d74e6e69aa6ef8
+cf_recruitment_5_explainer.mp4,studio,READY,CLEAN,no clear defects,,8e72429d70886da5d3e90268fd0e0ba7ba337f5f2e38badc0f4b23920c048729
+cf_recruitment_6_story.mp4,studio,READY,CUT,9-13s laptop on table flattens and vanishes,,e2b99007ded66c55b570566df1fb739bcb2fae552c394807b999267e082d1e09
+cf_retail_1_commercial.mp4,studio,READY,CLEAN,no visible defect,,a3c9d089d6f6a216c1ec4b79021fb767cca050f67bd807f5d77addb29ce2f0ce
+cf_retail_5_story.mp4,studio,READY,CLEAN,no visible defect,,8f9c4f7271858224d7d7cc66ae477adbb874a0b05f6d7965921dbb1ea440dcb1
+cf_retail_7_explainer.mp4,studio,READY,CUT,"14-17s: jar count changes, one jar gone by 17s",,50451bb28431b4c378311cb4ad3f00a7a4d14956f651f2bcdb4fcc59fac660ca
+cf_road_3_commercial.mp4,studio,READY,CLEAN,no visible defect,,217ed33f45ecfac8252ec07691d0f2501632e54698af70ca6214db0d7c06daad
+cf_road_5_explainer.mp4,studio,READY,CUT,"road roller machine deformed, blade/body morphs 14-17",,6536eb694ffc85d6033cf154880e3bd73e1c3ee0f9ed858bd22e14291c78c571
+cf_steel_cement_1_explainer.mp4,studio,READY,CUT,18-22s concrete turns into dry gravel lumps; 23-26s rebar bends like rubber,,c3e73ee63fdad2ed2620d394b61753e66a470610ebbf3dc0445fe81db61666bf
+cf_steel_cement_3_commercial.mp4,studio,READY,CUT,9-13s rebar bundle warps as it turns; 14-17s hand peels an odd flap and shadow out of the concrete wall,,5f66a7536368e982aa8c9e0836a1d2fb57daad0b7ae32639368e51e939d116e2
+cf_store_fitout_3_commercial.mp4,studio,READY,CLEAN,no visible defect,,feda5418cece61b494bd92ba5d4433ae9825801055daa45299fe6d76574cf051
+cf_telecom_1_commercial.mp4,studio,READY,CUT,9-13s cable light on rock: brackets appear and change shape within the shot,,a11d09140c65ffc787e51f5f78cc9a12a689269c08ca51c6bcf9c4daa2332e24
+cf_telecom_5_story.mp4,studio,READY,CLEAN,no visible defect,,7012798b75a76953e535323b5260411d19eb8a4492d0f7b41c912bb9facbac3c
+cf_textile_3_story.mp4,studio,READY,CLEAN,no visible defect,,bce0c2cb2c36328acb48b1aa38e2a4174e071e21a34906c0adcfd4cbc4fae775
+cf_textile_4_commercial.mp4,studio,READY,CUT,5-8s mirrored-edge padding artifact at both frame sides; face also differs from other shots,,965db5d1d51973006c4c4b32eaa3d51931f7ee8edf90ba3c29bdcedd627ee4e0
+cf_tourism_1_social.mp4,studio,READY,CUT,0-4s nonsensical gold tube with white lid stuck in the mug,,6d4c8415b072866031e6cafc1cc6676ab5b407b213c2819c321a3e1da0c3edcf
+cf_tourism_2_story.mp4,studio,READY,CLEAN,no visible defect,,ebf1b54977d73467052b42c54809600d466f47826676ac8444e10e6f4e6032d4
+cf_tourism_4_commercial.mp4,studio,READY,CLEAN,no visible defect,,d8ea416b3fe72a25653025e1a8e8dd5bce490ab785a87b1f21e1f8528a4ed8c3
+cf_tourism_5_commercial.mp4,studio,READY,CLEAN,no clear defect seen,,cfb9402933c10b9efa089a106b0415ce527c7aed511272775b731e5cc92c5fd8
+cf_tourism_7_explainer.mp4,studio,READY,CLEAN,no visible defect,,2e1386988dfffb112af9f0ee0b4ceefc016593b279b6a682c0d08b04032cc5e0
+cf_wine_2_story.mp4,studio,READY,CUT,"9-13s: grapes and stems hang as a floating column over the crate, unreal physics",,5e8cd050f037eb7634088153dadc662eef312edc07dbade8b37855ac3541305c
+cf_wine_3_commercial.mp4,studio,READY,CLEAN,no visible defect,,79c27162390da529f01a9a4330615f5efded5d3b4945ee832d833d9fe4ebeb1a
+chargego_b_film_9x16.mp4,pitch,READY,CLEAN,no clear defect; carport design at 9-11s and 17-20s is odd but stable,,104c78f432377e4f48b0ad15a87df0d48468189e9a46fb2c40f1fe6acd170b20
+clonakilty_b_film.mp4,pitch,READY,CLEAN,no visible defect,,e304b91afc1643d6f3f1001dd35c7f8cb230cf4670bb638e58d9952699556d25
+clonakilty_b_film_9x16.mp4,pitch,READY,CLEAN,no visible defect (stylised drip 14-18s),,73da61747536d1539cde1b29632d0e65ae773e8c759c712b94c5fa6a0d7622f7
+cn_byd_shark6.mp4,pitch,READY,CLEAN,no visible defect,,c604247f94e066886735960f1a63da1a456798afc49bc97f564082b088d7c302
+cn_byd_shark6_bumper.mp4,pitch,READY,CLEAN,same footage as reviewed films,,fdae6771f7e8795331a635926eaeae0e583052bfc218258a09c658690b2b1683
+cn_gwm_tank300.mp4,pitch,READY,CLEAN,no visible defect (5 s film),,c294cec794b7024103dfce3069705cc6c353e31d0044ebba305bcd1d741146dc
+cn_gwm_tank300_bumper.mp4,pitch,READY,CLEAN,same footage as reviewed films,,207368b40bfbafb3d00471a6324dd62b7f97396f8aa899c387ee499352e33ba7
+con_be_filliers.mp4,studio,READY,CLEAN,no clear defect seen,,0046986282e98ca8e47c9d88ad305f5a14f8f30b30c76f7209b18dc9b52d7f21
+con_be_my_sherpa.mp4,studio,READY,CLEAN,no visible defect,,2137a8b84c2bc6b969c8e1bc259376cf3d855b25e69c02eb834d8371457df42c
+con_be_renson.mp4,studio,READY,CLEAN,no visible defect,,bf5a1571e34c03a815568906025add8c50554507821f1c3cf6689de964b4f1e2
+con_dyness_b.mp4,studio,READY,CLEAN,"no clear defect; charge-flap icon goes dark at 14s, reads as an indicator switching off",,6de3b6b9dbf9aae8b80040ec4c88a70f2830f8f08d2d1883988d50e01bf1eb9a
+domes_c_film.mp4,pitch,READY,CUT,5-8s and 12-15s: umbrella reflections appear as detached discs out in the pool,,9b1926905ae3a59645ba9047952552d306c91aed4cb96fdbc9129e7eccd3f650
+domes_c_film_9x16.mp4,pitch,READY,CUT,5-8s and 12-15s: umbrella reflections detached/misplaced in the pool,,75d897fb0d2bdecd645948795852d73b10ebcba1ad270885e5bd184db31827f8
+dongfeng_a_film.mp4,pitch,READY,CUT,5-8s: garbled pink neon sign text,,dd17962417108d896aa4a6237abcd4999f91d242603c7e9947e38a81cb9ad228
+dongfeng_a_film_9x16.mp4,pitch,READY,CLEAN,no clear defect seen (background neon signs are indistinct blocks),,6ccda417ab37be349bb4504c05701db87b46cdf6fe8481d8e8d90412bf1e7110
+dongfeng_b_film.mp4,pitch,READY,CUT,19-22s wrong reflection: a bright '1' shape that does not match the car's lights,,165ee4d9a355abff0c05251174c2c16bf7ac426d096cc426dee7d94c23a32663
+dongfeng_b_film_9x16.mp4,pitch,READY,CLEAN,no visible defect,,da88ee96df291de9c648d1ede160f6f9222d59db38c4a690bdf080d8476573f8
+dongfeng_c_film.mp4,pitch,READY,CUT,19-22s garbled pseudo-lettering badge on car grille,,5bf059f9023c3c197ae271d047cc8da1d0dd5341a98f614d31c79b2fb142badd
+dongfeng_d_film_9x16.mp4,pitch,READY,CUT,14-18s huge chimney-like steam column from a mug on a pole table,,2b17c757092bd6abcc4fae1a824b5e52cfb433c49cad9287660591dba8d7d458
+dongfeng_e_film.mp4,pitch,READY,CUT,0-5s garbled lettering on shop signs and obvious 3D-render look,,792933a016e53cf54e20e883cd2c749dd280cc433c9dccf85317ef7a6b77c106
+dongfeng_e_film_9x16.mp4,pitch,READY,CLEAN,no visible defect,,ca2e3abc4a67e55dbf0853199a6eb9d40958012968139ac6ccecd569e478ffb6
+dongfeng_f_film.mp4,pitch,READY,CUT,5-13s and 19-22s garbled pseudo-logo on car grille,,d5a1da51152803a86358d8ebefd14577c3c6da0d642dd883d94c946303b4e2a2
+dongfeng_g_film_9x16.mp4,pitch,READY,CUT,19-22s parked car turns and emblem changes; lamp post appears 22s,,6efcf6fd3bd3849dad13557ad6167de929f221f7f2d3ddb64762a8fdff7176c2
+dongfeng_h_film.mp4,pitch,READY,CUT,19s night car shot: grille badge is a pseudo-logo unlike the badge in earlier shots,,46a7c386979df207fec6fb44501d3b69059c1ab0aa24a5d6a438acf872750064
+dongfeng_h_film_9x16.mp4,pitch,READY,CUT,19-22s night car shot: semi-transparent pole ghosts across the car around 22s,,af189d3447c1fc80c96a03b3636c9cd1820031d107f9fdca9cb0b602811ad7cb
+drugitir_povezava.mp4,pitch,READY,CUT,32-35s Slovenian title card burned in (then studio logo at 36s),,b7b7a7f83a93791bb5fd8620f9d79a68f6843d1500d5dee36f26cce017deddd6
+drugitir_povezava_9x16.mp4,pitch,READY,CUT,16-19s impossible viaduct geometry; 20-23s pasted-in hikers with clipped second person; 32-38s Slovenian caption card and end logo,,dcecbe0bd8ff4a380b4a2a0fdde1f5bfb5332ccf9e6440168da828748594e29d
+dyness2_film.mp4,pitch,READY,CLEAN,no clear defect,,b14d33bda8bd3e82e6987ae2215d3b55d1048ce413bbb89522e93776e55914dc
+dyness2_film_9x16.mp4,pitch,READY,CLEAN,no visible defect,,e9ca4f568384a6afb3c97938ae21ea0e542eb1ca1a2489bff79cc1b8675ff0a2
+dyness_b_film.mp4,pitch,READY,CLEAN,minor only: small generic car badge 12-14s,,bdc517dc19f9ae9e5de7bf35568028a35104a25e4b3efe07b7a8612e8d66d43a
+dyness_b_film_9x16.mp4,pitch,READY,CLEAN,no visible defect,,963a6bc626edbde4d3450364fda824aef4d3429dc5291c3a2660b8476ac6b651
+dyness_c_film.mp4,pitch,READY,CLEAN,no clear defects,,3e4af21a175c42aaf9109f8f137678223bc6d033a25b7258e8d1c47f4cf2aba9
+evn_a_film_9x16.mp4,pitch,READY,CUT,12-15s garbled flat plate-like object/marking on the road beside the car,,5a4abd1b88c7eece7abff4bdb970bfedac11e330bbabc48d30088926e24cede2
+evn_b_film.mp4,pitch,READY,CUT,9-15s: implausible roadside post with holes used as a charger; car parked on verge beside the road,,c2ea12afc7eeb20584e9e316e9cc2d658ddf36e0fe47e5eece14844daaa96d8a
+evn_b_film_9x16.mp4,pitch,READY,CUT,"0-4s malformed curled coffee stream at spout; 9-14s car appears beside charger, odd cable/charger",,c5b5226e3cb0a57fa00e30ab7d109fc15f3ba55b0a9f501327018a75ea3647e7
+fairline_a_film.mp4,pitch,READY,CLEAN,no visible defect,,d1f68c5b5182881bc4f1afc009dfceed0d4ba6487a360c9e2aed433bc2d7804a
+fairline_a_film_9x16.mp4,pitch,READY,CLEAN,no visible defect,,f337c849c696ded0d0017fa8264ec325e94ca5308458281e15876240a5971373
+flexled_d_film.mp4,pitch,READY,CLEAN,no visible defect,,b109bbdc08a8b2ced88c0c7715f0bf12db556959002ed899d1c6f679cddf200e
+flexled_d_film_9x16.mp4,pitch,READY,CLEAN,no visible defect,,0111187820f6d46b11337c6faea7f4c5b0974bab187ad38a7f35bda705fac0ca
+flexled_e_film.mp4,pitch,READY,CLEAN,no visible defect,,d6eb024c36aa7a00004c7d20fc5f6839f3619a3f251802043a6fda7f9b807529
+flexled_motion.mp4,pitch,READY,CLEAN,same footage as reviewed films,,54a82f454baab2a568fdca54f9f19290447c95848c2991138d758170b0c7edee
+flexled_shape.mp4,pitch,READY,CLEAN,same footage as reviewed films,,733a9e05349537b6fdff759e58b6c72dfdc5bf46d9df649ce21b00152a69462c
+flexled_shapes.mp4,pitch,READY,CUT,12-17s leftover title card with burned-in 'Not published without written approval' and logo sting; footage 0-12s clean,,021ba3f4e7c07b2551f4eb7bf39d1964bfe5a527a403d1a47d69b0253b8fa97d
+flexled_wraps.mp4,pitch,READY,CUT,same footage as reviewed films; 4 s bad or unmatched (0 unmatched),,caeb9f4e5a3829701489c12badde1d352379ee34ee455db824f5af98d1f9fdab
+fountainepajot_a_film.mp4,pitch,READY,CLEAN,no visible defect,,d284963efa7c2dd70ee5c0017adb511fb8b94c9b519fa4636cd12078b143282e
+fountainepajot_a_film_9x16.mp4,pitch,READY,CUT,5-6s: white cushions/towels float above the trampoline net,,37b14cf1cab1092777ec9a26203ea6b6c049bf81c89bbc4775022e11fde77bc9
+fv01_probij_en.mp4,pitch,READY,CUT,garbled plate and hazy lettering 12-14; note: small plate text at 0-5 is slightly malformed,,66cadce97fb4555ce05527c1dc909fb687915fba9ea256d60bbb11308081df2a
+fv01_probij_en_9x16.mp4,pitch,READY,CUT,garbled plate 0-2; malformed plate and truncated lettering 12-14,,7822383c4a3b494b5b38a477e32fa0393f9c4da0130188ec31d5272512f8e813
+fv02_nokjen_grad_en.mp4,pitch,READY,CUT,"3-5s water bursts around a stationary truck, fake CGI look, garbled bumper/plate lettering. Minor: plate reads TUMLAND-like at 12-15s",,7e0cf3bde868e57e4e8e085f3b396adc5892ba4d986982f9cdf53fc82ca4ea1a
+fv03_reka_en.mp4,pitch,READY,CUT,0-2s truck sinks into river; 10-12s truck sails down a deep river like a boat,,f74e22429f144609c2cc26568b287be97571a04e85f5b86e505a96335439abff
+fv04_nevreme_en.mp4,pitch,READY,CUT,4-7s steering wheel reads ROTON; 14-17s gibberish number plate,,237cead992f5b4db219d6cd635994f234e15c883f0252002df29aaffb86e54a1
+fv05_zima.mp4,pitch,READY,CUT,same footage as reviewed films; 7 s bad or unmatched (0 unmatched),,90aef83434f5146926f01ef7e1096bda0f3be04c4489460e2e15b53b71f94fd8
+fv05_zima_en.mp4,pitch,READY,CUT,garbled plate text 12-15; 0-2 garbled plate/badge and truck turns blue,,90aef83434f5146926f01ef7e1096bda0f3be04c4489460e2e15b53b71f94fd8
+fv07_molnja.mp4,pitch,READY,CLEAN,same footage as reviewed films,,377439f2656e9112ee9bb29e351296e0b969117bc6ee4e36721f66855103d94c
+fv07_molnja_en.mp4,pitch,READY,CLEAN,no visible defect,,c203c58ec065f25a84c5015f346d9b35e2bc07a0a5799168cdcfe4e4bafcd401
+fv08_vlecna_sila.mp4,pitch,READY,CLEAN,same footage as reviewed films,,041d559d151eb2d64f547f10723fdb9f393db3ec5a379550b7863aa6aead8cc1
+fv08_vlecna_sila_en.mp4,pitch,READY,CLEAN,no visible defect,,56114f33b41ebc5987a30441edca590260bae719031447445d15ed3668a464a5
+fv09_raboten_den_en.mp4,pitch,READY,CUT,6-8s deformed clear blob at the tailgate corner,,5b076e59aed356eed7e0ba6ea3f855c7cf8a2f9090992c1d04edaa15b492c527
+fv10_osum_boi_en.mp4,pitch,READY,CUT,6-7s garbled hood lettering and hazy see-through look; 8-11s plates misread TUNLAND VG/VS. Minor small pseudo-glyphs remain on bumpers in kept shots,,62dff91616c47c5a8addac94eb0d4585bfac05dc9e6e80e5a9d95754d37b1e93
+fv11_pelisterski_oci_en.mp4,pitch,READY,CUT,ridge-road shot 7-9: truck oversized/blurred then shrinks to a speck; note: tiny plate text is pseudo-lettering in 0-6 and 10-13,,3dc778e650629d7b96e7b59406da4c7bf69bbc34866c4a9538564b3327f739ef
+fv12_patuvanje.mp4,pitch,READY,CLEAN,same footage as reviewed films,,b2c5331b3bee24629b37f1fd537cb2359143f1baf995b88f1be7ce6207f4c63d
+fv12_patuvanje_en.mp4,pitch,READY,CLEAN,minor only: slightly deformed plate lettering (TUNLAND V7); truck front design differs between shots,,8051f880bf66ce33ac59de09f2a38f0aa992876bd75dbdc95b54ddb1c925dc4d
+fv13_sumrak_en.mp4,pitch,READY,CUT,3-9s: garbled lettering on lower bumper (and on hood 8-9s),,4af937ddeed53f589d0ff43d235ee23893582095c921f882892676823951fbd5
+fv15_nosivost.mp4,pitch,READY,CUT,same footage as reviewed films; 6 s bad or unmatched (0 unmatched),,9d70bc9311c749008daa915d4db5b2e3390541abbac18ecbb2492e6feedb6641
+galens_film_a.mp4,pitch,READY,CUT,12-15s card has burned-in non-English (Serbian) title text and disclaimer,,64142797fc2bc80d6e4000e22462bba0978661ac07ecf35abe0c441a866e6509
+gulfcraft_a_film.mp4,pitch,READY,CLEAN,no visible defects,,8205117c377230918bbcbce6744f4c4274d6ccc8aa086fd0f17066cf09b835f2
+gulfcraft_a_film_9x16.mp4,pitch,READY,CUT,garbled name lettering on hull 14-18,,53c19faaf1bb77094dd6c48817b3956777cafbb42197f7a2981eeafedec43744
+lanserhof_a_film.mp4,pitch,READY,CLEAN,no visible defect,,c36cae718bd2b7ac01ae83a44c6de6f890e3090352bd68c99559de2c7d32f222
+lanserhof_a_film_9x16.mp4,pitch,READY,CUT,9-13s bed doubles and the glazed door turns into curtain within the shot,,2d21d3b1ba7d8860a56bbb5c83e3ac247172444634ae3a26db7b4a2617873fb5
+led_muxwave_show.mp4,pitch,READY,CLEAN,no visible defect,,ee79e0122abe0dac6616342ace9c0f7dd804c7950ad1d261740d64bbd56fea0a
+liquid-blueprint-16x9.mp4,pitch,READY,CUT,5-9s chassis with no mounted wheels and a lone detached wheel beside it,,342eb951b7fd3a7e18e3ebda5b2aa2766e3b7434f2d9f78ae3087c61abd37ba9
+liquid-blueprint-bumper-16x9.mp4,pitch,READY,CLEAN,same footage as reviewed films,,f67199bd4e37f6e33340bded45ecf9e5017bbd9c37483078ab3a446b93c9b009
+makpetrol_film_a.mp4,pitch,READY,CUT,12-15s card has burned-in Cyrillic (Macedonian) text,,9ab5e04424c6dd8639c80687725e9ec5c5bc0826244b0c2227f31f044ce0f218
+makpetrol_film_b.mp4,pitch,READY,CUT,12-15s card has burned-in Macedonian Cyrillic; 16s logo only,,258be2520a159980af0bb0b8307e62f59eed5274fcba91f9605ad8458152069b
+maktur_a_film_9x16.mp4,pitch,READY,CLEAN,no clear defects,,2c5398b119fb857c51df19304822f2bb7577c30ee2c6b3484e6c95d9284eff2f
+maktur_b_film.mp4,pitch,READY,CUT,19-22s hotel geometry morphs (roof and curved front change shape) during pull-back,,a8fbd1c2beeee1cab06214cc57487d9bb0d9e0e47f02be3a5dcb2731012cf739
+maktur_b_film_9x16.mp4,pitch,READY,CLEAN,no visible defect,,d52fbe4ad310f26d8a10604e29e42a171e4f27bd3a09d3982ece9736e369ddba
+maktur_c_film.mp4,pitch,READY,CLEAN,no clear defect seen,,14b5bfde94539010b2fc08236e9c238fc7caee2f6af19a8368c6966cc53db06b
+maktur_c_film_9x16.mp4,pitch,READY,CLEAN,no visible defect,,b9bb36cac2d463fb80f217fbe133dc637c456de8001c481a8d72f1fc5af50ba8
+mammotion_a_film.mp4,pitch,READY,CLEAN,no clear defects,,73a9bf2c991ffd05fa0020deecf525b65569994366c16a8f25e0f76498435b37
+mammotion_a_film_9x16.mp4,pitch,READY,CUT,19-22s mower wheels and body melt into blank shapes by 22s,,b7b19fc83b855084b9b548ad161cd66dd43f9b871f0f87cbbe6b089b39d9614f
+marigona_film_a.mp4,pitch,READY,CUT,12-15s Albanian title card burned in (then logo at 16s),,68bec497f50482101067d29601450023338da7196071eb907bacb2e11918def5
+nishane_a_film.mp4,pitch,READY,CLEAN,no visible defect,,5010122739616be4238cc376d5a3f897b11cb2e2a43b1f7233a5f87dd2de94dd
+nishane_a_film_9x16.mp4,pitch,READY,CLEAN,no visible defects,,644a022ade508c292f78c6ac95e250b863e3f000a29fcc24b7e863322768b085
+oled_living.mp4,pitch,READY,CUT,same footage as reviewed films; 5 s bad or unmatched (0 unmatched),,22558a8d43dd60bcab388a45c3e2256f0dc4107c28931fdb5722ee29e09f6c5e
+oled_public.mp4,pitch,READY,CUT,same footage as reviewed films; 5 s bad or unmatched (0 unmatched),,18e911ab9c204b3302e5ac645c9afc1d44bc63fc987c69948e9c981abb6ecb9d
+omniyat_a_film.mp4,pitch,READY,CLEAN,no visible defects,,ed390491ca3c41a26090baf90629594b6c3a567f9f380c8cfac0dfbd1cdc1100
+onedrop_film.mp4,pitch,READY,CLEAN,no clear defect seen,,7e422291e7dd1bd976bb0db6c6702533a8addc51104af99af5a70a608780669e
+onedrop_film_9x16.mp4,pitch,READY,CLEAN,no defect beyond a very faint vertical band 16-18,,99b4126db4e78a4d9ca38aacc931f9d4b5c44d85524be2adc0474e55237221c4
+pearl_a_film.mp4,pitch,READY,CLEAN,no visible defect,,a55974984b8c09e04e00c0ccf952cd0a1d667c59cfbccb74a45723f19763a8cb
+pearl_a_film_9x16.mp4,pitch,READY,CLEAN,no visible defect,,c1a768bbe19716717f4600f7f2b7cb0b5bd39086d16e7e4baa48ea580e194379
+pearl_b_film.mp4,pitch,READY,CLEAN,no visible defect,,ec15c85680c6ee18488cd7ef544c25bc3cb62c30411c2ce8b4970ddeb1927ef5
+pearl_b_film_9x16.mp4,pitch,READY,CLEAN,no visible defect,,b8015a62a1dec040efc2607666e508edb8d15409c4ec5e7fa91fe9c93a1b7510
+pearl_c_film_9x16.mp4,pitch,READY,CLEAN,no visible defect,,6cddcafcd32bd3513fa1cf2f88f381209a0b5d2c2ec11ec19e1d97a5b72a6c2b
+precision-routes-16x9.mp4,pitch,READY,CUT,15-19s containers collapse/morph into flat slabs; 23-24s leftover end-card text over the map,,7bbef8fc1d8c4d1001d40589ea8587c432de97b320bc0a5cab4f8e1f0dba5db3
+riviera_b_film_9x16.mp4,pitch,READY,CLEAN,no clear defect seen,,b77372ad42f1de2a23fd78d4ce968e9799bcb8a726de65e646f4b1631b463f05
+riviera_c_film.mp4,pitch,READY,CLEAN,no clear defect seen,,e0208bc7184380a92522568aa5b3eb86e3fd4f6e362d22eb5e9b2cf61b9b5265
+riviera_film.mp4,pitch,READY,CUT,0-8s: yacht materialises out of empty sea at 0-1s,,2d948b9fff58eecdd97fc80296a8cc6c750f6765a93048a158e65556393b8132
+sec_agri_film_9x16.mp4,pitch,READY,CUT,9-13s fake looped caterpillar-like wheat heads; 14-18s sprayer boom sits in front of tractor while its tank trails behind,,19dc0601936b9f65508797700186d68f9b537f4c660975d5bcf69b8ac351a588
+sec_bank_film.mp4,pitch,READY,CLEAN,no visible defects,,ef6e0aa7b72685c11f896286d511ca7a86dd0678946b93218422b079fe339a75
+sec_bank_film_9x16.mp4,pitch,READY,CLEAN,no visible defect,,0c76e2842d0cc30be650b102fee8b757a69604d42794b6a896333ea90f3b9b3f
+sec_education.mp4,studio,READY,CLEAN,no clear defect seen,,a02715b68ad47b23635199c0d723e36e8f449f73f6c84260edb40de8bd815ebc
+sec_education_film.mp4,pitch,READY,CLEAN,same footage as reviewed films,,b2b27a98b666c43d63e4cfc2f0616f9e69832c53cfd07b2e12f5757153b46d40
+sec_education_film_9x16.mp4,pitch,READY,CUT,19-22s distant group of walkers is a cloned copy of the near group,,914de94d34104627a9f1df4aa0e73deeb1e70fef339c1132ddb4f4fdfbc22785
+sec_evcharge.mp4,studio,READY,CLEAN,no visible defect,,034bb66425bdccd0568edf959c526e6c7444298234842a89a7b7190ca7a13c7a
+sec_fashion.mp4,studio,READY,CUT,"thread-spool shot 9-11: smoke cloud from nowhere, spool colours wash and change",,e707a3e82d4213745a2f5855cf99b97e0c05640884359a2495d1745a45c35a80
+sec_fashion_film.mp4,pitch,READY,CUT,same footage as reviewed films; 3 s bad or unmatched (0 unmatched),,86982dc57b4bd8aece7e2f5244b30aa2b27e1e75926126c4b8b0b8c46305a6f4
+sec_fashion_film_9x16.mp4,pitch,READY,CLEAN,no visible defect,,cdd1847873cb0d8b502f879729312af0cf5cfc2af88f4f57b066101691edd135
+sec_food_a.mp4,studio,READY,CLEAN,no visible defect,,d2d51cfca7929003333b86639d65fc39265bc48ae53f457d0b44f548de852add
+sec_furniture_a_9x16.mp4,pitch,READY,CLEAN,no visible defect,,935e3507931f84a87fd321b070c96e0c55e48c0a888dac448cdcb8799c8005ed
+sec_furniture_b.mp4,studio,READY,CLEAN,no visible defect,,2043f025384ffc880cbcab77ee0b156aa5985ad6153a303cf11880a66512f230
+sec_hotel.mp4,studio,READY,CLEAN,no visible defect,,10f4213a97bb1f562d940453b78b95c8f9ed6ac86f5da92ecf2d9fb485788854
+sec_industrial.mp4,studio,READY,CUT,12-15s stacked parts morph (column count and hole detail change within shot),,03e1ac55c8963675a102b0eacb00a5e9401ad07bdb03dbe5efd2954dc4ca1d19
+sec_industrial_film_9x16.mp4,pitch,READY,CUT,0-4s foreground machine/console morphs and vanishes,,c60ca32eaf03ead1ae54b858d469769d08c2b74f419014c37613f9b48838ddf5
+sec_insurance.mp4,studio,READY,CLEAN,no visible defect,,1521a66a56b38a98ab6fcad797916a61a0abda744c295f76079d090e47671201
+sec_it.mp4,studio,READY,CLEAN,no visible defects,,988639ded291d343e52e6d163d5466a7deb121670c7fb434ca4abb8dab09a821
+sec_it_film.mp4,pitch,READY,CLEAN,same footage as reviewed films,,60c903683e8b54fb22cfc1432c5f3c72a4db6e922eebfa907a832a39b6a5ca7c
+sec_it_film_9x16.mp4,pitch,READY,CLEAN,no visible defect,,5e5b643c1f7c9a8d413a100cbed2a7fd0ab0f1e7892578dca43c2620a581a2e5
+sec_jewellery.mp4,studio,READY,CLEAN,no visible defect,,60d062a6843a01f4827f2779ac80d492086a4ec1419befd91f9236f771849645
+sec_jewellery_film.mp4,pitch,READY,CLEAN,same footage as reviewed films,,6cae1b898068b2837777b559cfcffe3eb2d22567511b97f5888d26bc3893a936
+sec_logistics_film.mp4,pitch,READY,CLEAN,no visible defect,,0609b2879d28f630ae9f1b4506d0a5c2e453954b492ea9bc90cbf59ccae01042
+sec_origin_film.mp4,pitch,READY,CUT,olives fly and cling to upright crate lid 9-13,,0a8023764160eff9413f55cd52baa57d934a7e0b8f0b5907536783e41059495c
+sec_outdoor.mp4,studio,READY,CUT,pergola roof bends from flat to curved 0-4,,35fe8096f036e5afb5115e708485e42fb12c7fa910591d02da38299e9b18ec3b
+sec_outdoor_film_9x16.mp4,pitch,READY,CLEAN,no visible defect,,f86c6e755621758194cd24ce72ef1e62e47a0d45a3f9873a65e7ffe0b8c7ccc1
+sec_paint.mp4,studio,READY,CLEAN,no visible defect,,b57567aa7384bdf60ec58e164367d17b819443b8b751e7ff9ed6d918fbafe711
+sec_pharma_b.mp4,studio,READY,CUT,pharmacy shot 14-18: shelves smear and double (16-18),,c276e7449f06ad35b71384335f07adefe53c8baef1d7a7c5b54580aa4f71ce32
+sec_realestate_a.mp4,studio,READY,CLEAN,no visible defect,,44aa1ed58545c577a7928b965c4b8843dae08eed37ac9083c26357db5b019de2
+sec_spa.mp4,studio,READY,CLEAN,no visible defect,,310fc3a3bcea83ee42d0ca08577c0caa71f081841d2149548f8a83dcb66dec73
+sec_spa_film.mp4,pitch,READY,CLEAN,same footage as reviewed films,,f8963dc6e49434a762a6b4cb40a6038af24f9616c1ca9e2c9d45b7071ec412d5
+sec_tech.mp4,studio,READY,CLEAN,no clear defect seen,,8f8cb4f084c02a5108a0ba40a456ace8dc2f06c46bfd002f1a28f8a31c6833a0
+sec_tiles.mp4,studio,READY,CUT,19-22s shower: overhead rain head is gone by 22s,,529b79b2eeb0b47d50bf9d2430aece0cc05a719820d9b84fa629c491d3d9c8f8
+sec_tiles_film.mp4,pitch,READY,CUT,same footage as reviewed films; 4 s bad or unmatched (0 unmatched),,9d37d07e366d428657011ac1a97a4dba7bc07c84a0bbe7dd0d8136eebcbe5dd8
+sec_university_a.mp4,studio,READY,CUT,14-17s: benches vanish and lawn reshapes at 17s,,23ac7ae2e844a1f938b6cb96d07bc4c5b04377106b746c69825a730f3cf474fc
+sec_yacht.mp4,studio,READY,CLEAN,no visible defect,,3061613ec26ca4877be8f37bfe046b44f08e0f6377cd4f368696f43a0e204ddc
+sector_steel_cement.mp4,studio,READY,CLEAN,no visible defect,,9bac146f7a06e1578ea3c2ad298dde153b710ab88ba3046e3b6fd12bc41ecc0d
+sector_wine_film.mp4,pitch,READY,CUT,10-13s oversized fake-looking grape crate slides into the foreground; 19-22s pseudo-text paper label across bottles,,610bd97144d9c2fedfd2a24313323249031bb468ecd499dfd5e822c9abc79d3e
+smokva2_film.mp4,pitch,READY,CLEAN,no visible defect,,f8e95f16d1a451dde7d9b92b7ff7cb3510e44bfeac204b7145db613372b1bcaa
+smokva_b_film.mp4,pitch,READY,CLEAN,no visible defect,,b892bd0e0c25e2b4e98e00ca0608daaca2d2d00af7ed49749be9f5ab3145e813
+smokva_b_film_9x16.mp4,pitch,READY,CLEAN,no visible defect,,ae51f7855e47d81c9fbcb43b70947873c5e43cea0d58ac18e671afcfdb2aa21e
+smokva_c_film.mp4,pitch,READY,CUT,14-18s lantern vanishes within the terrace shot (two central lanterns become one by 17s),,7a8c76fe161b8661cad41d2c205f91cee282cc32e1dfbd9152e20cb9329f937a
+smokva_c_film_9x16.mp4,pitch,READY,CLEAN,no visible defect,,0360f18db4c3f86932fe2011955c74c92251dd5a58240bb7e1a09c55a395da7a
+swissarabian_c_film.mp4,pitch,READY,CLEAN,no visible defect,,59cd5521ce5c1d05a7cea5a51ddfd82a3acd05c69270c3c857d0deb40c17bbaa
+swissarabian_c_film_9x16.mp4,pitch,READY,CLEAN,no visible defect,,5d958509202f7e0bb08142d2875f09db0a1a5b4e3eb08f4f7c570150c991fd24
+tinex_film_a.mp4,pitch,READY,CUT,12-15s Cyrillic end card burned in; 16s old logo fragment,,9066759092f8e12cd9242d3911dfa808eb6f8073f72efc4be60dd248df3cb87f
+tinex_film_b.mp4,pitch,READY,CUT,"12-15s Cyrillic caption card, 16s logo frame",,577f60f5abc6ace72d0c694695ba58c83ee6bb8fdae1c089c0f0120b85f46336
+vitaminka_film_b.mp4,pitch,READY,CUT,12-15s Cyrillic end card burned in; 16s old logo fragment,,bac56ac4bdfe91fd0ba4cc574bc12af582174e8dd20a1a4a2d11b010a538721d
+cf_energy_3_social.mp4,studio,READY_CHECK_OLD_F,CLEAN,no visible defect,,1e2867f1378d7a6f9d90f519840e8d4f522bcfad63bc09af7b14cd28efb1853e
+cf_it_5_commercial.mp4,studio,READY_CHECK_OLD_F,CLEAN,no visible defect,,257303755c9a7d90a3cdf24b6c26b32101bb668cebfcbbf350e60552d4c3c8e3
+cf_oled_6_commercial.mp4,studio,READY_CHECK_OLD_F,CLEAN,same footage as reviewed films,,d82f05b4b3d8a8b3b5b65c2c666f755b31f6cd7c2502d984728d22372caac27d
+cf_steel_cement_4_commercial.mp4,studio,READY_CHECK_OLD_F,CUT,14-17s hook sling passes through the beam flange and the man's grip on the beam is implausible,,2731491f5140e28e6fd105baa02bb5f214686c7cb8268bd122b211eb534d0c17
 autonesi_discovery.mp4,pitch,REMOVE,REMOVE,'DIECOVERY' garbled hood lettering 0-3; Cyrillic captions and logo card 12-16 | too little clean footage after snapping cuts,,
 cf_banking_3_social.mp4,studio,REMOVE,REMOVE,"phone over terminal grows doubled/ghost edges 3-5s, stray streak on screen 1.5s; only 4s clean (5-9s)",,
 cf_beverages_3_social.mp4,studio,REMOVE,REMOVE,0-4s cherry splash morphs into bead cloud; 5-9s drink churns violently with no pour; only 10-13s usable,,
