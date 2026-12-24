@@ -29,7 +29,7 @@ def build_assets(spec, base, out, media):
     h = spec["hero"]; gif = os.path.join(A, "hero.gif")
     cmd = [sys.executable, os.path.join(MOTION, "make_hero.py"), "--title", h["title"], "--out", gif]
     if media: cmd += ["--media", media]
-    if h.get("scenes"): cmd += ["--scenes", "--cuts", h["scenes"], "--seg", "1.0", "--fade", "0.4"]   # BD showreel scene start seconds, e.g. winery: "21.35,22.6,23.85"
+    if h.get("scenes"): cmd += ["--scenes", "--cuts", h["scenes"], "--seg", str(h.get("seg", 1.0)), "--fade", "0.4"]   # BD showreel scene start seconds, e.g. winery: "21.35,22.6,23.85"
     sh(cmd, env=env, stdout=subprocess.DEVNULL)
     c["hero"] = dict(file=gif, alt=h.get("alt") or h["title"], href=h.get("href"))
     hs = []
