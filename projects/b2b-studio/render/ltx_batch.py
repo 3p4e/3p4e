@@ -5,6 +5,8 @@ import json, os, shutil, sys, time, urllib.request, glob
 BASE = "http://127.0.0.1:8188"; B = "/workspace/v3bundle"; OUT = "/workspace/out"; os.makedirs(OUT, exist_ok=True)
 cfg = json.load(open(f"{B}/jobs.json")); jobs = cfg["jobs"]
 if "--only" in sys.argv: keep = set(sys.argv[sys.argv.index("--only") + 1].split(",")); jobs = [j for j in jobs if j["id"] in keep]
+guided = [j["id"] for j in jobs if j.get("guide")]   # graph() below has no guide nodes: running these would give text-only clips labelled as guided
+if guided: sys.exit("REFUSED: jobs with a 'guide' field need the guided graph (see ab_test.py RUNBOOK), this script would ignore it: " + ", ".join(guided))
 info = json.load(urllib.request.urlopen(BASE + "/object_info", timeout=120))
 sk = list(info["LTXVScheduler"]["input"]["required"].keys()); sh = [k for k in sk if "shift" in k.lower()]
 MAXK = "max_shift" if "max_shift" in sk else sh[0]; BASEK = [k for k in sh if k != MAXK][0]
