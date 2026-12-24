@@ -10,7 +10,7 @@ FILES = [("/opt/h3/BIG_DOGMA_H3_part1/films_16x9/sector_wine_H3.mp4", "16:9", "H
          ("/opt/bd_masters/catfilms_v3/cf_wine_3_commercial.mp4", "16:9", "wine commercial (master of the site's cf_wine_3)"),
          ("/opt/bd_masters/catfilms_v3/cf_wine_4_commercial.mp4", "16:9", "wine commercial (master of the site's cf_wine_4)"),
          ("/opt/h3/web_hold/_site/sector_wine.mp4", "16:9", "older sector wine film (web_hold)"),
-         ("/opt/stacks/ai-studio-pitch/site/lQJvR6-OjLuI8AXl/sector_wine_film.mp4", "16:9", "per-prospect sector wine film")]
+         ("/opt/stacks/ai-studio-pitch/site/<private-page>/sector_wine_film.mp4", "16:9", "per-prospect sector wine film")]
 meta = []
 for p, asp, d in FILES:
     if not os.path.exists(p): print("missing", p); continue
