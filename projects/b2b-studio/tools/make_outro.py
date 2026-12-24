@@ -6,7 +6,7 @@ Then an English film line, and as the very last frames the studio website and em
   make_outro.py "<film line in English>" <out.mp4> [--portrait] [--still out.png] [--sheet out.png]   (--portrait: 1080x1920 for 9:16 films)
 A video file cannot hold a live link: the website is shown as text; wherever the film plays in a page or email, wrap it in a real link."""
 import sys, os, math, random, subprocess
-from PIL import Image, ImageDraw, ImageFont
+from PIL import ImageChops, Image, ImageDraw, ImageFont
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); B = os.path.join(HERE, "..", "brand"); PORTRAIT = "--portrait" in sys.argv
 W, H, FPS, DUR = (1080, 1920, 24, 6.0) if PORTRAIT else (1920, 1080, 24, 6.0)
@@ -43,6 +43,7 @@ def runs_of(mask1d, minw=4):
             s = None
     if s is not None: runs.append((s, len(mask1d)))
     return runs
+FLAME = None
 def split_logo():
     """-> dict(mark, text, w, h, rows): RGBA layers of one composed lockup (gold BD mark; text block = BIG, DOGMA, AI STUDIO | MK scaled to TEXT_K of the mark) and the text's row range."""
     lg = Image.open(os.path.join(B, LY["logo"])).convert("RGBA"); lg = lg.crop(lg.getbbox()); lg = lg.resize((LY["logo_w"], int(lg.height * LY["logo_w"] / lg.width)), Image.LANCZOS)
@@ -117,9 +118,33 @@ def glitch_b(word, rows, t, seed):
     if rr.random() < .3: out = np.roll(out, rr.choice([-12, 12]), axis=0)                 # vertical-hold jump
     out[:, :, 3] = (out[:, :, 3] * (0.55 if rr.random() < .22 else 1.0)).astype(np.uint8)
     return Image.fromarray(out)
+def flame_frames(path, P, ox, oy):
+    """Owner 2026-12-24: the smoke-reveal BD animation replaces the static mark (--flame <smoke_reveal.mp4>). Frames are scaled so the glowing mark
+    matches the static mark's box, edges feathered, and returned as full-frame layers on black for a screen blend."""
+    pr = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "stream=width,height", "-of", "csv=p=0", path], capture_output=True, text=True).stdout.strip().split(",")
+    w, h = int(pr[0]), int(pr[1])
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-vf", "fps=24", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True).stdout
+    a = np.frombuffer(raw, np.uint8).reshape(-1, h, w, 3)
+    last = a[-1].astype(int); hot = (last[:, :, 0] > 120) & (last[:, :, 0] - last[:, :, 2] > 50)          # the glowing strokes, not the smoke
+    ys, xs = np.where(hot); x0, x1, y0, y1 = np.percentile(xs, .5), np.percentile(xs, 99.5), np.percentile(ys, .5), np.percentile(ys, 99.5)
+    mx0, my0, mx1, my1 = P["mark"].getbbox(); k = min((mx1 - mx0) / (x1 - x0), (my1 - my0) / (y1 - y0))
+    nw, nh = int(w * k), int(h * k); cx, cy = ox + (mx0 + mx1) / 2, oy + (my0 + my1) / 2
+    px, py = int(cx - (x0 + x1) / 2 * k), int(cy - (y0 + y1) / 2 * k)
+    yy, xx = np.mgrid[0:nh, 0:nw]; fx = np.clip(np.minimum(xx, nw - 1 - xx) / (nw * .12), 0, 1); fy = np.clip(np.minimum(yy / (nh * .24), (nh - 1 - yy) / (nh * .14)), 0, 1)
+    mask = (fx * fy)[:, :, None]; out = []
+    for f in a:
+        im = np.asarray(Image.fromarray(f).resize((nw, nh), Image.LANCZOS), np.float32)
+        im = np.clip(im - 6, 0, 255) * mask                                                                  # crush the master's near-black
+        c = Image.new("RGB", (W, H)); c.paste(Image.fromarray(im.astype(np.uint8)), (px, py)); out.append(c)
+    return out
 def render_frame(t, P, L, seed):
     fr = Image.new("RGBA", (W, H), BG + (255,)); ox, oy = (W - P["w"]) // 2, LY["oy"]
-    fr.alpha_composite(fade(P["mark"], ss(prog(t, .2, .7))), (ox, oy))
+    if FLAME:
+        n = len(FLAME); i = int(max(0.0, t - .15) * FPS); tail = 30
+        if i >= n: j = (i - n) % (2 * tail); i = n - 1 - (j if j < tail else 2 * tail - 1 - j)                 # ping-pong the settled flames
+        fl = FLAME[i] if t >= .15 else Image.new("RGB", (W, H))
+        fr = ImageChops.screen(fr.convert("RGB"), fl).convert("RGBA")
+    else: fr.alpha_composite(fade(P["mark"], ss(prog(t, .2, .7))), (ox, oy))
     word = glitch_a(P["text"], t) if t < 1.35 else P["text"]
     word = glitch_b(word, P["rows"], t, seed)
     fr.alpha_composite(word, (ox, oy))
@@ -131,6 +156,8 @@ def main():
     if PORTRAIT: LY["oy"] = max(180, int((H - (P["h"] + LY["OFF"][4] + 40)) / 2) - 30); bot = LY["oy"] + P["h"]
     LY["line"], LY["cta"], LY["btn"], LY["mail"], LY["note"] = [bot + o for o in LY["OFF"][:1] + LY["OFF"][1:2] + LY["OFF"][2:5]]
     L = static_layers(line); n = int(DUR * FPS)
+    global FLAME
+    if "--flame" in sys.argv: FLAME = flame_frames(sys.argv[sys.argv.index("--flame") + 1], P, (W - P["w"]) // 2, LY["oy"])
     if "--still" in sys.argv: render_frame(5.9, P, L, 1).convert("RGB").save(sys.argv[sys.argv.index("--still") + 1])
     if "--sheet" in sys.argv:
         ts = [.55, .75, .95, 1.2, 1.5, 1.65, 2.0, 2.4]; ch = P["h"] + 40; tiles = [render_frame(t, P, L, 1).convert("RGB").crop((W // 2 - 560, LY["oy"] - 20, W // 2 + 560, LY["oy"] + ch - 20)).resize((660, int(ch * 660 / 1120))) for t in ts]
