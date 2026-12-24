@@ -157,7 +157,8 @@ def main():
     LY["line"], LY["cta"], LY["btn"], LY["mail"], LY["note"] = [bot + o for o in LY["OFF"][:1] + LY["OFF"][1:2] + LY["OFF"][2:5]]
     L = static_layers(line); n = int(DUR * FPS)
     global FLAME
-    if "--flame" in sys.argv: FLAME = flame_frames(sys.argv[sys.argv.index("--flame") + 1], P, (W - P["w"]) // 2, LY["oy"])
+    fm = sys.argv[sys.argv.index("--flame") + 1] if "--flame" in sys.argv else os.path.join(B, "smoke_reveal.mp4")     # owner-approved default, 2026-12-24
+    if "--static" not in sys.argv: FLAME = flame_frames(fm, P, (W - P["w"]) // 2, LY["oy"])
     if "--still" in sys.argv: render_frame(5.9, P, L, 1).convert("RGB").save(sys.argv[sys.argv.index("--still") + 1])
     if "--sheet" in sys.argv:
         ts = [.55, .75, .95, 1.2, 1.5, 1.65, 2.0, 2.4]; ch = P["h"] + 40; tiles = [render_frame(t, P, L, 1).convert("RGB").crop((W // 2 - 560, LY["oy"] - 20, W // 2 + 560, LY["oy"] + ch - 20)).resize((660, int(ch * 660 / 1120))) for t in ts]
