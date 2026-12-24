@@ -22,7 +22,7 @@ On the site now: cf_wine_1_social, cf_wine_2_story, cf_wine_3_commercial, cf_win
 In stock, not on the site:
 - sector_wine_H3 (the H3 sector film): films 16:9 and 9:16, feed 1:1 and 4:5, pitch 16:9 and 9:16 (/opt/h3/BIG_DOGMA_H3_part1/...), plus pitch versions in part5_new_contact, plus watermarked copies of all of them in /opt/h3/marked.
 - cf_wine_3_commercial and cf_wine_4_commercial: higher-bitrate masters in /opt/bd_masters/catfilms_v3 (7.3 and 5.2 MB; the site has 6.5 and 4.6 MB encodes).
-- /opt/h3/web_hold/_site/sector_wine.mp4 (10.3 MB, 2 copies) and one differing per-prospect sector_wine_film.mp4 in ai-studio-pitch/site/lQJvR6-OjLuI8AXl.
+- /opt/h3/web_hold/_site/sector_wine.mp4 (10.3 MB, 2 copies) and one differing per-prospect sector_wine_film.mp4 in ai-studio-pitch/site/<private-page>.
 
 ## Wine-adjacent finished films (usable for a winery or wine-tourism pitch), not on the site
 whisky, perfume, yacht, hotel (showcase 20261205 and showcase_o1_20261206 "cut/" 16:9 + 9:16 each; 8 + 8 films), food and real estate (sec11 final, v11/web, H3 sector_food / sector_real_estate in 6 formats),
@@ -43,7 +43,7 @@ Sizes count real copies only (hard links counted once). Columns: status, QA grad
 - Excluded: 177 Slop Hunt originals (0.96 GB), which the game needs.
 
 ## De-duplication done (2026-12-23)
-30 identical Dongfeng pitch films (checked byte for byte) were merged into hard links across the pitch folders OxP3uZTb98rdN6jr/CegvDyepwY9S_SVi and Db8BWFqb61qUsaV0/86Am30u5AEc41QYR. 902 MB freed (free space 336 MB -> 1.3 GB). Record with checksums: /opt/bd_work/dedupe_dongfeng_20261223.tsv on the Mumbai server. The pitch container still serves the files (HTTP 200).
+30 identical Dongfeng pitch films (checked byte for byte) were merged into hard links across the pitch folders <private-page>/<private-page> and <private-page>/<private-page>. 902 MB freed (free space 336 MB -> 1.3 GB). Record with checksums: /opt/bd_work/dedupe_dongfeng_20261223.tsv on the Mumbai server. The pitch container still serves the files (HTTP 200).
 
 ## QA of the stock winery films (finished 2026-12-23)
 `tools/vqa/vqa_wine.py` graded six films that are in stock but not on the site: `sector_wine_H3` (16:9 and 9:16), the `cf_wine_3` and `cf_wine_4` masters, the older `sector_wine` (web_hold) and the per-prospect `sector_wine_film`. Result for all six: no defect confirmed at any timestamp, grade D. **Correction 2026-12-23: do not read this as "clean".** The check could not fail (default grade, weak judge) and it did not cover cf_wine_1-6; see QA_POSTMORTEM_cf_wine_6_2026-12-23.md. cf_wine_5 and cf_wine_6 are retired. The D is the grading rule's default for films that carry no completed critique (no shot prompts exist for these), not a defect finding. Read it as "nothing found by the frame checks", not as "approved".
