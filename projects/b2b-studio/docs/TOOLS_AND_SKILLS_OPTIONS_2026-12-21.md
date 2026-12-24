@@ -71,6 +71,9 @@ How to read the scope lines: "use for" is where it earns its place in this proje
   offer/catalog.py, sectors). Never invent claims, clients or numbers. Facts come from the catalogue and the
   recipient's own site.
 
+## A2. Added 21 Dec (video tutorials)
+See PREVIZ_AND_REVIEW_WORKFLOW_2026-12-21.md: adopted items (free three.js previz, independent verifier, per-second notes) and parked options (HyperFrames, Earshot, Cineabox, WAN 2.2 trial).
+
 ## C. Suggested order of trial (small, reversible)
 1. STE on one runbook (car render) and compare readability. No install needed beyond a style note.
 2. Humanizer plus Copywriting on two existing email drafts; diff the result; keep only changes that pass the fact check.

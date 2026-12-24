@@ -1,0 +1,120 @@
+{
+ "model": "LTX-2.5 distilled (or WAN 2.2)",
+ "status": "DRAFT, not rendered; keyframes are previz stills and must be restyled to photoreal and owner-approved first",
+ "negative": "watermark, text, logo",
+ "fps": 24,
+ "steps": 8,
+ "cfg": 1.0,
+ "jobs": [
+  {
+   "id": "p01",
+   "start": "p01.png",
+   "prompt": "Aerial wide shot gliding forward over an orange alien desert. A small red explorer vehicle drives toward a distant ancient stone ring. Dust trails behind it and the camera descends slowly.",
+   "frames": 73,
+   "w": 960,
+   "h": 528,
+   "strength": 0.5,
+   "seed": 9201,
+   "note": "01 aerial desert"
+  },
+  {
+   "id": "p02",
+   "start": "p02.png",
+   "prompt": "Low angle beside the red explorer vehicle as it drives across the desert. Wheels throw sand and the ancient stone ring stands in the background.",
+   "frames": 73,
+   "w": 960,
+   "h": 528,
+   "strength": 0.5,
+   "seed": 9202,
+   "note": "02 low angle"
+  },
+  {
+   "id": "p03",
+   "start": "p03.png",
+   "prompt": "Side tracking shot keeping pace with the red explorer vehicle racing across orange sand, rock spires passing behind it.",
+   "frames": 73,
+   "w": 960,
+   "h": 528,
+   "strength": 0.5,
+   "seed": 9203,
+   "note": "03 side tracking"
+  },
+  {
+   "id": "p04",
+   "start": "p04.png",
+   "prompt": "Wide reveal of an enormous ancient stone ring in the desert. The camera rises and drifts sideways while a faint blue light starts to glow inside the ring.",
+   "frames": 73,
+   "w": 960,
+   "h": 528,
+   "strength": 0.5,
+   "seed": 9204,
+   "note": "04 portal reveal"
+  },
+  {
+   "id": "p05",
+   "start": "p05.png",
+   "prompt": "Head-on shot of the red explorer vehicle rushing toward the camera across the sand, dust rising, the ring glowing blue behind the camera.",
+   "frames": 73,
+   "w": 960,
+   "h": 528,
+   "strength": 0.5,
+   "seed": 9205,
+   "note": "05 head-on rush"
+  },
+  {
+   "id": "p06",
+   "start": "p06.png",
+   "prompt": "Close on the stone ring as its centre fills with glowing blue energy, a jungle with waterfalls visible through the glow.",
+   "frames": 73,
+   "w": 960,
+   "h": 528,
+   "strength": 0.5,
+   "seed": 9206,
+   "note": "06 portal glow"
+  },
+  {
+   "id": "p07",
+   "start": "p07.png",
+   "prompt": "Aerial follow shot above the red vehicle as it speeds toward the glowing blue portal, the camera descending behind it.",
+   "frames": 73,
+   "w": 960,
+   "h": 528,
+   "strength": 0.5,
+   "seed": 9207,
+   "note": "07 aerial follow"
+  },
+  {
+   "id": "p08",
+   "start": "p08.png",
+   "prompt": "Behind the red vehicle as it drives through the glowing blue portal, light flaring around its edges.",
+   "frames": 73,
+   "w": 960,
+   "h": 528,
+   "strength": 0.5,
+   "seed": 9208,
+   "note": "08 crossing"
+  },
+  {
+   "id": "p09",
+   "start": "p09.png",
+   "prompt": "The red vehicle emerges onto lush green jungle ground under a bright blue sky, towering mountains and waterfalls behind.",
+   "frames": 73,
+   "w": 960,
+   "h": 528,
+   "strength": 0.5,
+   "seed": 9209,
+   "note": "09 jungle reveal"
+  },
+  {
+   "id": "p10",
+   "start": "p10.png",
+   "prompt": "The camera rises and pulls back over a vast prehistoric jungle with enormous waterfalls and towering mountains, the red vehicle small below.",
+   "frames": 73,
+   "w": 960,
+   "h": 528,
+   "strength": 0.5,
+   "seed": 9210,
+   "note": "10 jungle pull-up"
+  }
+ ]
+}

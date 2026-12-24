@@ -11,3 +11,7 @@ Generic unbranded previsualisation. Not a Technogym asset. Label as AI-generated
 5. Pull and verify: `modal volume get bigdogma-ltx-cache outputs/first_stroke ./first_stroke_out`, compare sha256 with manifest.json,
    review each clip with the five-frame protocol, then `modal app list` to confirm the app stopped. Report actual credits from the dashboard.
 Re-rolls need a new id (for example fs04_r2) in the jobs file; accepted clips are never overwritten.
+
+## Previz (free, local)
+`render/previz/` makes a generic camera previz of a shot (e.g. `node render.mjs fs04`) before any GPU render. See
+docs/PREVIZ_AND_REVIEW_WORKFLOW_2026-12-21.md.

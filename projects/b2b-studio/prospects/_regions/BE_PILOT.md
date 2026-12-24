@@ -114,3 +114,7 @@ python3 dupcheck.py
 ```
 
 The repository duplicate check is not private-server clearance. No commit, merge, deployment, production or outreach is authorised by this local register. All 22 dossiers remain indexed as HOLD audit records so older discovery is not silently lost or duplicated.
+
+## 9. Re-entry desk check — 2026-12-21 (Baunat, Ethnicraft, Extremis, Home Invest, Xior)
+
+Five HOLD records were tested against the §4 re-entry conditions using web/aggregator sources only. **Result: 0 of 5 qualify for ACTIVE_RESEARCH; all remain HOLD.** Home Invest Belgium is recommended for DROP (owner decision). Two legacy facts were corrected in the dossiers (Extremis location = Poperinge, not Gits/Antwerp; Xior Brinktoren = Amsterdam, not Antwerp). Cross-cutting gaps: no CBSO filing and no KBO/BCE lookup were performed for any company, and no video/paid-media audit was run, so video-gap scores stay 0. Next evidence step: CBSO filings for Ethnicraft and Extremis (the only two with a possible trigger and a real budget), then manual channel audits.

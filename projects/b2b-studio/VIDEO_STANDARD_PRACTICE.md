@@ -1,4 +1,4 @@
-# Video standard practice (consolidated 2026-11-29, updated 2026-12-13)
+# Video standard practice (consolidated 2026-11-29, updated 2026-12-24)
 
 How BIG DOGMA · AI STUDIO | MK makes, checks, fixes and ships AI films. It replaces the scattered notes as the place to start;
 the detailed files are linked where they still matter. Owner rules come first, then the lessons the work has taught.
@@ -60,6 +60,19 @@ Motion prompt = **camera move + one clear action with physical cause + "X holds 
 4. Owner rule decides ties: keep the original.
 5. After the swap, verify against the files, not the notes: per-shot frame difference live vs backup (`shotdiff`) — the record in
    `catfilms/regen_picks.json` was verified this way (A 88, B 14, kept 87).
+
+### 4b. Second-opinion QA with Higgsfield video analysis (adopted 24 Dec 2026, details in `docs/HIGGS_VIDEO_ANALYSIS_METHOD_2026-12-24.md`)
+- **When:** every new render and every film going to a pitch, the site or a client, on top of our own frame review (never instead of it).
+- **How:** cut the film into its 5 s shots (no audio, 540-720p), upload each (`media_upload` + PUT + `media_confirm`), run `video_analysis_create` with `mode=precision` and the fixed defect question (hands, faces, floating/appearing/changing objects, liquids and pouring, glass and bottles, text and logos, body proportions, physics, flicker; severity 1-3; "CLEAN" if none). Cost about 1 credit per shot (read the `transactions` list, not `balance`); about 10 s per clip.
+- **Pilot result:** caught the known pouring slop and the pour shot of cf_wine_4, passed the clean control, **missed** a bottle rising with no hand. So: great on liquids/physics, blind to "who holds this". A CLEAN result never clears a shot.
+- **Gate:** severity 2-3 from either source goes to the owner; nothing is pulled, trimmed or re-rendered automatically.
+- **Never upload:** MiniMax H3 files (licence, section 6) or private/client material. Public site/YouTube films only.
+
+### 4c. Lessons from the winery films (24 Dec 2026)
+- A "clean" QA line is only as good as its coverage. The 23 Dec winery run covered 6 files, not cf_wine_1 or cf_wine_2, and its report had no written verdicts. Check what a report actually covered before saying "slop-proof".
+- Pouring and liquid shots are the usual failure (beaded surfaces, wine passing through glass, level that does not rise). Review them first, at full size, not on contact sheets only.
+- cf_wine_1 (9:16 pouring film) had visible slop and was **removed from the gallery on 24 Dec** (`v5/data/catalog.json`, classic.html, motion.html; files moved to `/opt/backups/site_pre_pouring_20261224/`). Its `films/hunt/` copy stays as a Slop Hunt original.
+- Films with a client-flavoured end card (cf_wine_1: "Taste the power of Tikves") must not be sent to another company; use the neutral BD outro versions (`/opt/bd_work/winery_final/`).
 
 ## 5. Editing, splicing, end cards, audio
 - **Splice by overlay**, never by re-cutting: the live film is the base, each new shot is laid over its window k·(5−XE) with a 0.5 s alpha fade
