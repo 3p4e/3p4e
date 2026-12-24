@@ -27,3 +27,11 @@ Studio line "BIG DOGMA · AI STUDIO | MK"; no "AZ"; no secrets or private data i
 
 ## Not yet tested
 Real Gmail, Outlook and Apple Mail rendering (only local Chromium previews). Run a seed test to the studio's own inboxes before the first bulk wave.
+
+## Update 24 Dec 2026
+- **Banner source:** `make_hero.py` now takes a single slowed scene (`hero.scenes` + `hero.src` + `hero.seg`, `hero.fade` in the spec) or the BD logo clips (default). Typical size 0.5-1 MB at 480x211; a photographic GIF over about 1 MB is too heavy.
+- **Text background:** optional `bg` block in the spec builds a looping GIF behind the whole text area (`motion/make_bg.py`). Email cannot do fixed or scroll-linked backgrounds: it scrolls with the text; Outlook desktop and light mode fall back to a solid colour.
+- **Offer cards:** `bundles` (3 cards, one with `tag`) plus an optional second 3D heading; prices come from `offer/catalog.json` for the recipient's market (Serbia: Squire 700, Herald 1,100, Knight 1,550; valid 30 days).
+- **Films as links:** for recipients who cannot open attachments or unknown domains, each film card can carry `href` (YouTube) with a play badge on the thumbnail, plus a `channel` outline button; no attachments then (about 4 MB instead of 12 MB).
+- **Check the films first:** only films that passed our frame review and the video analysis pass (video standard practice, 4b) go into a reply. H3 films never go into email (licence).
+- **Sending:** still dry-run by default; only the owner's approval of the exact message releases `send_eml.py --send`, from the Mumbai server (SMTP is blocked in the cloud container).
