@@ -1,7 +1,20 @@
 {
  "note": "Retired films must never be built into a deliverable, linked to the owner, deployed or pitched. Read by tools/qa_gate.py. Add an entry, do not delete one.",
  "retired": {
-  "cf_wine_6_story": {"date": "2026-12-23", "by": "owner", "why": "slop throughout: disembodied hands with shears fused to grapes (0 s), wine poured onto a barrel top and a decanter fused with a glass (6-8 s), glass rims fused in the toast. Graded F on 2026-12-06 (rerender) and delivered anyway."},
-  "cf_wine_5_explainer": {"date": "2026-12-23", "by": "owner", "why": "slop in its entirety (owner). Graded F on 2026-12-06: ghost double image of hands and stave in a crossfade."}
+  "cf_wine_6_story": {
+   "date": "2026-12-23",
+   "by": "owner",
+   "why": "slop throughout: disembodied hands with shears fused to grapes (0 s), wine poured onto a barrel top and a decanter fused with a glass (6-8 s), glass rims fused in the toast. Graded F on 2026-12-06 (rerender) and delivered anyway."
+  },
+  "cf_wine_5_explainer": {
+   "date": "2026-12-23",
+   "by": "owner",
+   "why": "slop in its entirety (owner). Graded F on 2026-12-06: ghost double image of hands and stave in a crossfade."
+  },
+  "cf_wine_4_commercial": {
+   "date": "2026-12-24",
+   "by": "owner",
+   "why": "Owner: the pouring film is slop and must come off. Flame-on-bottle-neck shot (14-18.5 s) had been cut on 2026-12-23, but the pour shot (10-13.4 s, wine ring/foam at the glass rim, stream into the glass) was kept after a sheet-level and one full-res check judged it plausible; a second reviewer called it probable slop and the owner rejects it. Also graded F on 2026-12-06 (rerender)."
+  }
  }
 }
