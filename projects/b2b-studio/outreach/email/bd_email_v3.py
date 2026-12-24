@@ -60,14 +60,14 @@ def heading(h, A):   # 3D title image (dark card) + a light-mode twin; the alt t
 def film_cards(items, A):
     if not items:
         return ""
-    n = max(1, min(len(items), 3)); cw = f"{100 // n}%"; iw = (536 - 12 * n) // n
+    n = 2 if len(items) == 4 else max(1, min(len(items), 3)); cw = f"{100 // n}%"; iw = (536 - 12 * n) // n
     cells = []
     for f in items:
         im = (f'<img src="{E(A.src(f["img"]))}" width="{iw}" alt="{E(f["title"])}" '
               f'style="display:block;width:100%;height:auto;border:0;border-radius:10px;background:#000">')
         if f.get("href"):
             im = f'<a href="{E(f["href"])}" style="text-decoration:none">{im}</a>'
-        cells.append(f'<td class="col" width="{cw}" valign="top" style="padding:0 6px">{im}'
+        cells.append(f'<td class="col" width="{cw}" valign="top" style="padding:0 6px 16px">{im}'
                      f'<p class="xfg" style="margin:10px 0 0;font:700 15px/1.35 {T["font"]};color:{T["fg"]}">{E(f["title"])}</p>'
                      f'<p class="xmu" style="margin:2px 0 0;font:13px/1.4 {T["font"]};color:{T["mu"]}">{f.get("meta_html") or E(f.get("meta", ""))}'
                      + (f' &middot; {E(f["attach"])}' if f.get("attach") else "") + '</p></td>')
@@ -107,7 +107,11 @@ def render(c, assets="hosted"):
     inner = B.para(c["greeting"]) + "".join(B.para(p, link) for p in c["paras"][:1])
     if H:
         inner += heading(H[0], A)
-    inner += film_cards(c.get("films"), A) + "".join(B.para(p, link) for p in c["paras"][1:])
+    inner += film_cards(c.get("films"), A)
+    if c.get("channel"):    # outlined secondary button, e.g. the YouTube channel
+        inner += (f'<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 24px"><tr><td style="border-radius:999px;border:1px solid {T["gold"]}">'
+                  f'<a href="{E(c["channel"]["href"])}" class="xgd" style="display:inline-block;padding:11px 22px;font:700 14px/1 {T["font"]};color:{T["gold"]};text-decoration:none;border-radius:999px">{E(c["channel"]["label"])} &rarr;</a></td></tr></table>')
+    inner += "".join(B.para(p, link) for p in c["paras"][1:])
     if c.get("bundles"):
         if len(H) > 1:
             inner += heading(H[1], A)
@@ -134,7 +138,9 @@ def render(c, assets="hosted"):
     i = html.index('<div style="display:none;max-height:0'); j = html.index("</div>", i) + 6
     html = html[:i] + pre + html[j:]
     tx = [c["hero"]["alt"], "", c["greeting"], ""] + [p.replace("{link}", link) for p in c["paras"][:1]] + [""]
-    tx += [f'- {f["title"]} ({f.get("meta", "")})' + (f' [{f["attach"]}]' if f.get("attach") else "") for f in c.get("films", [])] + [""]
+    tx += [f'- {f["title"]} ({f.get("meta", "")})' + (f' [{f["attach"]}]' if f.get("attach") else "") + (f' {f["href"]}' if f.get("href") else "") for f in c.get("films", [])] + [""]
+    if c.get("channel"):
+        tx += [f'{c["channel"]["label"]}: {c["channel"]["href"]}', ""]
     tx += [p.replace("{link}", link) for p in c["paras"][1:]] + [""]
     tx += [f"{v}: {l}" for v, l in c.get("facts", [])] + ["", f'{c["cta"]["label"]}: {link}', ""] + ([c["ps"], ""] if c.get("ps") else [])
     tx += [c.get("closing", "Со почит,")] + [x for x in (c["sign"].get("name"), c["sign"].get("role")) if x]
