@@ -107,7 +107,9 @@ def render(c, assets="hosted"):
     a = html.index('<tr><td class="in xcard"'); b = html.index('<tr><td class="xbg xft"', a)
     card = (f'<tr><td class="xcard" style="padding:0;background:{T["card"]};border-radius:14px;border:1px solid {T["line"]}">'
             f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0">{hero(c["hero"], A, c["hero"].get("href"))}'
-            f'<tr><td class="in" style="padding:28px {T["pad"]}px {T["pad"]}px">{inner}</td></tr></table></td></tr>')
+            + (f'<tr><td class="xbgimg" background="{E(A.src(c["bg"]["file"]))}" style="padding:0;background-color:{T["card"]};background-image:url({E(A.src(c["bg"]["file"]))});background-size:cover;background-position:center top;background-repeat:no-repeat">'
+               f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td class="in xov" style="padding:28px {T["pad"]}px {T["pad"]}px;background-color:rgba(11,11,13,0.80)">{inner}</td></tr></table></td></tr></table></td></tr>'
+               if c.get("bg") else f'<tr><td class="in" style="padding:28px {T["pad"]}px {T["pad"]}px">{inner}</td></tr></table></td></tr>'))
     html = html[:a] + card + html[b:]
     i = html.index('<div style="display:none;max-height:0'); j = html.index("</div>", i) + 6
     html = html[:i] + pre + html[j:]

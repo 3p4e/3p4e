@@ -32,6 +32,10 @@ def build_assets(spec, base, out, media):
     if h.get("scenes"): cmd += ["--scenes", "--cuts", h["scenes"], "--seg", str(h.get("seg", 1.0)), "--fade", "0.4"]   # BD showreel scene start seconds, e.g. winery: "21.35,22.6,23.85"
     sh(cmd, env=env, stdout=subprocess.DEVNULL)
     c["hero"] = dict(file=gif, alt=h.get("alt") or h["title"], href=h.get("href"))
+    if spec.get("bg"):   # looping scenes behind the whole text area (scrolls with the text; see motion/make_bg.py)
+        g = spec["bg"]; bgp = os.path.join(A, "bg.gif")
+        sh([sys.executable, os.path.join(MOTION, "make_bg.py"), "--out", bgp, "--cuts", g["scenes"], "--seg", str(g.get("seg", 0.6)), "--h", str(g.get("h", 900))], env=env, stdout=subprocess.DEVNULL)
+        c["bg"] = dict(file=bgp)
     hs = []
     for i, x in enumerate(spec.get("headings", [])):
         p = os.path.join(A, f"h{i + 1}.png"); w = x.get("w", 536)

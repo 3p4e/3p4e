@@ -114,7 +114,7 @@ def render(c):
    Clients without prefers-color-scheme (Gmail) keep the dark design, where the white-letter logo is correct. */
 @media (prefers-color-scheme: light){{.xbg{{background:#f3f3f5!important}}.xcard{{background:#ffffff!important;border-color:#e4e4e8!important}}
 .xfg{{color:#16161a!important}}.xmu{{color:#5b5b66!important}}.xgd{{color:#9a6d0a!important}}.xft{{color:#8a8a94!important}}.xln{{border-color:#e4e4e8!important}}
-.xnote{{background:#faf6ea!important;color:#4a4a52!important}}.xdk{{display:none!important}}.xlt{{display:block!important;max-height:none!important;overflow:visible!important}}}}
+.xnote{{background:#faf6ea!important;color:#4a4a52!important}}.xbgimg{{background-image:none!important;background-color:#ffffff!important}}.xov{{background-color:#ffffff!important}}.xdk{{display:none!important}}.xlt{{display:block!important;max-height:none!important;overflow:visible!important}}}}
 @media(max-width:620px){{.wrap{{width:100%!important}}.in{{padding:24px 20px!important}}.col{{display:block!important;width:100%!important;padding:0 0 16px!important}}}}</style></head>
 <body class="xbg" style="margin:0;padding:0;background:{T["bg"]}">{pre}
 <table role="presentation" class="xbg" width="100%" cellpadding="0" cellspacing="0" style="background:{T["bg"]}"><tr><td align="center" style="padding:24px 12px">
