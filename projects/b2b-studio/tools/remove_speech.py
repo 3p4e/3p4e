@@ -19,8 +19,8 @@ HLS (<dir>/hls/<name>/ next to <dir>/<name>.mp4): language renditions a_mk/a_en 
 language buttons keep working); muxed renditions v0..v2 get their video stream-copied with the music track (AAC at the old bitrate).
 Folders that share files (hls_cache hard links) are rebuilt once and re-linked. master.m3u8 is touched so hls_build.sh keeps it.
 Excluded (owner 4 Dec): Foton Macedonia keeps Macedonian speech, see EXCLUDE_DIRS / EXCLUDE_PAT.
-Backups: B/aud_voiced_originals.tar (every original voiced audio stream), B/hls_orig/*.tar (original a_mk/a_en folders), the
-manifest B/manifest.jsonl; the voiced masters stay untouched in /opt/bd_masters. Restore = remux the backed-up audio stream.
+Owner 2026-12-23: no backup of the original speech audio is kept (decision: films have no speech for now). Only the manifest B/manifest.jsonl is written.
+The voiced masters stay untouched in /opt/bd_masters.
 """
 import os, sys, re, json, hashlib, subprocess, time, argparse, shutil, tarfile, glob
 
@@ -30,22 +30,9 @@ STUDIO = "/opt/stacks/bigdogma-site/site"
 PITCH = "/opt/stacks/ai-studio-pitch/site"
 CACHE = "/opt/stacks/hls_cache"
 ROOTS = [PITCH, STUDIO + "/films", STUDIO + "/media"]
-# owner 4 Dec: Foton Macedonia keeps Macedonian speech. Never touch these pages / files (MP4 or HLS), on any re-run.
-EXCLUDE_DIRS = ["t-VBa7D1O8SvJ2qM", "t-pjg2dGccmtOp4M"]   # Foton Motor / Foton Македонија pitch pages
-EXCLUDE_PAT = re.compile(r"foton", re.I)                  # any path naming Foton; plus any pitch page whose index.html mentions Foton
-_xcache = {}
-
-
+# owner 2026-12-23: NO speech on any film for now (English included), Foton Macedonia pages too; no backups of the original speech audio needed.
+# (The 4 Dec Foton exclusion is lifted.)
 def excluded(p):
-    """owner 4 Dec: Foton Macedonia keeps Macedonian speech"""
-    if EXCLUDE_PAT.search(p): return True
-    if p.startswith(PITCH + "/"):
-        tok = p[len(PITCH) + 1:].split("/")[0]
-        if tok in EXCLUDE_DIRS: return True
-        if tok not in _xcache:
-            try: _xcache[tok] = bool(EXCLUDE_PAT.search(open(f"{PITCH}/{tok}/index.html", encoding="utf-8", errors="ignore").read()))
-            except OSError: _xcache[tok] = False
-        return _xcache[tok]
     return False
 
 
@@ -94,7 +81,7 @@ def lag(a, b):
 
 def lag_ok(a, b):
     r = lag(a, b)
-    return r is None or (abs(r[0]) <= 0.01 and r[1] >= 0.2), r
+    return r is None or (abs(r[0]) <= 0.01 and r[1] >= float(os.environ.get("MIN_CORR", "0.2"))), r
 
 
 def load(p, d):
@@ -231,12 +218,6 @@ class Job:
                 if why: break
             if why: print("FAIL HLS", d0, why); fail += 1; shutil.rmtree(stage, ignore_errors=True); continue
             os.system(f"chmod -R a+rX '{stage}'")
-            if arens:                                                # original language folders -> backup tar (once)
-                tb = f"{B}/hls_orig/{d0.split('/site/')[-1].replace('/', '__')}.tar"; os.makedirs(os.path.dirname(tb), exist_ok=True)
-                if not os.path.exists(tb):
-                    with tarfile.open(tb + ".part", "w") as t:
-                        for r in arens: t.add(f"{d0}/{r}", arcname=r)
-                    os.replace(tb + ".part", tb)
             for d in ds:                                             # every folder sharing these files, cache included
                 for r in arens + mux:
                     if not os.path.isdir(f"{d}/{r}"): continue

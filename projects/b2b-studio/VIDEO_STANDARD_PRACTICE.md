@@ -23,6 +23,15 @@ the detailed files are linked where they still matter. Owner rules come first, t
   so only commercially licensed tools (no non-commercial face-swap models).
 - **Reference films are for choreography, camera and look only:** never copy a franchise character's likeness, costume or graphics.
 
+### 0b. Delivery standard (owner, 23-24 Dec 2026; replaces older lines below where they differ)
+Full wording: repository `CLAUDE.md`, "Film delivery rules".
+- **Outro:** `tools/make_outro.py` (flame logo animation `brand/smoke_reveal.mp4`, stacked lockup, website button, studio email, brand disclaimer), English only, both 16:9 and 9:16.
+- **Sound:** music only, no speech for now. Loudness −16 LUFS; leave peak headroom (loudnorm TP −1.5, then −2 dB): a file that touches 0 dB fails the gate.
+- **Web delivery:** one 720p MP4 per film. No 480p/360p, no HLS, no language tracks (this retires the HLS/multi-language lines in §5 and §8).
+- **Gate:** `tools/qa_gate.py` on the exact file (sha256). Unknown is not clean. The agent may run the review and publish passing films to the studio site and pitch pages; YouTube and email still need the owner's approval.
+- **Slop review:** look at every film's frames; review cut films a second time on the cut file, because a cut list made from 1 frame per second contact sheets missed defects (7 of the first 9 cut films failed a stricter look). Remove or trim; a removed film leaves the pages and the file stays on disk.
+- **Rebuild pipeline** (used for the whole library on 24 Dec): `tools/rebuild_20261224/` (inventory by md5, auto checks, outro + music, cut, gate, upload, deploy with hardlink backup of each original).
+
 ## 1. Which engine for what
 | Engine | Use | Box | Speed / cost (measured) | Output rules |
 |---|---|---|---|---|
@@ -202,6 +211,7 @@ What it took to put one real person's face on generated video, in order of what 
   persistence across neighbours, gap interpolation, convex hull for smears; screen-blend a white core + red glow.
 
 ## 8. Shipping films to the site and pages
+- **Now (24 Dec):** replace the MP4 with `tools/rebuild_20261224/deploy.py` (keeps the original as a hardlink in `/opt/bd_work/orig_20261224/`). The HLS swap lines below are historical.
 - Swap with `catfilms/regen_swap.sh` (rename to `/opt/bd_work/hls_pre_regen/`, refuse incomplete HLS); `films/hunt/` are hard links to the
   originals and must stay unchanged (md5 check). Purge Cloudflare after every change. Watch Mumbai disk (move old backups to the relay as tar, counted).
 - Pitch pages: `leads_more/build_sector_pages.py` (private cfg outside the repo): sector example films, per-company angle and page line,

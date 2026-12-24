@@ -75,7 +75,7 @@
   // ---------- film index and the unit card
   var FILMS = {}, ADDED = null;
   // films the owner retired as slop (never shown, whatever the source page lists)
-  var RETIRED = { cf_wine_5_explainer: 1 };
+  var RETIRED = { cf_wine_5_explainer: 1, cf_wine_6_story: 1 };
   function film(a, extra) {
     var id = a.getAttribute('data-film'); if (!id || RETIRED[id]) return null;
     var im = $('img', a), f = FILMS[id] || (FILMS[id] = { id: id, sub: {} });
