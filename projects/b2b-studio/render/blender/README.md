@@ -36,3 +36,9 @@ PDB 6N2Y, Bacillus PS3 ATP synthase, state 1, 3.0 A (states 2 and 3: 6N2Z, 6N30)
 ```bash
 bash fetch_data.sh DATA_DIR && python atp_synthase.py check DATA_DIR && python atp_synthase.py final DATA_DIR OUT_DIR
 ```
+
+## Guides for AI video and the shape check
+`passes.py OUT MODE` writes one picture per frame (121 frames, 1280x704) for `clay`, `depth`, `normal`, `id`, `object`; then `passes.py OUT edges`. On 4 processor cores: about 0.5 to 4 s per frame, `clay` 14 s, `object` 36 s.
+`ffmpeg -framerate 24 -i OUT/clay/%04d.png -pix_fmt yuv420p -crf 12 clay.mp4` makes the guide clip. Wan needs 81 frames at 16 per second: add `-vf fps=16`.
+`geometry_check.py CLIP OUT --truth BLENDER_CLIP --sheet sheet.jpg`. Tested on four cases: true film passes, true film regraded with noise passes (0.90 of 0.93), LTX from first + last frame fails (0.48), true film 8 frames late fails (0.54).
+Only the gearbox scene is connected to `passes.py` so far. How to use all this: `docs/EXACT_3D_TO_AI_VIDEO_2026-12-25.md`.

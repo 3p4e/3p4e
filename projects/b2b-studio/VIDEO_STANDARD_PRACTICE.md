@@ -41,7 +41,7 @@ Full wording: repository `CLAUDE.md`, "Film delivery rules".
 |---|---|---|---|---|
 | LTX-2.5 (ComfyUI, `render/setup_full.sh`, `render/ltx_batch.py`) | **default for every generation** (site, sector films, regen, brand concept films) | 1× 48 GB (RTX 6000 Ada / A40) | ~88 s per 5 s clip; ~$0.57/h; 378 clips + setup ≈ $6.70 | public-safe, any territory |
 | MiniMax H3 FL2VA (SGLang, `--model-variant fl2va --tp-size 2 --performance-mode speed`) | premium company films, pickups/action, anything needing native engine/ambient sound | 2× ≥80–96 GB in an **allowed territory** (not EU/UK/US/KR; used: Japan, Norway) | ~7.5 min per 5 s 768p clip (8/h); setup ≈ 40 min (image ~30 GB + FL2VA weights) ; $3.2/h | licence: §6 |
-| HiDream-O1-Image, full model, 50 steps (adopted after the 5 Dec comparison) | new photoreal keyframes from text | 48 GB box, about 35 GB | about 80 s per image (2560x1440, RTX 6000 Ada) | MIT licence. It added people, lettering and a window in the comparison: check every keyframe against the prompt |
+| HiDream-O1-Image, full model, 50 steps (adopted after the 5 Dec comparison) | new photoreal keyframes and backgrounds from text, never mechanisms or molecules | 48 GB box, about 35 GB | about 80 s per image (2560x1440, RTX 6000 Ada) | MIT licence. It added people, lettering and a window in the comparison: check every keyframe against the prompt |
 | Ming-Image-0.2-Design | clean product hero shots | same box and Python setup | not measured yet | MIT licence; won the perfume shot |
 | Qwen-Image-Edit-2511 bf16, 40 steps, CFG 4 | keyframe edits; official product photo into a scene | same box | not measured yet | do **not** describe the defect in the edit text (it draws the defect; the slop-regen edits were dropped for this) |
 | Qwen-Image-Edit-2509 (fp8 + Lightning 8-step) | older setup, only to repeat older work | LTX box | seconds per image | same edit-text rule |
@@ -318,6 +318,10 @@ Method and test plan: `docs/WIREFRAME_VIDEO_METHODOLOGY.md`. Tool map: `docs/VID
 | An exact camera path; subject simple and rigid; its shape may be approximate or matches approved geometry | Grey clay guide + LTX-2.5 Layout-To-Render at 1.0 | **not proven** on a product shot; test first |
 | Calm product, atmosphere, food, people | Keyframe + text | default |
 
+- **Never feed only keyframes for an exact object** (`docs/EXACT_3D_TO_AI_VIDEO_2026-12-25.md`, the merged method with models and licences). Three layers: the whole moving guide from Blender, two or three repainted keyframes,
+  and the real Blender object with its shadow laid back on top. Only the last layer guarantees the shape. If the object fills the frame, finish in Blender and use AI for the background only.
+- **Tools:** `render/blender/passes.py` (clay, edges, depth, normal, part map, object on transparent) and `render/blender/geometry_check.py` (does the clip keep the true edges?). Then count the parts by eye: the check cannot see an added part.
+- **Low-poly and wireframe guides** are for shots without exact claims: cars, buildings, portals. Give the model clean edges, not a mesh with every triangle.
 - **Exact first and last frames do not hold the middle.** LTX got both from Blender for the gearbox, and still added a fourth planet gear and melted teeth (one clip, distilled model, no layout guide).
 - **Clay guide:** grey shapes, camera and object motion only. Leave out light, dust and glow; the keyframe and prompt carry those. Give the set some detail, or a glide shows no movement.
   Simple blocks are enough *(official card)*. Fine leaves and grass may flicker (our guess, untested).
@@ -351,7 +355,8 @@ So the best route improves the decision before the render and the choice after i
 | Brief with size, weight and cause (S5, S9, S10) | every shot | costs nothing, and these are the faults that make AI look fake | in use from now; effect not measured |
 | Look block with four headings (S9) | every film | one look over many clips; a 500-rule style file failed there | in use from now; untested on LTX |
 | Grey clay guide + Layout-To-Render (S1, PR 123-127) | exact camera path around a simple object with approved geometry | the only method here that sets the path itself | **test first** (below) |
-| Blender picture as keyframe, then LTX | atmosphere around an exact object, short and calm | first and last frame do not hold the middle: LTX added a gear | only with review of every frame |
+| Exact Blender object over an AI background | gearbox, ATP synthase, client product with an AI room or landscape | the object is never redrawn | layers built and tested; no AI background made yet |
+| Blender keyframes alone, then LTX | nothing with exact parts | gears changed in number and teeth melted; 48 % of the true edges in place (shape and timing together), the real film reaches 93 % | rejected for exact objects |
 | Code animation (S10) | maps, diagrams, line-drawn explainers | sharp lines, one continuous move, no invented parts | try; never for people |
 | Alpha Gen (S1, S2) | real label or end-card text behind a moving subject | keeps names real instead of generated | try on one shot; needs matte checks |
 | Wan 2.2 (S3) | one explosion or one physical assembly shot | LTX is weakest there, but Wan was about 7.7 times slower | only if Blender cannot do the shot; owner approves the spend |
@@ -361,6 +366,7 @@ So the best route improves the decision before the render and the choice after i
 | Free generator sites, HDR pipeline (S4, S1) | none | unclear terms and watermarks; we deliver one normal 720p file | rejected |
 
 **Tests worth paying for, in this order**
+0. **Gearbox: clay guide in LTX, edge guide in Wan 2.2 VACE-Fun, and Blender object over an AI background** (plan in `docs/EXACT_3D_TO_AI_VIDEO_2026-12-25.md`, section 7). It has a true answer to measure against, so it comes first.
 1. **Guided against text-only on portal shot 4** (method document). Needs first: the text-only control in the same pipeline, a valid Hugging Face token with the adapter terms accepted, approved keyframes and an approved spend.
    Stop rule: if the guide does not win by the rule in §14, keep keyframe + text and close the topic.
 2. **Brief with size and weight against our old prompt**, same keyframe and seeds, three shots, judged blind. Cheap, and it concerns every film.

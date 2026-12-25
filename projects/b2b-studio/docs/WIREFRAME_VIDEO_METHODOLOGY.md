@@ -4,6 +4,8 @@ Branch: `claude/wireframe-video-methodology`. Consolidates `PREVIZ_AND_REVIEW_WO
 (still the evidence and decision records) and adds the wireframe guide mode. Base rules: `VIDEO_STANDARD_PRACTICE.md` (LTX-2.5 for all films,
 Wan 2.2 as second model, positive prompts, premium and non-slop, owner approval at every gate, no Higgsfield generation).
 
+**Exact objects (gears, molecules, CAD), model choice and licences:** `EXACT_3D_TO_AI_VIDEO_2026-12-25.md` (25 Dec). This document covers low-poly guides for everything else.
+
 ## 1. The idea in one paragraph
 For the few shots where the camera move IS the film, we build a cheap 3D stand-in scene (free, local, CPU), render the planned camera path from it as
 a **guide video** (depth, camera-only depth, or wireframe), and give that guide to the video model (LTX-2.5 IC-LoRA control, or Wan 2.2 Fun Control / Camera)
