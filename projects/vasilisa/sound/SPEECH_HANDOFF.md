@@ -11,22 +11,27 @@ We already have a finished voice track made with Google Gemini. Yours is a trial
 
 ## 2. Limits
 - Use only the box you were given. Rent nothing else, and ask the owner before stopping or destroying it. No paid APIs, and no Higgsfield.
-- Invent the voices from a description or use the model's own voices. **Never clone a real person**, and do not clone our Gemini recordings.
+- Invent the voices from a description or use the model's own voices. **Never clone a real person** (one exception: a recording the owner gives you, from a speaker who agreed to it), and do not clone our Gemini recordings.
 - Do not publish or upload the audio anywhere. Hand it to the owner. Never print or save keys or passwords in files.
 - Do not change the text. If a line cannot be said well, report it and suggest new words.
 
-## 3. Which model
-**First check that your installed model really lists Macedonian (`mk`).** A model without it will read the text with a Russian, Serbian or Bulgarian accent, which is a fail even if every word is clear.
-Model pages read on 2026-12-25. We have **not** run any of these ourselves.
+## 3. Which model: VoxCPM2 first (owner's choice)
+**[VoxCPM2](https://huggingface.co/openbmb/VoxCPM2)**: Apache 2.0, commercial use allowed, about 8 GB of GPU memory, 48 kHz sound, invents voices from a description and takes acting directions.
 
-| Model | Macedonian | Licence on its page | Notes |
-|---|---|---|---|
-| [MOSS-TTS v1.5](https://huggingface.co/OpenMOSS-Team/MOSS-TTS-v1.5) (8B) | yes | Apache 2.0 | **Start here.** Set `language="Macedonian"`. Has `[pause 0.4s]` tags and length control |
-| [MOSS-TTS v1.5 voice acting](https://huggingface.co/laion/moss-tts-v1.5-8b-voice-acting) (8B) | yes | Apache 2.0 | Same model tuned for acting: takes an `instruction` and can invent a voice. Partly trained on output of other speech models and on the Emolia set, so tell the owner before any commercial use |
-| [ZONOS3-Small](https://huggingface.co/Zyphra/ZONOS3-Small) | yes | Apache 2.0 | Voice from a description plus acting directions. Big: its page asks for an H100, about 40 GiB (`nvfp4`) or 73 GiB (`q8`) of GPU memory |
-| [OmniVoice](https://huggingface.co/k2-fsa/OmniVoice) | yes, but only about 27 h of training speech | Code Apache 2.0, **model CC-BY-NC** | **Trial only: non-commercial licence.** Copies of it marked "Apache" do not change that. Weak on 1-2 s clips without a reference voice |
+**Main risk: Macedonian is not one of its 30 official languages.** Its makers say you may test other languages directly. Expect a Russian accent, since Russian is the only Slavic language written in Cyrillic on its list. Do not try to teach it Macedonian: its guide asks for 500+ hours of recordings for a new language.
 
-These do **not** list Macedonian: Chatterbox, VoxCPM2, Fish S2 Pro. If your box has only one of those, install one from the table.
+**So test before you work.** Make lines 0, 12 and 16 (4 takes each), check them as in section 6, and send them to the owner:
+- **Sounds Macedonian:** make all 21 lines with VoxCPM2.
+- **Words wrong or accent clearly foreign:** stop, say so, and make the same three lines with MOSS-TTS below. Do not hand over 21 lines with a foreign accent.
+
+Fallback models that do list Macedonian. We have **not** run any model on this page ourselves; facts are from their own pages, read on 2026-12-25.
+
+| Model | Licence on its page | Notes |
+|---|---|---|
+| [MOSS-TTS v1.5](https://huggingface.co/OpenMOSS-Team/MOSS-TTS-v1.5) (8B) | Apache 2.0 | **First fallback.** Set `language="Macedonian"`. Has `[pause 0.4s]` tags and length control |
+| [MOSS-TTS v1.5 voice acting](https://huggingface.co/laion/moss-tts-v1.5-8b-voice-acting) (8B) | Apache 2.0 | Tuned for acting, takes an `instruction`. Partly trained on output of other speech models and on the Emolia set, so tell the owner before any commercial use |
+| [ZONOS3-Small](https://huggingface.co/Zyphra/ZONOS3-Small) | Apache 2.0 | Voice from a description. Big: its page asks for an H100, about 40 GiB (`nvfp4`) or 73 GiB (`q8`) of GPU memory |
+| [OmniVoice](https://huggingface.co/k2-fsa/OmniVoice) | Code Apache 2.0, **model CC-BY-NC** | **Trial only: non-commercial.** Copies of it marked "Apache" do not change that |
 
 ## 4. The six voices
 | Code | Role | Voice |
@@ -38,7 +43,7 @@ These do **not** list Macedonian: Chatterbox, VoxCPM2, Fish S2 Pro. If your box 
 | B | Baba Yaga | Very old woman, low, dry, raspy, amused. Not a cartoon witch |
 | T | Tsar | Man, calm, clear, full of wonder |
 
-**Keep each voice the same.** For each role, first make one clean 5-10 s Macedonian clip you like. Then use that clip as the reference voice for all lines of that role. This matters most for the storyteller.
+**Keep each voice the same.** For each role, first make one clean 5-10 s Macedonian clip you like. Then use that clip as the reference voice for all lines of that role. This matters most for the storyteller. A reference clip with a foreign accent passes that accent on, so choose it for the accent first. If no invented voice sounds Macedonian, ask the owner for a 10 s recording of a Macedonian speaker who agrees to it.
 
 ## 5. The lines
 `max_seconds` is a hard limit set by the picture. `current_seconds` is our Gemini take, a good target. Never speed audio up to fit: make another take.
@@ -77,26 +82,29 @@ These do **not** list Macedonian: Chatterbox, VoxCPM2, Fish S2 Pro. If your box 
 - If the model stumbles on accented letters, send "и" for "ѝ" and "се" for "сѐ". They sound the same.
 
 ## 6. How to make them
-Starting point for MOSS voice acting, adapted from its model page. **Not tested by us.** Follow the model page for installation.
+Starting point for VoxCPM2, adapted from its model page. **Not tested by us.** Install: `pip install voxcpm` (Python 3.10+, PyTorch 2.5+, CUDA 12+).
 
 ```python
-import torch, torchaudio
-from transformers import AutoModel, AutoProcessor
-torch.backends.cuda.enable_cudnn_sdp(False)          # the model page says this path is broken
-ID = "laion/moss-tts-v1.5-8b-voice-acting"
-proc = AutoProcessor.from_pretrained(ID, trust_remote_code=True); proc.audio_tokenizer = proc.audio_tokenizer.to("cuda")
-model = AutoModel.from_pretrained(ID, trust_remote_code=True, dtype=torch.bfloat16, attn_implementation="sdpa").to("cuda").eval()
+from voxcpm import VoxCPM
+import soundfile as sf
+model = VoxCPM.from_pretrained("openbmb/VoxCPM2", load_denoiser=False)
 
-def say(text, acting, out, ref=None):
-    kw = {"reference": [ref]} if ref else {}          # no ref: the model invents a voice from the instruction
-    b = proc([[proc.build_user_message(instruction=acting, text=text, language="Macedonian", **kw)]], mode="generation")
-    with torch.no_grad():
-        o = model.generate(input_ids=b["input_ids"].to("cuda"), attention_mask=b["attention_mask"].to("cuda"), max_new_tokens=4096)
-    a = proc.decode(o)[0].audio_codes_list[0]
-    torchaudio.save(out, a.unsqueeze(0).cpu().float(), proc.model_config.sampling_rate)
+def say(text, out, voice=None, acting=None, ref=None):
+    """voice: description that invents a voice (no ref). ref: reference clip of the role; acting: directions for this line."""
+    hint = acting if ref else voice
+    kw = {"reference_wav_path": ref} if ref else {}
+    wav = model.generate(text=(f"({hint})" if hint else "") + text, cfg_value=2.0, inference_timesteps=10, **kw)
+    sf.write(out, wav, model.tts_model.sample_rate)
+
+# 1. invent the storyteller, make several, keep the best as her reference
+N = "A mature woman, warm low voice, unhurried storyteller by the fire, quiet and intimate"
+say("Си беше еднаш, во снежна Русија, девојче по име Василиса.", "ref_N.wav", voice=N)
+# 2. every storyteller line with that same voice
+say("Дома ја чекаше маќеата.", "16_take1.wav", ref="ref_N.wav", acting="slow, quiet threat, every word distinct")
 ```
+Directions go in round brackets in front of the text. Check that they are not read aloud. The model page says results change from run to run, so make several takes.
 
-1. **Test first:** lines 0, 12 and 16 only. If the accent is clearly not Macedonian, change model before doing more.
+1. **Test first:** lines 0, 12 and 16 only, as described in section 3.
 2. Make 4-6 takes of every line.
 3. Trim, level and convert each take (tested by us):
 ```bash
