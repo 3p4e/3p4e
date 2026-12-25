@@ -37,7 +37,7 @@ const V = 'natural young face, real copper-red hair combed into a loose braid, s
   mother: 'pale tired natural face, loose honey-blonde hair, soft white linen nightgown', father: 'broad weathered face, full real beard, red fur-trimmed hat, heavy brown cloak with a thick fur collar',
   stepmother: 'stern lined face of a woman of forty-five, black hair, tall plum brocade headdress with two soft rounded points, heavy plum velvet gown, black fur collar',
   sister_a: 'narrow haughty natural face, blonde braid, rose velvet kokoshnik, heavy rose silk gown, white fur collar', sister_b: 'round natural face with full cheeks, brown braid, ochre velvet kokoshnik, heavy ochre silk gown, white fur collar',
-  yaga: 'ninety-year-old human face with a big crooked nose, deep wrinkles and thin old skin, long fine wild grey hair, bony old hands, ragged moss-green wool cloak',
+  yaga: 'an old woman of ninety, smooth-chinned, with a big crooked nose, deep wrinkles and thin old skin, long fine wild grey hair, bony old hands, ragged moss-green wool cloak',
   seamstress: 'kind round old face with rosy wrinkled cheeks, soft white headscarf, rust-red wool dress, cream apron', tsar: 'noble natural face, shoulder-length dark hair, short beard, golden crown, heavy crimson velvet robe, white fur collar' };
 // the same for each place: S22 kept a toy hut until its logs, moss and mist were named (25 Dec 2026)
 const SNOW = 'old houses of cracked weathered logs, thick uneven snow with sleigh tracks and soft blue-brown shadows, natural fir trees heavy with snow, smoke and cold haze in the air', WOOD = 'ancient trees with rough split bark and roots, wet earth with dead leaves, fern and moss, drifting mist between the trunks',
@@ -48,7 +48,9 @@ const PLACE = { town: SNOW, edge: SNOW + ', bare ancient black trees', bedroom: 
 for (const s of SHOTS) if (!PLACE[s.set]) throw new Error(`${s.id}: describe the real place for set "${s.set}"`);
 const keyframes = [], clips = [];
 for (const s of SHOTS) {
-  const all = [...new Set([...Object.values(s.cast || {}), ...(s.props || [])])].filter(k => WHO[k]), refs = all.slice(0, 2), rest = all.slice(2), L = LIGHT_TXT[s.light];
+  const all = [...new Set([...Object.values(s.cast || {}), ...(s.props || [])])].filter(k => WHO[k]), folk = all.filter(k => k !== 'doll' && k !== 'staff'), L = LIGHT_TXT[s.light];
+  // one portrait at most: with two portraits the figures stayed dolls and a stranger walked in; in words alone all four came alive (S38, 25 Dec 2026)
+  const refs = folk.length === 1 ? folk : folk.length ? [] : all.slice(0, 1), rest = all.filter(k => !refs.includes(k));
   const prop = k => k === 'doll' || k === 'staff';
   const who = refs.map((k, i) => prop(k) ? `${cap(name(k))} looks as in image ${i + 2}, at the size it has in image 1.` : `The toy figure of ${name(k)} becomes the living ${name(k).replace(/^the /, '')} of image ${i + 2}, in the same place, at the same size, turned the same way: ${REAL[k]}.`)
     .concat(rest.map(k => prop(k) ? `${cap(name(k))} is ${WHO[k]}.` : `The toy figure of ${name(k)} becomes a living person in the same place, at the same size: ${REAL[k]}.`)).join(' ');

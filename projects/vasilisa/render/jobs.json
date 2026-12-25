@@ -48,7 +48,7 @@
   },
   "yaga": {
    "name": "old Yaga",
-   "real": "ninety-year-old human face with a big crooked nose, deep wrinkles and thin old skin, long fine wild grey hair, bony old hands, ragged moss-green wool cloak"
+   "real": "an old woman of ninety, smooth-chinned, with a big crooked nose, deep wrinkles and thin old skin, long fine wild grey hair, bony old hands, ragged moss-green wool cloak"
   },
   "seamstress": {
    "name": "the seamstress",
@@ -312,32 +312,25 @@
   {
    "id": "S03",
    "src": [
-    "kf_in/S03.png",
-    "sheets/mother.png",
-    "sheets/girl.png"
+    "kf_in/S03.png"
    ],
-   "refs": [
-    "mother",
-    "girl"
-   ],
+   "refs": [],
    "full": 1,
    "blur": 0,
    "seeds": [
     3203
    ],
    "risk": "hands",
-   "prompt": "Turn image 1, a rough stage model, into an oil painting by Rembrandt van Rijn. The scene: Close view at a candlelit bedside: a pale mother in white linen gives a small carved wooden doll with a red painted dress and red headscarf to her little daughter with two copper braids. Two living human beings are in this picture: the mother, the girl. Each one of them has human skin, human hands, real hair and real cloth. The toy figure of the mother becomes the living mother of image 2, in the same place, at the same size, turned the same way: pale tired natural face, loose honey-blonde hair, soft white linen nightgown. The toy figure of the girl becomes the living girl of image 3, in the same place, at the same size, turned the same way: a real child with a small natural face, two loose copper-red braids, a soft cream linen blouse and a heavy blue wool skirt. The doll is a small hand-carved wooden doll with a round painted face, rosy cheeks, softly glowing amber eyes, a red headscarf and a red painted dress with gold bands. Whatever is visible of the toy place becomes the real place: old smoke-dark logs with moss in the joints, worn uneven floorboards, heavy linen and wool blankets, real candle flames, dust and smoke in the light. Keep the camera, the framing and the position of every tree, stone, wall, piece of furniture and shadow of image 1 exactly as they are. Lighting: one candle lights the faces with gold and the room sinks into brown shadow. Setting: Russian folk countryside, Eastern Europe, 1600s-1800s. Drawing style: oil painting in the manner of Rembrandt van Rijn: one warm light out of deep brown darkness, thick paint in the lights, soft lost edges."
+   "prompt": "Turn image 1, a rough stage model, into an oil painting by Rembrandt van Rijn. The scene: Close view at a candlelit bedside: a pale mother in white linen gives a small carved wooden doll with a red painted dress and red headscarf to her little daughter with two copper braids. Two living human beings are in this picture: the mother, the girl. Each one of them has human skin, human hands, real hair and real cloth. The toy figure of the mother becomes a living person in the same place, at the same size: pale tired natural face, loose honey-blonde hair, soft white linen nightgown. The toy figure of the girl becomes a living person in the same place, at the same size: a real child with a small natural face, two loose copper-red braids, a soft cream linen blouse and a heavy blue wool skirt. The doll is a small hand-carved wooden doll with a round painted face, rosy cheeks, softly glowing amber eyes, a red headscarf and a red painted dress with gold bands. Whatever is visible of the toy place becomes the real place: old smoke-dark logs with moss in the joints, worn uneven floorboards, heavy linen and wool blankets, real candle flames, dust and smoke in the light. Keep the camera, the framing and the position of every tree, stone, wall, piece of furniture and shadow of image 1 exactly as they are. Lighting: one candle lights the faces with gold and the room sinks into brown shadow. Setting: Russian folk countryside, Eastern Europe, 1600s-1800s. Drawing style: oil painting in the manner of Rembrandt van Rijn: one warm light out of deep brown darkness, thick paint in the lights, soft lost edges."
   },
   {
    "id": "S04",
    "src": [
     "kf_in/S04.png",
-    "sheets/mother.png",
-    "sheets/doll.png"
+    "sheets/mother.png"
    ],
    "refs": [
-    "mother",
-    "doll"
+    "mother"
    ],
    "full": 1,
    "blur": 0,
@@ -345,18 +338,16 @@
     3204
    ],
    "risk": "face, hands",
-   "prompt": "Turn image 1, a rough stage model, into an oil painting by Rembrandt van Rijn. The scene: Macro view of the small wooden doll with a gentle painted face held against the cheek of the pale mother, warm candlelight. The toy figure of the mother becomes the living mother of image 2, in the same place, at the same size, turned the same way: pale tired natural face, loose honey-blonde hair, soft white linen nightgown. The doll looks as in image 3, at the size it has in image 1. Whatever is visible of the toy place becomes the real place: old smoke-dark logs with moss in the joints, worn uneven floorboards, heavy linen and wool blankets, real candle flames, dust and smoke in the light. Keep the camera, the framing and the position of every tree, stone, wall, piece of furniture and shadow of image 1 exactly as they are. Lighting: one candle lights the faces with gold and the room sinks into brown shadow. Setting: Russian folk countryside, Eastern Europe, 1600s-1800s. Drawing style: oil painting in the manner of Rembrandt van Rijn: one warm light out of deep brown darkness, thick paint in the lights, soft lost edges."
+   "prompt": "Turn image 1, a rough stage model, into an oil painting by Rembrandt van Rijn. The scene: Macro view of the small wooden doll with a gentle painted face held against the cheek of the pale mother, warm candlelight. The toy figure of the mother becomes the living mother of image 2, in the same place, at the same size, turned the same way: pale tired natural face, loose honey-blonde hair, soft white linen nightgown. The doll is a small hand-carved wooden doll with a round painted face, rosy cheeks, softly glowing amber eyes, a red headscarf and a red painted dress with gold bands. Whatever is visible of the toy place becomes the real place: old smoke-dark logs with moss in the joints, worn uneven floorboards, heavy linen and wool blankets, real candle flames, dust and smoke in the light. Keep the camera, the framing and the position of every tree, stone, wall, piece of furniture and shadow of image 1 exactly as they are. Lighting: one candle lights the faces with gold and the room sinks into brown shadow. Setting: Russian folk countryside, Eastern Europe, 1600s-1800s. Drawing style: oil painting in the manner of Rembrandt van Rijn: one warm light out of deep brown darkness, thick paint in the lights, soft lost edges."
   },
   {
    "id": "S05",
    "src": [
     "kf_in/S05.png",
-    "sheets/girl.png",
-    "sheets/doll.png"
+    "sheets/girl.png"
    ],
    "refs": [
-    "girl",
-    "doll"
+    "girl"
    ],
    "full": 1,
    "blur": 0,
@@ -364,18 +355,16 @@
     3205
    ],
    "risk": "face",
-   "prompt": "Turn image 1, a rough stage model, into an oil painting by Rembrandt van Rijn. The scene: Close-up of a little girl with two copper braids, a blue dress and cream blouse, tearful, hugging a small wooden doll to her chest in cool window light. The toy figure of the girl becomes the living girl of image 2, in the same place, at the same size, turned the same way: a real child with a small natural face, two loose copper-red braids, a soft cream linen blouse and a heavy blue wool skirt. The doll looks as in image 3, at the size it has in image 1. Whatever is visible of the toy place becomes the real place: old smoke-dark logs with moss in the joints, worn uneven floorboards, heavy linen and wool blankets, real candle flames, dust and smoke in the light. Keep the camera, the framing and the position of every tree, stone, wall, piece of furniture and shadow of image 1 exactly as they are. Lighting: pale window light on the face, brown shadow around. Setting: Russian folk countryside, Eastern Europe, 1600s-1800s. Drawing style: oil painting in the manner of Rembrandt van Rijn: one warm light out of deep brown darkness, thick paint in the lights, soft lost edges."
+   "prompt": "Turn image 1, a rough stage model, into an oil painting by Rembrandt van Rijn. The scene: Close-up of a little girl with two copper braids, a blue dress and cream blouse, tearful, hugging a small wooden doll to her chest in cool window light. The toy figure of the girl becomes the living girl of image 2, in the same place, at the same size, turned the same way: a real child with a small natural face, two loose copper-red braids, a soft cream linen blouse and a heavy blue wool skirt. The doll is a small hand-carved wooden doll with a round painted face, rosy cheeks, softly glowing amber eyes, a red headscarf and a red painted dress with gold bands. Whatever is visible of the toy place becomes the real place: old smoke-dark logs with moss in the joints, worn uneven floorboards, heavy linen and wool blankets, real candle flames, dust and smoke in the light. Keep the camera, the framing and the position of every tree, stone, wall, piece of furniture and shadow of image 1 exactly as they are. Lighting: pale window light on the face, brown shadow around. Setting: Russian folk countryside, Eastern Europe, 1600s-1800s. Drawing style: oil painting in the manner of Rembrandt van Rijn: one warm light out of deep brown darkness, thick paint in the lights, soft lost edges."
   },
   {
    "id": "S06",
    "src": [
     "kf_in/S06.png",
-    "sheets/girl.png",
-    "sheets/doll.png"
+    "sheets/girl.png"
    ],
    "refs": [
-    "girl",
-    "doll"
+    "girl"
    ],
    "full": 1,
    "blur": 0,
@@ -383,102 +372,77 @@
     3206
    ],
    "risk": null,
-   "prompt": "Turn image 1, a rough stage model, into an oil painting by Rembrandt van Rijn. The scene: High view into a large dim log hall with a cold stone hearth and pale blue morning light, a small girl in a blue dress standing alone in the middle holding her doll. The toy figure of the girl becomes the living girl of image 2, in the same place, at the same size, turned the same way: a real child with a small natural face, two loose copper-red braids, a soft cream linen blouse and a heavy blue wool skirt. The doll looks as in image 3, at the size it has in image 1. Whatever is visible of the toy place becomes the real place: old smoke-dark logs with moss in the joints, worn uneven floorboards, soot-black hearth stones, dust and smoke in the light. Keep the camera, the framing and the position of every tree, stone, wall, piece of furniture and shadow of image 1 exactly as they are. Lighting: soft pale gold morning light from a window, brown shadow in the corners. Setting: Russian folk countryside, Eastern Europe, 1600s-1800s. Drawing style: oil painting in the manner of Rembrandt van Rijn: one warm light out of deep brown darkness, thick paint in the lights, soft lost edges."
+   "prompt": "Turn image 1, a rough stage model, into an oil painting by Rembrandt van Rijn. The scene: High view into a large dim log hall with a cold stone hearth and pale blue morning light, a small girl in a blue dress standing alone in the middle holding her doll. The toy figure of the girl becomes the living girl of image 2, in the same place, at the same size, turned the same way: a real child with a small natural face, two loose copper-red braids, a soft cream linen blouse and a heavy blue wool skirt. The doll is a small hand-carved wooden doll with a round painted face, rosy cheeks, softly glowing amber eyes, a red headscarf and a red painted dress with gold bands. Whatever is visible of the toy place becomes the real place: old smoke-dark logs with moss in the joints, worn uneven floorboards, soot-black hearth stones, dust and smoke in the light. Keep the camera, the framing and the position of every tree, stone, wall, piece of furniture and shadow of image 1 exactly as they are. Lighting: soft pale gold morning light from a window, brown shadow in the corners. Setting: Russian folk countryside, Eastern Europe, 1600s-1800s. Drawing style: oil painting in the manner of Rembrandt van Rijn: one warm light out of deep brown darkness, thick paint in the lights, soft lost edges."
   },
   {
    "id": "S07",
    "src": [
-    "kf_in/S07.png",
-    "sheets/stepmother.png",
-    "sheets/sister_a.png"
+    "kf_in/S07.png"
    ],
-   "refs": [
-    "stepmother",
-    "sister_a"
-   ],
+   "refs": [],
    "full": 1,
    "blur": 0,
    "seeds": [
     3207
    ],
    "risk": "crowd",
-   "prompt": "Turn image 1, a rough stage model, into an oil painting by Rembrandt van Rijn. The scene: Snowy courtyard of the merchant house at dusk: a stern stepmother in a dark plum gown, dark cloak and tall two-pointed plum headdress walks in from the right, followed by a tall thin sister in deep rose and a short round sister in ochre gold, both with kokoshnik headdresses, and a servant with a trunk, a young woman with a copper braid and cream apron waits at the left. Four living human beings are in this picture: the stepmother, the thin sister, the round sister, the young woman. Each one of them has human skin, human hands, real hair and real cloth. The toy figure of the stepmother becomes the living stepmother of image 2, in the same place, at the same size, turned the same way: stern lined face of a woman of forty-five, black hair, tall plum brocade headdress with two soft rounded points, heavy plum velvet gown, black fur collar. The toy figure of the thin sister becomes the living thin sister of image 3, in the same place, at the same size, turned the same way: narrow haughty natural face, blonde braid, rose velvet kokoshnik, heavy rose silk gown, white fur collar. The toy figure of the round sister becomes a living person in the same place, at the same size: round natural face with full cheeks, brown braid, ochre velvet kokoshnik, heavy ochre silk gown, white fur collar. The toy figure of the young woman becomes a living person in the same place, at the same size: natural young face, real copper-red hair combed into a loose braid, slim arms, blue headband, worn red linen dress, soft cream apron with deep folds. Whatever is visible of the toy place becomes the real place: old houses of cracked weathered logs, thick uneven snow with sleigh tracks and soft blue-brown shadows, natural fir trees heavy with snow, smoke and cold haze in the air. Keep the camera, the framing and the position of every tree, stone, wall, piece of furniture and shadow of image 1 exactly as they are. Lighting: warm amber window light on snow under a deep brown and slate dusk sky. Setting: Russian folk countryside, Eastern Europe, 1600s-1800s. Drawing style: oil painting in the manner of Rembrandt van Rijn: one warm light out of deep brown darkness, thick paint in the lights, soft lost edges."
+   "prompt": "Turn image 1, a rough stage model, into an oil painting by Rembrandt van Rijn. The scene: Snowy courtyard of the merchant house at dusk: a stern stepmother in a dark plum gown, dark cloak and tall two-pointed plum headdress walks in from the right, followed by a tall thin sister in deep rose and a short round sister in ochre gold, both with kokoshnik headdresses, and a servant with a trunk, a young woman with a copper braid and cream apron waits at the left. Four living human beings are in this picture: the stepmother, the thin sister, the round sister, the young woman. Each one of them has human skin, human hands, real hair and real cloth. The toy figure of the stepmother becomes a living person in the same place, at the same size: stern lined face of a woman of forty-five, black hair, tall plum brocade headdress with two soft rounded points, heavy plum velvet gown, black fur collar. The toy figure of the thin sister becomes a living person in the same place, at the same size: narrow haughty natural face, blonde braid, rose velvet kokoshnik, heavy rose silk gown, white fur collar. The toy figure of the round sister becomes a living person in the same place, at the same size: round natural face with full cheeks, brown braid, ochre velvet kokoshnik, heavy ochre silk gown, white fur collar. The toy figure of the young woman becomes a living person in the same place, at the same size: natural young face, real copper-red hair combed into a loose braid, slim arms, blue headband, worn red linen dress, soft cream apron with deep folds. Whatever is visible of the toy place becomes the real place: old houses of cracked weathered logs, thick uneven snow with sleigh tracks and soft blue-brown shadows, natural fir trees heavy with snow, smoke and cold haze in the air. Keep the camera, the framing and the position of every tree, stone, wall, piece of furniture and shadow of image 1 exactly as they are. Lighting: warm amber window light on snow under a deep brown and slate dusk sky. Setting: Russian folk countryside, Eastern Europe, 1600s-1800s. Drawing style: oil painting in the manner of Rembrandt van Rijn: one warm light out of deep brown darkness, thick paint in the lights, soft lost edges."
   },
   {
    "id": "S08",
    "src": [
-    "kf_in/S08.png",
-    "sheets/stepmother.png",
-    "sheets/sister_a.png"
+    "kf_in/S08.png"
    ],
-   "refs": [
-    "stepmother",
-    "sister_a"
-   ],
+   "refs": [],
    "full": 1,
    "blur": 0,
    "seeds": [
     3208
    ],
    "risk": "faces",
-   "prompt": "Turn image 1, a rough stage model, into an oil painting by Rembrandt van Rijn. The scene: Inside a warm firelit log room the stern stepmother in dark plum and black stands between her two daughters, the tall thin one in deep rose and the short round one in ochre gold, all looking around with contempt. Three living human beings are in this picture: the stepmother, the thin sister, the round sister. Each one of them has human skin, human hands, real hair and real cloth. The toy figure of the stepmother becomes the living stepmother of image 2, in the same place, at the same size, turned the same way: stern lined face of a woman of forty-five, black hair, tall plum brocade headdress with two soft rounded points, heavy plum velvet gown, black fur collar. The toy figure of the thin sister becomes the living thin sister of image 3, in the same place, at the same size, turned the same way: narrow haughty natural face, blonde braid, rose velvet kokoshnik, heavy rose silk gown, white fur collar. The toy figure of the round sister becomes a living person in the same place, at the same size: round natural face with full cheeks, brown braid, ochre velvet kokoshnik, heavy ochre silk gown, white fur collar. Whatever is visible of the toy place becomes the real place: old smoke-dark logs with moss in the joints, worn uneven floorboards, soot-black hearth stones with real fire, dust and smoke in the light. Keep the camera, the framing and the position of every tree, stone, wall, piece of furniture and shadow of image 1 exactly as they are. Lighting: orange hearth glow on faces and cloth, deep brown shadow behind. Setting: Russian folk countryside, Eastern Europe, 1600s-1800s. Drawing style: oil painting in the manner of Rembrandt van Rijn: one warm light out of deep brown darkness, thick paint in the lights, soft lost edges."
+   "prompt": "Turn image 1, a rough stage model, into an oil painting by Rembrandt van Rijn. The scene: Inside a warm firelit log room the stern stepmother in dark plum and black stands between her two daughters, the tall thin one in deep rose and the short round one in ochre gold, all looking around with contempt. Three living human beings are in this picture: the stepmother, the thin sister, the round sister. Each one of them has human skin, human hands, real hair and real cloth. The toy figure of the stepmother becomes a living person in the same place, at the same size: stern lined face of a woman of forty-five, black hair, tall plum brocade headdress with two soft rounded points, heavy plum velvet gown, black fur collar. The toy figure of the thin sister becomes a living person in the same place, at the same size: narrow haughty natural face, blonde braid, rose velvet kokoshnik, heavy rose silk gown, white fur collar. The toy figure of the round sister becomes a living person in the same place, at the same size: round natural face with full cheeks, brown braid, ochre velvet kokoshnik, heavy ochre silk gown, white fur collar. Whatever is visible of the toy place becomes the real place: old smoke-dark logs with moss in the joints, worn uneven floorboards, soot-black hearth stones with real fire, dust and smoke in the light. Keep the camera, the framing and the position of every tree, stone, wall, piece of furniture and shadow of image 1 exactly as they are. Lighting: orange hearth glow on faces and cloth, deep brown shadow behind. Setting: Russian folk countryside, Eastern Europe, 1600s-1800s. Drawing style: oil painting in the manner of Rembrandt van Rijn: one warm light out of deep brown darkness, thick paint in the lights, soft lost edges."
   },
   {
    "id": "S09",
    "src": [
-    "kf_in/S09.png",
-    "sheets/vasilisa_work.png",
-    "sheets/sister_a.png"
+    "kf_in/S09.png"
    ],
-   "refs": [
-    "vasilisa_work",
-    "sister_a"
-   ],
+   "refs": [],
    "full": 1,
    "blur": 0,
    "seeds": [
     3209
    ],
    "risk": "pails",
-   "prompt": "Turn image 1, a rough stage model, into an oil painting by Rembrandt van Rijn. The scene: A young woman with a copper braid, a plain red dress and cream apron carries two heavy water pails through the snow at dusk toward the porch steps of the log house, the two richly dressed sisters idle on the lit porch. Three living human beings are in this picture: the young woman, the thin sister, the round sister. Each one of them has human skin, human hands, real hair and real cloth. The toy figure of the young woman becomes the living young woman of image 2, in the same place, at the same size, turned the same way: natural young face, real copper-red hair combed into a loose braid, slim arms, blue headband, worn red linen dress, soft cream apron with deep folds. The toy figure of the thin sister becomes the living thin sister of image 3, in the same place, at the same size, turned the same way: narrow haughty natural face, blonde braid, rose velvet kokoshnik, heavy rose silk gown, white fur collar. The toy figure of the round sister becomes a living person in the same place, at the same size: round natural face with full cheeks, brown braid, ochre velvet kokoshnik, heavy ochre silk gown, white fur collar. Whatever is visible of the toy place becomes the real place: old houses of cracked weathered logs, thick uneven snow with sleigh tracks and soft blue-brown shadows, natural fir trees heavy with snow, smoke and cold haze in the air. Keep the camera, the framing and the position of every tree, stone, wall, piece of furniture and shadow of image 1 exactly as they are. Lighting: warm amber window light on snow under a deep brown and slate dusk sky. Setting: Russian folk countryside, Eastern Europe, 1600s-1800s. Drawing style: oil painting in the manner of Rembrandt van Rijn: one warm light out of deep brown darkness, thick paint in the lights, soft lost edges."
+   "prompt": "Turn image 1, a rough stage model, into an oil painting by Rembrandt van Rijn. The scene: A young woman with a copper braid, a plain red dress and cream apron carries two heavy water pails through the snow at dusk toward the porch steps of the log house, the two richly dressed sisters idle on the lit porch. Three living human beings are in this picture: the young woman, the thin sister, the round sister. Each one of them has human skin, human hands, real hair and real cloth. The toy figure of the young woman becomes a living person in the same place, at the same size: natural young face, real copper-red hair combed into a loose braid, slim arms, blue headband, worn red linen dress, soft cream apron with deep folds. The toy figure of the thin sister becomes a living person in the same place, at the same size: narrow haughty natural face, blonde braid, rose velvet kokoshnik, heavy rose silk gown, white fur collar. The toy figure of the round sister becomes a living person in the same place, at the same size: round natural face with full cheeks, brown braid, ochre velvet kokoshnik, heavy ochre silk gown, white fur collar. Whatever is visible of the toy place becomes the real place: old houses of cracked weathered logs, thick uneven snow with sleigh tracks and soft blue-brown shadows, natural fir trees heavy with snow, smoke and cold haze in the air. Keep the camera, the framing and the position of every tree, stone, wall, piece of furniture and shadow of image 1 exactly as they are. Lighting: warm amber window light on snow under a deep brown and slate dusk sky. Setting: Russian folk countryside, Eastern Europe, 1600s-1800s. Drawing style: oil painting in the manner of Rembrandt van Rijn: one warm light out of deep brown darkness, thick paint in the lights, soft lost edges."
   },
   {
    "id": "S10",
    "src": [
-    "kf_in/S10.png",
-    "sheets/stepmother.png",
-    "sheets/vasilisa_work.png"
+    "kf_in/S10.png"
    ],
-   "refs": [
-    "stepmother",
-    "vasilisa_work"
-   ],
+   "refs": [],
    "full": 1,
    "blur": 0,
    "seeds": [
     3210
    ],
    "risk": "hand",
-   "prompt": "Turn image 1, a rough stage model, into an oil painting by Rembrandt van Rijn. The scene: Over the shoulder of the young woman with the copper braid, the stern stepmother in dark plum and a tall two-pointed plum headdress scolds her with a raised finger, stone hearth fire glowing behind. Two living human beings are in this picture: the stepmother, the young woman. Each one of them has human skin, human hands, real hair and real cloth. The toy figure of the stepmother becomes the living stepmother of image 2, in the same place, at the same size, turned the same way: stern lined face of a woman of forty-five, black hair, tall plum brocade headdress with two soft rounded points, heavy plum velvet gown, black fur collar. The toy figure of the young woman becomes the living young woman of image 3, in the same place, at the same size, turned the same way: natural young face, real copper-red hair combed into a loose braid, slim arms, blue headband, worn red linen dress, soft cream apron with deep folds. Whatever is visible of the toy place becomes the real place: old smoke-dark logs with moss in the joints, worn uneven floorboards, soot-black hearth stones with real fire, dust and smoke in the light. Keep the camera, the framing and the position of every tree, stone, wall, piece of furniture and shadow of image 1 exactly as they are. Lighting: orange hearth glow on faces and cloth, deep brown shadow behind. Setting: Russian folk countryside, Eastern Europe, 1600s-1800s. Drawing style: oil painting in the manner of Rembrandt van Rijn: one warm light out of deep brown darkness, thick paint in the lights, soft lost edges."
+   "prompt": "Turn image 1, a rough stage model, into an oil painting by Rembrandt van Rijn. The scene: Over the shoulder of the young woman with the copper braid, the stern stepmother in dark plum and a tall two-pointed plum headdress scolds her with a raised finger, stone hearth fire glowing behind. Two living human beings are in this picture: the stepmother, the young woman. Each one of them has human skin, human hands, real hair and real cloth. The toy figure of the stepmother becomes a living person in the same place, at the same size: stern lined face of a woman of forty-five, black hair, tall plum brocade headdress with two soft rounded points, heavy plum velvet gown, black fur collar. The toy figure of the young woman becomes a living person in the same place, at the same size: natural young face, real copper-red hair combed into a loose braid, slim arms, blue headband, worn red linen dress, soft cream apron with deep folds. Whatever is visible of the toy place becomes the real place: old smoke-dark logs with moss in the joints, worn uneven floorboards, soot-black hearth stones with real fire, dust and smoke in the light. Keep the camera, the framing and the position of every tree, stone, wall, piece of furniture and shadow of image 1 exactly as they are. Lighting: orange hearth glow on faces and cloth, deep brown shadow behind. Setting: Russian folk countryside, Eastern Europe, 1600s-1800s. Drawing style: oil painting in the manner of Rembrandt van Rijn: one warm light out of deep brown darkness, thick paint in the lights, soft lost edges."
   },
   {
    "id": "S11",
    "src": [
-    "kf_in/S11.png",
-    "sheets/father.png",
-    "sheets/vasilisa_work.png"
+    "kf_in/S11.png"
    ],
-   "refs": [
-    "father",
-    "vasilisa_work"
-   ],
+   "refs": [],
    "full": 1,
    "blur": 0,
    "seeds": [
     3211
    ],
    "risk": "hands",
-   "prompt": "Turn image 1, a rough stage model, into an oil painting by Rembrandt van Rijn. The scene: By the hearth fire a bearded merchant father in a brown fur-trimmed cloak and fur hat faces his daughter with the copper braid, the stepmother and a sister watching coldly from the back. Four living human beings are in this picture: the father, the young woman, the stepmother, the thin sister. Each one of them has human skin, human hands, real hair and real cloth. The toy figure of the father becomes the living father of image 2, in the same place, at the same size, turned the same way: broad weathered face, full real beard, red fur-trimmed hat, heavy brown cloak with a thick fur collar. The toy figure of the young woman becomes the living young woman of image 3, in the same place, at the same size, turned the same way: natural young face, real copper-red hair combed into a loose braid, slim arms, blue headband, worn red linen dress, soft cream apron with deep folds. The toy figure of the stepmother becomes a living person in the same place, at the same size: stern lined face of a woman of forty-five, black hair, tall plum brocade headdress with two soft rounded points, heavy plum velvet gown, black fur collar. The toy figure of the thin sister becomes a living person in the same place, at the same size: narrow haughty natural face, blonde braid, rose velvet kokoshnik, heavy rose silk gown, white fur collar. Whatever is visible of the toy place becomes the real place: old smoke-dark logs with moss in the joints, worn uneven floorboards, soot-black hearth stones with real fire, dust and smoke in the light. Keep the camera, the framing and the position of every tree, stone, wall, piece of furniture and shadow of image 1 exactly as they are. Lighting: orange hearth glow on faces and cloth, deep brown shadow behind. Setting: Russian folk countryside, Eastern Europe, 1600s-1800s. Drawing style: oil painting in the manner of Rembrandt van Rijn: one warm light out of deep brown darkness, thick paint in the lights, soft lost edges."
+   "prompt": "Turn image 1, a rough stage model, into an oil painting by Rembrandt van Rijn. The scene: By the hearth fire a bearded merchant father in a brown fur-trimmed cloak and fur hat faces his daughter with the copper braid, the stepmother and a sister watching coldly from the back. Four living human beings are in this picture: the father, the young woman, the stepmother, the thin sister. Each one of them has human skin, human hands, real hair and real cloth. The toy figure of the father becomes a living person in the same place, at the same size: broad weathered face, full real beard, red fur-trimmed hat, heavy brown cloak with a thick fur collar. The toy figure of the young woman becomes a living person in the same place, at the same size: natural young face, real copper-red hair combed into a loose braid, slim arms, blue headband, worn red linen dress, soft cream apron with deep folds. The toy figure of the stepmother becomes a living person in the same place, at the same size: stern lined face of a woman of forty-five, black hair, tall plum brocade headdress with two soft rounded points, heavy plum velvet gown, black fur collar. The toy figure of the thin sister becomes a living person in the same place, at the same size: narrow haughty natural face, blonde braid, rose velvet kokoshnik, heavy rose silk gown, white fur collar. Whatever is visible of the toy place becomes the real place: old smoke-dark logs with moss in the joints, worn uneven floorboards, soot-black hearth stones with real fire, dust and smoke in the light. Keep the camera, the framing and the position of every tree, stone, wall, piece of furniture and shadow of image 1 exactly as they are. Lighting: orange hearth glow on faces and cloth, deep brown shadow behind. Setting: Russian folk countryside, Eastern Europe, 1600s-1800s. Drawing style: oil painting in the manner of Rembrandt van Rijn: one warm light out of deep brown darkness, thick paint in the lights, soft lost edges."
   },
   {
    "id": "S12",
@@ -512,12 +476,10 @@
    "id": "S14",
    "src": [
     "kf_in/S14.png",
-    "sheets/vasilisa_work.png",
-    "sheets/doll.png"
+    "sheets/vasilisa_work.png"
    ],
    "refs": [
-    "vasilisa_work",
-    "doll"
+    "vasilisa_work"
    ],
    "full": 1,
    "blur": 0,
@@ -525,45 +487,35 @@
     3214
    ],
    "risk": "face",
-   "prompt": "Turn image 1, a rough stage model, into an oil painting by Rembrandt van Rijn. The scene: Through a carved wooden window frame, a young woman with a copper braid holds a small wooden doll to her chest and looks out into the night, warm room light behind her, cold blue light on her face. The toy figure of the young woman becomes the living young woman of image 2, in the same place, at the same size, turned the same way: natural young face, real copper-red hair combed into a loose braid, slim arms, blue headband, worn red linen dress, soft cream apron with deep folds. The doll looks as in image 3, at the size it has in image 1. Whatever is visible of the toy place becomes the real place: old smoke-dark logs with moss in the joints, worn uneven floorboards, frost on old glass, dust and smoke in the light. Keep the camera, the framing and the position of every tree, stone, wall, piece of furniture and shadow of image 1 exactly as they are. Lighting: warm lamp light through a window, dark umber night around. Setting: Russian folk countryside, Eastern Europe, 1600s-1800s. Drawing style: oil painting in the manner of Rembrandt van Rijn: one warm light out of deep brown darkness, thick paint in the lights, soft lost edges."
+   "prompt": "Turn image 1, a rough stage model, into an oil painting by Rembrandt van Rijn. The scene: Through a carved wooden window frame, a young woman with a copper braid holds a small wooden doll to her chest and looks out into the night, warm room light behind her, cold blue light on her face. The toy figure of the young woman becomes the living young woman of image 2, in the same place, at the same size, turned the same way: natural young face, real copper-red hair combed into a loose braid, slim arms, blue headband, worn red linen dress, soft cream apron with deep folds. The doll is a small hand-carved wooden doll with a round painted face, rosy cheeks, softly glowing amber eyes, a red headscarf and a red painted dress with gold bands. Whatever is visible of the toy place becomes the real place: old smoke-dark logs with moss in the joints, worn uneven floorboards, frost on old glass, dust and smoke in the light. Keep the camera, the framing and the position of every tree, stone, wall, piece of furniture and shadow of image 1 exactly as they are. Lighting: warm lamp light through a window, dark umber night around. Setting: Russian folk countryside, Eastern Europe, 1600s-1800s. Drawing style: oil painting in the manner of Rembrandt van Rijn: one warm light out of deep brown darkness, thick paint in the lights, soft lost edges."
   },
   {
    "id": "S15",
    "src": [
-    "kf_in/S15.png",
-    "sheets/stepmother.png",
-    "sheets/sister_a.png"
+    "kf_in/S15.png"
    ],
-   "refs": [
-    "stepmother",
-    "sister_a"
-   ],
+   "refs": [],
    "full": 1,
    "blur": 0,
    "seeds": [
     3215
    ],
    "risk": "faces",
-   "prompt": "Turn image 1, a rough stage model, into an oil painting by Rembrandt van Rijn. The scene: At night beside a cold dark stone hearth the stepmother in dark plum leans together with her two daughters, deep rose and ochre gold, scheming smiles lit by thin blue moonlight. Three living human beings are in this picture: the stepmother, the thin sister, the round sister. Each one of them has human skin, human hands, real hair and real cloth. The toy figure of the stepmother becomes the living stepmother of image 2, in the same place, at the same size, turned the same way: stern lined face of a woman of forty-five, black hair, tall plum brocade headdress with two soft rounded points, heavy plum velvet gown, black fur collar. The toy figure of the thin sister becomes the living thin sister of image 3, in the same place, at the same size, turned the same way: narrow haughty natural face, blonde braid, rose velvet kokoshnik, heavy rose silk gown, white fur collar. The toy figure of the round sister becomes a living person in the same place, at the same size: round natural face with full cheeks, brown braid, ochre velvet kokoshnik, heavy ochre silk gown, white fur collar. Whatever is visible of the toy place becomes the real place: old smoke-dark logs with moss in the joints, worn uneven floorboards, soot-black hearth stones with grey ash, dust and smoke in the light. Keep the camera, the framing and the position of every tree, stone, wall, piece of furniture and shadow of image 1 exactly as they are. Lighting: one thin ray of pale light in a dark brown room. Setting: Russian folk countryside, Eastern Europe, 1600s-1800s. Drawing style: oil painting in the manner of Rembrandt van Rijn: one warm light out of deep brown darkness, thick paint in the lights, soft lost edges."
+   "prompt": "Turn image 1, a rough stage model, into an oil painting by Rembrandt van Rijn. The scene: At night beside a cold dark stone hearth the stepmother in dark plum leans together with her two daughters, deep rose and ochre gold, scheming smiles lit by thin blue moonlight. Three living human beings are in this picture: the stepmother, the thin sister, the round sister. Each one of them has human skin, human hands, real hair and real cloth. The toy figure of the stepmother becomes a living person in the same place, at the same size: stern lined face of a woman of forty-five, black hair, tall plum brocade headdress with two soft rounded points, heavy plum velvet gown, black fur collar. The toy figure of the thin sister becomes a living person in the same place, at the same size: narrow haughty natural face, blonde braid, rose velvet kokoshnik, heavy rose silk gown, white fur collar. The toy figure of the round sister becomes a living person in the same place, at the same size: round natural face with full cheeks, brown braid, ochre velvet kokoshnik, heavy ochre silk gown, white fur collar. Whatever is visible of the toy place becomes the real place: old smoke-dark logs with moss in the joints, worn uneven floorboards, soot-black hearth stones with grey ash, dust and smoke in the light. Keep the camera, the framing and the position of every tree, stone, wall, piece of furniture and shadow of image 1 exactly as they are. Lighting: one thin ray of pale light in a dark brown room. Setting: Russian folk countryside, Eastern Europe, 1600s-1800s. Drawing style: oil painting in the manner of Rembrandt van Rijn: one warm light out of deep brown darkness, thick paint in the lights, soft lost edges."
   },
   {
    "id": "S16",
    "src": [
-    "kf_in/S16.png",
-    "sheets/stepmother.png",
-    "sheets/sister_a.png"
+    "kf_in/S16.png"
    ],
-   "refs": [
-    "stepmother",
-    "sister_a"
-   ],
+   "refs": [],
    "full": 1,
    "blur": 0,
    "seeds": [
     3216
    ],
    "risk": null,
-   "prompt": "Turn image 1, a rough stage model, into an oil painting by Rembrandt van Rijn. The scene: Close view of a cold stone hearth full of grey ash and charred logs with one last tiny orange ember, night shadows. Two living human beings are in this picture: the stepmother, the thin sister. Each one of them has human skin, human hands, real hair and real cloth. The toy figure of the stepmother becomes the living stepmother of image 2, in the same place, at the same size, turned the same way: stern lined face of a woman of forty-five, black hair, tall plum brocade headdress with two soft rounded points, heavy plum velvet gown, black fur collar. The toy figure of the thin sister becomes the living thin sister of image 3, in the same place, at the same size, turned the same way: narrow haughty natural face, blonde braid, rose velvet kokoshnik, heavy rose silk gown, white fur collar. Whatever is visible of the toy place becomes the real place: old smoke-dark logs with moss in the joints, worn uneven floorboards, soot-black hearth stones with grey ash, dust and smoke in the light. Keep the camera, the framing and the position of every tree, stone, wall, piece of furniture and shadow of image 1 exactly as they are. Lighting: one thin ray of pale light in a dark brown room. Setting: Russian folk countryside, Eastern Europe, 1600s-1800s. Drawing style: oil painting in the manner of Rembrandt van Rijn: one warm light out of deep brown darkness, thick paint in the lights, soft lost edges."
+   "prompt": "Turn image 1, a rough stage model, into an oil painting by Rembrandt van Rijn. The scene: Close view of a cold stone hearth full of grey ash and charred logs with one last tiny orange ember, night shadows. Two living human beings are in this picture: the stepmother, the thin sister. Each one of them has human skin, human hands, real hair and real cloth. The toy figure of the stepmother becomes a living person in the same place, at the same size: stern lined face of a woman of forty-five, black hair, tall plum brocade headdress with two soft rounded points, heavy plum velvet gown, black fur collar. The toy figure of the thin sister becomes a living person in the same place, at the same size: narrow haughty natural face, blonde braid, rose velvet kokoshnik, heavy rose silk gown, white fur collar. Whatever is visible of the toy place becomes the real place: old smoke-dark logs with moss in the joints, worn uneven floorboards, soot-black hearth stones with grey ash, dust and smoke in the light. Keep the camera, the framing and the position of every tree, stone, wall, piece of furniture and shadow of image 1 exactly as they are. Lighting: one thin ray of pale light in a dark brown room. Setting: Russian folk countryside, Eastern Europe, 1600s-1800s. Drawing style: oil painting in the manner of Rembrandt van Rijn: one warm light out of deep brown darkness, thick paint in the lights, soft lost edges."
   },
   {
    "id": "S17",
@@ -586,12 +538,10 @@
    "id": "S18",
    "src": [
     "kf_in/S18.png",
-    "sheets/vasilisa_shawl.png",
-    "sheets/doll.png"
+    "sheets/vasilisa_shawl.png"
    ],
    "refs": [
-    "vasilisa_shawl",
-    "doll"
+    "vasilisa_shawl"
    ],
    "full": 1,
    "blur": 0,
@@ -599,7 +549,7 @@
     3218
    ],
    "risk": "face",
-   "prompt": "Turn image 1, a rough stage model, into an oil painting by Rembrandt van Rijn. The scene: Close-up of the young woman with the copper braid, now in a cream wool shawl over her red dress, the small wooden doll held at her chest, blue moonlight on her face. The toy figure of the young woman becomes the living young woman of image 2, in the same place, at the same size, turned the same way: natural young face, real copper-red hair combed into a loose braid, slim arms, blue headband, cream wool shawl that falls softly over her shoulders, heavy red skirt with deep folds. The doll looks as in image 3, at the size it has in image 1. Whatever is visible of the toy place becomes the real place: old smoke-dark logs with moss in the joints, worn uneven floorboards, soot-black hearth stones with grey ash, dust and smoke in the light. Keep the camera, the framing and the position of every tree, stone, wall, piece of furniture and shadow of image 1 exactly as they are. Lighting: one thin ray of pale light in a dark brown room. Setting: Russian folk countryside, Eastern Europe, 1600s-1800s. Drawing style: oil painting in the manner of Rembrandt van Rijn: one warm light out of deep brown darkness, thick paint in the lights, soft lost edges."
+   "prompt": "Turn image 1, a rough stage model, into an oil painting by Rembrandt van Rijn. The scene: Close-up of the young woman with the copper braid, now in a cream wool shawl over her red dress, the small wooden doll held at her chest, blue moonlight on her face. The toy figure of the young woman becomes the living young woman of image 2, in the same place, at the same size, turned the same way: natural young face, real copper-red hair combed into a loose braid, slim arms, blue headband, cream wool shawl that falls softly over her shoulders, heavy red skirt with deep folds. The doll is a small hand-carved wooden doll with a round painted face, rosy cheeks, softly glowing amber eyes, a red headscarf and a red painted dress with gold bands. Whatever is visible of the toy place becomes the real place: old smoke-dark logs with moss in the joints, worn uneven floorboards, soot-black hearth stones with grey ash, dust and smoke in the light. Keep the camera, the framing and the position of every tree, stone, wall, piece of furniture and shadow of image 1 exactly as they are. Lighting: one thin ray of pale light in a dark brown room. Setting: Russian folk countryside, Eastern Europe, 1600s-1800s. Drawing style: oil painting in the manner of Rembrandt van Rijn: one warm light out of deep brown darkness, thick paint in the lights, soft lost edges."
   },
   {
    "id": "S19",
@@ -639,12 +589,10 @@
    "id": "S21",
    "src": [
     "kf_in/S21.png",
-    "sheets/vasilisa_shawl.png",
-    "sheets/doll.png"
+    "sheets/vasilisa_shawl.png"
    ],
    "refs": [
-    "vasilisa_shawl",
-    "doll"
+    "vasilisa_shawl"
    ],
    "full": 1,
    "blur": 0,
@@ -652,7 +600,7 @@
     3221
    ],
    "risk": null,
-   "prompt": "Turn image 1, a rough stage model, into an oil painting by Rembrandt van Rijn. The scene: Macro view of the small wooden doll with a red headscarf peeking out of the pocket of a red wool dress, its eyes glowing ochre gold, cold blue forest night behind. The toy figure of the young woman becomes the living young woman of image 2, in the same place, at the same size, turned the same way: natural young face, real copper-red hair combed into a loose braid, slim arms, blue headband, cream wool shawl that falls softly over her shoulders, heavy red skirt with deep folds. The doll looks as in image 3, at the size it has in image 1. Whatever is visible of the toy place becomes the real place: ancient trees with rough split bark and roots, wet earth with dead leaves, fern and moss, drifting mist between the trunks. Keep the camera, the framing and the position of every tree, stone, wall, piece of furniture and shadow of image 1 exactly as they are. Lighting: pale gold moonlight through drifting brown mist. Setting: Russian folk countryside, Eastern Europe, 1600s-1800s. Drawing style: oil painting in the manner of Rembrandt van Rijn: one warm light out of deep brown darkness, thick paint in the lights, soft lost edges."
+   "prompt": "Turn image 1, a rough stage model, into an oil painting by Rembrandt van Rijn. The scene: Macro view of the small wooden doll with a red headscarf peeking out of the pocket of a red wool dress, its eyes glowing ochre gold, cold blue forest night behind. The toy figure of the young woman becomes the living young woman of image 2, in the same place, at the same size, turned the same way: natural young face, real copper-red hair combed into a loose braid, slim arms, blue headband, cream wool shawl that falls softly over her shoulders, heavy red skirt with deep folds. The doll is a small hand-carved wooden doll with a round painted face, rosy cheeks, softly glowing amber eyes, a red headscarf and a red painted dress with gold bands. Whatever is visible of the toy place becomes the real place: ancient trees with rough split bark and roots, wet earth with dead leaves, fern and moss, drifting mist between the trunks. Keep the camera, the framing and the position of every tree, stone, wall, piece of furniture and shadow of image 1 exactly as they are. Lighting: pale gold moonlight through drifting brown mist. Setting: Russian folk countryside, Eastern Europe, 1600s-1800s. Drawing style: oil painting in the manner of Rembrandt van Rijn: one warm light out of deep brown darkness, thick paint in the lights, soft lost edges."
   },
   {
    "id": "S22",
@@ -722,21 +670,16 @@
   {
    "id": "S26",
    "src": [
-    "kf_in/S26.png",
-    "sheets/yaga.png",
-    "sheets/vasilisa_shawl.png"
+    "kf_in/S26.png"
    ],
-   "refs": [
-    "yaga",
-    "vasilisa_shawl"
-   ],
+   "refs": [],
    "full": 1,
    "blur": 0,
    "seeds": [
     3226
    ],
    "risk": null,
-   "prompt": "Turn image 1, a rough stage model, into an oil painting by Rembrandt van Rijn. The scene: The door of the old log hut stands open on blazing green light, old Yaga with wild grey hair and a ragged cloak stands in the doorway, the small young woman in the cream shawl before her, seen from behind. Two living human beings are in this picture: old Yaga, the young woman. Each one of them has human skin, human hands, real hair and real cloth. The toy figure of old Yaga becomes the living old Yaga of image 2, in the same place, at the same size, turned the same way: ninety-year-old human face with a big crooked nose, deep wrinkles and thin old skin, long fine wild grey hair, bony old hands, ragged moss-green wool cloak. The toy figure of the young woman becomes the living young woman of image 3, in the same place, at the same size, turned the same way: natural young face, real copper-red hair combed into a loose braid, slim arms, blue headband, cream wool shawl that falls softly over her shoulders, heavy red skirt with deep folds. Whatever is visible of the toy place becomes the real place: a crooked ancient hut of split grey logs with a sagging mossy thatched roof, huge wrinkled bird legs with scaly leather skin and claws, old weathered human skulls on rough stakes, faint sick green light behind small dirty window panes, ancient trees with rough split bark and roots, wet earth with dead leaves, fern and moss, drifting mist between the trunks. Keep the camera, the framing and the position of every tree, stone, wall, piece of furniture and shadow of image 1 exactly as they are. Lighting: golden light on the figures, dim green glow in the windows, umber night forest. Setting: Russian folk countryside, Eastern Europe, 1600s-1800s. Drawing style: oil painting in the manner of Rembrandt van Rijn: one warm light out of deep brown darkness, thick paint in the lights, soft lost edges."
+   "prompt": "Turn image 1, a rough stage model, into an oil painting by Rembrandt van Rijn. The scene: The door of the old log hut stands open on blazing green light, old Yaga with wild grey hair and a ragged cloak stands in the doorway, the small young woman in the cream shawl before her, seen from behind. Two living human beings are in this picture: old Yaga, the young woman. Each one of them has human skin, human hands, real hair and real cloth. The toy figure of old Yaga becomes a living person in the same place, at the same size: an old woman of ninety, smooth-chinned, with a big crooked nose, deep wrinkles and thin old skin, long fine wild grey hair, bony old hands, ragged moss-green wool cloak. The toy figure of the young woman becomes a living person in the same place, at the same size: natural young face, real copper-red hair combed into a loose braid, slim arms, blue headband, cream wool shawl that falls softly over her shoulders, heavy red skirt with deep folds. Whatever is visible of the toy place becomes the real place: a crooked ancient hut of split grey logs with a sagging mossy thatched roof, huge wrinkled bird legs with scaly leather skin and claws, old weathered human skulls on rough stakes, faint sick green light behind small dirty window panes, ancient trees with rough split bark and roots, wet earth with dead leaves, fern and moss, drifting mist between the trunks. Keep the camera, the framing and the position of every tree, stone, wall, piece of furniture and shadow of image 1 exactly as they are. Lighting: golden light on the figures, dim green glow in the windows, umber night forest. Setting: Russian folk countryside, Eastern Europe, 1600s-1800s. Drawing style: oil painting in the manner of Rembrandt van Rijn: one warm light out of deep brown darkness, thick paint in the lights, soft lost edges."
   },
   {
    "id": "S27",
@@ -753,26 +696,21 @@
     3227
    ],
    "risk": "face",
-   "prompt": "Turn image 1, a rough stage model, into an oil painting by Rembrandt van Rijn. The scene: Close-up of old Yaga with a big crooked nose, jutting chin, deep wrinkles, wild grey hair and piercing amber eyes, half her face in hard green light. The toy figure of old Yaga becomes the living old Yaga of image 2, in the same place, at the same size, turned the same way: ninety-year-old human face with a big crooked nose, deep wrinkles and thin old skin, long fine wild grey hair, bony old hands, ragged moss-green wool cloak. Whatever is visible of the toy place becomes the real place: ancient trees with rough split bark and roots, wet earth with dead leaves, fern and moss, drifting mist between the trunks. Keep the camera, the framing and the position of every tree, stone, wall, piece of furniture and shadow of image 1 exactly as they are. Lighting: hard golden side light on wrinkles and grey hair, umber darkness with a trace of green. Setting: Russian folk countryside, Eastern Europe, 1600s-1800s. Drawing style: oil painting in the manner of Rembrandt van Rijn: one warm light out of deep brown darkness, thick paint in the lights, soft lost edges."
+   "prompt": "Turn image 1, a rough stage model, into an oil painting by Rembrandt van Rijn. The scene: Close-up of old Yaga with a big crooked nose, jutting chin, deep wrinkles, wild grey hair and piercing amber eyes, half her face in hard green light. The toy figure of old Yaga becomes the living old Yaga of image 2, in the same place, at the same size, turned the same way: an old woman of ninety, smooth-chinned, with a big crooked nose, deep wrinkles and thin old skin, long fine wild grey hair, bony old hands, ragged moss-green wool cloak. Whatever is visible of the toy place becomes the real place: ancient trees with rough split bark and roots, wet earth with dead leaves, fern and moss, drifting mist between the trunks. Keep the camera, the framing and the position of every tree, stone, wall, piece of furniture and shadow of image 1 exactly as they are. Lighting: hard golden side light on wrinkles and grey hair, umber darkness with a trace of green. Setting: Russian folk countryside, Eastern Europe, 1600s-1800s. Drawing style: oil painting in the manner of Rembrandt van Rijn: one warm light out of deep brown darkness, thick paint in the lights, soft lost edges."
   },
   {
    "id": "S28",
    "src": [
-    "kf_in/S28.png",
-    "sheets/yaga.png",
-    "sheets/vasilisa_shawl.png"
+    "kf_in/S28.png"
    ],
-   "refs": [
-    "yaga",
-    "vasilisa_shawl"
-   ],
+   "refs": [],
    "full": 1,
    "blur": 0,
    "seeds": [
     3228
    ],
    "risk": "face",
-   "prompt": "Turn image 1, a rough stage model, into an oil painting by Rembrandt van Rijn. The scene: Over the shoulder of old Yaga with wild grey hair, the young woman in the cream shawl looks up at her with folded hands, skull fence and night forest behind. Two living human beings are in this picture: old Yaga, the young woman. Each one of them has human skin, human hands, real hair and real cloth. The toy figure of old Yaga becomes the living old Yaga of image 2, in the same place, at the same size, turned the same way: ninety-year-old human face with a big crooked nose, deep wrinkles and thin old skin, long fine wild grey hair, bony old hands, ragged moss-green wool cloak. The toy figure of the young woman becomes the living young woman of image 3, in the same place, at the same size, turned the same way: natural young face, real copper-red hair combed into a loose braid, slim arms, blue headband, cream wool shawl that falls softly over her shoulders, heavy red skirt with deep folds. Whatever is visible of the toy place becomes the real place: a crooked ancient hut of split grey logs with a sagging mossy thatched roof, huge wrinkled bird legs with scaly leather skin and claws, old weathered human skulls on rough stakes, faint sick green light behind small dirty window panes, ancient trees with rough split bark and roots, wet earth with dead leaves, fern and moss, drifting mist between the trunks. Keep the camera, the framing and the position of every tree, stone, wall, piece of furniture and shadow of image 1 exactly as they are. Lighting: golden light on the figures, dim green glow in the windows, umber night forest. Setting: Russian folk countryside, Eastern Europe, 1600s-1800s. Drawing style: oil painting in the manner of Rembrandt van Rijn: one warm light out of deep brown darkness, thick paint in the lights, soft lost edges."
+   "prompt": "Turn image 1, a rough stage model, into an oil painting by Rembrandt van Rijn. The scene: Over the shoulder of old Yaga with wild grey hair, the young woman in the cream shawl looks up at her with folded hands, skull fence and night forest behind. Two living human beings are in this picture: old Yaga, the young woman. Each one of them has human skin, human hands, real hair and real cloth. The toy figure of old Yaga becomes a living person in the same place, at the same size: an old woman of ninety, smooth-chinned, with a big crooked nose, deep wrinkles and thin old skin, long fine wild grey hair, bony old hands, ragged moss-green wool cloak. The toy figure of the young woman becomes a living person in the same place, at the same size: natural young face, real copper-red hair combed into a loose braid, slim arms, blue headband, cream wool shawl that falls softly over her shoulders, heavy red skirt with deep folds. Whatever is visible of the toy place becomes the real place: a crooked ancient hut of split grey logs with a sagging mossy thatched roof, huge wrinkled bird legs with scaly leather skin and claws, old weathered human skulls on rough stakes, faint sick green light behind small dirty window panes, ancient trees with rough split bark and roots, wet earth with dead leaves, fern and moss, drifting mist between the trunks. Keep the camera, the framing and the position of every tree, stone, wall, piece of furniture and shadow of image 1 exactly as they are. Lighting: golden light on the figures, dim green glow in the windows, umber night forest. Setting: Russian folk countryside, Eastern Europe, 1600s-1800s. Drawing style: oil painting in the manner of Rembrandt van Rijn: one warm light out of deep brown darkness, thick paint in the lights, soft lost edges."
   },
   {
    "id": "S29",
@@ -789,7 +727,7 @@
     3229
    ],
    "risk": "hand, face",
-   "prompt": "Turn image 1, a rough stage model, into an oil painting by Rembrandt van Rijn. The scene: old Yaga with a big crooked nose and wild grey hair inside her cluttered hut, herbs hanging from the beams, cauldron and glowing hearth behind her. The toy figure of old Yaga becomes the living old Yaga of image 2, in the same place, at the same size, turned the same way: ninety-year-old human face with a big crooked nose, deep wrinkles and thin old skin, long fine wild grey hair, bony old hands, ragged moss-green wool cloak. Whatever is visible of the toy place becomes the real place: old smoke-dark logs with moss in the joints, worn uneven floorboards, soot-black hearth stones with real fire, dust and smoke in the light, dried herbs, dented iron cauldrons, earthenware jars. Keep the camera, the framing and the position of every tree, stone, wall, piece of furniture and shadow of image 1 exactly as they are. Lighting: low orange fire light, almost everything in deep brown shadow. Setting: Russian folk countryside, Eastern Europe, 1600s-1800s. Drawing style: oil painting in the manner of Rembrandt van Rijn: one warm light out of deep brown darkness, thick paint in the lights, soft lost edges."
+   "prompt": "Turn image 1, a rough stage model, into an oil painting by Rembrandt van Rijn. The scene: old Yaga with a big crooked nose and wild grey hair inside her cluttered hut, herbs hanging from the beams, cauldron and glowing hearth behind her. The toy figure of old Yaga becomes the living old Yaga of image 2, in the same place, at the same size, turned the same way: an old woman of ninety, smooth-chinned, with a big crooked nose, deep wrinkles and thin old skin, long fine wild grey hair, bony old hands, ragged moss-green wool cloak. Whatever is visible of the toy place becomes the real place: old smoke-dark logs with moss in the joints, worn uneven floorboards, soot-black hearth stones with real fire, dust and smoke in the light, dried herbs, dented iron cauldrons, earthenware jars. Keep the camera, the framing and the position of every tree, stone, wall, piece of furniture and shadow of image 1 exactly as they are. Lighting: low orange fire light, almost everything in deep brown shadow. Setting: Russian folk countryside, Eastern Europe, 1600s-1800s. Drawing style: oil painting in the manner of Rembrandt van Rijn: one warm light out of deep brown darkness, thick paint in the lights, soft lost edges."
   },
   {
    "id": "S30",
@@ -812,12 +750,10 @@
    "id": "S31",
    "src": [
     "kf_in/S31.png",
-    "sheets/vasilisa_work.png",
-    "sheets/doll.png"
+    "sheets/vasilisa_work.png"
    ],
    "refs": [
-    "vasilisa_work",
-    "doll"
+    "vasilisa_work"
    ],
    "full": 1,
    "blur": 0,
@@ -825,7 +761,7 @@
     3231
    ],
    "risk": "grain",
-   "prompt": "Turn image 1, a rough stage model, into an oil painting by Rembrandt van Rijn. The scene: At a wooden table in the hut the young woman in the cream apron works beside the small wooden doll, whose eyes glow ochre gold, loose golden grain spread on the table. The toy figure of the young woman becomes the living young woman of image 2, in the same place, at the same size, turned the same way: natural young face, real copper-red hair combed into a loose braid, slim arms, blue headband, worn red linen dress, soft cream apron with deep folds. The doll looks as in image 3, at the size it has in image 1. Whatever is visible of the toy place becomes the real place: old smoke-dark logs with moss in the joints, worn uneven floorboards, soot-black hearth stones with real fire, dust and smoke in the light, dried herbs, dented iron cauldrons, earthenware jars. Keep the camera, the framing and the position of every tree, stone, wall, piece of furniture and shadow of image 1 exactly as they are. Lighting: orange hearth light on faces, brown shadow, a trace of green window glow. Setting: Russian folk countryside, Eastern Europe, 1600s-1800s. Drawing style: oil painting in the manner of Rembrandt van Rijn: one warm light out of deep brown darkness, thick paint in the lights, soft lost edges."
+   "prompt": "Turn image 1, a rough stage model, into an oil painting by Rembrandt van Rijn. The scene: At a wooden table in the hut the young woman in the cream apron works beside the small wooden doll, whose eyes glow ochre gold, loose golden grain spread on the table. The toy figure of the young woman becomes the living young woman of image 2, in the same place, at the same size, turned the same way: natural young face, real copper-red hair combed into a loose braid, slim arms, blue headband, worn red linen dress, soft cream apron with deep folds. The doll is a small hand-carved wooden doll with a round painted face, rosy cheeks, softly glowing amber eyes, a red headscarf and a red painted dress with gold bands. Whatever is visible of the toy place becomes the real place: old smoke-dark logs with moss in the joints, worn uneven floorboards, soot-black hearth stones with real fire, dust and smoke in the light, dried herbs, dented iron cauldrons, earthenware jars. Keep the camera, the framing and the position of every tree, stone, wall, piece of furniture and shadow of image 1 exactly as they are. Lighting: orange hearth light on faces, brown shadow, a trace of green window glow. Setting: Russian folk countryside, Eastern Europe, 1600s-1800s. Drawing style: oil painting in the manner of Rembrandt van Rijn: one warm light out of deep brown darkness, thick paint in the lights, soft lost edges."
   },
   {
    "id": "S32",
@@ -842,7 +778,7 @@
     3232
    ],
    "risk": "face",
-   "prompt": "Turn image 1, a rough stage model, into an oil painting by Rembrandt van Rijn. The scene: Close-up of old Yaga with a big crooked nose and wild grey hair watching from the shadows, firelight on one side of her face. The toy figure of old Yaga becomes the living old Yaga of image 2, in the same place, at the same size, turned the same way: ninety-year-old human face with a big crooked nose, deep wrinkles and thin old skin, long fine wild grey hair, bony old hands, ragged moss-green wool cloak. Whatever is visible of the toy place becomes the real place: old smoke-dark logs with moss in the joints, worn uneven floorboards, soot-black hearth stones with real fire, dust and smoke in the light, dried herbs, dented iron cauldrons, earthenware jars. Keep the camera, the framing and the position of every tree, stone, wall, piece of furniture and shadow of image 1 exactly as they are. Lighting: low orange fire light, almost everything in deep brown shadow. Setting: Russian folk countryside, Eastern Europe, 1600s-1800s. Drawing style: oil painting in the manner of Rembrandt van Rijn: one warm light out of deep brown darkness, thick paint in the lights, soft lost edges."
+   "prompt": "Turn image 1, a rough stage model, into an oil painting by Rembrandt van Rijn. The scene: Close-up of old Yaga with a big crooked nose and wild grey hair watching from the shadows, firelight on one side of her face. The toy figure of old Yaga becomes the living old Yaga of image 2, in the same place, at the same size, turned the same way: an old woman of ninety, smooth-chinned, with a big crooked nose, deep wrinkles and thin old skin, long fine wild grey hair, bony old hands, ragged moss-green wool cloak. Whatever is visible of the toy place becomes the real place: old smoke-dark logs with moss in the joints, worn uneven floorboards, soot-black hearth stones with real fire, dust and smoke in the light, dried herbs, dented iron cauldrons, earthenware jars. Keep the camera, the framing and the position of every tree, stone, wall, piece of furniture and shadow of image 1 exactly as they are. Lighting: low orange fire light, almost everything in deep brown shadow. Setting: Russian folk countryside, Eastern Europe, 1600s-1800s. Drawing style: oil painting in the manner of Rembrandt van Rijn: one warm light out of deep brown darkness, thick paint in the lights, soft lost edges."
   },
   {
    "id": "S33",
@@ -876,7 +812,7 @@
     3234
    ],
    "risk": "hands",
-   "prompt": "Turn image 1, a rough stage model, into an oil painting by Rembrandt van Rijn. The scene: old Yaga with wild grey hair beside an old iron-bound chest in her tidy hut, warm firelight. The toy figure of old Yaga becomes the living old Yaga of image 2, in the same place, at the same size, turned the same way: ninety-year-old human face with a big crooked nose, deep wrinkles and thin old skin, long fine wild grey hair, bony old hands, ragged moss-green wool cloak. Whatever is visible of the toy place becomes the real place: old smoke-dark logs with moss in the joints, worn uneven floorboards, soot-black hearth stones with real fire, dust and smoke in the light, dried herbs, dented iron cauldrons, earthenware jars. Keep the camera, the framing and the position of every tree, stone, wall, piece of furniture and shadow of image 1 exactly as they are. Lighting: orange hearth light on faces, brown shadow, a trace of green window glow. Setting: Russian folk countryside, Eastern Europe, 1600s-1800s. Drawing style: oil painting in the manner of Rembrandt van Rijn: one warm light out of deep brown darkness, thick paint in the lights, soft lost edges."
+   "prompt": "Turn image 1, a rough stage model, into an oil painting by Rembrandt van Rijn. The scene: old Yaga with wild grey hair beside an old iron-bound chest in her tidy hut, warm firelight. The toy figure of old Yaga becomes the living old Yaga of image 2, in the same place, at the same size, turned the same way: an old woman of ninety, smooth-chinned, with a big crooked nose, deep wrinkles and thin old skin, long fine wild grey hair, bony old hands, ragged moss-green wool cloak. Whatever is visible of the toy place becomes the real place: old smoke-dark logs with moss in the joints, worn uneven floorboards, soot-black hearth stones with real fire, dust and smoke in the light, dried herbs, dented iron cauldrons, earthenware jars. Keep the camera, the framing and the position of every tree, stone, wall, piece of furniture and shadow of image 1 exactly as they are. Lighting: orange hearth light on faces, brown shadow, a trace of green window glow. Setting: Russian folk countryside, Eastern Europe, 1600s-1800s. Drawing style: oil painting in the manner of Rembrandt van Rijn: one warm light out of deep brown darkness, thick paint in the lights, soft lost edges."
   },
   {
    "id": "S35",
@@ -898,32 +834,25 @@
   {
    "id": "S36",
    "src": [
-    "kf_in/S36.png",
-    "sheets/yaga.png",
-    "sheets/vasilisa_shawl.png"
+    "kf_in/S36.png"
    ],
-   "refs": [
-    "yaga",
-    "vasilisa_shawl"
-   ],
+   "refs": [],
    "full": 1,
    "blur": 0,
    "seeds": [
     3236
    ],
    "risk": "hands",
-   "prompt": "Turn image 1, a rough stage model, into an oil painting by Rembrandt van Rijn. The scene: In the firelit hut old Yaga holds out a dark wooden staff topped with a diamond-eyed skull to the young woman in the cream shawl. Two living human beings are in this picture: old Yaga, the young woman. Each one of them has human skin, human hands, real hair and real cloth. The toy figure of old Yaga becomes the living old Yaga of image 2, in the same place, at the same size, turned the same way: ninety-year-old human face with a big crooked nose, deep wrinkles and thin old skin, long fine wild grey hair, bony old hands, ragged moss-green wool cloak. The toy figure of the young woman becomes the living young woman of image 3, in the same place, at the same size, turned the same way: natural young face, real copper-red hair combed into a loose braid, slim arms, blue headband, cream wool shawl that falls softly over her shoulders, heavy red skirt with deep folds. The skull staff is a tall gnarled dark wooden staff with bronze rings, crowned by a small pale skull with two brilliant cut diamonds as eyes. Whatever is visible of the toy place becomes the real place: old smoke-dark logs with moss in the joints, worn uneven floorboards, soot-black hearth stones with real fire, dust and smoke in the light, dried herbs, dented iron cauldrons, earthenware jars. Keep the camera, the framing and the position of every tree, stone, wall, piece of furniture and shadow of image 1 exactly as they are. Lighting: orange hearth light on faces, brown shadow, a trace of green window glow. Setting: Russian folk countryside, Eastern Europe, 1600s-1800s. Drawing style: oil painting in the manner of Rembrandt van Rijn: one warm light out of deep brown darkness, thick paint in the lights, soft lost edges."
+   "prompt": "Turn image 1, a rough stage model, into an oil painting by Rembrandt van Rijn. The scene: In the firelit hut old Yaga holds out a dark wooden staff topped with a diamond-eyed skull to the young woman in the cream shawl. Two living human beings are in this picture: old Yaga, the young woman. Each one of them has human skin, human hands, real hair and real cloth. The toy figure of old Yaga becomes a living person in the same place, at the same size: an old woman of ninety, smooth-chinned, with a big crooked nose, deep wrinkles and thin old skin, long fine wild grey hair, bony old hands, ragged moss-green wool cloak. The toy figure of the young woman becomes a living person in the same place, at the same size: natural young face, real copper-red hair combed into a loose braid, slim arms, blue headband, cream wool shawl that falls softly over her shoulders, heavy red skirt with deep folds. The skull staff is a tall gnarled dark wooden staff with bronze rings, crowned by a small pale skull with two brilliant cut diamonds as eyes. Whatever is visible of the toy place becomes the real place: old smoke-dark logs with moss in the joints, worn uneven floorboards, soot-black hearth stones with real fire, dust and smoke in the light, dried herbs, dented iron cauldrons, earthenware jars. Keep the camera, the framing and the position of every tree, stone, wall, piece of furniture and shadow of image 1 exactly as they are. Lighting: orange hearth light on faces, brown shadow, a trace of green window glow. Setting: Russian folk countryside, Eastern Europe, 1600s-1800s. Drawing style: oil painting in the manner of Rembrandt van Rijn: one warm light out of deep brown darkness, thick paint in the lights, soft lost edges."
   },
   {
    "id": "S37",
    "src": [
     "kf_in/S37.png",
-    "sheets/vasilisa_shawl.png",
-    "sheets/staff.png"
+    "sheets/vasilisa_shawl.png"
    ],
    "refs": [
-    "vasilisa_shawl",
-    "staff"
+    "vasilisa_shawl"
    ],
    "full": 1,
    "blur": 0,
@@ -931,75 +860,58 @@
     3237
    ],
    "risk": "staff, walk cycle",
-   "prompt": "Turn image 1, a rough stage model, into an oil painting by Rembrandt van Rijn. The scene: The young woman in the cream shawl strides out of the skull-fence gate through the moonlit clearing, holding a tall staff with a glowing skull, the hut on giant chicken legs behind her. The toy figure of the young woman becomes the living young woman of image 2, in the same place, at the same size, turned the same way: natural young face, real copper-red hair combed into a loose braid, slim arms, blue headband, cream wool shawl that falls softly over her shoulders, heavy red skirt with deep folds. The skull staff looks as in image 3, at the size it has in image 1. Whatever is visible of the toy place becomes the real place: a crooked ancient hut of split grey logs with a sagging mossy thatched roof, huge wrinkled bird legs with scaly leather skin and claws, old weathered human skulls on rough stakes, faint sick green light behind small dirty window panes, ancient trees with rough split bark and roots, wet earth with dead leaves, fern and moss, drifting mist between the trunks. Keep the camera, the framing and the position of every tree, stone, wall, piece of furniture and shadow of image 1 exactly as they are. Lighting: golden light on the figures, dim green glow in the windows, umber night forest. Setting: Russian folk countryside, Eastern Europe, 1600s-1800s. Drawing style: oil painting in the manner of Rembrandt van Rijn: one warm light out of deep brown darkness, thick paint in the lights, soft lost edges."
+   "prompt": "Turn image 1, a rough stage model, into an oil painting by Rembrandt van Rijn. The scene: The young woman in the cream shawl strides out of the skull-fence gate through the moonlit clearing, holding a tall staff with a glowing skull, the hut on giant chicken legs behind her. The toy figure of the young woman becomes the living young woman of image 2, in the same place, at the same size, turned the same way: natural young face, real copper-red hair combed into a loose braid, slim arms, blue headband, cream wool shawl that falls softly over her shoulders, heavy red skirt with deep folds. The skull staff is a tall gnarled dark wooden staff with bronze rings, crowned by a small pale skull with two brilliant cut diamonds as eyes. Whatever is visible of the toy place becomes the real place: a crooked ancient hut of split grey logs with a sagging mossy thatched roof, huge wrinkled bird legs with scaly leather skin and claws, old weathered human skulls on rough stakes, faint sick green light behind small dirty window panes, ancient trees with rough split bark and roots, wet earth with dead leaves, fern and moss, drifting mist between the trunks. Keep the camera, the framing and the position of every tree, stone, wall, piece of furniture and shadow of image 1 exactly as they are. Lighting: golden light on the figures, dim green glow in the windows, umber night forest. Setting: Russian folk countryside, Eastern Europe, 1600s-1800s. Drawing style: oil painting in the manner of Rembrandt van Rijn: one warm light out of deep brown darkness, thick paint in the lights, soft lost edges."
   },
   {
    "id": "S38",
    "src": [
-    "kf_in/S38.png",
-    "sheets/vasilisa_shawl.png",
-    "sheets/stepmother.png"
+    "kf_in/S38.png"
    ],
-   "refs": [
-    "vasilisa_shawl",
-    "stepmother"
-   ],
+   "refs": [],
    "full": 1,
    "blur": 0,
    "seeds": [
     3238
    ],
    "risk": "four figures",
-   "prompt": "Turn image 1, a rough stage model, into an oil painting by Rembrandt van Rijn. The scene: Night outside the timber house: the young woman in the cream shawl, seen from behind at the left with the skull staff, faces the stepmother in dark plum and her two daughters in deep rose and ochre gold who wait before the lit porch. Four living human beings are in this picture: the young woman, the stepmother, the thin sister, the round sister. Each one of them has human skin, human hands, real hair and real cloth. The toy figure of the young woman becomes the living young woman of image 2, in the same place, at the same size, turned the same way: natural young face, real copper-red hair combed into a loose braid, slim arms, blue headband, cream wool shawl that falls softly over her shoulders, heavy red skirt with deep folds. The toy figure of the stepmother becomes the living stepmother of image 3, in the same place, at the same size, turned the same way: stern lined face of a woman of forty-five, black hair, tall plum brocade headdress with two soft rounded points, heavy plum velvet gown, black fur collar. The toy figure of the thin sister becomes a living person in the same place, at the same size: narrow haughty natural face, blonde braid, rose velvet kokoshnik, heavy rose silk gown, white fur collar. The toy figure of the round sister becomes a living person in the same place, at the same size: round natural face with full cheeks, brown braid, ochre velvet kokoshnik, heavy ochre silk gown, white fur collar. The skull staff is a tall gnarled dark wooden staff with bronze rings, crowned by a small pale skull with two brilliant cut diamonds as eyes. Whatever is visible of the toy place becomes the real place: old houses of cracked weathered logs, thick uneven snow with sleigh tracks and soft blue-brown shadows, natural fir trees heavy with snow, smoke and cold haze in the air, bare ancient black trees. Keep the camera, the framing and the position of every tree, stone, wall, piece of furniture and shadow of image 1 exactly as they are. Lighting: warm porch light on snow, umber night around. Setting: Russian folk countryside, Eastern Europe, 1600s-1800s. Drawing style: oil painting in the manner of Rembrandt van Rijn: one warm light out of deep brown darkness, thick paint in the lights, soft lost edges."
+   "prompt": "Turn image 1, a rough stage model, into an oil painting by Rembrandt van Rijn. The scene: Night outside the timber house: the young woman in the cream shawl, seen from behind at the left with the skull staff, faces the stepmother in dark plum and her two daughters in deep rose and ochre gold who wait before the lit porch. Four living human beings are in this picture: the young woman, the stepmother, the thin sister, the round sister. Each one of them has human skin, human hands, real hair and real cloth. The toy figure of the young woman becomes a living person in the same place, at the same size: natural young face, real copper-red hair combed into a loose braid, slim arms, blue headband, cream wool shawl that falls softly over her shoulders, heavy red skirt with deep folds. The toy figure of the stepmother becomes a living person in the same place, at the same size: stern lined face of a woman of forty-five, black hair, tall plum brocade headdress with two soft rounded points, heavy plum velvet gown, black fur collar. The toy figure of the thin sister becomes a living person in the same place, at the same size: narrow haughty natural face, blonde braid, rose velvet kokoshnik, heavy rose silk gown, white fur collar. The toy figure of the round sister becomes a living person in the same place, at the same size: round natural face with full cheeks, brown braid, ochre velvet kokoshnik, heavy ochre silk gown, white fur collar. The skull staff is a tall gnarled dark wooden staff with bronze rings, crowned by a small pale skull with two brilliant cut diamonds as eyes. Whatever is visible of the toy place becomes the real place: old houses of cracked weathered logs, thick uneven snow with sleigh tracks and soft blue-brown shadows, natural fir trees heavy with snow, smoke and cold haze in the air, bare ancient black trees. Keep the camera, the framing and the position of every tree, stone, wall, piece of furniture and shadow of image 1 exactly as they are. Lighting: warm porch light on snow, umber night around. Setting: Russian folk countryside, Eastern Europe, 1600s-1800s. Drawing style: oil painting in the manner of Rembrandt van Rijn: one warm light out of deep brown darkness, thick paint in the lights, soft lost edges."
   },
   {
    "id": "S39",
    "src": [
-    "kf_in/S39.png",
-    "sheets/vasilisa_shawl.png",
-    "sheets/stepmother.png"
+    "kf_in/S39.png"
    ],
-   "refs": [
-    "vasilisa_shawl",
-    "stepmother"
-   ],
+   "refs": [],
    "full": 1,
    "blur": 0,
    "seeds": [
     3239
    ],
    "risk": "hands, staff",
-   "prompt": "Turn image 1, a rough stage model, into an oil painting by Rembrandt van Rijn. The scene: Low angle on the young woman in the cream shawl raising the staff with the diamond-eyed skull against the night sky and dark treetops, the dark cloak of the stepmother at the frame edge. Two living human beings are in this picture: the young woman, the stepmother. Each one of them has human skin, human hands, real hair and real cloth. The toy figure of the young woman becomes the living young woman of image 2, in the same place, at the same size, turned the same way: natural young face, real copper-red hair combed into a loose braid, slim arms, blue headband, cream wool shawl that falls softly over her shoulders, heavy red skirt with deep folds. The toy figure of the stepmother becomes the living stepmother of image 3, in the same place, at the same size, turned the same way: stern lined face of a woman of forty-five, black hair, tall plum brocade headdress with two soft rounded points, heavy plum velvet gown, black fur collar. The skull staff is a tall gnarled dark wooden staff with bronze rings, crowned by a small pale skull with two brilliant cut diamonds as eyes. Whatever is visible of the toy place becomes the real place: old houses of cracked weathered logs, thick uneven snow with sleigh tracks and soft blue-brown shadows, natural fir trees heavy with snow, smoke and cold haze in the air, bare ancient black trees. Keep the camera, the framing and the position of every tree, stone, wall, piece of furniture and shadow of image 1 exactly as they are. Lighting: warm porch light on snow, umber night around. Setting: Russian folk countryside, Eastern Europe, 1600s-1800s. Drawing style: oil painting in the manner of Rembrandt van Rijn: one warm light out of deep brown darkness, thick paint in the lights, soft lost edges."
+   "prompt": "Turn image 1, a rough stage model, into an oil painting by Rembrandt van Rijn. The scene: Low angle on the young woman in the cream shawl raising the staff with the diamond-eyed skull against the night sky and dark treetops, the dark cloak of the stepmother at the frame edge. Two living human beings are in this picture: the young woman, the stepmother. Each one of them has human skin, human hands, real hair and real cloth. The toy figure of the young woman becomes a living person in the same place, at the same size: natural young face, real copper-red hair combed into a loose braid, slim arms, blue headband, cream wool shawl that falls softly over her shoulders, heavy red skirt with deep folds. The toy figure of the stepmother becomes a living person in the same place, at the same size: stern lined face of a woman of forty-five, black hair, tall plum brocade headdress with two soft rounded points, heavy plum velvet gown, black fur collar. The skull staff is a tall gnarled dark wooden staff with bronze rings, crowned by a small pale skull with two brilliant cut diamonds as eyes. Whatever is visible of the toy place becomes the real place: old houses of cracked weathered logs, thick uneven snow with sleigh tracks and soft blue-brown shadows, natural fir trees heavy with snow, smoke and cold haze in the air, bare ancient black trees. Keep the camera, the framing and the position of every tree, stone, wall, piece of furniture and shadow of image 1 exactly as they are. Lighting: warm porch light on snow, umber night around. Setting: Russian folk countryside, Eastern Europe, 1600s-1800s. Drawing style: oil painting in the manner of Rembrandt van Rijn: one warm light out of deep brown darkness, thick paint in the lights, soft lost edges."
   },
   {
    "id": "S40",
    "src": [
-    "kf_in/S40.png",
-    "sheets/vasilisa_shawl.png",
-    "sheets/stepmother.png"
+    "kf_in/S40.png"
    ],
-   "refs": [
-    "vasilisa_shawl",
-    "stepmother"
-   ],
+   "refs": [],
    "full": 1,
    "blur": 0,
    "seeds": [
     3240
    ],
    "risk": "light change; the guide keeps the women in place, the prompt fades them",
-   "prompt": "Turn image 1, a rough stage model, into an oil painting by Rembrandt van Rijn. The scene: High view of the snowy yard flooded with blazing white-gold light from the raised skull staff, the stepmother and her two daughters shield their eyes before the house. Four living human beings are in this picture: the young woman, the stepmother, the thin sister, the round sister. Each one of them has human skin, human hands, real hair and real cloth. The toy figure of the young woman becomes the living young woman of image 2, in the same place, at the same size, turned the same way: natural young face, real copper-red hair combed into a loose braid, slim arms, blue headband, cream wool shawl that falls softly over her shoulders, heavy red skirt with deep folds. The toy figure of the stepmother becomes the living stepmother of image 3, in the same place, at the same size, turned the same way: stern lined face of a woman of forty-five, black hair, tall plum brocade headdress with two soft rounded points, heavy plum velvet gown, black fur collar. The toy figure of the thin sister becomes a living person in the same place, at the same size: narrow haughty natural face, blonde braid, rose velvet kokoshnik, heavy rose silk gown, white fur collar. The toy figure of the round sister becomes a living person in the same place, at the same size: round natural face with full cheeks, brown braid, ochre velvet kokoshnik, heavy ochre silk gown, white fur collar. The skull staff is a tall gnarled dark wooden staff with bronze rings, crowned by a small pale skull with two brilliant cut diamonds as eyes. Whatever is visible of the toy place becomes the real place: old houses of cracked weathered logs, thick uneven snow with sleigh tracks and soft blue-brown shadows, natural fir trees heavy with snow, smoke and cold haze in the air, bare ancient black trees. Keep the camera, the framing and the position of every tree, stone, wall, piece of furniture and shadow of image 1 exactly as they are. Lighting: blazing white-gold light with long shadows. Setting: Russian folk countryside, Eastern Europe, 1600s-1800s. Drawing style: oil painting in the manner of Rembrandt van Rijn: one warm light out of deep brown darkness, thick paint in the lights, soft lost edges."
+   "prompt": "Turn image 1, a rough stage model, into an oil painting by Rembrandt van Rijn. The scene: High view of the snowy yard flooded with blazing white-gold light from the raised skull staff, the stepmother and her two daughters shield their eyes before the house. Four living human beings are in this picture: the young woman, the stepmother, the thin sister, the round sister. Each one of them has human skin, human hands, real hair and real cloth. The toy figure of the young woman becomes a living person in the same place, at the same size: natural young face, real copper-red hair combed into a loose braid, slim arms, blue headband, cream wool shawl that falls softly over her shoulders, heavy red skirt with deep folds. The toy figure of the stepmother becomes a living person in the same place, at the same size: stern lined face of a woman of forty-five, black hair, tall plum brocade headdress with two soft rounded points, heavy plum velvet gown, black fur collar. The toy figure of the thin sister becomes a living person in the same place, at the same size: narrow haughty natural face, blonde braid, rose velvet kokoshnik, heavy rose silk gown, white fur collar. The toy figure of the round sister becomes a living person in the same place, at the same size: round natural face with full cheeks, brown braid, ochre velvet kokoshnik, heavy ochre silk gown, white fur collar. The skull staff is a tall gnarled dark wooden staff with bronze rings, crowned by a small pale skull with two brilliant cut diamonds as eyes. Whatever is visible of the toy place becomes the real place: old houses of cracked weathered logs, thick uneven snow with sleigh tracks and soft blue-brown shadows, natural fir trees heavy with snow, smoke and cold haze in the air, bare ancient black trees. Keep the camera, the framing and the position of every tree, stone, wall, piece of furniture and shadow of image 1 exactly as they are. Lighting: blazing white-gold light with long shadows. Setting: Russian folk countryside, Eastern Europe, 1600s-1800s. Drawing style: oil painting in the manner of Rembrandt van Rijn: one warm light out of deep brown darkness, thick paint in the lights, soft lost edges."
   },
   {
    "id": "S41",
    "src": [
     "kf_in/S41.png",
-    "sheets/vasilisa_shawl.png",
-    "sheets/staff.png"
+    "sheets/vasilisa_shawl.png"
    ],
    "refs": [
-    "vasilisa_shawl",
-    "staff"
+    "vasilisa_shawl"
    ],
    "full": 1,
    "blur": 0,
@@ -1007,7 +919,7 @@
     3241
    ],
    "risk": "run cycle",
-   "prompt": "Turn image 1, a rough stage model, into an oil painting by Rembrandt van Rijn. The scene: Side view of the young woman in the cream shawl running left through the forest before dawn, copper braid flying, holding the dark skull staff. The toy figure of the young woman becomes the living young woman of image 2, in the same place, at the same size, turned the same way: natural young face, real copper-red hair combed into a loose braid, slim arms, blue headband, cream wool shawl that falls softly over her shoulders, heavy red skirt with deep folds. The skull staff looks as in image 3, at the size it has in image 1. Whatever is visible of the toy place becomes the real place: ancient trees with rough split bark and roots, wet earth with dead leaves, fern and moss, drifting mist between the trunks. Keep the camera, the framing and the position of every tree, stone, wall, piece of furniture and shadow of image 1 exactly as they are. Lighting: dim slate light with a pale orange horizon. Setting: Russian folk countryside, Eastern Europe, 1600s-1800s. Drawing style: oil painting in the manner of Rembrandt van Rijn: one warm light out of deep brown darkness, thick paint in the lights, soft lost edges."
+   "prompt": "Turn image 1, a rough stage model, into an oil painting by Rembrandt van Rijn. The scene: Side view of the young woman in the cream shawl running left through the forest before dawn, copper braid flying, holding the dark skull staff. The toy figure of the young woman becomes the living young woman of image 2, in the same place, at the same size, turned the same way: natural young face, real copper-red hair combed into a loose braid, slim arms, blue headband, cream wool shawl that falls softly over her shoulders, heavy red skirt with deep folds. The skull staff is a tall gnarled dark wooden staff with bronze rings, crowned by a small pale skull with two brilliant cut diamonds as eyes. Whatever is visible of the toy place becomes the real place: ancient trees with rough split bark and roots, wet earth with dead leaves, fern and moss, drifting mist between the trunks. Keep the camera, the framing and the position of every tree, stone, wall, piece of furniture and shadow of image 1 exactly as they are. Lighting: dim slate light with a pale orange horizon. Setting: Russian folk countryside, Eastern Europe, 1600s-1800s. Drawing style: oil painting in the manner of Rembrandt van Rijn: one warm light out of deep brown darkness, thick paint in the lights, soft lost edges."
   },
   {
    "id": "S42",
@@ -1029,32 +941,25 @@
   {
    "id": "S43",
    "src": [
-    "kf_in/S43.png",
-    "sheets/seamstress.png",
-    "sheets/vasilisa_shawl.png"
+    "kf_in/S43.png"
    ],
-   "refs": [
-    "seamstress",
-    "vasilisa_shawl"
-   ],
+   "refs": [],
    "full": 1,
    "blur": 0,
    "seeds": [
     3243
    ],
    "risk": "faces",
-   "prompt": "Turn image 1, a rough stage model, into an oil painting by Rembrandt van Rijn. The scene: A cosy workshop full of bright cloth and thread, a kind little old seamstress in a white headscarf and cream apron welcomes the young woman in the cream shawl. Two living human beings are in this picture: the seamstress, the young woman. Each one of them has human skin, human hands, real hair and real cloth. The toy figure of the seamstress becomes the living seamstress of image 2, in the same place, at the same size, turned the same way: kind round old face with rosy wrinkled cheeks, soft white headscarf, rust-red wool dress, cream apron. The toy figure of the young woman becomes the living young woman of image 3, in the same place, at the same size, turned the same way: natural young face, real copper-red hair combed into a loose braid, slim arms, blue headband, cream wool shawl that falls softly over her shoulders, heavy red skirt with deep folds. Whatever is visible of the toy place becomes the real place: old smoke-dark logs with moss in the joints, worn uneven floorboards, rolls of real wool and silk cloth, warm window light, dust and smoke in the light. Keep the camera, the framing and the position of every tree, stone, wall, piece of furniture and shadow of image 1 exactly as they are. Lighting: soft golden candlelight. Setting: Russian folk countryside, Eastern Europe, 1600s-1800s. Drawing style: oil painting in the manner of Rembrandt van Rijn: one warm light out of deep brown darkness, thick paint in the lights, soft lost edges."
+   "prompt": "Turn image 1, a rough stage model, into an oil painting by Rembrandt van Rijn. The scene: A cosy workshop full of bright cloth and thread, a kind little old seamstress in a white headscarf and cream apron welcomes the young woman in the cream shawl. Two living human beings are in this picture: the seamstress, the young woman. Each one of them has human skin, human hands, real hair and real cloth. The toy figure of the seamstress becomes a living person in the same place, at the same size: kind round old face with rosy wrinkled cheeks, soft white headscarf, rust-red wool dress, cream apron. The toy figure of the young woman becomes a living person in the same place, at the same size: natural young face, real copper-red hair combed into a loose braid, slim arms, blue headband, cream wool shawl that falls softly over her shoulders, heavy red skirt with deep folds. Whatever is visible of the toy place becomes the real place: old smoke-dark logs with moss in the joints, worn uneven floorboards, rolls of real wool and silk cloth, warm window light, dust and smoke in the light. Keep the camera, the framing and the position of every tree, stone, wall, piece of furniture and shadow of image 1 exactly as they are. Lighting: soft golden candlelight. Setting: Russian folk countryside, Eastern Europe, 1600s-1800s. Drawing style: oil painting in the manner of Rembrandt van Rijn: one warm light out of deep brown darkness, thick paint in the lights, soft lost edges."
   },
   {
    "id": "S44",
    "src": [
     "kf_in/S44.png",
-    "sheets/vasilisa.png",
-    "sheets/doll.png"
+    "sheets/vasilisa.png"
    ],
    "refs": [
-    "vasilisa",
-    "doll"
+    "vasilisa"
    ],
    "full": 1,
    "blur": 0,
@@ -1062,7 +967,7 @@
     3244
    ],
    "risk": "hands",
-   "prompt": "Turn image 1, a rough stage model, into an oil painting by Rembrandt van Rijn. The scene: By candlelight the young woman with the copper braid sits at a table embroidering deep blue cloth with gold thread, the small wooden doll propped beside the candle, shelves of bright fabric behind. The toy figure of the young woman becomes the living young woman of image 2, in the same place, at the same size, turned the same way: natural young face, real copper-red hair combed into a loose braid, slim arms, blue kokoshnik with pearls, soft cream linen sleeves, heavy red sarafan with deep folds. The doll looks as in image 3, at the size it has in image 1. Whatever is visible of the toy place becomes the real place: old smoke-dark logs with moss in the joints, worn uneven floorboards, rolls of real wool and silk cloth, warm window light, dust and smoke in the light. Keep the camera, the framing and the position of every tree, stone, wall, piece of furniture and shadow of image 1 exactly as they are. Lighting: soft golden candlelight. Setting: Russian folk countryside, Eastern Europe, 1600s-1800s. Drawing style: oil painting in the manner of Rembrandt van Rijn: one warm light out of deep brown darkness, thick paint in the lights, soft lost edges."
+   "prompt": "Turn image 1, a rough stage model, into an oil painting by Rembrandt van Rijn. The scene: By candlelight the young woman with the copper braid sits at a table embroidering deep blue cloth with gold thread, the small wooden doll propped beside the candle, shelves of bright fabric behind. The toy figure of the young woman becomes the living young woman of image 2, in the same place, at the same size, turned the same way: natural young face, real copper-red hair combed into a loose braid, slim arms, blue kokoshnik with pearls, soft cream linen sleeves, heavy red sarafan with deep folds. The doll is a small hand-carved wooden doll with a round painted face, rosy cheeks, softly glowing amber eyes, a red headscarf and a red painted dress with gold bands. Whatever is visible of the toy place becomes the real place: old smoke-dark logs with moss in the joints, worn uneven floorboards, rolls of real wool and silk cloth, warm window light, dust and smoke in the light. Keep the camera, the framing and the position of every tree, stone, wall, piece of furniture and shadow of image 1 exactly as they are. Lighting: soft golden candlelight. Setting: Russian folk countryside, Eastern Europe, 1600s-1800s. Drawing style: oil painting in the manner of Rembrandt van Rijn: one warm light out of deep brown darkness, thick paint in the lights, soft lost edges."
   },
   {
    "id": "S45",
@@ -1115,59 +1020,44 @@
   {
    "id": "S48",
    "src": [
-    "kf_in/S48.png",
-    "sheets/tsar.png",
-    "sheets/vasilisa.png"
+    "kf_in/S48.png"
    ],
-   "refs": [
-    "tsar",
-    "vasilisa"
-   ],
+   "refs": [],
    "full": 1,
    "blur": 0,
    "seeds": [
     3248
    ],
    "risk": "face",
-   "prompt": "Turn image 1, a rough stage model, into an oil painting by Rembrandt van Rijn. The scene: Over the shoulder of the crowned young tsar in red and gold, the young woman with the copper braid in a red dress with gold trim stands before him in the golden palace hall. Two living human beings are in this picture: the tsar, the young woman. Each one of them has human skin, human hands, real hair and real cloth. The toy figure of the tsar becomes the living tsar of image 2, in the same place, at the same size, turned the same way: noble natural face, shoulder-length dark hair, short beard, golden crown, heavy crimson velvet robe, white fur collar. The toy figure of the young woman becomes the living young woman of image 3, in the same place, at the same size, turned the same way: natural young face, real copper-red hair combed into a loose braid, slim arms, blue kokoshnik with pearls, soft cream linen sleeves, heavy red sarafan with deep folds. Whatever is visible of the toy place becomes the real place: old carved and gilded columns, worn painted walls with saints and vines, heavy red carpet, candle smoke and shafts of warm light. Keep the camera, the framing and the position of every tree, stone, wall, piece of furniture and shadow of image 1 exactly as they are. Lighting: radiant golden light from the left on red and gold, deep brown shadow between the columns. Setting: Russian folk countryside, Eastern Europe, 1600s-1800s. Drawing style: oil painting in the manner of Rembrandt van Rijn: one warm light out of deep brown darkness, thick paint in the lights, soft lost edges."
+   "prompt": "Turn image 1, a rough stage model, into an oil painting by Rembrandt van Rijn. The scene: Over the shoulder of the crowned young tsar in red and gold, the young woman with the copper braid in a red dress with gold trim stands before him in the golden palace hall. Two living human beings are in this picture: the tsar, the young woman. Each one of them has human skin, human hands, real hair and real cloth. The toy figure of the tsar becomes a living person in the same place, at the same size: noble natural face, shoulder-length dark hair, short beard, golden crown, heavy crimson velvet robe, white fur collar. The toy figure of the young woman becomes a living person in the same place, at the same size: natural young face, real copper-red hair combed into a loose braid, slim arms, blue kokoshnik with pearls, soft cream linen sleeves, heavy red sarafan with deep folds. Whatever is visible of the toy place becomes the real place: old carved and gilded columns, worn painted walls with saints and vines, heavy red carpet, candle smoke and shafts of warm light. Keep the camera, the framing and the position of every tree, stone, wall, piece of furniture and shadow of image 1 exactly as they are. Lighting: radiant golden light from the left on red and gold, deep brown shadow between the columns. Setting: Russian folk countryside, Eastern Europe, 1600s-1800s. Drawing style: oil painting in the manner of Rembrandt van Rijn: one warm light out of deep brown darkness, thick paint in the lights, soft lost edges."
   },
   {
    "id": "S49",
    "src": [
-    "kf_in/S49.png",
-    "sheets/tsar.png",
-    "sheets/vasilisa_bride.png"
+    "kf_in/S49.png"
    ],
-   "refs": [
-    "tsar",
-    "vasilisa_bride"
-   ],
+   "refs": [],
    "full": 1,
    "blur": 0,
    "seeds": [
     3249
    ],
    "risk": "crowd",
-   "prompt": "Turn image 1, a rough stage model, into an oil painting by Rembrandt van Rijn. The scene: A royal wedding in the golden palace hall with flower garlands between red columns, the tsar and his bride in white with a veil and tall pearl headdress stand hand in hand on the red carpet, guests in rich robes on both sides. Two living human beings are in this picture: the tsar, the young woman. Each one of them has human skin, human hands, real hair and real cloth. The toy figure of the tsar becomes the living tsar of image 2, in the same place, at the same size, turned the same way: noble natural face, shoulder-length dark hair, short beard, golden crown, heavy crimson velvet robe, white fur collar. The toy figure of the young woman becomes the living young woman of image 3, in the same place, at the same size, turned the same way: natural young face, real copper-red hair combed into a loose braid, slim arms, white pearl headdress, sheer veil, heavy white silk gown with gold embroidery. Whatever is visible of the toy place becomes the real place: old carved and gilded columns, worn painted walls with saints and vines, heavy red carpet, candle smoke and shafts of warm light. Keep the camera, the framing and the position of every tree, stone, wall, piece of furniture and shadow of image 1 exactly as they are. Lighting: radiant golden light from the left on red and gold, deep brown shadow between the columns. Setting: Russian folk countryside, Eastern Europe, 1600s-1800s. Drawing style: oil painting in the manner of Rembrandt van Rijn: one warm light out of deep brown darkness, thick paint in the lights, soft lost edges."
+   "prompt": "Turn image 1, a rough stage model, into an oil painting by Rembrandt van Rijn. The scene: A royal wedding in the golden palace hall with flower garlands between red columns, the tsar and his bride in white with a veil and tall pearl headdress stand hand in hand on the red carpet, guests in rich robes on both sides. Two living human beings are in this picture: the tsar, the young woman. Each one of them has human skin, human hands, real hair and real cloth. The toy figure of the tsar becomes a living person in the same place, at the same size: noble natural face, shoulder-length dark hair, short beard, golden crown, heavy crimson velvet robe, white fur collar. The toy figure of the young woman becomes a living person in the same place, at the same size: natural young face, real copper-red hair combed into a loose braid, slim arms, white pearl headdress, sheer veil, heavy white silk gown with gold embroidery. Whatever is visible of the toy place becomes the real place: old carved and gilded columns, worn painted walls with saints and vines, heavy red carpet, candle smoke and shafts of warm light. Keep the camera, the framing and the position of every tree, stone, wall, piece of furniture and shadow of image 1 exactly as they are. Lighting: radiant golden light from the left on red and gold, deep brown shadow between the columns. Setting: Russian folk countryside, Eastern Europe, 1600s-1800s. Drawing style: oil painting in the manner of Rembrandt van Rijn: one warm light out of deep brown darkness, thick paint in the lights, soft lost edges."
   },
   {
    "id": "S50",
    "src": [
-    "kf_in/S50.png",
-    "sheets/vasilisa_bride.png",
-    "sheets/father.png"
+    "kf_in/S50.png"
    ],
-   "refs": [
-    "vasilisa_bride",
-    "father"
-   ],
+   "refs": [],
    "full": 1,
    "blur": 0,
    "seeds": [
     3250
    ],
    "risk": "faces",
-   "prompt": "Turn image 1, a rough stage model, into an oil painting by Rembrandt van Rijn. The scene: Close view of the radiant bride with a copper braid, white gown, veil and tall pearl headdress holding the small wooden doll, her bearded father in brown and fur and the little old seamstress in a white headscarf beside her. Three living human beings are in this picture: the young woman, the father, the seamstress. Each one of them has human skin, human hands, real hair and real cloth. The toy figure of the young woman becomes the living young woman of image 2, in the same place, at the same size, turned the same way: natural young face, real copper-red hair combed into a loose braid, slim arms, white pearl headdress, sheer veil, heavy white silk gown with gold embroidery. The toy figure of the father becomes the living father of image 3, in the same place, at the same size, turned the same way: broad weathered face, full real beard, red fur-trimmed hat, heavy brown cloak with a thick fur collar. The toy figure of the seamstress becomes a living person in the same place, at the same size: kind round old face with rosy wrinkled cheeks, soft white headscarf, rust-red wool dress, cream apron. The doll is a small hand-carved wooden doll with a round painted face, rosy cheeks, softly glowing amber eyes, a red headscarf and a red painted dress with gold bands. Whatever is visible of the toy place becomes the real place: old carved and gilded columns, worn painted walls with saints and vines, heavy red carpet, candle smoke and shafts of warm light. Keep the camera, the framing and the position of every tree, stone, wall, piece of furniture and shadow of image 1 exactly as they are. Lighting: radiant golden light from the left on red and gold, deep brown shadow between the columns. Setting: Russian folk countryside, Eastern Europe, 1600s-1800s. Drawing style: oil painting in the manner of Rembrandt van Rijn: one warm light out of deep brown darkness, thick paint in the lights, soft lost edges."
+   "prompt": "Turn image 1, a rough stage model, into an oil painting by Rembrandt van Rijn. The scene: Close view of the radiant bride with a copper braid, white gown, veil and tall pearl headdress holding the small wooden doll, her bearded father in brown and fur and the little old seamstress in a white headscarf beside her. Three living human beings are in this picture: the young woman, the father, the seamstress. Each one of them has human skin, human hands, real hair and real cloth. The toy figure of the young woman becomes a living person in the same place, at the same size: natural young face, real copper-red hair combed into a loose braid, slim arms, white pearl headdress, sheer veil, heavy white silk gown with gold embroidery. The toy figure of the father becomes a living person in the same place, at the same size: broad weathered face, full real beard, red fur-trimmed hat, heavy brown cloak with a thick fur collar. The toy figure of the seamstress becomes a living person in the same place, at the same size: kind round old face with rosy wrinkled cheeks, soft white headscarf, rust-red wool dress, cream apron. The doll is a small hand-carved wooden doll with a round painted face, rosy cheeks, softly glowing amber eyes, a red headscarf and a red painted dress with gold bands. Whatever is visible of the toy place becomes the real place: old carved and gilded columns, worn painted walls with saints and vines, heavy red carpet, candle smoke and shafts of warm light. Keep the camera, the framing and the position of every tree, stone, wall, piece of furniture and shadow of image 1 exactly as they are. Lighting: radiant golden light from the left on red and gold, deep brown shadow between the columns. Setting: Russian folk countryside, Eastern Europe, 1600s-1800s. Drawing style: oil painting in the manner of Rembrandt van Rijn: one warm light out of deep brown darkness, thick paint in the lights, soft lost edges."
   }
  ],
  "clips": [

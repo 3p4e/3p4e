@@ -3,7 +3,7 @@
 The graph is Lightricks' own LTX-2.5_ICLoRA_Union_Control_Distilled workflow (8 steps small, x2 upscale, 3 steps), with our exact depth instead of an estimated one.
   run_ltx.py proof     the proof shots, plus S27 as S27_free (first frame only) to see whether the guide helps or hurts a face
   run_ltx.py full      everything else; refuses to start until the proof is approved (approvals.json proof = go)
-  --only S01,S02   --route depth|free   --strength 0.8 (how hard the guide pulls)   --seed-add N (re-roll under a new name)   --check (validate the graph)   --dry
+  --only S01,S02   --route depth|free (default: per shot, from approvals.json: free where the painting left the 3D layout)   --strength 0.8 (how hard the guide pulls)   --seed-add N (re-roll under a new name)   --check (validate the graph)   --dry
 Resume-safe: a clip is done only when it has the right number of frames. Stops at TIMEUP, so finished clips can still be pulled."""
 import argparse, json, os, shutil, subprocess, sys, time, urllib.error
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -80,14 +80,14 @@ def render(c, J, route, seed, strength, tag, out):
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("stage", choices=["proof", "full"]); ap.add_argument("--only", default=""); ap.add_argument("--route", choices=["depth", "free"], default="depth"); ap.add_argument("--strength", type=float, default=1.0)
+    ap = argparse.ArgumentParser(); ap.add_argument("stage", choices=["proof", "full"]); ap.add_argument("--only", default=""); ap.add_argument("--route", choices=["depth", "free"], default=""); ap.add_argument("--strength", type=float, default=1.0)
     ap.add_argument("--seed-add", type=int, default=0); ap.add_argument("--dry", action="store_true"); ap.add_argument("--check", action="store_true"); a = ap.parse_args()
     J = json.load(open(f"{V}/jobs.json")); F = f"{V}/approvals.json"; A = json.load(open(F)) if os.path.exists(F) else {}; only = set(filter(None, a.only.split(",")))
     if a.check:
         if not comfy(): log("COMFY_DOWN, see comfy.log"); sys.exit(1)
         bad = validate(graph("a.png", "a.mp4", "x", 97, 24, 1, 1.0, "x")); log("GRAPH", "OK" if not bad else "BAD " + "; ".join(bad)); sys.exit(bool(bad))
     if a.stage == "full" and A.get("proof") != "go" and not a.dry: log("BLOCKED: the proof clips are not approved yet"); sys.exit(3)
-    todo = [(c, a.route) for c in J["clips"] if (not only or c["id"] in only) and (a.stage == "full" or only or c["proof"])]
+    todo = [(c, a.route or A.get("routes", {}).get(c["id"], "depth")) for c in J["clips"] if (not only or c["id"] in only) and (a.stage == "full" or only or c["proof"])]
     if a.stage == "proof" and not only: todo += [(c, "free") for c in J["clips"] if c["ab"]]
     os.makedirs(f"{V}/clips", exist_ok=True); bad, times, work = 0, [], []
     for c, route in todo:
