@@ -1,0 +1,1522 @@
+{
+ "film": "32 Vasilisa and Baba Yaga",
+ "fps": 24,
+ "width": 1280,
+ "height": 704,
+ "cut_seconds": 171.7,
+ "sheets": [
+  {
+   "id": "girl",
+   "src": [
+    "sheet_in/girl.png"
+   ],
+   "seeds": [
+    101,
+    201
+   ],
+   "prompt": "Repaint image 1 as a finished character design sheet showing an eight-year-old girl with two copper braids tied with red ribbons, green eyes, a cream linen blouse and a blue wool skirt with gold trim. Keep the layout, poses and views of image 1 on a plain grey background. Natural human proportions, detailed cloth folds, expressive painted face. Hand-painted stylised animation in the look of a premium fantasy game cinematic: strong graphic silhouettes, visible brush strokes, rich painted textures, expressive sculpted faces, dramatic rim light and volumetric atmosphere."
+  },
+  {
+   "id": "vasilisa",
+   "src": [
+    "sheet_in/vasilisa.png"
+   ],
+   "seeds": [
+    102,
+    202
+   ],
+   "prompt": "Repaint image 1 as a finished character design sheet showing a kind young woman of about twenty with a long copper-red braid over her shoulder, green eyes, fair freckled skin, a red dress with a gold centre band and full cream linen sleeves. Keep the layout, poses and views of image 1 on a plain grey background. Natural human proportions, detailed cloth folds, expressive painted face. Hand-painted stylised animation in the look of a premium fantasy game cinematic: strong graphic silhouettes, visible brush strokes, rich painted textures, expressive sculpted faces, dramatic rim light and volumetric atmosphere."
+  },
+  {
+   "id": "vasilisa_work",
+   "src": [
+    "sheet_in/vasilisa_work.png",
+    "sheets/vasilisa.png"
+   ],
+   "seeds": [
+    103,
+    203
+   ],
+   "prompt": "Repaint image 1 as a finished character design sheet showing the same young woman with the long copper-red braid and green eyes in a plain faded red work dress, cream linen sleeves and a cream linen apron. Keep the layout, poses and views of image 1 on a plain grey background. She has exactly the face and hair of the young woman in image 2. Natural human proportions, detailed cloth folds, expressive painted face. Hand-painted stylised animation in the look of a premium fantasy game cinematic: strong graphic silhouettes, visible brush strokes, rich painted textures, expressive sculpted faces, dramatic rim light and volumetric atmosphere."
+  },
+  {
+   "id": "vasilisa_shawl",
+   "src": [
+    "sheet_in/vasilisa_shawl.png",
+    "sheets/vasilisa.png"
+   ],
+   "seeds": [
+    104,
+    204
+   ],
+   "prompt": "Repaint image 1 as a finished character design sheet showing the same young woman with the long copper-red braid and green eyes in a red wool dress with gold hem and a cream knitted wool shawl over her shoulders. Keep the layout, poses and views of image 1 on a plain grey background. She has exactly the face and hair of the young woman in image 2. Natural human proportions, detailed cloth folds, expressive painted face. Hand-painted stylised animation in the look of a premium fantasy game cinematic: strong graphic silhouettes, visible brush strokes, rich painted textures, expressive sculpted faces, dramatic rim light and volumetric atmosphere."
+  },
+  {
+   "id": "vasilisa_bride",
+   "src": [
+    "sheet_in/vasilisa_bride.png",
+    "sheets/vasilisa.png"
+   ],
+   "seeds": [
+    105,
+    205
+   ],
+   "prompt": "Repaint image 1 as a finished character design sheet showing the same young woman with the long copper-red braid and green eyes as a bride in a white silk gown with gold embroidery, a tall white headdress set with pearls and a long sheer veil. Keep the layout, poses and views of image 1 on a plain grey background. She has exactly the face and hair of the young woman in image 2. Natural human proportions, detailed cloth folds, expressive painted face. Hand-painted stylised animation in the look of a premium fantasy game cinematic: strong graphic silhouettes, visible brush strokes, rich painted textures, expressive sculpted faces, dramatic rim light and volumetric atmosphere."
+  },
+  {
+   "id": "mother",
+   "src": [
+    "sheet_in/mother.png"
+   ],
+   "seeds": [
+    106,
+    206
+   ],
+   "prompt": "Repaint image 1 as a finished character design sheet showing a gentle pale woman of about thirty with long loose honey-blonde hair, blue-grey eyes and a white linen nightgown. Keep the layout, poses and views of image 1 on a plain grey background. Natural human proportions, detailed cloth folds, expressive painted face. Hand-painted stylised animation in the look of a premium fantasy game cinematic: strong graphic silhouettes, visible brush strokes, rich painted textures, expressive sculpted faces, dramatic rim light and volumetric atmosphere."
+  },
+  {
+   "id": "father",
+   "src": [
+    "sheet_in/father.png"
+   ],
+   "seeds": [
+    107,
+    207
+   ],
+   "prompt": "Repaint image 1 as a finished character design sheet showing a sturdy merchant of about fifty with a full brown beard, a red fur-trimmed hat, a brown embroidered coat with a gold band and a heavy dark fur-collared cloak. Keep the layout, poses and views of image 1 on a plain grey background. Natural human proportions, detailed cloth folds, expressive painted face. Hand-painted stylised animation in the look of a premium fantasy game cinematic: strong graphic silhouettes, visible brush strokes, rich painted textures, expressive sculpted faces, dramatic rim light and volumetric atmosphere."
+  },
+  {
+   "id": "stepmother",
+   "src": [
+    "sheet_in/stepmother.png"
+   ],
+   "seeds": [
+    108,
+    208
+   ],
+   "prompt": "Repaint image 1 as a finished character design sheet showing a stern, handsome woman of about forty-five with black hair pinned up, narrow eyes, dark red lips, a deep purple gown, a black fur-collared cloak and a tall two-pointed purple headdress with a gold band. Keep the layout, poses and views of image 1 on a plain grey background. Natural human proportions, detailed cloth folds, expressive painted face. Hand-painted stylised animation in the look of a premium fantasy game cinematic: strong graphic silhouettes, visible brush strokes, rich painted textures, expressive sculpted faces, dramatic rim light and volumetric atmosphere."
+  },
+  {
+   "id": "sister_a",
+   "src": [
+    "sheet_in/sister_a.png"
+   ],
+   "seeds": [
+    109,
+    209
+   ],
+   "prompt": "Repaint image 1 as a finished character design sheet showing a tall, thin young woman with a long nose, blonde braid, haughty expression, a magenta gown with white fur collar and a magenta fan-shaped headdress with gold beads. Keep the layout, poses and views of image 1 on a plain grey background. Natural human proportions, detailed cloth folds, expressive painted face. Hand-painted stylised animation in the look of a premium fantasy game cinematic: strong graphic silhouettes, visible brush strokes, rich painted textures, expressive sculpted faces, dramatic rim light and volumetric atmosphere."
+  },
+  {
+   "id": "sister_b",
+   "src": [
+    "sheet_in/sister_b.png"
+   ],
+   "seeds": [
+    110,
+    210
+   ],
+   "prompt": "Repaint image 1 as a finished character design sheet showing a short, round young woman with a brown braid, smug expression, an amber gown with white fur collar and an amber fan-shaped headdress with dark red beads. Keep the layout, poses and views of image 1 on a plain grey background. Natural human proportions, detailed cloth folds, expressive painted face. Hand-painted stylised animation in the look of a premium fantasy game cinematic: strong graphic silhouettes, visible brush strokes, rich painted textures, expressive sculpted faces, dramatic rim light and volumetric atmosphere."
+  },
+  {
+   "id": "yaga",
+   "src": [
+    "sheet_in/yaga.png"
+   ],
+   "seeds": [
+    111,
+    211
+   ],
+   "prompt": "Repaint image 1 as a finished character design sheet showing an ancient tall hunched forest witch with a very long hooked nose, jutting chin, deep wrinkles, piercing amber eyes, long wild grey hair and a ragged moss-green and black cloak. Keep the layout, poses and views of image 1 on a plain grey background. Natural human proportions, detailed cloth folds, expressive painted face. Hand-painted stylised animation in the look of a premium fantasy game cinematic: strong graphic silhouettes, visible brush strokes, rich painted textures, expressive sculpted faces, dramatic rim light and volumetric atmosphere."
+  },
+  {
+   "id": "seamstress",
+   "src": [
+    "sheet_in/seamstress.png"
+   ],
+   "seeds": [
+    112,
+    212
+   ],
+   "prompt": "Repaint image 1 as a finished character design sheet showing a small, plump, kind old woman with rosy wrinkled cheeks, a white headscarf tied under her chin, a rust-red dress, cream sleeves and a cream apron. Keep the layout, poses and views of image 1 on a plain grey background. Natural human proportions, detailed cloth folds, expressive painted face. Hand-painted stylised animation in the look of a premium fantasy game cinematic: strong graphic silhouettes, visible brush strokes, rich painted textures, expressive sculpted faces, dramatic rim light and volumetric atmosphere."
+  },
+  {
+   "id": "tsar",
+   "src": [
+    "sheet_in/tsar.png"
+   ],
+   "seeds": [
+    113,
+    213
+   ],
+   "prompt": "Repaint image 1 as a finished character design sheet showing a noble young tsar of about twenty-five with shoulder-length dark hair, a short dark beard, a golden crown, a crimson robe with a gold band, a white fur collar and a crimson cloak. Keep the layout, poses and views of image 1 on a plain grey background. Natural human proportions, detailed cloth folds, expressive painted face. Hand-painted stylised animation in the look of a premium fantasy game cinematic: strong graphic silhouettes, visible brush strokes, rich painted textures, expressive sculpted faces, dramatic rim light and volumetric atmosphere."
+  },
+  {
+   "id": "doll",
+   "src": [
+    "sheet_in/doll.png"
+   ],
+   "seeds": [
+    114,
+    214
+   ],
+   "prompt": "Repaint image 1 as a finished character design sheet showing a small hand-carved wooden doll with a round painted face, rosy cheeks, softly glowing amber eyes, a red headscarf and a red painted dress with gold bands. Keep the layout, poses and views of image 1 on a plain grey background. Real carved wood grain and worn paint. Hand-painted stylised animation in the look of a premium fantasy game cinematic: strong graphic silhouettes, visible brush strokes, rich painted textures, expressive sculpted faces, dramatic rim light and volumetric atmosphere."
+  },
+  {
+   "id": "staff",
+   "src": [
+    "sheet_in/staff.png"
+   ],
+   "seeds": [
+    115,
+    215
+   ],
+   "prompt": "Repaint image 1 as a finished character design sheet showing a tall gnarled dark wooden staff with bronze rings, crowned by a small pale skull with two brilliant cut diamonds as eyes. Keep the layout, poses and views of image 1 on a plain grey background. Real carved wood grain and worn paint. Hand-painted stylised animation in the look of a premium fantasy game cinematic: strong graphic silhouettes, visible brush strokes, rich painted textures, expressive sculpted faces, dramatic rim light and volumetric atmosphere."
+  }
+ ],
+ "keyframes": [
+  {
+   "id": "S01",
+   "src": [
+    "kf_in/S01.png"
+   ],
+   "refs": [],
+   "seeds": [
+    3201,
+    3701
+   ],
+   "risk": null,
+   "prompt": "Repaint image 1 as a finished film frame. High view over a snow-covered Russian merchant house of dark logs with carved window frames and warm candlelit windows at blue dusk, a horse pulling a red sleigh past the porch, village roofs and pine forest behind.  Keep exactly the camera angle, framing, positions, poses and gaze directions of image 1. Lighting: deep blue snowy dusk with warm amber window light. Hand-painted stylised animation in the look of a premium fantasy game cinematic: strong graphic silhouettes, visible brush strokes, rich painted textures, expressive sculpted faces, dramatic rim light and volumetric atmosphere."
+  },
+  {
+   "id": "S02",
+   "src": [
+    "kf_in/S02.png",
+    "sheets/mother.png"
+   ],
+   "refs": [
+    "mother"
+   ],
+   "seeds": [
+    3202,
+    3702
+   ],
+   "risk": "face",
+   "prompt": "Repaint image 1 as a finished film frame. A pale gentle young mother with loose honey-blonde hair and a white linen nightgown rests against pillows in a carved wooden bed under a red embroidered blanket, two candles beside her, blue snowlight in the window. The mother has the look, face and clothes shown in image 2. Keep exactly the camera angle, framing, positions, poses and gaze directions of image 1. Lighting: warm candlelight against cool blue window light. Hand-painted stylised animation in the look of a premium fantasy game cinematic: strong graphic silhouettes, visible brush strokes, rich painted textures, expressive sculpted faces, dramatic rim light and volumetric atmosphere."
+  },
+  {
+   "id": "S03",
+   "src": [
+    "kf_in/S03.png",
+    "sheets/mother.png",
+    "sheets/girl.png"
+   ],
+   "refs": [
+    "mother",
+    "girl"
+   ],
+   "seeds": [
+    3203,
+    3703
+   ],
+   "risk": "hands",
+   "prompt": "Repaint image 1 as a finished film frame. Close view at a candlelit bedside: a pale mother in white linen gives a small carved wooden doll with a red painted dress and red headscarf to her little daughter with two copper braids. The mother has the look, face and clothes shown in image 2. The girl has the look, face and clothes shown in image 3. The doll is a small hand-carved wooden doll with a round painted face, rosy cheeks, softly glowing amber eyes, a red headscarf and a red painted dress with gold bands. Keep exactly the camera angle, framing, positions, poses and gaze directions of image 1. Lighting: warm candlelight against cool blue window light. Hand-painted stylised animation in the look of a premium fantasy game cinematic: strong graphic silhouettes, visible brush strokes, rich painted textures, expressive sculpted faces, dramatic rim light and volumetric atmosphere."
+  },
+  {
+   "id": "S04",
+   "src": [
+    "kf_in/S04.png",
+    "sheets/mother.png",
+    "sheets/doll.png"
+   ],
+   "refs": [
+    "mother",
+    "doll"
+   ],
+   "seeds": [
+    3204,
+    3704
+   ],
+   "risk": "face, hands",
+   "prompt": "Repaint image 1 as a finished film frame. Macro view of the small wooden doll with a gentle painted face held close to the lips of the pale mother, warm candlelight. The mother has the look, face and clothes shown in image 2. The doll has the look, face and clothes shown in image 3. Keep exactly the camera angle, framing, positions, poses and gaze directions of image 1. Lighting: warm candlelight against cool blue window light. Hand-painted stylised animation in the look of a premium fantasy game cinematic: strong graphic silhouettes, visible brush strokes, rich painted textures, expressive sculpted faces, dramatic rim light and volumetric atmosphere."
+  },
+  {
+   "id": "S05",
+   "src": [
+    "kf_in/S05.png",
+    "sheets/girl.png",
+    "sheets/doll.png"
+   ],
+   "refs": [
+    "girl",
+    "doll"
+   ],
+   "seeds": [
+    3205,
+    3705
+   ],
+   "risk": "face",
+   "prompt": "Repaint image 1 as a finished film frame. Close-up of a little girl with two copper braids, a blue dress and cream blouse, tearful, hugging a small wooden doll to her chest in cool window light. The girl has the look, face and clothes shown in image 2. The doll has the look, face and clothes shown in image 3. Keep exactly the camera angle, framing, positions, poses and gaze directions of image 1. Lighting: cool blue window light with a faint candle glow. Hand-painted stylised animation in the look of a premium fantasy game cinematic: strong graphic silhouettes, visible brush strokes, rich painted textures, expressive sculpted faces, dramatic rim light and volumetric atmosphere."
+  },
+  {
+   "id": "S06",
+   "src": [
+    "kf_in/S06.png",
+    "sheets/girl.png",
+    "sheets/doll.png"
+   ],
+   "refs": [
+    "girl",
+    "doll"
+   ],
+   "seeds": [
+    3206,
+    3706
+   ],
+   "risk": null,
+   "prompt": "Repaint image 1 as a finished film frame. High view into a large dim log hall with a cold stone hearth and pale blue morning light, a small girl in a blue dress standing alone in the middle holding her doll. The girl has the look, face and clothes shown in image 2. The doll has the look, face and clothes shown in image 3. Keep exactly the camera angle, framing, positions, poses and gaze directions of image 1. Lighting: cold grey-blue morning light. Hand-painted stylised animation in the look of a premium fantasy game cinematic: strong graphic silhouettes, visible brush strokes, rich painted textures, expressive sculpted faces, dramatic rim light and volumetric atmosphere."
+  },
+  {
+   "id": "S07",
+   "src": [
+    "kf_in/S07.png",
+    "sheets/stepmother.png",
+    "sheets/sister_a.png"
+   ],
+   "refs": [
+    "stepmother",
+    "sister_a"
+   ],
+   "seeds": [
+    3207,
+    3707
+   ],
+   "risk": "crowd",
+   "prompt": "Repaint image 1 as a finished film frame. Snowy courtyard of the merchant house at dusk: a stern stepmother in a purple gown, dark cloak and tall horned headdress walks in from the right, followed by a tall thin sister in magenta and a short round sister in amber, both with fan-shaped headdresses, and a servant with a trunk, a young woman with a copper braid and cream apron waits at the left. The stepmother has the look, face and clothes shown in image 2. The thin sister has the look, face and clothes shown in image 3. The round sister is a short, round young woman with a brown braid, smug expression, an amber gown with white fur collar and an amber fan-shaped headdress with dark red beads. The young woman is the same young woman with the long copper-red braid and green eyes in a plain faded red work dress, cream linen sleeves and a cream linen apron. Keep exactly the camera angle, framing, positions, poses and gaze directions of image 1. Lighting: deep blue snowy dusk with warm amber window light. Hand-painted stylised animation in the look of a premium fantasy game cinematic: strong graphic silhouettes, visible brush strokes, rich painted textures, expressive sculpted faces, dramatic rim light and volumetric atmosphere."
+  },
+  {
+   "id": "S08",
+   "src": [
+    "kf_in/S08.png",
+    "sheets/stepmother.png",
+    "sheets/sister_a.png"
+   ],
+   "refs": [
+    "stepmother",
+    "sister_a"
+   ],
+   "seeds": [
+    3208,
+    3708
+   ],
+   "risk": "faces",
+   "prompt": "Repaint image 1 as a finished film frame. Inside a warm firelit log room the stern stepmother in purple and black stands between her two daughters, the tall thin one in magenta and the short round one in amber, all looking around with contempt. The stepmother has the look, face and clothes shown in image 2. The thin sister has the look, face and clothes shown in image 3. The round sister is a short, round young woman with a brown braid, smug expression, an amber gown with white fur collar and an amber fan-shaped headdress with dark red beads. Keep exactly the camera angle, framing, positions, poses and gaze directions of image 1. Lighting: warm orange hearth light with deep brown shadows. Hand-painted stylised animation in the look of a premium fantasy game cinematic: strong graphic silhouettes, visible brush strokes, rich painted textures, expressive sculpted faces, dramatic rim light and volumetric atmosphere."
+  },
+  {
+   "id": "S09",
+   "src": [
+    "kf_in/S09.png",
+    "sheets/vasilisa_work.png",
+    "sheets/sister_a.png"
+   ],
+   "refs": [
+    "vasilisa_work",
+    "sister_a"
+   ],
+   "seeds": [
+    3209,
+    3709
+   ],
+   "risk": "pails",
+   "prompt": "Repaint image 1 as a finished film frame. A young woman with a copper braid, a plain red dress and cream apron carries two heavy water pails through the snow at dusk toward the porch steps of the log house, the two richly dressed sisters idle on the lit porch. The young woman has the look, face and clothes shown in image 2. The thin sister has the look, face and clothes shown in image 3. The round sister is a short, round young woman with a brown braid, smug expression, an amber gown with white fur collar and an amber fan-shaped headdress with dark red beads. Keep exactly the camera angle, framing, positions, poses and gaze directions of image 1. Lighting: deep blue snowy dusk with warm amber window light. Hand-painted stylised animation in the look of a premium fantasy game cinematic: strong graphic silhouettes, visible brush strokes, rich painted textures, expressive sculpted faces, dramatic rim light and volumetric atmosphere."
+  },
+  {
+   "id": "S10",
+   "src": [
+    "kf_in/S10.png",
+    "sheets/stepmother.png",
+    "sheets/vasilisa_work.png"
+   ],
+   "refs": [
+    "stepmother",
+    "vasilisa_work"
+   ],
+   "seeds": [
+    3210,
+    3710
+   ],
+   "risk": "hand",
+   "prompt": "Repaint image 1 as a finished film frame. Over the shoulder of the young woman with the copper braid, the stern stepmother in purple and a tall horned headdress scolds her with a raised finger, stone hearth fire glowing behind. The stepmother has the look, face and clothes shown in image 2. The young woman has the look, face and clothes shown in image 3. Keep exactly the camera angle, framing, positions, poses and gaze directions of image 1. Lighting: warm orange hearth light with deep brown shadows. Hand-painted stylised animation in the look of a premium fantasy game cinematic: strong graphic silhouettes, visible brush strokes, rich painted textures, expressive sculpted faces, dramatic rim light and volumetric atmosphere."
+  },
+  {
+   "id": "S11",
+   "src": [
+    "kf_in/S11.png",
+    "sheets/father.png",
+    "sheets/vasilisa_work.png"
+   ],
+   "refs": [
+    "father",
+    "vasilisa_work"
+   ],
+   "seeds": [
+    3211,
+    3711
+   ],
+   "risk": "hands",
+   "prompt": "Repaint image 1 as a finished film frame. By the hearth fire a bearded merchant father in a brown fur-trimmed cloak and fur hat faces his daughter with the copper braid, the stepmother and a sister watching coldly from the back. The father has the look, face and clothes shown in image 2. The young woman has the look, face and clothes shown in image 3. The stepmother is a stern, handsome woman of about forty-five with black hair pinned up, narrow eyes, dark red lips, a deep purple gown, a black fur-collared cloak and a tall two-pointed purple headdress with a gold band. The thin sister is a tall, thin young woman with a long nose, blonde braid, haughty expression, a magenta gown with white fur collar and a magenta fan-shaped headdress with gold beads. Keep exactly the camera angle, framing, positions, poses and gaze directions of image 1. Lighting: warm orange hearth light with deep brown shadows. Hand-painted stylised animation in the look of a premium fantasy game cinematic: strong graphic silhouettes, visible brush strokes, rich painted textures, expressive sculpted faces, dramatic rim light and volumetric atmosphere."
+  },
+  {
+   "id": "S12",
+   "src": [
+    "kf_in/S12.png"
+   ],
+   "refs": [],
+   "seeds": [
+    3212,
+    3712
+   ],
+   "risk": null,
+   "prompt": "Repaint image 1 as a finished film frame. High view of a lonely timber house at the very edge of a huge dark forest at late dusk, two lit windows, trunks and boxes stacked in the snow, black twisted trees towering behind the roof.  Keep exactly the camera angle, framing, positions, poses and gaze directions of image 1. Lighting: cold blue-violet twilight. Hand-painted stylised animation in the look of a premium fantasy game cinematic: strong graphic silhouettes, visible brush strokes, rich painted textures, expressive sculpted faces, dramatic rim light and volumetric atmosphere."
+  },
+  {
+   "id": "S13",
+   "src": [
+    "kf_in/S13.png"
+   ],
+   "refs": [],
+   "seeds": [
+    3213,
+    3713
+   ],
+   "risk": null,
+   "prompt": "Repaint image 1 as a finished film frame. A wall of twisted black trees and pale birches at cold twilight, mist between the trunks, ravens in the air.  Keep exactly the camera angle, framing, positions, poses and gaze directions of image 1. Lighting: cold blue-violet twilight. Hand-painted stylised animation in the look of a premium fantasy game cinematic: strong graphic silhouettes, visible brush strokes, rich painted textures, expressive sculpted faces, dramatic rim light and volumetric atmosphere."
+  },
+  {
+   "id": "S14",
+   "src": [
+    "kf_in/S14.png",
+    "sheets/vasilisa_work.png",
+    "sheets/doll.png"
+   ],
+   "refs": [
+    "vasilisa_work",
+    "doll"
+   ],
+   "seeds": [
+    3214,
+    3714
+   ],
+   "risk": "face",
+   "prompt": "Repaint image 1 as a finished film frame. Through a carved wooden window frame, a young woman with a copper braid holds a small wooden doll to her chest and looks out into the night, warm room light behind her, cold blue light on her face. The young woman has the look, face and clothes shown in image 2. The doll has the look, face and clothes shown in image 3. Keep exactly the camera angle, framing, positions, poses and gaze directions of image 1. Lighting: cold blue night light in front, warm lamp light behind. Hand-painted stylised animation in the look of a premium fantasy game cinematic: strong graphic silhouettes, visible brush strokes, rich painted textures, expressive sculpted faces, dramatic rim light and volumetric atmosphere."
+  },
+  {
+   "id": "S15",
+   "src": [
+    "kf_in/S15.png",
+    "sheets/stepmother.png",
+    "sheets/sister_a.png"
+   ],
+   "refs": [
+    "stepmother",
+    "sister_a"
+   ],
+   "seeds": [
+    3215,
+    3715
+   ],
+   "risk": "faces",
+   "prompt": "Repaint image 1 as a finished film frame. At night beside a cold dark stone hearth the stepmother in purple leans together with her two daughters, magenta and amber, scheming smiles lit by thin blue moonlight. The stepmother has the look, face and clothes shown in image 2. The thin sister has the look, face and clothes shown in image 3. The round sister is a short, round young woman with a brown braid, smug expression, an amber gown with white fur collar and an amber fan-shaped headdress with dark red beads. Keep exactly the camera angle, framing, positions, poses and gaze directions of image 1. Lighting: thin blue moonlight in a dark room. Hand-painted stylised animation in the look of a premium fantasy game cinematic: strong graphic silhouettes, visible brush strokes, rich painted textures, expressive sculpted faces, dramatic rim light and volumetric atmosphere."
+  },
+  {
+   "id": "S16",
+   "src": [
+    "kf_in/S16.png",
+    "sheets/stepmother.png",
+    "sheets/sister_a.png"
+   ],
+   "refs": [
+    "stepmother",
+    "sister_a"
+   ],
+   "seeds": [
+    3216,
+    3716
+   ],
+   "risk": null,
+   "prompt": "Repaint image 1 as a finished film frame. Close view of a cold stone hearth full of grey ash and charred logs with one last tiny orange ember, night shadows. The stepmother has the look, face and clothes shown in image 2. The thin sister has the look, face and clothes shown in image 3. Keep exactly the camera angle, framing, positions, poses and gaze directions of image 1. Lighting: thin blue moonlight in a dark room. Hand-painted stylised animation in the look of a premium fantasy game cinematic: strong graphic silhouettes, visible brush strokes, rich painted textures, expressive sculpted faces, dramatic rim light and volumetric atmosphere."
+  },
+  {
+   "id": "S17",
+   "src": [
+    "kf_in/S17.png",
+    "sheets/stepmother.png"
+   ],
+   "refs": [
+    "stepmother"
+   ],
+   "seeds": [
+    3217,
+    3717
+   ],
+   "risk": "hand",
+   "prompt": "Repaint image 1 as a finished film frame. Low angle on the stern stepmother in a purple gown, black cloak and tall horned headdress, her huge shadow on the log wall behind her. The stepmother has the look, face and clothes shown in image 2. Keep exactly the camera angle, framing, positions, poses and gaze directions of image 1. Lighting: low hard side light and a huge cast shadow. Hand-painted stylised animation in the look of a premium fantasy game cinematic: strong graphic silhouettes, visible brush strokes, rich painted textures, expressive sculpted faces, dramatic rim light and volumetric atmosphere."
+  },
+  {
+   "id": "S18",
+   "src": [
+    "kf_in/S18.png",
+    "sheets/vasilisa_shawl.png",
+    "sheets/doll.png"
+   ],
+   "refs": [
+    "vasilisa_shawl",
+    "doll"
+   ],
+   "seeds": [
+    3218,
+    3718
+   ],
+   "risk": "face",
+   "prompt": "Repaint image 1 as a finished film frame. Close-up of the young woman with the copper braid, now in a cream wool shawl over her red dress, the small wooden doll held at her chest, blue moonlight on her face. The young woman has the look, face and clothes shown in image 2. The doll has the look, face and clothes shown in image 3. Keep exactly the camera angle, framing, positions, poses and gaze directions of image 1. Lighting: thin blue moonlight in a dark room. Hand-painted stylised animation in the look of a premium fantasy game cinematic: strong graphic silhouettes, visible brush strokes, rich painted textures, expressive sculpted faces, dramatic rim light and volumetric atmosphere."
+  },
+  {
+   "id": "S19",
+   "src": [
+    "kf_in/S19.png",
+    "sheets/vasilisa_shawl.png"
+   ],
+   "refs": [
+    "vasilisa_shawl"
+   ],
+   "seeds": [
+    3219,
+    3719
+   ],
+   "risk": null,
+   "prompt": "Repaint image 1 as a finished film frame. Seen from behind, a young woman in a red dress and cream shawl with a copper braid walks alone into a dark forest of towering twisted trees, shafts of pale moonlight and ground mist. The young woman has the look, face and clothes shown in image 2. Keep exactly the camera angle, framing, positions, poses and gaze directions of image 1. Lighting: pale blue moonlight and drifting mist. Hand-painted stylised animation in the look of a premium fantasy game cinematic: strong graphic silhouettes, visible brush strokes, rich painted textures, expressive sculpted faces, dramatic rim light and volumetric atmosphere."
+  },
+  {
+   "id": "S20",
+   "src": [
+    "kf_in/S20.png",
+    "sheets/vasilisa_shawl.png"
+   ],
+   "refs": [
+    "vasilisa_shawl"
+   ],
+   "seeds": [
+    3220,
+    3720
+   ],
+   "risk": "walk cycle",
+   "prompt": "Repaint image 1 as a finished film frame. Side view of the young woman with the copper braid, red dress and cream shawl walking left through a misty night forest, dark trunks behind her. The young woman has the look, face and clothes shown in image 2. Keep exactly the camera angle, framing, positions, poses and gaze directions of image 1. Lighting: pale blue moonlight and drifting mist. Hand-painted stylised animation in the look of a premium fantasy game cinematic: strong graphic silhouettes, visible brush strokes, rich painted textures, expressive sculpted faces, dramatic rim light and volumetric atmosphere."
+  },
+  {
+   "id": "S21",
+   "src": [
+    "kf_in/S21.png",
+    "sheets/vasilisa_shawl.png",
+    "sheets/doll.png"
+   ],
+   "refs": [
+    "vasilisa_shawl",
+    "doll"
+   ],
+   "seeds": [
+    3221,
+    3721
+   ],
+   "risk": null,
+   "prompt": "Repaint image 1 as a finished film frame. Macro view of the small wooden doll with a red headscarf peeking out of the pocket of a red wool dress, its eyes glowing amber, cold blue forest night behind. The young woman has the look, face and clothes shown in image 2. The doll has the look, face and clothes shown in image 3. Keep exactly the camera angle, framing, positions, poses and gaze directions of image 1. Lighting: pale blue moonlight and drifting mist. Hand-painted stylised animation in the look of a premium fantasy game cinematic: strong graphic silhouettes, visible brush strokes, rich painted textures, expressive sculpted faces, dramatic rim light and volumetric atmosphere."
+  },
+  {
+   "id": "S22",
+   "src": [
+    "kf_in/S22.png",
+    "sheets/vasilisa_shawl.png"
+   ],
+   "refs": [
+    "vasilisa_shawl"
+   ],
+   "seeds": [
+    3222,
+    3722
+   ],
+   "risk": "chicken legs",
+   "prompt": "Repaint image 1 as a finished film frame. Low angle on a crooked witch hut of dark logs standing on two giant scaly chicken legs in a forest clearing, a mossy shingle roof, glowing green windows, a fence of pale skulls, a small young woman in a cream shawl looking up at it from the left. The young woman has the look, face and clothes shown in image 2. Keep exactly the camera angle, framing, positions, poses and gaze directions of image 1. Lighting: eerie green glow and cold moonlight in the mist. Hand-painted stylised animation in the look of a premium fantasy game cinematic: strong graphic silhouettes, visible brush strokes, rich painted textures, expressive sculpted faces, dramatic rim light and volumetric atmosphere."
+  },
+  {
+   "id": "S23",
+   "src": [
+    "kf_in/S23.png",
+    "sheets/vasilisa_shawl.png"
+   ],
+   "refs": [
+    "vasilisa_shawl"
+   ],
+   "seeds": [
+    3223,
+    3723
+   ],
+   "risk": "face, hand",
+   "prompt": "Repaint image 1 as a finished film frame. The young woman with the copper braid and cream shawl stands frozen, looking up in awe and fear, sickly green light on her face, dark forest behind. The young woman has the look, face and clothes shown in image 2. Keep exactly the camera angle, framing, positions, poses and gaze directions of image 1. Lighting: eerie green glow and cold moonlight in the mist. Hand-painted stylised animation in the look of a premium fantasy game cinematic: strong graphic silhouettes, visible brush strokes, rich painted textures, expressive sculpted faces, dramatic rim light and volumetric atmosphere."
+  },
+  {
+   "id": "S24",
+   "src": [
+    "kf_in/S24.png"
+   ],
+   "refs": [],
+   "seeds": [
+    3224,
+    3724
+   ],
+   "risk": null,
+   "prompt": "Repaint image 1 as a finished film frame. Macro view along a fence of old bones topped with a row of pale weathered skulls, green mist and the dark logs of the witch hut behind.  Keep exactly the camera angle, framing, positions, poses and gaze directions of image 1. Lighting: eerie green glow and cold moonlight in the mist. Hand-painted stylised animation in the look of a premium fantasy game cinematic: strong graphic silhouettes, visible brush strokes, rich painted textures, expressive sculpted faces, dramatic rim light and volumetric atmosphere."
+  },
+  {
+   "id": "S25",
+   "src": [
+    "kf_in/S25.png",
+    "sheets/vasilisa_shawl.png"
+   ],
+   "refs": [
+    "vasilisa_shawl"
+   ],
+   "seeds": [
+    3225,
+    3725
+   ],
+   "risk": "hand",
+   "prompt": "Repaint image 1 as a finished film frame. The young woman in the cream shawl steps up to the massive old door of the witch hut, bones nailed to the dark log wall, green light in the window. The young woman has the look, face and clothes shown in image 2. Keep exactly the camera angle, framing, positions, poses and gaze directions of image 1. Lighting: eerie green glow and cold moonlight in the mist. Hand-painted stylised animation in the look of a premium fantasy game cinematic: strong graphic silhouettes, visible brush strokes, rich painted textures, expressive sculpted faces, dramatic rim light and volumetric atmosphere."
+  },
+  {
+   "id": "S26",
+   "src": [
+    "kf_in/S26.png",
+    "sheets/yaga.png",
+    "sheets/vasilisa_shawl.png"
+   ],
+   "refs": [
+    "yaga",
+    "vasilisa_shawl"
+   ],
+   "seeds": [
+    3226,
+    3726
+   ],
+   "risk": null,
+   "prompt": "Repaint image 1 as a finished film frame. The door of the witch hut stands open on blazing green light, a tall hunched old witch with wild grey hair and a ragged cloak stands in the doorway, the small young woman in the cream shawl before her, seen from behind. The witch has the look, face and clothes shown in image 2. The young woman has the look, face and clothes shown in image 3. Keep exactly the camera angle, framing, positions, poses and gaze directions of image 1. Lighting: eerie green glow and cold moonlight in the mist. Hand-painted stylised animation in the look of a premium fantasy game cinematic: strong graphic silhouettes, visible brush strokes, rich painted textures, expressive sculpted faces, dramatic rim light and volumetric atmosphere."
+  },
+  {
+   "id": "S27",
+   "src": [
+    "kf_in/S27.png",
+    "sheets/yaga.png"
+   ],
+   "refs": [
+    "yaga"
+   ],
+   "seeds": [
+    3227,
+    3727
+   ],
+   "risk": "face",
+   "prompt": "Repaint image 1 as a finished film frame. Close-up of an ancient witch with a long hooked nose, jutting chin, deep wrinkles, wild grey hair and piercing amber eyes, half her face in hard green light. The witch has the look, face and clothes shown in image 2. Keep exactly the camera angle, framing, positions, poses and gaze directions of image 1. Lighting: hard green light from the right and a cold blue rim. Hand-painted stylised animation in the look of a premium fantasy game cinematic: strong graphic silhouettes, visible brush strokes, rich painted textures, expressive sculpted faces, dramatic rim light and volumetric atmosphere."
+  },
+  {
+   "id": "S28",
+   "src": [
+    "kf_in/S28.png",
+    "sheets/yaga.png",
+    "sheets/vasilisa_shawl.png"
+   ],
+   "refs": [
+    "yaga",
+    "vasilisa_shawl"
+   ],
+   "seeds": [
+    3228,
+    3728
+   ],
+   "risk": "face",
+   "prompt": "Repaint image 1 as a finished film frame. Over the shoulder of the hunched witch with wild grey hair, the young woman in the cream shawl looks up at her with folded hands, skull fence and night forest behind. The witch has the look, face and clothes shown in image 2. The young woman has the look, face and clothes shown in image 3. Keep exactly the camera angle, framing, positions, poses and gaze directions of image 1. Lighting: eerie green glow and cold moonlight in the mist. Hand-painted stylised animation in the look of a premium fantasy game cinematic: strong graphic silhouettes, visible brush strokes, rich painted textures, expressive sculpted faces, dramatic rim light and volumetric atmosphere."
+  },
+  {
+   "id": "S29",
+   "src": [
+    "kf_in/S29.png",
+    "sheets/yaga.png"
+   ],
+   "refs": [
+    "yaga"
+   ],
+   "seeds": [
+    3229,
+    3729
+   ],
+   "risk": "hand, face",
+   "prompt": "Repaint image 1 as a finished film frame. The old witch with a hooked nose and wild grey hair inside her cluttered hut, herbs hanging from the beams, cauldron and glowing hearth behind her. The witch has the look, face and clothes shown in image 2. Keep exactly the camera angle, framing, positions, poses and gaze directions of image 1. Lighting: deep shadow, low orange fire and a green rim light. Hand-painted stylised animation in the look of a premium fantasy game cinematic: strong graphic silhouettes, visible brush strokes, rich painted textures, expressive sculpted faces, dramatic rim light and volumetric atmosphere."
+  },
+  {
+   "id": "S30",
+   "src": [
+    "kf_in/S30.png",
+    "sheets/vasilisa_work.png"
+   ],
+   "refs": [
+    "vasilisa_work"
+   ],
+   "seeds": [
+    3230,
+    3730
+   ],
+   "risk": null,
+   "prompt": "Repaint image 1 as a finished film frame. Wide view of the witch hut interior, bone-pale floorboards, a huge stone hearth, hanging herbs and cauldrons, the young woman in a cream apron sweeping with a birch broom. The young woman has the look, face and clothes shown in image 2. Keep exactly the camera angle, framing, positions, poses and gaze directions of image 1. Lighting: orange hearth light mixed with green window glow. Hand-painted stylised animation in the look of a premium fantasy game cinematic: strong graphic silhouettes, visible brush strokes, rich painted textures, expressive sculpted faces, dramatic rim light and volumetric atmosphere."
+  },
+  {
+   "id": "S31",
+   "src": [
+    "kf_in/S31.png",
+    "sheets/vasilisa_work.png",
+    "sheets/doll.png"
+   ],
+   "refs": [
+    "vasilisa_work",
+    "doll"
+   ],
+   "seeds": [
+    3231,
+    3731
+   ],
+   "risk": "grain",
+   "prompt": "Repaint image 1 as a finished film frame. At a wooden table in the hut the young woman in the cream apron works beside the small wooden doll, whose eyes glow amber, loose golden grain spread on the table. The young woman has the look, face and clothes shown in image 2. The doll has the look, face and clothes shown in image 3. Keep exactly the camera angle, framing, positions, poses and gaze directions of image 1. Lighting: orange hearth light mixed with green window glow. Hand-painted stylised animation in the look of a premium fantasy game cinematic: strong graphic silhouettes, visible brush strokes, rich painted textures, expressive sculpted faces, dramatic rim light and volumetric atmosphere."
+  },
+  {
+   "id": "S32",
+   "src": [
+    "kf_in/S32.png",
+    "sheets/yaga.png"
+   ],
+   "refs": [
+    "yaga"
+   ],
+   "seeds": [
+    3232,
+    3732
+   ],
+   "risk": "face",
+   "prompt": "Repaint image 1 as a finished film frame. Close-up of the old witch with a hooked nose and wild grey hair watching from the shadows, firelight on one side of her face. The witch has the look, face and clothes shown in image 2. Keep exactly the camera angle, framing, positions, poses and gaze directions of image 1. Lighting: deep shadow, low orange fire and a green rim light. Hand-painted stylised animation in the look of a premium fantasy game cinematic: strong graphic silhouettes, visible brush strokes, rich painted textures, expressive sculpted faces, dramatic rim light and volumetric atmosphere."
+  },
+  {
+   "id": "S33",
+   "src": [
+    "kf_in/S33.png",
+    "sheets/vasilisa_work.png"
+   ],
+   "refs": [
+    "vasilisa_work"
+   ],
+   "seeds": [
+    3233,
+    3733
+   ],
+   "risk": null,
+   "prompt": "Repaint image 1 as a finished film frame. The witch hut interior now spotless and warm, swept pale floor, gleaming cauldrons, neat herbs over the great hearth. The young woman has the look, face and clothes shown in image 2. Keep exactly the camera angle, framing, positions, poses and gaze directions of image 1. Lighting: bright warm firelight, clean air. Hand-painted stylised animation in the look of a premium fantasy game cinematic: strong graphic silhouettes, visible brush strokes, rich painted textures, expressive sculpted faces, dramatic rim light and volumetric atmosphere."
+  },
+  {
+   "id": "S34",
+   "src": [
+    "kf_in/S34.png",
+    "sheets/yaga.png"
+   ],
+   "refs": [
+    "yaga"
+   ],
+   "seeds": [
+    3234,
+    3734
+   ],
+   "risk": "hands",
+   "prompt": "Repaint image 1 as a finished film frame. The hunched witch with wild grey hair beside an old iron-bound chest in her tidy hut, warm firelight. The witch has the look, face and clothes shown in image 2. Keep exactly the camera angle, framing, positions, poses and gaze directions of image 1. Lighting: orange hearth light mixed with green window glow. Hand-painted stylised animation in the look of a premium fantasy game cinematic: strong graphic silhouettes, visible brush strokes, rich painted textures, expressive sculpted faces, dramatic rim light and volumetric atmosphere."
+  },
+  {
+   "id": "S35",
+   "src": [
+    "kf_in/S35.png",
+    "sheets/staff.png"
+   ],
+   "refs": [
+    "staff"
+   ],
+   "seeds": [
+    3235,
+    3735
+   ],
+   "risk": null,
+   "prompt": "Repaint image 1 as a finished film frame. Macro view of a gnarled dark wooden staff crowned with a small pale skull whose eyes are two brilliant cut diamonds, bronze rings, dark hut behind. The skull staff has the look, face and clothes shown in image 2. Keep exactly the camera angle, framing, positions, poses and gaze directions of image 1. Lighting: deep shadow, low orange fire and a green rim light. Hand-painted stylised animation in the look of a premium fantasy game cinematic: strong graphic silhouettes, visible brush strokes, rich painted textures, expressive sculpted faces, dramatic rim light and volumetric atmosphere."
+  },
+  {
+   "id": "S36",
+   "src": [
+    "kf_in/S36.png",
+    "sheets/yaga.png",
+    "sheets/vasilisa_shawl.png"
+   ],
+   "refs": [
+    "yaga",
+    "vasilisa_shawl"
+   ],
+   "seeds": [
+    3236,
+    3736
+   ],
+   "risk": "hands",
+   "prompt": "Repaint image 1 as a finished film frame. In the firelit hut the hunched witch holds out a dark wooden staff topped with a diamond-eyed skull to the young woman in the cream shawl. The witch has the look, face and clothes shown in image 2. The young woman has the look, face and clothes shown in image 3. The skull staff is a tall gnarled dark wooden staff with bronze rings, crowned by a small pale skull with two brilliant cut diamonds as eyes. Keep exactly the camera angle, framing, positions, poses and gaze directions of image 1. Lighting: orange hearth light mixed with green window glow. Hand-painted stylised animation in the look of a premium fantasy game cinematic: strong graphic silhouettes, visible brush strokes, rich painted textures, expressive sculpted faces, dramatic rim light and volumetric atmosphere."
+  },
+  {
+   "id": "S37",
+   "src": [
+    "kf_in/S37.png",
+    "sheets/vasilisa_shawl.png",
+    "sheets/staff.png"
+   ],
+   "refs": [
+    "vasilisa_shawl",
+    "staff"
+   ],
+   "seeds": [
+    3237,
+    3737
+   ],
+   "risk": "staff, walk cycle",
+   "prompt": "Repaint image 1 as a finished film frame. The young woman in the cream shawl strides out of the skull-fence gate through the moonlit clearing, holding a tall staff with a glowing skull, the hut on giant chicken legs behind her. The young woman has the look, face and clothes shown in image 2. The skull staff has the look, face and clothes shown in image 3. Keep exactly the camera angle, framing, positions, poses and gaze directions of image 1. Lighting: eerie green glow and cold moonlight in the mist. Hand-painted stylised animation in the look of a premium fantasy game cinematic: strong graphic silhouettes, visible brush strokes, rich painted textures, expressive sculpted faces, dramatic rim light and volumetric atmosphere."
+  },
+  {
+   "id": "S38",
+   "src": [
+    "kf_in/S38.png",
+    "sheets/vasilisa_shawl.png",
+    "sheets/stepmother.png"
+   ],
+   "refs": [
+    "vasilisa_shawl",
+    "stepmother"
+   ],
+   "seeds": [
+    3238,
+    3738
+   ],
+   "risk": "four figures",
+   "prompt": "Repaint image 1 as a finished film frame. Night outside the timber house: the young woman in the cream shawl, seen from behind at the left with the skull staff, faces the stepmother in purple and her two daughters in magenta and amber who wait before the lit porch. The young woman has the look, face and clothes shown in image 2. The stepmother has the look, face and clothes shown in image 3. The thin sister is a tall, thin young woman with a long nose, blonde braid, haughty expression, a magenta gown with white fur collar and a magenta fan-shaped headdress with gold beads. The round sister is a short, round young woman with a brown braid, smug expression, an amber gown with white fur collar and an amber fan-shaped headdress with dark red beads. The skull staff is a tall gnarled dark wooden staff with bronze rings, crowned by a small pale skull with two brilliant cut diamonds as eyes. Keep exactly the camera angle, framing, positions, poses and gaze directions of image 1. Lighting: blue moonlight and warm porch light. Hand-painted stylised animation in the look of a premium fantasy game cinematic: strong graphic silhouettes, visible brush strokes, rich painted textures, expressive sculpted faces, dramatic rim light and volumetric atmosphere."
+  },
+  {
+   "id": "S39",
+   "src": [
+    "kf_in/S39.png",
+    "sheets/vasilisa_shawl.png",
+    "sheets/stepmother.png"
+   ],
+   "refs": [
+    "vasilisa_shawl",
+    "stepmother"
+   ],
+   "seeds": [
+    3239,
+    3739
+   ],
+   "risk": "hands, staff",
+   "prompt": "Repaint image 1 as a finished film frame. Low angle on the young woman in the cream shawl raising the staff with the diamond-eyed skull against the night sky and dark treetops, the dark cloak of the stepmother at the frame edge. The young woman has the look, face and clothes shown in image 2. The stepmother has the look, face and clothes shown in image 3. The skull staff is a tall gnarled dark wooden staff with bronze rings, crowned by a small pale skull with two brilliant cut diamonds as eyes. Keep exactly the camera angle, framing, positions, poses and gaze directions of image 1. Lighting: blue moonlight and warm porch light. Hand-painted stylised animation in the look of a premium fantasy game cinematic: strong graphic silhouettes, visible brush strokes, rich painted textures, expressive sculpted faces, dramatic rim light and volumetric atmosphere."
+  },
+  {
+   "id": "S40",
+   "src": [
+    "kf_in/S40.png",
+    "sheets/vasilisa_shawl.png",
+    "sheets/stepmother.png"
+   ],
+   "refs": [
+    "vasilisa_shawl",
+    "stepmother"
+   ],
+   "seeds": [
+    3240,
+    3740
+   ],
+   "risk": "light change; the guide keeps the women in place, the prompt fades them",
+   "prompt": "Repaint image 1 as a finished film frame. High view of the snowy yard flooded with blazing white-gold light from the raised skull staff, the stepmother and her two daughters shield their eyes before the house. The young woman has the look, face and clothes shown in image 2. The stepmother has the look, face and clothes shown in image 3. The thin sister is a tall, thin young woman with a long nose, blonde braid, haughty expression, a magenta gown with white fur collar and a magenta fan-shaped headdress with gold beads. The round sister is a short, round young woman with a brown braid, smug expression, an amber gown with white fur collar and an amber fan-shaped headdress with dark red beads. The skull staff is a tall gnarled dark wooden staff with bronze rings, crowned by a small pale skull with two brilliant cut diamonds as eyes. Keep exactly the camera angle, framing, positions, poses and gaze directions of image 1. Lighting: blazing white-gold light with long shadows. Hand-painted stylised animation in the look of a premium fantasy game cinematic: strong graphic silhouettes, visible brush strokes, rich painted textures, expressive sculpted faces, dramatic rim light and volumetric atmosphere."
+  },
+  {
+   "id": "S41",
+   "src": [
+    "kf_in/S41.png",
+    "sheets/vasilisa_shawl.png",
+    "sheets/staff.png"
+   ],
+   "refs": [
+    "vasilisa_shawl",
+    "staff"
+   ],
+   "seeds": [
+    3241,
+    3741
+   ],
+   "risk": "run cycle",
+   "prompt": "Repaint image 1 as a finished film frame. Side view of the young woman in the cream shawl running left through the forest before dawn, copper braid flying, holding the dark skull staff. The young woman has the look, face and clothes shown in image 2. The skull staff has the look, face and clothes shown in image 3. Keep exactly the camera angle, framing, positions, poses and gaze directions of image 1. Lighting: blue hour before dawn with a pale orange horizon. Hand-painted stylised animation in the look of a premium fantasy game cinematic: strong graphic silhouettes, visible brush strokes, rich painted textures, expressive sculpted faces, dramatic rim light and volumetric atmosphere."
+  },
+  {
+   "id": "S42",
+   "src": [
+    "kf_in/S42.png",
+    "sheets/vasilisa_shawl.png"
+   ],
+   "refs": [
+    "vasilisa_shawl"
+   ],
+   "seeds": [
+    3242,
+    3742
+   ],
+   "risk": null,
+   "prompt": "Repaint image 1 as a finished film frame. The young woman in the cream shawl, small and seen from behind, walks to the arched gate of a great white-walled Russian city with golden and blue onion domes at sunrise. The young woman has the look, face and clothes shown in image 2. Keep exactly the camera angle, framing, positions, poses and gaze directions of image 1. Lighting: radiant golden sunrise. Hand-painted stylised animation in the look of a premium fantasy game cinematic: strong graphic silhouettes, visible brush strokes, rich painted textures, expressive sculpted faces, dramatic rim light and volumetric atmosphere."
+  },
+  {
+   "id": "S43",
+   "src": [
+    "kf_in/S43.png",
+    "sheets/seamstress.png",
+    "sheets/vasilisa_shawl.png"
+   ],
+   "refs": [
+    "seamstress",
+    "vasilisa_shawl"
+   ],
+   "seeds": [
+    3243,
+    3743
+   ],
+   "risk": "faces",
+   "prompt": "Repaint image 1 as a finished film frame. A cosy workshop full of bright cloth and thread, a kind little old seamstress in a white headscarf and cream apron welcomes the young woman in the cream shawl. The seamstress has the look, face and clothes shown in image 2. The young woman has the look, face and clothes shown in image 3. Keep exactly the camera angle, framing, positions, poses and gaze directions of image 1. Lighting: soft golden candlelight. Hand-painted stylised animation in the look of a premium fantasy game cinematic: strong graphic silhouettes, visible brush strokes, rich painted textures, expressive sculpted faces, dramatic rim light and volumetric atmosphere."
+  },
+  {
+   "id": "S44",
+   "src": [
+    "kf_in/S44.png",
+    "sheets/vasilisa.png",
+    "sheets/doll.png"
+   ],
+   "refs": [
+    "vasilisa",
+    "doll"
+   ],
+   "seeds": [
+    3244,
+    3744
+   ],
+   "risk": "hands",
+   "prompt": "Repaint image 1 as a finished film frame. By candlelight the young woman with the copper braid sits at a table embroidering deep blue cloth with gold thread, the small wooden doll propped beside the candle, shelves of bright fabric behind. The young woman has the look, face and clothes shown in image 2. The doll has the look, face and clothes shown in image 3. Keep exactly the camera angle, framing, positions, poses and gaze directions of image 1. Lighting: soft golden candlelight. Hand-painted stylised animation in the look of a premium fantasy game cinematic: strong graphic silhouettes, visible brush strokes, rich painted textures, expressive sculpted faces, dramatic rim light and volumetric atmosphere."
+  },
+  {
+   "id": "S45",
+   "src": [
+    "kf_in/S45.png"
+   ],
+   "refs": [],
+   "seeds": [
+    3245,
+    3745
+   ],
+   "risk": null,
+   "prompt": "Repaint image 1 as a finished film frame. Macro view of deep blue cloth with an exquisite raised golden embroidery of a firebird and leaves, a fine needle with gold thread standing in the fabric.  Keep exactly the camera angle, framing, positions, poses and gaze directions of image 1. Lighting: soft golden candlelight. Hand-painted stylised animation in the look of a premium fantasy game cinematic: strong graphic silhouettes, visible brush strokes, rich painted textures, expressive sculpted faces, dramatic rim light and volumetric atmosphere."
+  },
+  {
+   "id": "S46",
+   "src": [
+    "kf_in/S46.png",
+    "sheets/tsar.png"
+   ],
+   "refs": [
+    "tsar"
+   ],
+   "seeds": [
+    3246,
+    3746
+   ],
+   "risk": null,
+   "prompt": "Repaint image 1 as a finished film frame. High view down a vast golden palace hall with red columns, blue vaulted ceiling, chandeliers and a red carpet leading to a throne where a young tsar in red and gold sits. The tsar has the look, face and clothes shown in image 2. Keep exactly the camera angle, framing, positions, poses and gaze directions of image 1. Lighting: radiant golden light from tall windows and chandeliers. Hand-painted stylised animation in the look of a premium fantasy game cinematic: strong graphic silhouettes, visible brush strokes, rich painted textures, expressive sculpted faces, dramatic rim light and volumetric atmosphere."
+  },
+  {
+   "id": "S47",
+   "src": [
+    "kf_in/S47.png",
+    "sheets/tsar.png"
+   ],
+   "refs": [
+    "tsar"
+   ],
+   "seeds": [
+    3247,
+    3747
+   ],
+   "risk": "hand, face",
+   "prompt": "Repaint image 1 as a finished film frame. The young tsar with dark hair, a golden crown and a red and gold robe reaches for a deep blue cloth covered in golden embroidery held up by a servant in the palace hall. The tsar has the look, face and clothes shown in image 2. Keep exactly the camera angle, framing, positions, poses and gaze directions of image 1. Lighting: radiant golden light from tall windows and chandeliers. Hand-painted stylised animation in the look of a premium fantasy game cinematic: strong graphic silhouettes, visible brush strokes, rich painted textures, expressive sculpted faces, dramatic rim light and volumetric atmosphere."
+  },
+  {
+   "id": "S48",
+   "src": [
+    "kf_in/S48.png",
+    "sheets/tsar.png",
+    "sheets/vasilisa.png"
+   ],
+   "refs": [
+    "tsar",
+    "vasilisa"
+   ],
+   "seeds": [
+    3248,
+    3748
+   ],
+   "risk": "face",
+   "prompt": "Repaint image 1 as a finished film frame. Over the shoulder of the crowned young tsar in red and gold, the young woman with the copper braid in a red dress with gold trim stands before him in the golden palace hall. The tsar has the look, face and clothes shown in image 2. The young woman has the look, face and clothes shown in image 3. Keep exactly the camera angle, framing, positions, poses and gaze directions of image 1. Lighting: radiant golden light from tall windows and chandeliers. Hand-painted stylised animation in the look of a premium fantasy game cinematic: strong graphic silhouettes, visible brush strokes, rich painted textures, expressive sculpted faces, dramatic rim light and volumetric atmosphere."
+  },
+  {
+   "id": "S49",
+   "src": [
+    "kf_in/S49.png",
+    "sheets/tsar.png",
+    "sheets/vasilisa_bride.png"
+   ],
+   "refs": [
+    "tsar",
+    "vasilisa_bride"
+   ],
+   "seeds": [
+    3249,
+    3749
+   ],
+   "risk": "crowd",
+   "prompt": "Repaint image 1 as a finished film frame. A royal wedding in the golden palace hall with flower garlands between red columns, the tsar and his bride in white with a veil and tall pearl headdress stand hand in hand on the red carpet, guests in rich robes on both sides. The tsar has the look, face and clothes shown in image 2. The young woman has the look, face and clothes shown in image 3. Keep exactly the camera angle, framing, positions, poses and gaze directions of image 1. Lighting: radiant golden light from tall windows and chandeliers. Hand-painted stylised animation in the look of a premium fantasy game cinematic: strong graphic silhouettes, visible brush strokes, rich painted textures, expressive sculpted faces, dramatic rim light and volumetric atmosphere."
+  },
+  {
+   "id": "S50",
+   "src": [
+    "kf_in/S50.png",
+    "sheets/vasilisa_bride.png",
+    "sheets/father.png"
+   ],
+   "refs": [
+    "vasilisa_bride",
+    "father"
+   ],
+   "seeds": [
+    3250,
+    3750
+   ],
+   "risk": "faces",
+   "prompt": "Repaint image 1 as a finished film frame. Close view of the radiant bride with a copper braid, white gown, veil and tall pearl headdress holding the small wooden doll, her bearded father in brown and fur and the little old seamstress in a white headscarf beside her. The young woman has the look, face and clothes shown in image 2. The father has the look, face and clothes shown in image 3. The seamstress is a small, plump, kind old woman with rosy wrinkled cheeks, a white headscarf tied under her chin, a rust-red dress, cream sleeves and a cream apron. The doll is a small hand-carved wooden doll with a round painted face, rosy cheeks, softly glowing amber eyes, a red headscarf and a red painted dress with gold bands. Keep exactly the camera angle, framing, positions, poses and gaze directions of image 1. Lighting: radiant golden light from tall windows and chandeliers. Hand-painted stylised animation in the look of a premium fantasy game cinematic: strong graphic silhouettes, visible brush strokes, rich painted textures, expressive sculpted faces, dramatic rim light and volumetric atmosphere."
+  }
+ ],
+ "clips": [
+  {
+   "id": "S01",
+   "frames": 97,
+   "cut": 3.7,
+   "seed": 3201,
+   "proof": false,
+   "ab": false,
+   "risk": null,
+   "prompt": "High view over a snow-covered Russian merchant house of dark logs with carved window frames and warm candlelit windows at blue dusk, a horse pulling a red sleigh past the porch, village roofs and pine forest behind, in deep blue snowy dusk with warm amber window light, hand-painted stylised fantasy animation. The camera cranes down toward the carved front door while the horse and sleigh trot past and snow falls softly."
+  },
+  {
+   "id": "S02",
+   "frames": 97,
+   "cut": 3,
+   "seed": 3202,
+   "proof": false,
+   "ab": false,
+   "risk": "face",
+   "prompt": "A pale gentle young mother with loose honey-blonde hair and a white linen nightgown rests against pillows in a carved wooden bed under a red embroidered blanket, two candles beside her, blue snowlight in the window, in warm candlelight against cool blue window light, hand-painted stylised fantasy animation. The camera pushes in slowly as she lifts her head and opens her eyes with a tender smile."
+  },
+  {
+   "id": "S03",
+   "frames": 121,
+   "cut": 4.2,
+   "seed": 3203,
+   "proof": false,
+   "ab": false,
+   "risk": "hands",
+   "prompt": "Close view at a candlelit bedside: a pale mother in white linen gives a small carved wooden doll with a red painted dress and red headscarf to her little daughter with two copper braids, in warm candlelight against cool blue window light, hand-painted stylised fantasy animation. The mother places the doll into the girl's open hands and candlelight flickers across its painted face."
+  },
+  {
+   "id": "S04",
+   "frames": 97,
+   "cut": 3.1,
+   "seed": 3204,
+   "proof": false,
+   "ab": false,
+   "risk": "face, hands",
+   "prompt": "Macro view of the small wooden doll with a gentle painted face held close to the lips of the pale mother, warm candlelight, in warm candlelight against cool blue window light, hand-painted stylised fantasy animation. The camera eases in as the mother whispers and a soft amber glow wakes in the doll's eyes."
+  },
+  {
+   "id": "S05",
+   "frames": 73,
+   "cut": 2.6,
+   "seed": 3205,
+   "proof": false,
+   "ab": false,
+   "risk": "face",
+   "prompt": "Close-up of a little girl with two copper braids, a blue dress and cream blouse, tearful, hugging a small wooden doll to her chest in cool window light, in cool blue window light with a faint candle glow, hand-painted stylised fantasy animation. She holds the doll tighter and lowers her head as a tear runs down her cheek."
+  },
+  {
+   "id": "S06",
+   "frames": 97,
+   "cut": 3.7,
+   "seed": 3206,
+   "proof": false,
+   "ab": false,
+   "risk": null,
+   "prompt": "High view into a large dim log hall with a cold stone hearth and pale blue morning light, a small girl in a blue dress standing alone in the middle holding her doll, in cold grey-blue morning light, hand-painted stylised fantasy animation. The camera pulls back and up, leaving her small and alone in the vast quiet room while dust drifts in the light."
+  },
+  {
+   "id": "S07",
+   "frames": 97,
+   "cut": 3.2,
+   "seed": 3207,
+   "proof": false,
+   "ab": false,
+   "risk": "crowd",
+   "prompt": "Snowy courtyard of the merchant house at dusk: a stern stepmother in a purple gown, dark cloak and tall horned headdress walks in from the right, followed by a tall thin sister in magenta and a short round sister in amber, both with fan-shaped headdresses, and a servant with a trunk, a young woman with a copper braid and cream apron waits at the left, in deep blue snowy dusk with warm amber window light, hand-painted stylised fantasy animation. The camera tracks left with the group as the stepmother sweeps across the courtyard and the sisters smirk."
+  },
+  {
+   "id": "S08",
+   "frames": 121,
+   "cut": 4.2,
+   "seed": 3208,
+   "proof": false,
+   "ab": false,
+   "risk": "faces",
+   "prompt": "Inside a warm firelit log room the stern stepmother in purple and black stands between her two daughters, the tall thin one in magenta and the short round one in amber, all looking around with contempt, in warm orange hearth light with deep brown shadows, hand-painted stylised fantasy animation. The stepmother folds her arms while one sister touches her hair and the other smirks."
+  },
+  {
+   "id": "S09",
+   "frames": 97,
+   "cut": 3.1,
+   "seed": 3209,
+   "proof": false,
+   "ab": false,
+   "risk": "pails",
+   "prompt": "A young woman with a copper braid, a plain red dress and cream apron carries two heavy water pails through the snow at dusk toward the porch steps of the log house, the two richly dressed sisters idle on the lit porch, in deep blue snowy dusk with warm amber window light, hand-painted stylised fantasy animation. The camera tracks beside her as she trudges left with the pails, her breath fogging, and glances up at the sisters."
+  },
+  {
+   "id": "S10",
+   "frames": 73,
+   "cut": 2.6,
+   "seed": 3210,
+   "proof": false,
+   "ab": false,
+   "risk": "hand",
+   "prompt": "Over the shoulder of the young woman with the copper braid, the stern stepmother in purple and a tall horned headdress scolds her with a raised finger, stone hearth fire glowing behind, in warm orange hearth light with deep brown shadows, hand-painted stylised fantasy animation. The stepmother shakes her finger as the young woman lowers her head."
+  },
+  {
+   "id": "S11",
+   "frames": 97,
+   "cut": 3.7,
+   "seed": 3211,
+   "proof": false,
+   "ab": false,
+   "risk": "hands",
+   "prompt": "By the hearth fire a bearded merchant father in a brown fur-trimmed cloak and fur hat faces his daughter with the copper braid, the stepmother and a sister watching coldly from the back, in warm orange hearth light with deep brown shadows, hand-painted stylised fantasy animation. The father turns to his daughter and takes her hands in reassurance."
+  },
+  {
+   "id": "S12",
+   "frames": 97,
+   "cut": 3,
+   "seed": 3212,
+   "proof": false,
+   "ab": false,
+   "risk": null,
+   "prompt": "High view of a lonely timber house at the very edge of a huge dark forest at late dusk, two lit windows, trunks and boxes stacked in the snow, black twisted trees towering behind the roof, in cold blue-violet twilight, hand-painted stylised fantasy animation. The camera cranes down and the dense dark treeline rises over the house."
+  },
+  {
+   "id": "S13",
+   "frames": 121,
+   "cut": 4.2,
+   "seed": 3213,
+   "proof": false,
+   "ab": false,
+   "risk": null,
+   "prompt": "A wall of twisted black trees and pale birches at cold twilight, mist between the trunks, ravens in the air, in cold blue-violet twilight, hand-painted stylised fantasy animation. The camera pans left across the trees as ravens scatter, and a faint green glow appears deep between the trunks."
+  },
+  {
+   "id": "S14",
+   "frames": 97,
+   "cut": 3.1,
+   "seed": 3214,
+   "proof": false,
+   "ab": false,
+   "risk": "face",
+   "prompt": "Through a carved wooden window frame, a young woman with a copper braid holds a small wooden doll to her chest and looks out into the night, warm room light behind her, cold blue light on her face, in cold blue night light in front, warm lamp light behind, hand-painted stylised fantasy animation. The camera pushes in on her face as a faint green light touches her eyes."
+  },
+  {
+   "id": "S15",
+   "frames": 97,
+   "cut": 3.7,
+   "seed": 3215,
+   "proof": false,
+   "ab": false,
+   "risk": "faces",
+   "prompt": "At night beside a cold dark stone hearth the stepmother in purple leans together with her two daughters, magenta and amber, scheming smiles lit by thin blue moonlight, in thin blue moonlight in a dark room, hand-painted stylised fantasy animation. The three lean closer as the stepmother points toward the dead embers."
+  },
+  {
+   "id": "S16",
+   "frames": 73,
+   "cut": 2.6,
+   "seed": 3216,
+   "proof": false,
+   "ab": false,
+   "risk": null,
+   "prompt": "Close view of a cold stone hearth full of grey ash and charred logs with one last tiny orange ember, night shadows, in thin blue moonlight in a dark room, hand-painted stylised fantasy animation. The camera pulls back as the last ember dies and the dark room with two waiting women comes into view."
+  },
+  {
+   "id": "S17",
+   "frames": 121,
+   "cut": 4.2,
+   "seed": 3217,
+   "proof": false,
+   "ab": false,
+   "risk": "hand",
+   "prompt": "Low angle on the stern stepmother in a purple gown, black cloak and tall horned headdress, her huge shadow on the log wall behind her, in low hard side light and a huge cast shadow, hand-painted stylised fantasy animation. She raises her arm and points commandingly toward the door at the left."
+  },
+  {
+   "id": "S18",
+   "frames": 97,
+   "cut": 3.2,
+   "seed": 3218,
+   "proof": false,
+   "ab": false,
+   "risk": "face",
+   "prompt": "Close-up of the young woman with the copper braid, now in a cream wool shawl over her red dress, the small wooden doll held at her chest, blue moonlight on her face, in thin blue moonlight in a dark room, hand-painted stylised fantasy animation. She breathes in and lifts her chin with quiet resolve."
+  },
+  {
+   "id": "S19",
+   "frames": 73,
+   "cut": 2.6,
+   "seed": 3219,
+   "proof": false,
+   "ab": false,
+   "risk": null,
+   "prompt": "Seen from behind, a young woman in a red dress and cream shawl with a copper braid walks alone into a dark forest of towering twisted trees, shafts of pale moonlight and ground mist, in pale blue moonlight and drifting mist, hand-painted stylised fantasy animation. The camera follows her forward along the path as the trees close in around her."
+  },
+  {
+   "id": "S20",
+   "frames": 97,
+   "cut": 3.7,
+   "seed": 3220,
+   "proof": true,
+   "ab": false,
+   "risk": "walk cycle",
+   "prompt": "Side view of the young woman with the copper braid, red dress and cream shawl walking left through a misty night forest, dark trunks behind her, in pale blue moonlight and drifting mist, hand-painted stylised fantasy animation. The camera tracks left beside her at walking pace, then she turns her head sharply toward a sound."
+  },
+  {
+   "id": "S21",
+   "frames": 73,
+   "cut": 2.6,
+   "seed": 3221,
+   "proof": false,
+   "ab": false,
+   "risk": null,
+   "prompt": "Macro view of the small wooden doll with a red headscarf peeking out of the pocket of a red wool dress, its eyes glowing amber, cold blue forest night behind, in pale blue moonlight and drifting mist, hand-painted stylised fantasy animation. The camera eases in as the glow in the doll's eyes pulses like a heartbeat."
+  },
+  {
+   "id": "S22",
+   "frames": 121,
+   "cut": 4.2,
+   "seed": 3222,
+   "proof": true,
+   "ab": false,
+   "risk": "chicken legs",
+   "prompt": "Low angle on a crooked witch hut of dark logs standing on two giant scaly chicken legs in a forest clearing, a mossy shingle roof, glowing green windows, a fence of pale skulls, a small young woman in a cream shawl looking up at it from the left, in eerie green glow and cold moonlight in the mist, hand-painted stylised fantasy animation. The hut shifts its weight, lifts one clawed foot and turns to face her."
+  },
+  {
+   "id": "S23",
+   "frames": 97,
+   "cut": 3.2,
+   "seed": 3223,
+   "proof": false,
+   "ab": false,
+   "risk": "face, hand",
+   "prompt": "The young woman with the copper braid and cream shawl stands frozen, looking up in awe and fear, sickly green light on her face, dark forest behind, in eerie green glow and cold moonlight in the mist, hand-painted stylised fantasy animation. The camera pushes in on her wide eyes as she raises a hand to her mouth."
+  },
+  {
+   "id": "S24",
+   "frames": 73,
+   "cut": 2.6,
+   "seed": 3224,
+   "proof": false,
+   "ab": false,
+   "risk": null,
+   "prompt": "Macro view along a fence of old bones topped with a row of pale weathered skulls, green mist and the dark logs of the witch hut behind, in eerie green glow and cold moonlight in the mist, hand-painted stylised fantasy animation. The camera glides left along the row of skulls and settles on a single one."
+  },
+  {
+   "id": "S25",
+   "frames": 97,
+   "cut": 3.7,
+   "seed": 3225,
+   "proof": false,
+   "ab": false,
+   "risk": "hand",
+   "prompt": "The young woman in the cream shawl steps up to the massive old door of the witch hut, bones nailed to the dark log wall, green light in the window, in eerie green glow and cold moonlight in the mist, hand-painted stylised fantasy animation. She raises her fist and knocks firmly on the door."
+  },
+  {
+   "id": "S26",
+   "frames": 97,
+   "cut": 3.2,
+   "seed": 3226,
+   "proof": false,
+   "ab": false,
+   "risk": null,
+   "prompt": "The door of the witch hut stands open on blazing green light, a tall hunched old witch with wild grey hair and a ragged cloak stands in the doorway, the small young woman in the cream shawl before her, seen from behind, in eerie green glow and cold moonlight in the mist, hand-painted stylised fantasy animation. The camera pulls back as the door swings wide and the witch towers over her."
+  },
+  {
+   "id": "S27",
+   "frames": 121,
+   "cut": 4.2,
+   "seed": 3227,
+   "proof": true,
+   "ab": true,
+   "risk": "face",
+   "prompt": "Close-up of an ancient witch with a long hooked nose, jutting chin, deep wrinkles, wild grey hair and piercing amber eyes, half her face in hard green light, in hard green light from the right and a cold blue rim, hand-painted stylised fantasy animation. The camera pushes in as her eyes narrow, studying someone."
+  },
+  {
+   "id": "S28",
+   "frames": 97,
+   "cut": 3.2,
+   "seed": 3228,
+   "proof": false,
+   "ab": false,
+   "risk": "face",
+   "prompt": "Over the shoulder of the hunched witch with wild grey hair, the young woman in the cream shawl looks up at her with folded hands, skull fence and night forest behind, in eerie green glow and cold moonlight in the mist, hand-painted stylised fantasy animation. The young woman speaks her request and bows her head in respect."
+  },
+  {
+   "id": "S29",
+   "frames": 73,
+   "cut": 2.6,
+   "seed": 3229,
+   "proof": false,
+   "ab": false,
+   "risk": "hand, face",
+   "prompt": "The old witch with a hooked nose and wild grey hair inside her cluttered hut, herbs hanging from the beams, cauldron and glowing hearth behind her, in deep shadow, low orange fire and a green rim light, hand-painted stylised fantasy animation. She raises a long finger and points forward, making her offer, as smoke curls behind her."
+  },
+  {
+   "id": "S30",
+   "frames": 97,
+   "cut": 3.7,
+   "seed": 3230,
+   "proof": false,
+   "ab": false,
+   "risk": null,
+   "prompt": "Wide view of the witch hut interior, bone-pale floorboards, a huge stone hearth, hanging herbs and cauldrons, the young woman in a cream apron sweeping with a birch broom, in orange hearth light mixed with green window glow, hand-painted stylised fantasy animation. The camera tracks left with her as she sweeps steadily and dust swirls in the light."
+  },
+  {
+   "id": "S31",
+   "frames": 97,
+   "cut": 3,
+   "seed": 3231,
+   "proof": false,
+   "ab": false,
+   "risk": "grain",
+   "prompt": "At a wooden table in the hut the young woman in the cream apron works beside the small wooden doll, whose eyes glow amber, loose golden grain spread on the table, in orange hearth light mixed with green window glow, hand-painted stylised fantasy animation. The grain gathers by itself into a neat pile as the doll's eyes gleam and she smiles."
+  },
+  {
+   "id": "S32",
+   "frames": 97,
+   "cut": 3.6,
+   "seed": 3232,
+   "proof": false,
+   "ab": false,
+   "risk": "face",
+   "prompt": "Close-up of the old witch with a hooked nose and wild grey hair watching from the shadows, firelight on one side of her face, in deep shadow, low orange fire and a green rim light, hand-painted stylised fantasy animation. The corners of her mouth lift into the ghost of an approving smile and she nods once."
+  },
+  {
+   "id": "S33",
+   "frames": 97,
+   "cut": 3.2,
+   "seed": 3233,
+   "proof": false,
+   "ab": false,
+   "risk": null,
+   "prompt": "The witch hut interior now spotless and warm, swept pale floor, gleaming cauldrons, neat herbs over the great hearth, in bright warm firelight, clean air, hand-painted stylised fantasy animation. The camera pans right through the tidy room and finds the young woman in the cream apron wiping her brow with a smile."
+  },
+  {
+   "id": "S34",
+   "frames": 97,
+   "cut": 3,
+   "seed": 3234,
+   "proof": false,
+   "ab": false,
+   "risk": "hands",
+   "prompt": "The hunched witch with wild grey hair beside an old iron-bound chest in her tidy hut, warm firelight, in orange hearth light mixed with green window glow, hand-painted stylised fantasy animation. She nods, turns to the chest and lifts its heavy lid."
+  },
+  {
+   "id": "S35",
+   "frames": 97,
+   "cut": 3.7,
+   "seed": 3235,
+   "proof": false,
+   "ab": false,
+   "risk": null,
+   "prompt": "Macro view of a gnarled dark wooden staff crowned with a small pale skull whose eyes are two brilliant cut diamonds, bronze rings, dark hut behind, in deep shadow, low orange fire and a green rim light, hand-painted stylised fantasy animation. The camera pushes in as the diamond eyes catch the light and flare."
+  },
+  {
+   "id": "S36",
+   "frames": 97,
+   "cut": 3.2,
+   "seed": 3236,
+   "proof": false,
+   "ab": false,
+   "risk": "hands",
+   "prompt": "In the firelit hut the hunched witch holds out a dark wooden staff topped with a diamond-eyed skull to the young woman in the cream shawl, in orange hearth light mixed with green window glow, hand-painted stylised fantasy animation. The witch places the staff into her hands and she accepts it with reverence."
+  },
+  {
+   "id": "S37",
+   "frames": 121,
+   "cut": 4.2,
+   "seed": 3237,
+   "proof": false,
+   "ab": false,
+   "risk": "staff, walk cycle",
+   "prompt": "The young woman in the cream shawl strides out of the skull-fence gate through the moonlit clearing, holding a tall staff with a glowing skull, the hut on giant chicken legs behind her, in eerie green glow and cold moonlight in the mist, hand-painted stylised fantasy animation. The camera backs away before her as she walks toward the right and the hut recedes into the mist."
+  },
+  {
+   "id": "S38",
+   "frames": 97,
+   "cut": 3.2,
+   "seed": 3238,
+   "proof": true,
+   "ab": false,
+   "risk": "four figures",
+   "prompt": "Night outside the timber house: the young woman in the cream shawl, seen from behind at the left with the skull staff, faces the stepmother in purple and her two daughters in magenta and amber who wait before the lit porch, in blue moonlight and warm porch light, hand-painted stylised fantasy animation. The three women lean forward and stare at the staff with suspicion."
+  },
+  {
+   "id": "S39",
+   "frames": 97,
+   "cut": 3,
+   "seed": 3239,
+   "proof": false,
+   "ab": false,
+   "risk": "hands, staff",
+   "prompt": "Low angle on the young woman in the cream shawl raising the staff with the diamond-eyed skull against the night sky and dark treetops, the dark cloak of the stepmother at the frame edge, in blue moonlight and warm porch light, hand-painted stylised fantasy animation. The camera pushes in as she lifts the staff high and the diamond eyes ignite with white-gold light."
+  },
+  {
+   "id": "S40",
+   "frames": 121,
+   "cut": 4,
+   "seed": 3240,
+   "proof": false,
+   "ab": false,
+   "risk": "light change; the guide keeps the women in place, the prompt fades them",
+   "prompt": "High view of the snowy yard flooded with blazing white-gold light from the raised skull staff, the stepmother and her two daughters shield their eyes before the house, in blazing white-gold light with long shadows, hand-painted stylised fantasy animation. The camera pulls back and up as the radiance swallows the yard, then fades to drifting golden embers."
+  },
+  {
+   "id": "S41",
+   "frames": 121,
+   "cut": 3.9,
+   "seed": 3241,
+   "proof": false,
+   "ab": false,
+   "risk": "run cycle",
+   "prompt": "Side view of the young woman in the cream shawl running left through the forest before dawn, copper braid flying, holding the dark skull staff, in blue hour before dawn with a pale orange horizon, hand-painted stylised fantasy animation. The camera races left beside her as she runs, glances back once and presses on."
+  },
+  {
+   "id": "S42",
+   "frames": 97,
+   "cut": 3.4,
+   "seed": 3242,
+   "proof": false,
+   "ab": false,
+   "risk": null,
+   "prompt": "The young woman in the cream shawl, small and seen from behind, walks to the arched gate of a great white-walled Russian city with golden and blue onion domes at sunrise, in radiant golden sunrise, hand-painted stylised fantasy animation. The camera cranes up over the walls to reveal rooftops, white towers and golden domes in the first sunlight."
+  },
+  {
+   "id": "S43",
+   "frames": 121,
+   "cut": 4.5,
+   "seed": 3243,
+   "proof": false,
+   "ab": false,
+   "risk": "faces",
+   "prompt": "A cosy workshop full of bright cloth and thread, a kind little old seamstress in a white headscarf and cream apron welcomes the young woman in the cream shawl, in soft golden candlelight, hand-painted stylised fantasy animation. The old woman steps closer and lays a warm hand on her shoulder, and the young woman smiles."
+  },
+  {
+   "id": "S44",
+   "frames": 97,
+   "cut": 3.4,
+   "seed": 3244,
+   "proof": false,
+   "ab": false,
+   "risk": "hands",
+   "prompt": "By candlelight the young woman with the copper braid sits at a table embroidering deep blue cloth with gold thread, the small wooden doll propped beside the candle, shelves of bright fabric behind, in soft golden candlelight, hand-painted stylised fantasy animation. She draws the needle up and down in a steady rhythm as the doll's eyes glow warmly."
+  },
+  {
+   "id": "S45",
+   "frames": 73,
+   "cut": 2.6,
+   "seed": 3245,
+   "proof": false,
+   "ab": false,
+   "risk": null,
+   "prompt": "Macro view of deep blue cloth with an exquisite raised golden embroidery of a firebird and leaves, a fine needle with gold thread standing in the fabric, in soft golden candlelight, hand-painted stylised fantasy animation. The camera eases in as the golden pattern completes itself and glints like starlight."
+  },
+  {
+   "id": "S46",
+   "frames": 121,
+   "cut": 3.9,
+   "seed": 3246,
+   "proof": false,
+   "ab": false,
+   "risk": null,
+   "prompt": "High view down a vast golden palace hall with red columns, blue vaulted ceiling, chandeliers and a red carpet leading to a throne where a young tsar in red and gold sits, in radiant golden light from tall windows and chandeliers, hand-painted stylised fantasy animation. The camera cranes down toward the throne as servants unfurl embroidered cloths before the tsar."
+  },
+  {
+   "id": "S47",
+   "frames": 97,
+   "cut": 3,
+   "seed": 3247,
+   "proof": false,
+   "ab": false,
+   "risk": "hand, face",
+   "prompt": "The young tsar with dark hair, a golden crown and a red and gold robe reaches for a deep blue cloth covered in golden embroidery held up by a servant in the palace hall, in radiant golden light from tall windows and chandeliers, hand-painted stylised fantasy animation. He touches the embroidery in wonder, then turns his head to call his court."
+  },
+  {
+   "id": "S48",
+   "frames": 121,
+   "cut": 4.5,
+   "seed": 3248,
+   "proof": false,
+   "ab": false,
+   "risk": "face",
+   "prompt": "Over the shoulder of the crowned young tsar in red and gold, the young woman with the copper braid in a red dress with gold trim stands before him in the golden palace hall, in radiant golden light from tall windows and chandeliers, hand-painted stylised fantasy animation. She curtsies, rises and meets his eyes with a shy radiant smile as the camera pushes in."
+  },
+  {
+   "id": "S49",
+   "frames": 97,
+   "cut": 3.4,
+   "seed": 3249,
+   "proof": false,
+   "ab": false,
+   "risk": "crowd",
+   "prompt": "A royal wedding in the golden palace hall with flower garlands between red columns, the tsar and his bride in white with a veil and tall pearl headdress stand hand in hand on the red carpet, guests in rich robes on both sides, in radiant golden light from tall windows and chandeliers, hand-painted stylised fantasy animation. The camera cranes up toward the blue vaulted ceiling as petals fall and the guests applaud."
+  },
+  {
+   "id": "S50",
+   "frames": 121,
+   "cut": 4.4,
+   "seed": 3250,
+   "proof": false,
+   "ab": false,
+   "risk": "faces",
+   "prompt": "Close view of the radiant bride with a copper braid, white gown, veil and tall pearl headdress holding the small wooden doll, her bearded father in brown and fur and the little old seamstress in a white headscarf beside her, in radiant golden light from tall windows and chandeliers, hand-painted stylised fantasy animation. She looks up from the doll and smiles as the camera pulls back to the happy family, the doll's eyes glowing warm."
+  }
+ ]
+}
