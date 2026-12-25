@@ -18,6 +18,7 @@ Everything else (calm product, atmosphere, food, people) stays text + keyframe.
 | `camera` | `out/<shot>_depthcam` | depth of neutral parallax columns only, product hidden | **delivery guide for client product shots** (no invented geometry) |
 | `wire` | `out/<shot>_wire` | wireframe, white edges on black, full scene | edge/Canny-style control candidate; layout and framing checks; **new 24 Dec** |
 | `wirecam` | `out/<shot>_wirecam` | wireframe of the parallax columns only (product hidden) | edge-style camera-only guide; **new 24 Dec** |
+| `clay` | `out/<shot>_clay` | grey playblast, product lighter than a plain ribbed set | official Layout-To-Render guide at 1.0; `previz.html` shots only; **new 25 Dec** |
 Free and local (about 20 s for 121 frames at 1280x704, 24 fps, CPU). Tested on fs04 (First Stroke glide): both wire modes render, edges are clean;
 whether an edge guide beats the depth guide for LTX is NOT yet known (needs the A/B test, section 5).
 
@@ -39,9 +40,8 @@ swap, Cloudflare purge.
 Shot fs04, same keyframe, same seed, same prompt: A text-only | B06 / B09 camera depth guide | **E06 / E09 wirecam guide (new)** | optional C Wan 2.2 Fun Camera/Control |
 diagnostic D09 full depth (never for delivery). Score with `render/ab_test.py` (`plan`, `build`, `discover`, `score`). Pass: one continuous glide, camera follows the previz
 path at 25/50/75/100 %, no new machine shape, no slop. Record setup minutes, seconds per clip, VRAM, credits. Fail or tie: previz stays a planning tool and prompt source.
-**Gap found 25 Dec:** the test has no variant for the official method (grey layout playblast at 1.0, finished-look first frame). Add it before spending GPU money, or a failed
-depth test proves nothing about guides. See `LTX25_VFX_TUTORIALS_LEARNINGS_2026-12-25.md`.
-TODO: add the `wirecam` variants to `ab_test.py` (the guide folders already render).
+**Added 25 Dec:** E06 / E09 (`--wire-guide`) and L10 (`--layout-guide`, the official Layout-To-Render method at 1.0). L10 is diagnostic only unless `--layout-accurate` states that
+the proxy geometry comes from official photos or CAD. Score with `--motion-ref` = the camera-only depth guide: the beauty previz shows no movement mid-glide.
 
 ## 6. When to use it
 ALL true: the camera move is the point; subject simple and rigid (vehicle, machine, architecture, product on a rail); no hands or faces; the move failed or drifted in text-only
@@ -52,7 +52,7 @@ tests. Skip for beauty shots, atmosphere, crowds, food, people. Expected share u
 |---|---|
 | three.js previz, depth, camera-only guide, wire, wirecam | done, tested on fs04 (free) |
 | CineBox blocking, cinebox-previz skill | done (aid only) |
-| ab_test.py plan/build/score | done; wire variants to add |
+| ab_test.py plan/build/score | done; wire and layout variants added 25 Dec, tested locally (no GPU render yet) |
 | Photoreal keyframes for First Stroke | not made; need image-model GPU time and owner approval |
 | A/B test on a GPU | NOT run (no GPU credit: Modal closed, AMD credits pending) |
 | Higgsfield analysis as QA | piloted, adopted (about 1 credit per shot) |

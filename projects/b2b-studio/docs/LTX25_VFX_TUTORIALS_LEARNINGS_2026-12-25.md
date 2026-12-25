@@ -25,7 +25,7 @@ So everything below is **said by the presenter** unless it is marked *official c
    and whether a guide beats text-only.
 2. **The planned A/B test leaves out the official method.** `render/ab_test.py` tests depth guides at 0.6 and 0.9. The Layout-To-Render card asks for a grey, blocky
    playblast at **1.0**, with a finished-look first frame made from the first layout frame *(official card)*. S1 also runs it at 1.0 [S1 9:14]. If the
-   depth variants fail, we would wrongly conclude "guides do not help". Add a layout variant before spending GPU money.
+   depth variants fail, we would wrongly conclude "guides do not help". Fixed 25 Dec (section 7).
 3. **Frame size.** The card asks for width and height divisible by **64** for the two-stage layout workflow *(official card)*; S1 says the same [S1 9:44-10:05]. Our docs say 32, the one-stage rule.
 
    | Size | One-stage (32) | Two-stage / layout (64) |
@@ -90,7 +90,8 @@ shiny badges, glints in eyes. Fixes: new seed, more pixels with fewer frames, cr
 The run on the owner's own computer (`yt2agent fetch` then `yt2agent frames`), or the MP4 files in Drive, would let us turn "said" into "shown" or strike it out.
 
 ## 7. Next steps, in order
-1. Add layout and `wirecam` variants to `ab_test.py` (free, no GPU).
+1. DONE 25 Dec: layout and `wirecam` variants in `ab_test.py`, `clay` mode in `render/previz`. Lesson: a plain background hides the camera move (mid-glide the first clay guide
+   was a still image), so a layout guide needs set detail. The model copies that detail, so the keyframe must show the same set.
 2. Pin commits and record model hashes in `setup_full.sh` and `ltx_batch.py` (free; needs one test on a box).
 3. Owner accepts the Hugging Face terms for Alpha-Gen, Clean-Plate and Water-Simulation, so their cards can be read.
 4. One GPU session for the A/B test and the Wan trial, after owner approval of the spend.
