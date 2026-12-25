@@ -61,6 +61,7 @@ const MOV2 = {
   S43: 'The old woman stays seated on her bench, looks up with a warm welcoming smile and nods, while the young woman stands in her place, smiles back gratefully and bows her head in thanks, candlelight flickering softly',
   S46: 'The camera glides slowly and smoothly down the red carpet toward the tsar, who sits alone on his throne and leans forward with curiosity, sunbeams and thin incense smoke drifting between the red columns of the quiet empty hall',
   S48: 'The camera pushes in slowly on his face as he lifts his eyes and turns his head toward someone beyond the picture, his breath stops, his stern look melts into wonder and then into a tender smile, golden sunlight warming his face',
+  S50: 'The camera pushes in very slowly on the three of them as the bride looks up from the doll and smiles warmly, her father and the old seamstress beside her smile with pride, all three stay close together, the eyes of the doll begin to glow warm, golden dust drifts in the sunbeam',
   S20: 'The camera tracks left beside her at walking pace past bare dark trunks and empty drifting mist, she is alone in the forest, then she turns her head sharply and listens',
 };
 const TAKE2 = {
