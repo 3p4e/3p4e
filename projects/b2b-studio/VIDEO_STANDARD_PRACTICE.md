@@ -366,6 +366,7 @@ So the best route improves the decision before the render and the choice after i
 | Character LoRA in a mask (S1) | a recurring person | the look leaks onto everyone else in the shot | only for a project with one fixed character |
 | pi-H3, 4 steps (S8) | only if the owner reopens H3 | 14 times faster than H3, but the same territory limits | parked |
 | HappyWan, Muse Video 2 (S5, S6, S9) | none now; keep their directing lessons | hosted only, and the tests were sponsored | not used |
+| VoxCPM2 designed voice (ComfyUI_RH_VoxCPM) | spoken customer version on request, in its 30 listed languages | a new voice from a description, no real person copied, Apache-2.0; **Macedonian and its neighbours are not listed** (`docs/SYNTHETIC_VOICES_VOXCPM_2026-12-25.md`) | read only; test first |
 | Free generator sites, HDR pipeline (S4, S1) | none | unclear terms and watermarks; we deliver one normal 720p file | rejected |
 
 **Tests worth paying for, in this order**
