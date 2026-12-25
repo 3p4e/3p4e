@@ -47,6 +47,12 @@ const PLACE = { town: SNOW, edge: SNOW + ', bare ancient black trees', bedroom: 
   embroidery: 'fine woven deep blue silk cloth, one raised firebird with long tail feathers in dense shining gold thread stitches, leaves around it, a thin steel needle', palace: 'old carved and gilded columns, worn painted walls with saints and vines, heavy red carpet, candle smoke and shafts of warm light' };
 for (const s of SHOTS) if (!PLACE[s.set]) throw new Error(`${s.id}: describe the real place for set "${s.set}"`);
 // second takes after looking at the first ones (25 Dec 2026): own text, own cast and place where needed, new seed
+// second takes of the motion only: the painted first frame stays
+const MOV2 = {
+  S09: 'She walks steadily to the right in side profile with a pail in each hand, and the camera slides right beside her at the same speed and distance, so her full figure keeps the same size in the middle of the picture while the log house and the two sisters drift out at the left and snowy firs pass behind her',
+  S10: 'The stepmother shakes her finger while the young woman stands upright and still with her hands folded, lowering only her eyes, as the fire flickers calmly behind them',
+  S20: 'The camera tracks left beside her at walking pace past bare dark trunks and empty drifting mist, she is alone in the forest, then she turns her head sharply and listens',
+};
 const TAKE2 = {
   S16: { mov: 'The camera eases in slowly as the last ember breathes, dims and dies into thin smoke', cast: [], place: 'soot-black rough hearth stones, soft grey ash, charred cracked logs', img: 'Close view of an empty cold stone hearth at night, grey ash and charred logs, one last tiny orange ember glowing in the ash, still and deserted' },
   S17: { img: 'Low angle on the stern stepmother in a dark plum gown and black cloak, her face half lit from below, a wide soft formless darkness on the log wall behind her' },
@@ -70,7 +76,7 @@ for (const s of SHOTS) {
   const crowd = people.length > 1 ? `${N} living human beings are in this picture: ${people.map(name).join(', ')}. Each one of them has human skin, human hands, real hair and real cloth. ` : '';   // S36: with two people only the first came alive
   keyframes.push({ id: s.id, src: [`kf_in/${s.id}.png`, ...refs.map(k => `sheets/${k}.png`)], refs, full: 1, blur: 0, seeds: [seed(s.id) + (TAKE2[s.id] ? TAKE2[s.id].add || 500 : 0)], risk: s.risk || null,
     prompt: `Turn image 1, a rough stage model, into an oil painting by Rembrandt van Rijn. The scene: ${img}. ${crowd}${who} Whatever is visible of the toy place becomes the real place: ${T.place || PLACE[s.set]}. Keep the camera, the framing and the position of every tree, stone, wall, piece of furniture and shadow of image 1 exactly as they are. Lighting: ${L}. ${LOOK2}` });
-  clips.push({ id: s.id, frames: s.frames, cut: s.cut, seed: seed(s.id), proof: !!s.proof, ab: !!s.ab, risk: s.risk || null, prompt: `${img}, in ${L}. ${plain(T.mov || s.mov)}. A living oil painting: the paint stays still on every surface while people, cloth, light and camera move naturally. ${LOOK2}` });
+  clips.push({ id: s.id, frames: s.frames, cut: s.cut, seed: seed(s.id), proof: !!s.proof, ab: !!s.ab, risk: s.risk || null, prompt: `${img}, in ${L}. ${plain(MOV2[s.id] || T.mov || s.mov)}. A living oil painting: the paint stays still on every surface while people, cloth, light and camera move naturally. ${LOOK2}` });
 }
 const bad = /\b(no|not|without|never|clay|3d|unreal|diablo|warcraft|starcraft|blizzard|disney|pixar|arcane)\b/i;
 for (const j of [...sheets, ...keyframes, ...clips]) { const m = j.prompt.match(bad); if (m) throw new Error(`${j.id}: prompt contains "${m[0]}"`); }
