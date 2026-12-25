@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Give each film its own music track (owner approved 14 samples, 25 Dec 2026). Run on the server.
-Picture stream is copied untouched; originals are kept by hardlink; ?v= tags are renewed. usage: remusic.py [--dry]"""
+Picture stream is copied untouched; originals are kept by hardlink; ?v= tags are renewed. usage: remusic.py [--dry] [--rest /opt/bd_work/oldaud/map.json]
+--rest: the films listed there (every other film that still carried the single bed) get a track by sector."""
 import os, re, sys, glob, json, time, shutil, hashlib, subprocess, collections
 ST = '/opt/stacks/bigdogma-site/site'; PI = '/opt/stacks/ai-studio-pitch/site'; TR = '/opt/bd_work/samples/long'
 B = '/opt/bd_work/remusic_' + time.strftime('%Y%m%d_%H%M', time.gmtime()); DRY = '--dry' in sys.argv
@@ -20,7 +21,25 @@ PLAN = {  # track: films (neighbours in one sector get different tracks)
  'luxury': 'developer_6_social textile_4_commercial oled_2_commercial tourism_5_commercial',
  'upbeat': 'food_4_commercial telecom_1_commercial retail_5_story product_launch_5_story oled_1_commercial tourism_7_explainer'}
 TRACK = {'cf_' + f: t for t, v in PLAN.items() for f in v.split()}
-assert len(TRACK) == 46, len(TRACK)
+
+
+RULES = [  # (name pattern, tracks used in turn)
+ (r'food|vitaminka|tinex', ['food_a_t1', 'family']), (r'wine|jewel|yacht|spa', ['luxury', 'alpine_a_t1']),
+ (r'galens|pharma|health|beauty', ['pharma_a_t1', 'hospital_a_t1']), (r'insurance|banking', ['hospital_a_t1', 'family']),
+ (r'hotel|outdoor', ['alpine_a_t1', 'family']), (r'furniture|office|paint|tiles|fashion|renson', ['furniture_a_t1', 'luxury', 'realestate_a_t1']),
+ (r'realestate|developer|celebic|marigona', ['realestate_a_t1', 'luxury', 'family']),
+ (r'construction|steel|cement', ['construction_a_t1', 'industry_a_t1']),
+ (r'industrial|logistics|dyness|makpetrol|filliers|povezava', ['industry_a_t1', 'construction_a_t1', 'upbeat']),
+ (r'autonesi|evcharge|fv\d|routes', ['autodealer_a_t1', 'construction_a_t1', 'industry_a_t1', 'upbeat']),
+ (r'university|education|recruitment|_it|tech|blueprint|sherpa', ['university_a_t1', 'upbeat']),
+ (r'led|expo|product_launch|alliance', ['upbeat', 'luxury', 'retail_a_t1'])]
+REST = sys.argv[sys.argv.index('--rest') + 1] if '--rest' in sys.argv else None
+if REST:
+    TRACK, used = {}, collections.Counter()
+    for ps in json.load(open(REST)).values():
+        name = os.path.basename(ps[0])[:-4]
+        i, tr = next(((i, t) for i, (pat, t) in enumerate(RULES) if re.search(pat, name)), (99, ['family', 'upbeat']))
+        TRACK[name] = tr[used[i] % len(tr)]; used[i] += 1
 
 def digest(p, a='md5'):
     h = hashlib.new(a)
@@ -48,11 +67,17 @@ mp4 = [p for root in (ST, PI) for p in glob.glob(root + '/**/*.mp4', recursive=T
 size = collections.defaultdict(list)
 for p in mp4: size[os.path.getsize(p)].append(p)
 jobs = {}   # md5 -> (film id, all paths with these bytes)
-for fid in TRACK:
-    for src in (f'{ST}/films/{fid}.mp4', f'{ST}/films/hunt/{fid}.mp4'):
+def sources():
+    if REST:
+        for ps in json.load(open(REST)).values(): yield os.path.basename(ps[0])[:-4], ps[0]
+    else:
+        for fid in TRACK:
+            for src in (f'{ST}/films/{fid}.mp4', f'{ST}/films/hunt/{fid}.mp4'): yield fid, src
+for fid, src in sources():
         if not os.path.exists(src): continue
         m = digest(src)
         jobs[m] = (fid, [p for p in size[os.path.getsize(src)] if digest(p) == m])
+print('tracks', dict(collections.Counter(TRACK[f] for f, _ in jobs.values())))
 print('films', len({f for f, _ in jobs.values()}), 'distinct files', len(jobs), 'copies', sum(len(p) for _, p in jobs.values()))
 if DRY: sys.exit()
 os.makedirs(B + '/orig'); os.makedirs(B + '/pages'); new = {}; bad = []
