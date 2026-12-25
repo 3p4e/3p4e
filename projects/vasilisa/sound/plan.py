@@ -9,7 +9,7 @@ LINES = [
  (.9, 6.5, "N", "Си беше еднаш, во снежна Русија, девојче по име Василиса.", "Once, in snowy Russia, there was a girl named Vasilisa.", "Over the sledge; ends before the mother's face"),
  (7.0, 10.7, "N", "Мајка ѝ, на умирање, ѝ подари кукла.", "Her dying mother gave her a doll.", "As the doll changes hands"),
  (11.2, 16.4, "M", "Кога ќе ти биде тешко… зборувај со неа.", "When times are hard… talk to her.", "A whisper. Her eyes are closed and her lips still, so we hear it as a thought"),
- (20.6, 27.5, "N", "Татко ѝ се прежени. Новата жена донесе две ќерки и ниту еден топол збор.", "Her father remarried. The new wife brought two daughters and not one warm word.", "The three arrive"),
+ (20.6, 27.5, "N", "Дојде маќеа со две ќерки. И ниту еден топол збор.", "A stepmother came with two daughters. And not one warm word.", "The three arrive"),
  (28.0, 31.0, "N", "Целата работа падна на Василиса.", "All the work fell on Vasilisa.", "Over the walk with the load"),
  (33.7, 39.9, "N", "А кога таткото замина на пат, се преселија крај темната шума.", "And when the father left on a journey, they moved beside the dark forest.", "Farewell, then the cottage"),
  (40.8, 44.2, "N", "Таму живееше Баба Јага.", "Baba Yaga lived there.", "Slowly, then a long pause"),
@@ -19,14 +19,14 @@ LINES = [
  (70.6, 74.0, "N", "Куќа на кокошкини нозе.", "A house on chicken legs.", "After the hut has creaked, not before"),
  (91.4, 94.2, "V", "Бабо… дојдов за оган.", "Grandmother… I came for fire.", "Her hands cover her mouth: the lips do not matter"),
  (94.5, 96.9, "B", "Прво работи. Потоа оган.", "First work. Then fire.", "Starts as the finger rises"),
- (97.4, 103.4, "N", "Метеше, готвеше, требеше зрно. А ноќе куклата ѝ помагаше.", "She swept, cooked, sorted grain. And at night the doll helped her.", "Sweeping, then the glowing grain"),
+ (97.4, 103.4, "N", "Метеше, готвеше. А ноќе куклата ѝ помагаше.", "She swept, she cooked. And at night the doll helped her.", "Sweeping, then the glowing grain"),
  (107.6, 110.3, "N", "Сè беше сторено.", "Everything was done.", "On her tired smile"),
  (117.6, 120.4, "B", "Земи го твојот оган.", "Take your fire.", "Her back is to us"),
  (124.8, 127.4, "N", "Дома ја чекаа.", "They were waiting at home.", "Dry and short; the calm before the light"),
  (139.0, 146.0, "N", "Во големиот град ја прибра една стара шивачка.", "In the great city an old seamstress took her in.", "City, then the bow"),
  (146.9, 152.3, "N", "Со игла и злато, Василиса извезе птица.", "With needle and gold, Vasilisa embroidered a bird.", "Ends on the golden bird"),
  (158.5, 159.9, "T", "Кој го извезе ова?", "Who made this?", "His mouth opens in wonder just here"),
- (165.6, 171.6, "N", "Така Василиса стана царица. А куклата… секогаш беше со неа.", "So Vasilisa became tsaritsa. And the doll… was always with her.", "Couple, then the glowing doll")]
+ (165.6, 171.6, "N", "Василиса стана царица. А куклата… секогаш беше со неа.", "Vasilisa became tsaritsa. And the doll… was always with her.", "Couple, then the glowing doll")]
 CUES = [
  ("S01", "S06", "Lullaby and loss", "Solo cello and gusli (the old Russian zither), with a tiny celesta: this is the doll's tune, five notes, heard here first. Slow, A minor.", "At 0:16 the melody stops halfway. The empty house has only wind and one held note.",
   "Harness bells and hooves in snow; wind behind glass; a slow bell far away; cloth and breath in the sickroom"),
