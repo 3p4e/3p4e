@@ -34,3 +34,9 @@ The gated Layout-To-Render adapter is not used: the Hugging Face token has expir
 - **One music bed is not a soundtrack.** The current bed keeps one mood for the whole film. `sound/plan.py` holds the scene-by-scene plan for voices, music and effects (plan only, nothing generated yet).
 - `tools/fix_cap.py` repaints the bare model head in S47. S48 loses its first 9 frames so that the smile plays out.
 - Final picks: `takes.txt`.
+
+## Voices (owner decision, 2026-12-25)
+Speech is allowed for this film (exception to film rule 3, this film only); a music-and-effects version is kept beside it.
+Narrator: **Brielle** (owner's choice; `elevenlabs_v4` through Higgsfield). Proposed, waiting for the owner's ear: Vasilisa = Daisy, Baba Yaga = Opal or
+Gemini Gacrux, tsar = Desmond (Higgsfield); mother = Vindemiatrix, stepmother = Kore (Gemini TTS). Samples are in `work/sound/samples/` (not in git).
+Higgsfield stopped after 5 jobs on 2026-12-25 with a daily limit for an account in its "grace period": check the plan before the full recording.
