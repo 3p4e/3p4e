@@ -8,6 +8,7 @@ def say(ok, what): print("ok  " if ok else "FAIL", what); ok or fails.append(wha
 def probe(p):
     r = subprocess.run(["ffprobe", "-v", "error", "-count_packets", "-select_streams", "v", "-show_entries", "stream=width,height,r_frame_rate,nb_read_packets", "-of", "csv=p=0", p], capture_output=True, text=True).stdout.strip()
     return r
+st = subprocess.run([sys.executable, f"{R}/../b2b-studio/styles/catalog.py", "check", R], capture_output=True, text=True); say(st.returncode == 0, st.stdout.strip())
 want = {c["id"]: f"{J['width']},{J['height']},{J['fps']}/1,{c['frames']}" for c in J["clips"]}
 with cf.ThreadPoolExecutor(4) as ex:
     for m in ("clay", "wire"):

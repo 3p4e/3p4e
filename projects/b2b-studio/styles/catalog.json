@@ -1,0 +1,526 @@
+{
+ "settings": [
+  {
+   "id": "russian",
+   "name": "Russian folk countryside",
+   "time": "Eastern Europe, 1600s-1800s",
+   "place": "log houses with carved white window frames, blue shutters, birch and snowy fir forest, onion domes",
+   "clothes": "red sarafan, white embroidered shirt, kokoshnik with pearls, felt boots",
+   "ornament": "berry and flower patterns in red, gold and black",
+   "best": "folk tales, winter, magic",
+   "prompt": "Russian folk countryside (Eastern Europe, 1600s-1800s): log houses with carved white window frames, blue shutters, birch and snowy fir forest, onion domes; people wear red sarafan, white embroidered shirt, kokoshnik with pearls, felt boots; ornament of berry and flower patterns in red, gold and black"
+  },
+  {
+   "id": "macedonian",
+   "name": "Macedonian mountain village",
+   "time": "Balkans, 1800s",
+   "place": "whitewashed houses with overhanging wooden upper floors, stone roofs, cobbled lanes, mountains and a lake",
+   "clothes": "white shirt with dense red and black embroidery, woven striped apron, silver belt buckle",
+   "ornament": "red and black geometric embroidery, carved walnut ceilings",
+   "best": "local stories, wine, food, family",
+   "prompt": "Macedonian mountain village (Balkans, 1800s): whitewashed houses with overhanging wooden upper floors, stone roofs, cobbled lanes, mountains and a lake; people wear white shirt with dense red and black embroidery, woven striped apron, silver belt buckle; ornament of red and black geometric embroidery, carved walnut ceilings"
+  },
+  {
+   "id": "greek",
+   "name": "Ancient Greek",
+   "time": "Mediterranean, 5th century BC",
+   "place": "white marble temples with fluted columns, olive trees, blue sea",
+   "clothes": "draped white linen chiton, gold laurel, leather sandals",
+   "ornament": "key pattern, black and terracotta vase figures",
+   "best": "myths, sport, olive oil, beauty",
+   "prompt": "Ancient Greek (Mediterranean, 5th century BC): white marble temples with fluted columns, olive trees, blue sea; people wear draped white linen chiton, gold laurel, leather sandals; ornament of key pattern, black and terracotta vase figures"
+  },
+  {
+   "id": "roman",
+   "name": "Ancient Roman",
+   "time": "Italy, 1st century AD",
+   "place": "brick and marble arches, forum columns, terracotta roofs, umbrella pines",
+   "clothes": "white toga with purple edge, bronze armour, red cloak",
+   "ornament": "laurel wreaths, floor mosaics, carved eagles",
+   "best": "power, history, building, law",
+   "prompt": "Ancient Roman (Italy, 1st century AD): brick and marble arches, forum columns, terracotta roofs, umbrella pines; people wear white toga with purple edge, bronze armour, red cloak; ornament of laurel wreaths, floor mosaics, carved eagles"
+  },
+  {
+   "id": "egyptian",
+   "name": "Ancient Egyptian",
+   "time": "Nile valley, 1300 BC",
+   "place": "sandstone pylons, obelisks, palm trees, pyramids in desert light",
+   "clothes": "pleated white linen, broad turquoise and gold collar, kohl eyes",
+   "ornament": "lotus, scarab and wing patterns in lapis and gold",
+   "best": "mystery, jewellery, cosmetics",
+   "prompt": "Ancient Egyptian (Nile valley, 1300 BC): sandstone pylons, obelisks, palm trees, pyramids in desert light; people wear pleated white linen, broad turquoise and gold collar, kohl eyes; ornament of lotus, scarab and wing patterns in lapis and gold"
+  },
+  {
+   "id": "mesopotamian",
+   "name": "Mesopotamian",
+   "time": "Babylon, 600 BC",
+   "place": "stepped ziggurat, blue glazed brick gate, date palms, river reeds",
+   "clothes": "fringed woollen robes, curled beards, gold headbands",
+   "ornament": "glazed lions, rosettes, blue and ochre brick",
+   "best": "epics, origins, law, stars",
+   "prompt": "Mesopotamian (Babylon, 600 BC): stepped ziggurat, blue glazed brick gate, date palms, river reeds; people wear fringed woollen robes, curled beards, gold headbands; ornament of glazed lions, rosettes, blue and ochre brick"
+  },
+  {
+   "id": "byzantine",
+   "name": "Byzantine",
+   "time": "Constantinople, 6th-12th century",
+   "place": "striped brick and stone churches with broad domes, cypress trees",
+   "clothes": "heavy silk robe with jewelled collar, purple cloak",
+   "ornament": "gold mosaic, crosses, interlaced vines",
+   "best": "faith, empire, ceremony",
+   "prompt": "Byzantine (Constantinople, 6th-12th century): striped brick and stone churches with broad domes, cypress trees; people wear heavy silk robe with jewelled collar, purple cloak; ornament of gold mosaic, crosses, interlaced vines"
+  },
+  {
+   "id": "persian",
+   "name": "Persian garden",
+   "time": "Isfahan, 1600s",
+   "place": "turquoise tiled dome, tall pointed arch gate, water channel, cypress and roses",
+   "clothes": "long silk coat, turban with feather, embroidered slippers",
+   "ornament": "arabesque and star tiles in turquoise and gold",
+   "best": "poetry, love, carpets, perfume",
+   "prompt": "Persian garden (Isfahan, 1600s): turquoise tiled dome, tall pointed arch gate, water channel, cypress and roses; people wear long silk coat, turban with feather, embroidered slippers; ornament of arabesque and star tiles in turquoise and gold"
+  },
+  {
+   "id": "ottoman",
+   "name": "Ottoman",
+   "time": "Istanbul, 1500s-1700s",
+   "place": "grey domes and slim minarets, wooden bay windows, tiled courtyard",
+   "clothes": "velvet kaftan with tulip pattern, wide trousers, fez or turban",
+   "ornament": "tulip and carnation tiles in cobalt and coral",
+   "best": "coffee, bazaar, travel",
+   "prompt": "Ottoman (Istanbul, 1500s-1700s): grey domes and slim minarets, wooden bay windows, tiled courtyard; people wear velvet kaftan with tulip pattern, wide trousers, fez or turban; ornament of tulip and carnation tiles in cobalt and coral"
+  },
+  {
+   "id": "andalusian",
+   "name": "Moorish Andalusia",
+   "time": "Granada, 1300s",
+   "place": "horseshoe arches on slim columns, red palace walls, long pool, orange trees",
+   "clothes": "light layered robes, silk scarf, leather slippers",
+   "ornament": "carved stucco stars, coloured geometric tile",
+   "best": "architecture, romance, night gardens",
+   "prompt": "Moorish Andalusia (Granada, 1300s): horseshoe arches on slim columns, red palace walls, long pool, orange trees; people wear light layered robes, silk scarf, leather slippers; ornament of carved stucco stars, coloured geometric tile"
+  },
+  {
+   "id": "indian",
+   "name": "Mughal Indian",
+   "time": "North India, 1600s",
+   "place": "white marble dome, red sandstone, scalloped arches, lotus pools, marigolds",
+   "clothes": "silk sari or long coat, gold jewellery, turban",
+   "ornament": "inlaid flowers, paisley, jali screens",
+   "best": "weddings, spice, jewellery, dance",
+   "prompt": "Mughal Indian (North India, 1600s): white marble dome, red sandstone, scalloped arches, lotus pools, marigolds; people wear silk sari or long coat, gold jewellery, turban; ornament of inlaid flowers, paisley, jali screens"
+  },
+  {
+   "id": "chinese",
+   "name": "Tang Chinese",
+   "time": "Chang'an, 8th century",
+   "place": "red columns, sweeping tiled roofs with raised corners, lanterns, misty peaks",
+   "clothes": "flowing silk robe with long sleeves, high hair with gold pins",
+   "ornament": "clouds, dragons, peonies, lattice",
+   "best": "legends, tea, silk",
+   "prompt": "Tang Chinese (Chang'an, 8th century): red columns, sweeping tiled roofs with raised corners, lanterns, misty peaks; people wear flowing silk robe with long sleeves, high hair with gold pins; ornament of clouds, dragons, peonies, lattice"
+  },
+  {
+   "id": "japanese",
+   "name": "Edo Japanese",
+   "time": "Japan, 1700s",
+   "place": "wooden pagoda, paper screens, red gate, cherry trees, distant snow mountain",
+   "clothes": "kimono with wide sash, straw hat, wooden sandals",
+   "ornament": "waves, cranes, family crests",
+   "best": "calm, craft, seasons, honour",
+   "prompt": "Edo Japanese (Japan, 1700s): wooden pagoda, paper screens, red gate, cherry trees, distant snow mountain; people wear kimono with wide sash, straw hat, wooden sandals; ornament of waves, cranes, family crests"
+  },
+  {
+   "id": "korean",
+   "name": "Joseon Korean",
+   "time": "Korea, 1400s-1800s",
+   "place": "tiled hanok houses with painted green and red eaves, low stone walls, pines",
+   "clothes": "full high-waisted hanbok skirt, short jacket, black horsehair hat",
+   "ornament": "bright dancheong eaves, lotus, clouds",
+   "best": "family, skincare, food",
+   "prompt": "Joseon Korean (Korea, 1400s-1800s): tiled hanok houses with painted green and red eaves, low stone walls, pines; people wear full high-waisted hanbok skirt, short jacket, black horsehair hat; ornament of bright dancheong eaves, lotus, clouds"
+  },
+  {
+   "id": "tokyo",
+   "name": "Neon Tokyo",
+   "time": "Japan, near today",
+   "place": "narrow streets of stacked shop signs, wet asphalt, cables, vending machines",
+   "clothes": "streetwear layers, transparent raincoat, headphones",
+   "ornament": "glowing abstract signs, stickers, stripes",
+   "best": "music, technology, youth",
+   "prompt": "Neon Tokyo (Japan, near today): narrow streets of stacked shop signs, wet asphalt, cables, vending machines; people wear streetwear layers, transparent raincoat, headphones; ornament of glowing abstract signs, stickers, stripes"
+  },
+  {
+   "id": "kawaii",
+   "name": "Kawaii toy town",
+   "time": "modern Japanese pop",
+   "place": "rounded pastel houses, candy trees, smiling clouds, soft hills",
+   "clothes": "puffed dress with bows, big hair ribbons, chunky boots",
+   "ornament": "hearts, stars, polka dots",
+   "best": "children, sweets, stickers",
+   "prompt": "Kawaii toy town (modern Japanese pop): rounded pastel houses, candy trees, smiling clouds, soft hills; people wear puffed dress with bows, big hair ribbons, chunky boots; ornament of hearts, stars, polka dots"
+  },
+  {
+   "id": "mongolian",
+   "name": "Mongolian steppe",
+   "time": "Central Asia, 1200s",
+   "place": "white felt yurts with orange doors, endless grass, horses, big sky",
+   "clothes": "silk deel robe with sash, fur hat, curled-toe boots",
+   "ornament": "knot and ram-horn patterns in blue and orange",
+   "best": "freedom, journeys, riders",
+   "prompt": "Mongolian steppe (Central Asia, 1200s): white felt yurts with orange doors, endless grass, horses, big sky; people wear silk deel robe with sash, fur hat, curled-toe boots; ornament of knot and ram-horn patterns in blue and orange"
+  },
+  {
+   "id": "viking",
+   "name": "Viking north",
+   "time": "Scandinavia, 900s",
+   "place": "long timber halls with dragon heads, turf roofs, longships, fjord",
+   "clothes": "wool tunic, fur cloak, bronze brooches, braided hair",
+   "ornament": "interlaced animals, runes-like borders",
+   "best": "adventure, sea, strength",
+   "prompt": "Viking north (Scandinavia, 900s): long timber halls with dragon heads, turf roofs, longships, fjord; people wear wool tunic, fur cloak, bronze brooches, braided hair; ornament of interlaced animals, runes-like borders"
+  },
+  {
+   "id": "celtic",
+   "name": "Celtic isles",
+   "time": "Ireland and Scotland, 600s",
+   "place": "round stone tower, standing stones, green cliffs, low fog",
+   "clothes": "checked wool cloak with ring brooch, gold neck ring",
+   "ornament": "knotwork and triple spirals",
+   "best": "legend, music, whisky",
+   "prompt": "Celtic isles (Ireland and Scotland, 600s): round stone tower, standing stones, green cliffs, low fog; people wear checked wool cloak with ring brooch, gold neck ring; ornament of knotwork and triple spirals"
+  },
+  {
+   "id": "gothic",
+   "name": "Medieval Gothic",
+   "time": "France and Germany, 1200s",
+   "place": "cathedral with pointed arches, twin spires and rose window, half-timbered houses",
+   "clothes": "long gown with trailing sleeves, hooded cloak, plate armour",
+   "ornament": "tracery, heraldic shields, illuminated borders",
+   "best": "knights, mystery, beer",
+   "prompt": "Medieval Gothic (France and Germany, 1200s): cathedral with pointed arches, twin spires and rose window, half-timbered houses; people wear long gown with trailing sleeves, hooded cloak, plate armour; ornament of tracery, heraldic shields, illuminated borders"
+  },
+  {
+   "id": "venetian",
+   "name": "Renaissance Venice",
+   "time": "Italy, 1500s",
+   "place": "canal palaces with pointed windows, stone bridge, gondolas, bell tower",
+   "clothes": "brocade gown, velvet cape, lace mask",
+   "ornament": "lion reliefs, damask, gilded frames",
+   "best": "romance, luxury, masks",
+   "prompt": "Renaissance Venice (Italy, 1500s): canal palaces with pointed windows, stone bridge, gondolas, bell tower; people wear brocade gown, velvet cape, lace mask; ornament of lion reliefs, damask, gilded frames"
+  },
+  {
+   "id": "versailles",
+   "name": "French Baroque court",
+   "time": "Versailles, 1700s",
+   "place": "long pale palace, mansard roof, clipped gardens, fountains",
+   "clothes": "wide silk gown, powdered wig, embroidered coat",
+   "ornament": "gilded shells and scrolls",
+   "best": "luxury, perfume, fashion",
+   "prompt": "French Baroque court (Versailles, 1700s): long pale palace, mansard roof, clipped gardens, fountains; people wear wide silk gown, powdered wig, embroidered coat; ornament of gilded shells and scrolls"
+  },
+  {
+   "id": "victorian",
+   "name": "Victorian London",
+   "time": "England, 1880s",
+   "place": "brick terraces, gas lamps, clock tower, factory chimneys, fog",
+   "clothes": "top hat, long coat, corset dress, lace gloves",
+   "ornament": "cast iron, wallpaper vines",
+   "best": "detectives, tea, invention",
+   "prompt": "Victorian London (England, 1880s): brick terraces, gas lamps, clock tower, factory chimneys, fog; people wear top hat, long coat, corset dress, lace gloves; ornament of cast iron, wallpaper vines"
+  },
+  {
+   "id": "wildwest",
+   "name": "American frontier",
+   "time": "Western USA, 1870s",
+   "place": "wooden main street with false fronts, water tower, red rock desert",
+   "clothes": "wide hat, waistcoat, leather boots, bandana",
+   "ornament": "saddle tooling, woven blankets",
+   "best": "duels, denim, freedom",
+   "prompt": "American frontier (Western USA, 1870s): wooden main street with false fronts, water tower, red rock desert; people wear wide hat, waistcoat, leather boots, bandana; ornament of saddle tooling, woven blankets"
+  },
+  {
+   "id": "artdeco",
+   "name": "Art Deco city",
+   "time": "New York, 1920s-1930s",
+   "place": "stepped skyscraper with a steel crown, sunburst lobby, black cars",
+   "clothes": "beaded dress, tuxedo, feathered headband",
+   "ornament": "fans, sunbursts, zigzags in black and gold",
+   "best": "glamour, jazz, finance",
+   "prompt": "Art Deco city (New York, 1920s-1930s): stepped skyscraper with a steel crown, sunburst lobby, black cars; people wear beaded dress, tuxedo, feathered headband; ornament of fans, sunbursts, zigzags in black and gold"
+  },
+  {
+   "id": "maya",
+   "name": "Maya rainforest",
+   "time": "Yucatan, 700s",
+   "place": "stepped limestone pyramid, jungle trees, carved stone slabs",
+   "clothes": "cotton wrap, jade jewels, quetzal feather headdress",
+   "ornament": "glyph-like blocks, feathered serpents",
+   "best": "exploration, cacao, stars",
+   "prompt": "Maya rainforest (Yucatan, 700s): stepped limestone pyramid, jungle trees, carved stone slabs; people wear cotton wrap, jade jewels, quetzal feather headdress; ornament of glyph-like blocks, feathered serpents"
+  },
+  {
+   "id": "malian",
+   "name": "Sahel earthen city",
+   "time": "Mali, 1300s",
+   "place": "tall mud-brick mosque with wooden beams and rounded towers, acacia, river boats",
+   "clothes": "flowing indigo robe, wrapped turban, gold earrings",
+   "ornament": "mud-cloth signs, woven strips",
+   "best": "gold, wisdom, music",
+   "prompt": "Sahel earthen city (Mali, 1300s): tall mud-brick mosque with wooden beams and rounded towers, acacia, river boats; people wear flowing indigo robe, wrapped turban, gold earrings; ornament of mud-cloth signs, woven strips"
+  },
+  {
+   "id": "polynesian",
+   "name": "Polynesian islands",
+   "time": "Pacific, 1700s",
+   "place": "tall palm-thatched house with carved posts, lagoon, palms, volcano",
+   "clothes": "bark-cloth wrap, flower garland, shell necklace",
+   "ornament": "carved spirals, tapa blocks",
+   "best": "sea voyages, nature, travel",
+   "prompt": "Polynesian islands (Pacific, 1700s): tall palm-thatched house with carved posts, lagoon, palms, volcano; people wear bark-cloth wrap, flower garland, shell necklace; ornament of carved spirals, tapa blocks"
+  }
+ ],
+ "drawing_styles": [
+  {
+   "id": "rembrandt",
+   "name": "Rembrandt",
+   "kind": "painter",
+   "prompt": "oil painting in the manner of Rembrandt van Rijn: one warm light out of deep brown darkness, thick paint in the lights, soft lost edges",
+   "best": "Drama, faces, night",
+   "dates": "1606-1669"
+  },
+  {
+   "id": "caravaggio",
+   "name": "Caravaggio",
+   "kind": "painter",
+   "prompt": "oil painting in the manner of Caravaggio: hard spotlight, near-black background, sharp shadow edges, strong natural colour",
+   "best": "Tension, crime, products",
+   "dates": "1571-1610"
+  },
+  {
+   "id": "leonardo",
+   "name": "Leonardo da Vinci",
+   "kind": "painter",
+   "prompt": "oil painting in the manner of Leonardo da Vinci: smoky soft transitions, warm golden glaze, blue misty distance",
+   "best": "Portraits, mystery",
+   "dates": "1452-1519"
+  },
+  {
+   "id": "michelangelo",
+   "name": "Michelangelo",
+   "kind": "painter",
+   "prompt": "ceiling fresco in the manner of Michelangelo: powerful sculpted bodies, clear pastel colour, dry plaster with fine cracks",
+   "best": "Myth, heroes",
+   "dates": "1475-1564"
+  },
+  {
+   "id": "vermeer",
+   "name": "Vermeer",
+   "kind": "painter",
+   "prompt": "oil painting in the manner of Johannes Vermeer: calm cool daylight from the left, blue and lemon yellow, pearl-like points of light",
+   "best": "Quiet homes, craft",
+   "dates": "1632-1675"
+  },
+  {
+   "id": "bruegel",
+   "name": "Bruegel",
+   "kind": "painter",
+   "prompt": "oil painting in the manner of Pieter Bruegel the Elder: many small clear details, earthy greens and browns, firm outlines, wide village view",
+   "best": "Villages, crowds",
+   "dates": "about 1525-1569"
+  },
+  {
+   "id": "turner",
+   "name": "Turner",
+   "kind": "painter",
+   "prompt": "oil painting in the manner of J. M. W. Turner: forms dissolving in glowing yellow mist, sweeping soft strokes",
+   "best": "Sea, storms, fire",
+   "dates": "1775-1851"
+  },
+  {
+   "id": "friedrich",
+   "name": "Caspar David Friedrich",
+   "kind": "painter",
+   "prompt": "oil painting in the manner of Caspar David Friedrich: still silhouettes before a huge luminous sky, violet and gold haze",
+   "best": "Nature, loneliness",
+   "dates": "1774-1840"
+  },
+  {
+   "id": "monet",
+   "name": "Monet",
+   "kind": "painter",
+   "prompt": "impressionist oil in the manner of Claude Monet: short broken strokes of pure colour, lilac shadows, trembling light",
+   "best": "Gardens, water, spring",
+   "dates": "1840-1926"
+  },
+  {
+   "id": "vangogh",
+   "name": "Van Gogh",
+   "kind": "painter",
+   "prompt": "oil painting in the manner of Vincent van Gogh: thick swirling strokes that follow every form, cobalt blue against yellow",
+   "best": "Energy, night, fields",
+   "dates": "1853-1890"
+  },
+  {
+   "id": "seurat",
+   "name": "Seurat",
+   "kind": "painter",
+   "prompt": "pointillist painting in the manner of Georges Seurat: thousands of small dots of pure colour, still figures",
+   "best": "Calm, parks, parties",
+   "dates": "1859-1891"
+  },
+  {
+   "id": "cezanne",
+   "name": "Cezanne",
+   "kind": "painter",
+   "prompt": "oil painting in the manner of Paul Cezanne: slanted flat patches of colour building solid shapes, ochre, green and blue",
+   "best": "Landscape, fruit",
+   "dates": "1839-1906"
+  },
+  {
+   "id": "munch",
+   "name": "Munch",
+   "kind": "painter",
+   "prompt": "oil painting in the manner of Edvard Munch: long wavy bands, blood orange sky, thin nervous paint",
+   "best": "Fear, emotion",
+   "dates": "1863-1944"
+  },
+  {
+   "id": "klimt",
+   "name": "Klimt",
+   "kind": "painter",
+   "prompt": "golden painting in the manner of Gustav Klimt: gold leaf, spirals, eyes and small coloured tiles around natural skin",
+   "best": "Love, luxury, beauty",
+   "dates": "1862-1918"
+  },
+  {
+   "id": "bilibin",
+   "name": "Bilibin fairy-tale book",
+   "kind": "illustration",
+   "prompt": "Russian fairy-tale book illustration in the manner of Ivan Bilibin: firm black ink contour, flat muted watercolour, ornamental calm",
+   "best": "Folk tales, books",
+   "dates": "1876-1942"
+  },
+  {
+   "id": "hokusai",
+   "name": "Hokusai woodblock",
+   "kind": "print",
+   "prompt": "Japanese woodblock print in the manner of Katsushika Hokusai: Prussian blue, cream paper, flat colour steps, clean key lines",
+   "best": "Sea, seasons, craft",
+   "dates": "1760-1849"
+  },
+  {
+   "id": "mucha",
+   "name": "Mucha Art Nouveau",
+   "kind": "illustration",
+   "prompt": "Art Nouveau poster in the manner of Alphonse Mucha: thick flowing outer line, thin inner line, soft peach, sage and gold",
+   "best": "Beauty, perfume, theatre",
+   "dates": "1860-1939"
+  },
+  {
+   "id": "lautrec",
+   "name": "Toulouse-Lautrec poster",
+   "kind": "print",
+   "prompt": "lithograph poster in the manner of Henri de Toulouse-Lautrec: big flat shapes, brown crayon line, splattered ink, ochre and red",
+   "best": "Cabaret, bars",
+   "dates": "1864-1901"
+  },
+  {
+   "id": "durer",
+   "name": "Durer engraving",
+   "kind": "print",
+   "prompt": "copperplate engraving in the manner of Albrecht Durer: fine crossed lines that model every form on warm paper",
+   "best": "Knights, history",
+   "dates": "1471-1528"
+  },
+  {
+   "id": "dore",
+   "name": "Dore night engraving",
+   "kind": "print",
+   "prompt": "dramatic wood engraving in the manner of Gustave Dore: white lines cut out of black, immense depth, rays of light",
+   "best": "Epics, horror",
+   "dates": "1832-1883"
+  },
+  {
+   "id": "watercolour",
+   "name": "Watercolour",
+   "kind": "technique",
+   "prompt": "transparent watercolour on rough white paper: wet blooms, pigment edges, open white areas",
+   "best": "Children, travel, food",
+   "dates": "traditional"
+  },
+  {
+   "id": "inkwash",
+   "name": "Ink wash",
+   "kind": "technique",
+   "prompt": "East Asian ink wash: a few grey tones, dry brush, large empty paper, one small red seal shape",
+   "best": "Calm, tea, nature",
+   "dates": "traditional"
+  },
+  {
+   "id": "pastel",
+   "name": "Soft pastel",
+   "kind": "technique",
+   "prompt": "soft chalk pastel on coloured paper: visible grain, layered hatching, powdery light",
+   "best": "Dance, skin, softness",
+   "dates": "traditional"
+  },
+  {
+   "id": "charcoal",
+   "name": "Charcoal drawing",
+   "kind": "technique",
+   "prompt": "charcoal drawing on grey paper with white chalk lights: smudged darks, lively search lines",
+   "best": "Memory, dreams",
+   "dates": "traditional"
+  },
+  {
+   "id": "mosaic",
+   "name": "Gold mosaic",
+   "kind": "technique",
+   "prompt": "wall mosaic of small uneven stone and gold glass tiles with visible joints",
+   "best": "Sacred, wine, history",
+   "dates": "traditional"
+  },
+  {
+   "id": "stainedglass",
+   "name": "Stained glass",
+   "kind": "technique",
+   "prompt": "stained glass window: jewel colours lit from behind, thick dark lead lines",
+   "best": "Magic, faith, titles",
+   "dates": "traditional"
+  },
+  {
+   "id": "papercut",
+   "name": "Layered paper cut",
+   "kind": "technique",
+   "prompt": "layered cut paper: flat coloured sheets with real shadows between the layers",
+   "best": "Children, simple stories",
+   "dates": "traditional"
+  },
+  {
+   "id": "lacquer",
+   "name": "Black lacquer miniature",
+   "kind": "technique",
+   "prompt": "Russian black lacquer miniature: glowing small figures on black, fine gold hatching",
+   "best": "Fairy tales, gifts",
+   "dates": "traditional"
+  },
+  {
+   "id": "gouache",
+   "name": "Storybook gouache",
+   "kind": "technique",
+   "prompt": "matte gouache storybook painting: simplified shapes, dry brush edges, warm harmonious colour",
+   "best": "Family, products",
+   "dates": "traditional"
+  },
+  {
+   "id": "inkcolour",
+   "name": "Clear line and flat colour",
+   "kind": "technique",
+   "prompt": "clean even ink line with flat colour and one simple shadow tone, classic European picture-story drawing",
+   "best": "Adventure, humour",
+   "dates": "traditional"
+  }
+ ]
+}
