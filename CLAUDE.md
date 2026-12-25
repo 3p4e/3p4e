@@ -30,11 +30,11 @@ over any skill below.
    language audio tracks. `vplay.js` plays the MP4 directly; the old `hls_build.sh` / `hls_redo.sh` on the server are switched off (`.off`).
    Do not turn them back on without the owner. Deleting higher-resolution masters needs the owner's explicit approval of the list.
 9. **Two mandatory choices before any generation** (owner, 2026-12-25; every AI video from now on). Every film has exactly one **setting** (whose world:
-   culture, place, period, e.g. "Russian folk countryside") and one **drawing style** (whose hand: painter or technique, e.g. "Rembrandt"). The owner picks or
-   approves the pair; the dashboards are `projects/b2b-studio/styles/settings.html` and `projects/b2b-studio/styles/drawing_styles.html` (28 settings, 30 drawing styles, source `catalog.json`).
+   culture, place, period, e.g. "Russian folk countryside") and one **drawing style** (whose hand: painter, animation style or technique, e.g. "Rembrandt" or "1980s cel anime"). The owner picks or
+   approves the pair; the dashboards are `projects/b2b-studio/styles/settings.html` and `projects/b2b-studio/styles/drawing_styles.html` (42 settings, 64 drawing styles, source `catalog.json`).
    Record it in the film's folder as `film_style.json` with `projects/b2b-studio/styles/catalog.py new`, and run `catalog.py check <film folder>` before the first
    keyframe, clip or GPU rental; if it fails, generate nothing. Put both sentences from `catalog.py prompt` into every keyframe and clip prompt, and keep the pair the
-   same for all shots. A new entry is added to the catalogue first. Painters must have died before 1955 or be a traditional technique; living artists,
+   same for all shots. A new entry is added to the catalogue first. A drawing style is a painter who died before 1955, or a technique named by how it is made (drawn animation, 3D, stop motion, comic, craft); living artists,
    studios and franchises are never used as a style.
 
 ## Third-party skills in routine use (reviewed 2026-12-21, pinned; details in projects/b2b-studio/docs/SKILLS_INSTALLED_2026-12-21.md)

@@ -2,8 +2,9 @@
 """Cut the film: trim every clip to its cut length, join, music bed, studio outro, one 720p MP4. Music only (owner rule 3).
   assemble.py --music bed.wav --out film.mp4 [--clips DIR] [--titles mk|en] [--line "English outro line"] [--no-outro]
 Missing clips stop the build. --preview replaces them with the grey guide and burns PREVIEW into the picture, so it cannot pass as the film.
-Clips are 1280x704; they are scaled to cover 1280x720 (about 1% cropped left and right), without bars. MK and EN .srt files are written next to the film."""
+Clips are 1408x768 (guides 1280x704); they are scaled to cover 1280x720 (about 1% cropped left and right), without bars. MK and EN .srt files are written next to the film."""
 import argparse, json, os, subprocess, sys, tempfile
+from concurrent.futures import ThreadPoolExecutor
 R = os.path.realpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")); STU = os.path.realpath(f"{R}/../b2b-studio")
 FIT = "scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720,setsar=1,format=yuv420p"
 
@@ -37,11 +38,11 @@ if __name__ == "__main__":
     for l in ("mk", "en"): srt(J, T[l], f"{base}.{l}.srt")
     enc = ["-r", str(fps), "-c:v", "libx264", "-crf", "16", "-preset", "fast"]
     with tempfile.TemporaryDirectory() as tmp:
-        L = []
-        for c in J["clips"]:
-            g = c["id"] in miss; src = f"{R}/previz/out/clay/{c['id']}.mp4" if g else f"{a.clips}/{c['id']}.mp4"; n = round(c["cut"] * fps); s = min(4, (c["frames"] - n) // 2); o = f"{tmp}/{c['id']}.mp4"
+        def trim(c):
+            g = c["id"] in miss; src = f"{R}/previz/out/depth/{c['id']}.mp4" if g else f"{a.clips}/{c['id']}.mp4"; n = round(c["cut"] * fps); s = min(4, (c["frames"] - n) // 2); o = f"{tmp}/{c['id']}.mp4"
             tag = ",drawtext=text=PREVIEW:fontsize=44:fontcolor=white:borderw=2:x=40:y=36" if g else ""
-            run("ffmpeg", "-v", "error", "-y", "-i", src, "-an", "-vf", f"trim=start_frame={s}:end_frame={s + n},setpts=PTS-STARTPTS,{FIT}{tag}", *enc, o); L.append(o)
+            run("ffmpeg", "-v", "error", "-y", "-i", src, "-an", "-vf", f"trim=start_frame={s}:end_frame={s + n},setpts=PTS-STARTPTS,{FIT}{tag}", *enc, o); return o
+        with ThreadPoolExecutor(3) as ex: L = list(ex.map(trim, J["clips"]))
         if not a.no_outro:
             run(sys.executable, f"{STU}/tools/make_outro.py", a.line, f"{tmp}/outro0.mp4"); L.append(f"{tmp}/outro.mp4")
             run("ffmpeg", "-v", "error", "-y", "-i", f"{tmp}/outro0.mp4", "-an", "-vf", FIT, *enc, L[-1])

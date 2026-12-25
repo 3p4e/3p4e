@@ -10,7 +10,9 @@ for p in aria2c:aria2 ffmpeg:ffmpeg git:git curl:curl; do command -v ${p%%:*} >/
 get() { mkdir -p "$2"; for t in 1 2 3 4 5; do aria2c -q -x 16 -s 16 -k 20M --file-allocation=none -c -d "$2" -o "$(basename "$1")" ${3:+--header="$3"} "$R/$1" && { echo "$(date +%T) GOT $(basename "$1")"; return 0; }; sleep 5; done; echo "$(date +%T) DOWNLOAD_FAILED $1"; return 1; }
 rm -f /workspace/READY; cd /workspace; [ -d ComfyUI ] || git clone -q --depth 1 https://github.com/comfyanonymous/ComfyUI; cd ComfyUI; M=models
 python3 -c 'import torch; print("torch==" + torch.__version__)' > /workspace/constraints.txt
-( [ -f /workspace/.base ] || { python3 -m pip install -q -c /workspace/constraints.txt -r requirements.txt pillow && touch /workspace/.base; } ) & PIP=$!   # installs while the models download
+command -v uv >/dev/null || python3 -m pip install -q uv
+pyget() { uv pip install --python "$(command -v python3)" -c /workspace/constraints.txt "$@"; }
+[ -f /workspace/.base ] || { pyget -r requirements.txt pillow && touch /workspace/.base; } || ok=0   # before the models: their download fills the line and starves the package server
 Q=Comfy-Org/Qwen-Image_ComfyUI/resolve/main/split_files; X=lightx2v; L=comfyicu/LTX-2.5/resolve/main
 if [ "$ROLE" = kf ]; then
   get $Q/vae/qwen_image_vae.safetensors $M/vae || ok=0
@@ -24,7 +26,7 @@ else
   [ -s /workspace/comfy.pid ] && kill "$(cat /workspace/comfy.pid)" 2>/dev/null; rm -f /workspace/comfy.pid
   find $M -name '*[Qq]wen*.safetensors' -delete
   [ -d custom_nodes/ComfyUI-LTXVideo ] || git clone -q --depth 1 https://github.com/Lightricks/ComfyUI-LTXVideo custom_nodes/ComfyUI-LTXVideo
-  wait $PIP; python3 -m pip install -q -c /workspace/constraints.txt -r custom_nodes/ComfyUI-LTXVideo/requirements.txt || ok=0
+  pyget -r custom_nodes/ComfyUI-LTXVideo/requirements.txt || ok=0
   get $L/vae/ltx-2.5-video-vae-bf16.safetensors $M/vae || ok=0
   get $L/vae/ltx-2.5-audio-vae-bf16.safetensors $M/vae || ok=0
   get $L/latent_upscale_models/ltx-2.5-latent-spatial-upscaler-x2-bf16-1.0.safetensors $M/latent_upscale_models || ok=0
@@ -32,6 +34,5 @@ else
   get $L/text_encoders/gemma4-12b-with-proj-ltx-2.5-comfy-int8-convrot.safetensors $M/text_encoders || ok=0
   get $L/diffusion_models/ltx-2.5-22b-distilled-transformer-comfy-int8-convrot.safetensors $M/diffusion_models || ok=0
 fi
-wait $PIP; [ -f /workspace/.base ] || ok=0
 python3 -c 'import torch, PIL; assert torch.cuda.is_available(); print(torch.__version__, torch.cuda.get_device_name(0))' || ok=0
 [ $ok = 1 ] && touch /workspace/READY && echo READY || echo SETUP_FAILED
