@@ -21,3 +21,13 @@ python3 tools/boxio.py pull /workspace/vas/cand work/cand; python3 tools/approve
 Choices are recorded in `work/approvals.json` (`tools/approve.py`); nothing downstream runs without them. `box/`: scripts for the box. `style_gallery.html`: the style comparison that led to the choice.
 
 The gated Layout-To-Render adapter is not used: the Hugging Face token has expired. Union Control is open, but its card says it was trained on LTX-2.3; Lightricks ships an official workflow for it with LTX-2.5.
+
+
+## What we learned making the film (25 Dec 2026)
+- **Two routes.** 8 of 50 shots follow the low-poly depth film; for the other shots the painting had left the 3D layout, so the clip starts from the painting alone (`--route free`, or `approve.py kf ID SEED free`).
+- **Camera moves that uncover new space invent people.** Pull-backs and pans filled S16, S26, S33, S40, S41, S46 and S50 with strangers. Push in, hold, or travel beside the figure, and say that the place is empty. Retake wordings are in `MOV2` in `previz/export.mjs`.
+- **Check the heroine's age in every shot.** The first S48 made her look far too young for a love scene; the shot is now the tsar's reaction.
+- **Decode with the plain VAE node** (18 s instead of 170 s for a clip on 48 GB).
+- **Music.** ACE-Step leaves holes: 4 of 5 takes had silent gaps. `tools/extend_bed.py` lengthens a clean take by repeating whole bars.
+- `tools/fix_cap.py` repaints the bare model head in S47. S48 loses its first 9 frames so that the smile plays out.
+- Final picks: `takes.txt`.
