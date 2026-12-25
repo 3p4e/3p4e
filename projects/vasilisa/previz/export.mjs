@@ -60,6 +60,7 @@ const MOV2 = {
   S41: 'The camera moves beside her at the same speed and distance as she runs through the empty misty forest past bare tree trunks, her braid and shawl flying, alone, looking straight ahead',
   S43: 'The old woman stays seated on her bench, looks up with a warm welcoming smile and nods, while the young woman stands in her place, smiles back gratefully and bows her head in thanks, candlelight flickering softly',
   S46: 'The camera glides slowly and smoothly down the red carpet toward the tsar, who sits alone on his throne and leans forward with curiosity, sunbeams and thin incense smoke drifting between the red columns of the quiet empty hall',
+  S48: 'The camera pushes in slowly on his face as he lifts his eyes and turns his head toward someone beyond the picture, his breath stops, his stern look melts into wonder and then into a tender smile, golden sunlight warming his face',
   S20: 'The camera tracks left beside her at walking pace past bare dark trunks and empty drifting mist, she is alone in the forest, then she turns her head sharply and listens',
 };
 const TAKE2 = {
@@ -72,6 +73,8 @@ const TAKE2 = {
   S30: { add: 600, img: 'Wide view of a big smoky old log hut interior, one single young woman in a cream apron, small in the middle of the room, sweeping the worn floor with a birch broom, a huge stone hearth with fire at the left, hanging herbs, cauldrons and an old chest' },
   S32: { add: 700, img: 'Close-up of old Yaga, a very old human woman with a big crooked nose of natural size, her wild grey hair falling over her temples and ears, watching from the shadows, firelight on one side of her face' },
   S39: { cast: ['vasilisa_shawl'], place: 'snowy yard at night, natural fir trees heavy with snow, cold haze', img: 'Low angle on the young woman in the cream shawl alone in the snowy night, raising high with both hands a tall gnarled staff crowned with a small pale skull, white-gold light blazing from the diamond eyes of the skull onto her face' },
+  // a crop of the S47 painting: in the first S48 the heroine looked far too young for this scene (25 Dec 2026); keyframe = 640x352+240+170, doubled
+  S48: { cast: ['tsar'], img: 'Close view of the crowned young tsar with dark hair and a short beard, white ermine collar and red and gold robe, alone, one hand on a deep blue cloth with gold embroidery, in the golden palace hall' },
   S40: { cast: ['stepmother', 'sister_a', 'sister_b'], img: 'High view of the snowy yard flooded with blazing white-gold light from a tall skull-topped staff at the bottom of the picture, the stepmother in dark plum and her two daughters in rose and ochre gold stand before the log house and raise their arms to shield their eyes, long hard shadows behind them on the snow' } };
 const keyframes = [], clips = [];
 for (const s of SHOTS) {
