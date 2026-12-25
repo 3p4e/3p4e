@@ -43,7 +43,7 @@ def graph(kf, guide, prompt, n, fps, seed, strength, tag):
               "26": ("LTXVImgToVideoInplace", {"vae": ["4", 0], "image": ["1", 0], "latent": ["25", 0], "strength": 1.0, "bypass": False}), "27": ("LTXVConcatAVLatent", {"video_latent": ["26", 0], "audio_latent": ["23", 1]}),
               "28": ("RandomNoise", {"noise_seed": seed + 7}), "29": ("CFGGuider", {"model": M, "positive": ["24", 0], "negative": ["24", 1], "cfg": 1.0}), "30": ("ManualSigmas", {"sigmas": "0.909375, 0.725, 0.421875, 0.0"}),
               "31": ("SamplerCustomAdvanced", {"noise": ["28", 0], "guider": ["29", 0], "sampler": ["18", 0], "sigmas": ["30", 0], "latent_image": ["27", 0]}), "32": ("LTXVSeparateAVLatent", {"av_latent": ["31", 0]}),
-              "33": ("VAEDecodeTiled", {"samples": ["32", 0], "vae": ["4", 0], "tile_size": 768, "overlap": 192, "temporal_size": 128, "temporal_overlap": 32}),
+              "33": ("VAEDecode", {"samples": ["32", 0], "vae": ["4", 0]}),   # whole frame: 18 s on 48 GB; the tiled decoder took 170 s
               "34": ("CreateVideo", {"images": ["33", 0], "fps": fps}), "35": ("SaveVideo", {"video": ["34", 0], "filename_prefix": "vas_" + tag, "format": "auto", "codec": "auto"})})
     return {k: {"class_type": c, "inputs": v} for k, (c, v) in g.items()}
 
@@ -71,8 +71,8 @@ def render(c, J, route, seed, strength, tag, out):
         except OSError: continue
         if not e: continue
         if e.get("status", {}).get("status_str") == "error": log("ERR", tag, json.dumps(e["status"])[-900:]); return False
-        fs = [v for o in e.get("outputs", {}).values() for k in ("images", "videos", "gifs") for v in o.get(k, []) if v["filename"].endswith(".mp4")]
-        if not fs: continue
+        fs = [v for o in [e.get("outputs", {}).get("35", {})] for k in ("images", "videos", "gifs") for v in o.get(k, []) if v["filename"].endswith(".mp4")]
+        if not fs: log("ERR", tag, "finished without a clip"); return False   # only node 35 counts: LoadVideo also reports the guide film
         src = os.path.join(C, "output", fs[0].get("subfolder", ""), fs[0]["filename"]); n = frames(src)
         if n != c["frames"]: log("FAIL", tag, "frames", n, "wanted", c["frames"]); return False
         shutil.copy(src, out + ".part"); os.replace(out + ".part", out); log("OK", tag, round(time.time() - t0), "s"); return True
