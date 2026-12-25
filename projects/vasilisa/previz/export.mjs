@@ -58,7 +58,8 @@ const MOV2 = {
   S37: 'She walks forward along the path with the glowing staff held high, the camera pushing in slowly on her, while the log hut behind her stands firm and solid on its two giant bird legs and mist drifts over the ground',
   S40: 'The light from the skull grows brighter and brighter until pure white-gold radiance fills the whole picture, and only soft golden sparks drift slowly in the glowing empty light',
   S41: 'The camera moves beside her at the same speed and distance as she runs through the empty misty forest past bare tree trunks, her braid and shawl flying, alone, looking straight ahead',
-  S43: 'The old woman rises, stays at arm length and lays one warm hand on the shoulder of the young woman, who looks at her and smiles gratefully, both standing still, candlelight flickering',
+  S43: 'The old woman stays seated on her bench, looks up with a warm welcoming smile and nods, while the young woman stands in her place, smiles back gratefully and bows her head in thanks, candlelight flickering softly',
+  S46: 'The camera glides slowly and smoothly down the red carpet toward the tsar, who sits alone on his throne and leans forward with curiosity, sunbeams and thin incense smoke drifting between the red columns of the quiet empty hall',
   S20: 'The camera tracks left beside her at walking pace past bare dark trunks and empty drifting mist, she is alone in the forest, then she turns her head sharply and listens',
 };
 const TAKE2 = {
