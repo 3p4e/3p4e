@@ -46,9 +46,17 @@ const PLACE = { town: SNOW, edge: SNOW + ', bare ancient black trees', bedroom: 
   forest: WOOD, clearing: HUT, hut: ROOM + ', dried herbs, dented iron cauldrons, earthenware jars', city: 'old whitewashed stone walls with cracks and stains, tarnished golden and blue domes, a dusty road, morning haze and great sky', workshop: ROOM.replace('soot-black hearth stones with real fire', 'rolls of real wool and silk cloth, warm window light'),
   embroidery: 'fine woven deep blue silk cloth, one raised firebird with long tail feathers in dense shining gold thread stitches, leaves around it, a thin steel needle', palace: 'old carved and gilded columns, worn painted walls with saints and vines, heavy red carpet, candle smoke and shafts of warm light' };
 for (const s of SHOTS) if (!PLACE[s.set]) throw new Error(`${s.id}: describe the real place for set "${s.set}"`);
+// second takes after looking at the first ones (25 Dec 2026): own text, own cast and place where needed, new seed
+const TAKE2 = {
+  S16: { cast: [], place: 'soot-black rough hearth stones, soft grey ash, charred cracked logs', img: 'Close view of an empty cold stone hearth at night, grey ash and charred logs, one last tiny orange ember glowing in the ash, still and deserted' },
+  S17: { img: 'Low angle on the stern stepmother in a dark plum gown and black cloak, her face half lit from below, a wide soft formless darkness on the log wall behind her' },
+  S18: { img: 'Close-up of the young woman with the copper braid in a cream wool shawl over her red dress, blue moonlight on her face, both hands holding a small wooden doll at her chest: the doll has a round painted face, a red headscarf and a red dress' },
+  S21: { cast: ['doll'], place: 'heavy red wool cloth with a stitched pocket, dark misty forest far behind', img: 'Macro view of a small wooden doll with a red headscarf peeking out of the pocket of a red wool skirt, filling the middle of the picture, its amber eyes glowing softly, dark forest night behind' },
+  S23: { place: 'dark forest of ancient trees and mist', img: 'The young woman with the copper braid and cream shawl stands still and looks up in awe and fear, natural warm skin with a faint green rim light on one cheek, dark forest behind' },
+  S32: { img: 'Close-up of old Yaga, a very old woman with a big crooked human nose of natural size and wild grey hair, watching from the shadows, firelight on one side of her face' } };
 const keyframes = [], clips = [];
 for (const s of SHOTS) {
-  const all = [...new Set([...Object.values(s.cast || {}), ...(s.props || [])])].filter(k => WHO[k]), folk = all.filter(k => k !== 'doll' && k !== 'staff'), L = LIGHT_TXT[s.light];
+  const T = TAKE2[s.id] || {}, img = plain(T.img || s.img), all = (T.cast || [...new Set([...Object.values(s.cast || {}), ...(s.props || [])])]).filter(k => WHO[k]), folk = all.filter(k => k !== 'doll' && k !== 'staff'), L = LIGHT_TXT[s.light];
   // one portrait at most: with two portraits the figures stayed dolls and a stranger walked in; in words alone all four came alive (S38, 25 Dec 2026)
   const refs = folk.length === 1 ? folk : folk.length ? [] : all.slice(0, 1), rest = all.filter(k => !refs.includes(k));
   const prop = k => k === 'doll' || k === 'staff';
@@ -56,9 +64,9 @@ for (const s of SHOTS) {
     .concat(rest.map(k => prop(k) ? `${cap(name(k))} is ${WHO[k]}.` : `The toy figure of ${name(k)} becomes a living person in the same place, at the same size: ${REAL[k]}.`)).join(' ');
   const people = all.filter(k => !prop(k)), N = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six'][people.length] || 'Many';
   const crowd = people.length > 1 ? `${N} living human beings are in this picture: ${people.map(name).join(', ')}. Each one of them has human skin, human hands, real hair and real cloth. ` : '';   // S36: with two people only the first came alive
-  keyframes.push({ id: s.id, src: [`kf_in/${s.id}.png`, ...refs.map(k => `sheets/${k}.png`)], refs, full: 1, blur: 0, seeds: [seed(s.id)], risk: s.risk || null,
-    prompt: `Turn image 1, a rough stage model, into an oil painting by Rembrandt van Rijn. The scene: ${plain(s.img)}. ${crowd}${who} Whatever is visible of the toy place becomes the real place: ${PLACE[s.set]}. Keep the camera, the framing and the position of every tree, stone, wall, piece of furniture and shadow of image 1 exactly as they are. Lighting: ${L}. ${LOOK2}` });
-  clips.push({ id: s.id, frames: s.frames, cut: s.cut, seed: seed(s.id), proof: !!s.proof, ab: !!s.ab, risk: s.risk || null, prompt: `${plain(s.img)}, in ${L}. ${plain(s.mov)}. A living oil painting: the paint stays still on every surface while people, cloth, light and camera move naturally. ${LOOK2}` });
+  keyframes.push({ id: s.id, src: [`kf_in/${s.id}.png`, ...refs.map(k => `sheets/${k}.png`)], refs, full: 1, blur: 0, seeds: [seed(s.id) + (TAKE2[s.id] ? 500 : 0)], risk: s.risk || null,
+    prompt: `Turn image 1, a rough stage model, into an oil painting by Rembrandt van Rijn. The scene: ${img}. ${crowd}${who} Whatever is visible of the toy place becomes the real place: ${T.place || PLACE[s.set]}. Keep the camera, the framing and the position of every tree, stone, wall, piece of furniture and shadow of image 1 exactly as they are. Lighting: ${L}. ${LOOK2}` });
+  clips.push({ id: s.id, frames: s.frames, cut: s.cut, seed: seed(s.id), proof: !!s.proof, ab: !!s.ab, risk: s.risk || null, prompt: `${img}, in ${L}. ${plain(s.mov)}. A living oil painting: the paint stays still on every surface while people, cloth, light and camera move naturally. ${LOOK2}` });
 }
 const bad = /\b(no|not|without|never|clay|3d|unreal|diablo|warcraft|starcraft|blizzard|disney|pixar|arcane)\b/i;
 for (const j of [...sheets, ...keyframes, ...clips]) { const m = j.prompt.match(bad); if (m) throw new Error(`${j.id}: prompt contains "${m[0]}"`); }
