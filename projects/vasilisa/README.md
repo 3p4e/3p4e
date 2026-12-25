@@ -29,5 +29,6 @@ The gated Layout-To-Render adapter is not used: the Hugging Face token has expir
 - **Check the heroine's age in every shot.** The first S48 made her look far too young for a love scene; the shot is now the tsar's reaction.
 - **Decode with the plain VAE node** (18 s instead of 170 s for a clip on 48 GB).
 - **Music.** ACE-Step leaves holes: 4 of 5 takes had silent gaps. `tools/extend_bed.py` lengthens a clean take by repeating whole bars.
+- **Same object, two shots.** The cloth in S47 and S48 came out with a different pattern than the golden bird of S45. `tools/bird_cloth.py` tracks the cloth and lays the painted bird on it (no GPU). Run it after `fix_cap.py`.
 - `tools/fix_cap.py` repaints the bare model head in S47. S48 loses its first 9 frames so that the smile plays out.
 - Final picks: `takes.txt`.
