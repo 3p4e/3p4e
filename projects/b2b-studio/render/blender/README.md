@@ -10,7 +10,7 @@ uv venv --python 3.13 .venv && uv pip install --python .venv/bin/python bpy==5.3
 |---|---|
 | `gearbox.py strip\|preview\|final OUT [first last]` | Test shot: a planetary gearbox assembles itself, then runs. Own model, no client data. The three modes are our three gates |
 | `check_mesh.py` | Proves in numbers that the gear teeth never cut into each other |
-| `atp_synthase.py check\|strip\|preview\|final CIF_DIR OUT [first last]` | ATP synthase turning once, built from its three measured positions; 6 s, loops |
+| `atp_synthase.py check\|strip\|preview\|final DATA_DIR OUT [first last]` | ATP synthase turning once, built from its three measured positions; 8 s, loops; membrane and ATP included |
 | `protein_still.py FILE.cif.gz OUT.png` | Proof still: a measured protein structure from the Protein Data Bank |
 
 Measured on 4 processor cores: final frame 1280x720 about 19 s, so 5 s of film takes about 40 minutes. A GPU box should be much faster (not measured).
@@ -26,7 +26,13 @@ Measured on 4 processor cores: final frame 1280x720 about 19 s, so 5 s of film t
 PDB 6N2Y, Bacillus PS3 ATP synthase, state 1, 3.0 A (states 2 and 3: 6N2Z, 6N30). Guo H, Suzuki T, Rubinstein JL. Structure of a bacterial ATP synthase. eLife 2019;8:e43128. https://doi.org/10.7554/eLife.43128
 
 ## ATP synthase film: what is measured, what is ours
-- **Measured:** all atom positions at the three rest points. The shaft and ring turn 118.6, 125.8 and 115.7 degrees between them (our calculation from the files, 360 in total).
-- **Direction:** the way that makes ATP. Rotation that burns ATP is anticlockwise seen from the membrane (Noji et al. 1997, https://doi.org/10.1038/386299a0); making ATP is the reverse (Itoh et al. 2004, https://doi.org/10.1038/nature02212).
-- **Ours:** the path between the rest points, speed, colours, one red ring segment as a marker, and the front of the head removed so the shaft shows. ATP and the surrounding membrane are not shown.
-- **Known limit:** between rest points up to 2% of the rotor atoms overlap their neighbours for a moment, because real side chains bend and ours follow a direct path. Fine for an explainer, not for a scientific claim.
+- **Measured:** every protein atom at the three rest points, and where ADP sits in the closed pocket. Shaft and ring turn about 108, 141 and 111 degrees between them, seen from the membrane: close to 3, 4 and 3 ring segments, as the paper reports.
+- **Calculated by others:** height, tilt and thickness of the membrane (OPM database, entry 6n2y).
+- **Published:** direction for making ATP (anticlockwise seen from the head), and the pocket cycle: ADP and phosphate enter the open pocket, closing makes ATP, the next opening releases it.
+- **Ours:** the path between rest points, speed, colours, glow, one red ring segment, how molecules fly in and out, the shape of single lipids, and the front of head and membrane removed.
+- **Left out:** three permanently bound ATP, magnesium, water, protons, and the third pocket (it sits in the part cut away, so the film shows two of the three ATP made per turn).
+- **Known limit:** between rest points up to 2% of the rotor atoms, and the nucleotides while a pocket moves, overlap neighbours for a moment. Fine for an explainer, not for a scientific claim.
+
+```bash
+bash fetch_data.sh DATA_DIR && python atp_synthase.py check DATA_DIR && python atp_synthase.py final DATA_DIR OUT_DIR
+```
