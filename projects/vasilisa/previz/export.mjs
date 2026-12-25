@@ -55,6 +55,10 @@ const MOV2 = {
   S16: 'The camera pushes in very slowly on the one glowing coal among the ashes as it dims and dies, and a thin thread of smoke rises, still and deserted',
   S26: 'The camera pushes in slowly past her shoulder toward the open door as green light pours out and old Yaga steps forward onto the threshold, tall in the doorway, her grey hair stirring in the wind, only the two of them in the empty forest',
   S33: 'She stands alone in the tidy room, wipes her brow with the back of her hand and smiles with relief, the camera pushes in gently on her as the fire glows brighter',
+  S37: 'She walks forward along the path with the glowing staff held high, the camera pushing in slowly on her, while the log hut behind her stands firm and solid on its two giant bird legs and mist drifts over the ground',
+  S40: 'The light from the skull grows brighter and brighter until pure white-gold radiance fills the whole picture, and only soft golden sparks drift slowly in the glowing empty light',
+  S41: 'The camera moves beside her at the same speed and distance as she runs through the empty misty forest past bare tree trunks, her braid and shawl flying, alone, looking straight ahead',
+  S43: 'The old woman rises, stays at arm length and lays one warm hand on the shoulder of the young woman, who looks at her and smiles gratefully, both standing still, candlelight flickering',
   S20: 'The camera tracks left beside her at walking pace past bare dark trunks and empty drifting mist, she is alone in the forest, then she turns her head sharply and listens',
 };
 const TAKE2 = {
