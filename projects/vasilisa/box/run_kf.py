@@ -3,6 +3,7 @@
   run_kf.py sheets [--only a,b]       sheet_in/*.png -> cand/sheets/<who>_<seed>.png       the owner picks one of each (tools/approve.py sheet)
   run_kf.py keyframes [--only S01,..] kf_in/*.png + approved sheets -> cand/kf/<id>_<seed>.png    the owner picks again (approve.py kf)
   run_kf.py base|settings|drawing_styles    pictures for the two style dashboards (dash.json) -> cand/dash/<id>.png
+  run_kf.py fix --only S36:vasilisa_shawl,..   repaint one person who stayed toy-like in a finished frame
   --dry lists the work. Finished files are skipped. Vasilisa's outfit sheets wait for her approved base sheet, so she keeps one face."""
 import argparse, json, os, shutil, subprocess, sys, time, urllib.error, urllib.request
 V = os.environ.get("VAS", "/workspace/vas"); C = os.environ.get("COMFY", "/workspace/ComfyUI"); BASE = "http://127.0.0.1:8188"
@@ -40,8 +41,14 @@ def graph(names, prompt, seed, w, h, full=0.0, blur=0):   # full = share of the 
          "11": ("VAEDecode", {"samples": ["10", 0], "vae": ["6", 0]}),
          "12": ("ImageScale", {"image": ["11", 0], "upscale_method": "lanczos", "width": w, "height": h, "crop": "center"}),
          "13": ("SaveImage", {"images": ["12", 0], "filename_prefix": "vas"})}
-    if full:
-        g["10"][1].update(model=["3", 0], steps=20, cfg=4.0, denoise=full); g["8"][1]["prompt"] = NEG; del g["4"]
+    if full:   # guidance only in the first 10 of 16 steps: that is where shapes are decided; the rest costs half
+        g["8"][1]["prompt"] = NEG; del g["4"]
+        S = {"add_noise": "enable", "noise_seed": seed, "steps": 16, "cfg": 4.0, "sampler_name": "euler", "scheduler": "simple", "positive": ["14", 0], "negative": ["15", 0]}
+        a = 0
+        if full < 1: S["steps"] = round(16 / full); a = S["steps"] - 16
+        e = S["steps"]; m = a + 10
+        g["10"] = ("KSamplerAdvanced", {**S, "model": ["3", 0], "latent_image": ["9", 0], "start_at_step": a, "end_at_step": m, "return_with_leftover_noise": "enable"})
+        g["17"] = ("KSamplerAdvanced", {**S, "model": ["3", 0], "add_noise": "disable", "cfg": 1.0, "latent_image": ["10", 0], "start_at_step": m, "end_at_step": e, "return_with_leftover_noise": "disable"}); g["11"][1]["samples"] = ["17", 0]
         if blur: g["16"] = ("ImageBlur", {"image": ["21", 0], "blur_radius": blur, "sigma": blur / 3}); g["9"][1]["pixels"] = ["16", 0]   # soft colours keep the positions and drop the model's hard edges
     for i, n in enumerate(names):
         g[str(21 + i)] = ("LoadImage", {"image": n})
@@ -102,8 +109,20 @@ def comfy():
     return False
 
 
+def fix(items):
+    """fix S36:vasilisa_shawl ...: second pass on a finished frame. That one toy-like person comes alive, everything else stays (proven on S20)."""
+    J = json.load(open(f"{V}/jobs.json")); bad = 0
+    for it in items:
+        i, who = it.split(":"); k = next(x for x in J["keyframes"] if x["id"] == i); src = sorted(os.listdir(f"{V}/cand/kf")); src = [x for x in src if x.startswith(i + "_")][-1]
+        n = int(src[4:-4]) + 1000; p = J["real"][who]
+        T = f"Turn the stiff toy-like figure of {p['name']} in image 1 into the living {p['name'].removeprefix('the ')} of image 2, in the same place, at the same size, in the same pose, looking the same way: {p['real']}. Human skin, human hands. Make the whole painting sharp and finely finished. Keep every other person, the camera, the framing and every object and shadow of image 1 exactly as they are. " + J["style"]
+        bad += not edit([f"cand/kf/{src}", f"sheets/{who}.png"], f"{V}/cand/kf/{i}_{n}.png", T, n, None, 1.0, 0)
+    log("FIX_DONE failed:", bad); sys.exit(bad > 0)
+
+
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("stage", choices=["sheets", "keyframes", "base", "settings", "drawing_styles"]); ap.add_argument("--only", default=""); ap.add_argument("--dry", action="store_true"); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("stage", choices=["sheets", "keyframes", "base", "settings", "drawing_styles", "fix"]); ap.add_argument("--only", default=""); ap.add_argument("--dry", action="store_true"); a = ap.parse_args()
+    if a.stage == "fix": assert comfy(); fix(a.only.split(","))
     T, wait = todo(a.stage, set(filter(None, a.only.split(","))))
     for i, m in wait: log("WAITING", i, "needs", ", ".join(m))
     if a.dry: log("DRY", len(T), "images to make,", len(wait), "waiting"); sys.exit(0)
