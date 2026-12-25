@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Remove speech (voice-over / dialogue) from every film the two sites serve: owner 2026-12-03, "only audio music in the videos from now on".
+"""OLD METHOD: the kept music still dips where the voice was; use a new steady bed instead (VIDEO_STANDARD_PRACTICE.md section 0b).
+Remove speech (voice-over / dialogue) from every film the two sites serve: owner 2026-12-03, "only audio music in the videos from now on".
 
 Runs ON the Mumbai server (no secrets). Re-runnable: new pitch pages uploaded later are fixed by running it again.
   python3 remove_speech.py                  # MP4s + HLS copies on the pitch site and the studio site (default roots)

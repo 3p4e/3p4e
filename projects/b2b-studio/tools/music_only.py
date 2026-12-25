@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Music-only replacement audio for a voiced film (owner rule 2026-12-23: speech on deployed or emailed films is English only; other speech is removed).
+"""Music-only replacement audio for a voiced film (OLD METHOD: the kept music still dips where the voice was. For a finished film use a new steady music bed, see VIDEO_STANDARD_PRACTICE.md section 0b).
 Same method as the 3-4 Dec run (see remove_speech.py): Demucs htdemucs two-stem split (vocals dropped, everything else kept), loudness -16 LUFS / TP -1.5,
 AAC 160k 48 kHz, same length as the source. Runs where Demucs is installed (not the Mumbai host: 1 CPU, no torch).
   music_only.py <in audio or video> <out.m4a>
