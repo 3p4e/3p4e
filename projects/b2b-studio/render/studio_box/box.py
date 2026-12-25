@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Talk to a rented studio box through our relay (cloud sessions have no SSH; see docs/AGENT_DEPLOY_GUIDE_KVM4.md and tools/VAST_SSH.md).
+"""Talk to a rented studio box through our relay (SSH runs on the relay, because a cloud session cannot open it directly; see docs/AGENT_DEPLOY_GUIDE_KVM4.md and tools/VAST_SSH.md).
 Rent with tools/vast_box.py create OFFER render/studio_box/onstart.sh 180, then:
   box.py key ID                     attach the relay's public key to the box
   box.py run IP PORT 'COMMAND'      short command on the box (long jobs: setsid nohup ... &)

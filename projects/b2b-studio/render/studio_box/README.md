@@ -10,7 +10,7 @@
 | Motion | LTX-2.5 distilled (`clean_box`) | everything that needs people, nature, atmosphere |
 
 **Box:** 48 GB RTX 6000 Ada, L40S or similar, driver 560+, 180 GB disk, 700+ Mbit/s, allowed territory. Not the RTX PRO 5000/6000 generation: our pinned PyTorch is built for CUDA 12.6.
-**Access:** cloud sessions have no SSH, so everything goes through our relay (`box.py`). The relay dropped connections often during the run; downloads resume in 1 MB pieces. Not for H3 material.
+**Access:** SSH to the box works, but a cloud session cannot open it directly, so `box.py` runs it from our relay (table in `tools/VAST_SSH.md`). The relay dropped connections often during the run; downloads resume in 1 MB pieces. Not for H3 material.
 
 ```bash
 python3 tools/vast_box.py credit && python3 tools/vast_box.py scan 46
