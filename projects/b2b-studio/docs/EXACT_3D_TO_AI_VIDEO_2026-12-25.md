@@ -71,17 +71,12 @@ Licences were read from the official pages by a research agent; this is not lega
 6. Route A and B: lay the `object` layer on top; match colour, grain and light. Add grain and glow to the whole picture at the end so both layers look filmed together.
 7. Music bed, outro, gate.
 
-## 7. The test (not run; needs the owner's approval of the spend)
-Gearbox shot, 5 s, same keyframes, three seeds each:
-| Clip | Setup | Question |
-|---|---|---|
-| T0 | LTX, first + last frame, no guide | today's failure, same pipeline as T1 |
-| T1 | LTX + clay guide + first + last frame | does the guide keep the parts? |
-| T2 | Wan VACE-Fun + edges + first frame | are edges better than clay? |
-| T3 | Blender object over an AI background | does the safe route look as good? |
-- **Pass:** `geometry_check.py` passes, three planet gears in every checked frame, right turning direction, and the owner prefers the look. Otherwise route A is our standard for exact objects.
-- **My expectation:** T1 and T2 beat T0 clearly and still fail on teeth; T3 wins. If so, we stop paying for tests on mechanisms.
-- **Needed first:** a new Hugging Face token (the present one has expired) with the adapter terms accepted, and a box with 80 to 96 GB. Rough cost $4 to $7 for 3 hours at $1.3 to $2.2 an hour (estimate, no offer checked).
+## 7. The test, run on 25 Dec 2026
+RTX L40S box (48 GB), `render/studio_box/exact_test/`. Same shot and same keyframes for each object, 1280x704, 5 s. Score = share of the true part edges found in the clip (`geometry_check.py`); the true film itself reaches 0.92 (gearbox) and 0.90 (ATP synthase).
+| Clip | Setup | Gearbox | ATP synthase |
+|---|---|---|---|
+@@TABLE@@
+@@NOTES@@
 
 ## 8. References
 1. Jain R, Patel M, et al. MechVerse: Evaluating Physical Motion Consistency in Video Generation Models. 2026. https://doi.org/10.48550/arXiv.2605.14843

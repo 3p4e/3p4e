@@ -72,6 +72,20 @@ The motion score works on p04 (same camera +0.98, reversed -0.97, still +0.17). 
 measured band. Judge p03 by eye against the clay clip.
 Check frame 0 of every shot first: shot 9 used to open inside a portal pillar.
 
+**Run on 25 Dec 2026** (`render/studio_box/exact_test/portal.py`, L40S 48 GB). How to turn a low-poly frame into a photo without moving anything, Qwen-Image-Edit-2511 fp8:
+| Tried | Result |
+|---|---|
+| 8-step Lightning version | layout exact, but hard edges and loud colours: looks like a game |
+| 30 steps from pure noise | photoreal, but car, rocks and camera drift |
+| 30 steps, started from the layout picture, strength 0.72 / 0.85 / 0.92 | layout exact; plastic, model-like, nearly real |
+| **same, strength 0.95, CFG 4, text written from the 3D frame** | **layout exact, sand, stone and most trees real: our setting** |
+| strength 0.97 | the car moves; no gain |
+| text that describes another view ("three-quarter rear view" on a side view) | the picture follows the text and leaves the layout |
+| second pass over the first result; blurred start; photo as style reference | harder and noisier; soft and toy-like; copies the reference picture |
+| **one plain instruction on the finished picture** ("replace the paper-like leaves with real foliage, keep everything else") | leaves become real, vehicle stays: use it for what is still polygonal |
+
+So: **describe what the 3D frame really shows** (left, right, front, back), and name materials. Name only objects that are there: "teal-bulb plants" and "between two obelisks" each put an extra object into shot 4.
+
 ## 6. When to use it
 If every part must be exact (gears, molecules, client CAD), skip the video model and render the final in Blender (standard practice, section 14).
 Otherwise ALL true: the camera move is the point; subject simple and rigid (vehicle, machine, architecture, product on a rail); no hands or faces; the move failed or drifted in text-only
