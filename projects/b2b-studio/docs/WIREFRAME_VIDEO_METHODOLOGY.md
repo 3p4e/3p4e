@@ -14,10 +14,11 @@ Everything else (calm product, atmosphere, food, people) stays text + keyframe.
 | Mode | Output folder | What it is | Use |
 |---|---|---|---|
 | (none) | `out/<shot>` | beauty render, low-poly | review of timing, framing, contact sheet |
+| `clay` | `out/<shot>_clay` | grey playblast, product and room columns, soft light | **first choice**: input for LTX-2.5 Layout-To-Render (section 5a) |
 | `depth` | `out/<shot>_depth` | grey depth, near = bright, per-shot range | LTX depth control; diagnostic when it contains invented product blocks |
-| `camera` | `out/<shot>_depthcam` | depth of neutral parallax columns only, product hidden | **delivery guide for client product shots** (no invented geometry) |
-| `wire` | `out/<shot>_wire` | wireframe, white edges on black, full scene | edge/Canny-style control candidate; layout and framing checks; **new 24 Dec** |
-| `wirecam` | `out/<shot>_wirecam` | wireframe of the parallax columns only (product hidden) | edge-style camera-only guide; **new 24 Dec** |
+| `camera` | `out/<shot>_depthcam` | depth of neutral parallax columns only, product hidden | stage 2 candidate. Risk: the guide shows columns and no product, so the model may print columns or lose the product |
+| `wire` | `out/<shot>_wire` | visible object edges, white on black, full scene (no triangle diagonals, no see-through back edges since the fix of 24 Dec) | edge/Canny-style control candidate; layout and framing checks; **new 24 Dec** |
+| `wirecam` | `out/<shot>_wirecam` | edges of the parallax columns only (product hidden) | edge-style camera-only guide; **new 24 Dec** |
 Free and local (about 20 s for 121 frames at 1280x704, 24 fps, CPU). Tested on fs04 (First Stroke glide): both wire modes render, edges are clean;
 whether an edge guide beats the depth guide for LTX is NOT yet known (needs the A/B test, section 5).
 
@@ -35,23 +36,52 @@ whether an edge guide beats the depth guide for LTX is NOT yet known (needs the 
 precision analysis per shot** (standard practice 4b; about 1 credit per shot; a CLEAN never clears a shot) -> owner decides | 8 edit, end card, AI label, music; back up,
 swap, Cloudflare purge.
 
-## 5. The test that settles it (needs a GPU hour and owner approval)
-Shot fs04, same keyframe, same seed, same prompt: A text-only | B06 / B09 camera depth guide | **E06 / E09 wirecam guide (new)** | optional C Wan 2.2 Fun Camera/Control |
-diagnostic D09 full depth (never for delivery). Score with `render/ab_test.py` (`plan`, `build`, `discover`, `score`). Pass: one continuous glide, camera follows the previz
-path at 25/50/75/100 %, no new machine shape, no slop. Record setup minutes, seconds per clip, VRAM, credits. Fail or tie: previz stays a planning tool and prompt source.
-TODO: add the `wirecam` variants to `ab_test.py` (the guide folders already render).
+## 5. The test that settles it (needs GPU time and owner approval)
+### 5a. Stage 1: Layout-To-Render (new first choice, found 24 Dec)
+Lightricks publishes an adapter trained on LTX-2.5 for exactly this job: `LTX-2.5-22b-IC-LoRA-Layout-To-Render`. Input: a clay viewport or "a blocky playblast of
+simple shapes" plus a first frame that sets the look; it keeps the camera path and object placement. We already ran it at 1280x704 in `projects/az/clay/run_mt.py`;
+the log there says "follows reference" (`WORKFLOW_AZ.md` pipeline 1; it failed on the face and the fast spins melted). That is evidence for motion transfer, not yet for a product glide.
+- Clips: ab_A_text and ab_F10_clay, 3 seeds each = 6 clips, about $0.80 of render time at $2/h (estimate at 240 s per clip, setup extra).
+- Keyframe: painted over the clay's frame 0 (`kf/clay_first_frame.png` in the bundle), owner-approved. The grey frame itself is never the keyframe.
+- The blocks DO appear as objects. Fine for our generic First Stroke; for a real client product the blocks must match the approved product shape, or do not use it.
+- Known limit: A and F run in different pipelines (one stage int8, two stage bf16). Judge camera and geometry, not sharpness.
+### 5b. Stage 2: only if stage 1 fails
+B06/B09 camera depth, E06/E09 camera edges, D09 full depth (diagnostic, never delivery), optional Wan 2.2 Fun. There is no depth or edge adapter trained on LTX-2.5: the
+official LTX-2.5 workflow loads the LTX-2.3 Union Control adapter, and the docs say an LTX-2.3 card is not by itself a guarantee of LTX-2.5 compatibility.
+### Pass rule
+The LOWEST guided seed beats the text-only MEDIAN on the camera score, and the owner says yes to: one continuous glide, no new machine shape, no guide columns or lines
+printed into the room, product still matches the keyframe, no slop. Record setup minutes, seconds per clip, VRAM, credits. Fail or tie: previz stays a planning tool.
+### Scorer (replaced 24 Dec)
+The old score compared pixels with the previz beauty render, whose background is almost empty: a clip with the identical camera path scored +0.17. The new one compares the
+background motion with the real camera path (`camera.json`, written by `render.mjs`): the same clip now scores +1.00. `ab_test.py selftest` checks five known cases. It only
+measures sideways moves. `ltx_batch.py` now refuses jobs with a guide; before, it ignored the guide and rendered text-only clips under a guided name.
+
+### Tutorial example (portal2), the first real test (25 Dec)
+High-detail low-poly rebuild of the tutorial scene: chiselled rocks, hewn and carved portal blocks, leaf-by-leaf trees, equipped vehicle (`scene.js`, `detail.js`, `car_detail.js`),
+2x supersampled with contact shadow. Per shot, 73 frames, 1280x704: `node render.mjs portal2 clay 3` (also `wire`, `beauty`). Guides leave out light, dust and glow; the keyframe and prompt carry those.
+Jobs and keyframe prompts: `render/previz/portal2_ltx_jobs.json`. Test shot: p04 (portal reveal); then p03 (side tracking).
+The motion score works on p04 (same camera +0.98, reversed -0.97, still +0.17). It does NOT work on p03 (same camera scores -0.25): the camera turns with the car, and the roof load and dust sit in the
+measured band. Judge p03 by eye against the clay clip.
+Check frame 0 of every shot first: shot 9 used to open inside a portal pillar.
 
 ## 6. When to use it
 ALL true: the camera move is the point; subject simple and rigid (vehicle, machine, architecture, product on a rail); no hands or faces; the move failed or drifted in text-only
 tests. Skip for beauty shots, atmosphere, crowds, food, people. Expected share under 10 % of clips.
 
-## 7. Status on 24 Dec 2026
+## 7. Status on 25 Dec 2026
 | Item | State |
 |---|---|
-| three.js previz, depth, camera-only guide, wire, wirecam | done, tested on fs04 (free) |
+| three.js previz, clay, depth, camera-only guide, wire, wirecam | done, tested on fs04 (free) |
 | CineBox blocking, cinebox-previz skill | done (aid only) |
-| ab_test.py plan/build/score | done; wire variants to add |
+| ab_test.py plan/build/score/selftest | done, incl. clay (F) and edge (E) variants; not run on a GPU |
+| Tutorial example (portal2) | scene, clay and wire guides, prompts and test bundle done; keyframes and GPU test NOT run (Hugging Face token expired; keyframes and spend need the owner) |
 | Photoreal keyframes for First Stroke | not made; need image-model GPU time and owner approval |
 | A/B test on a GPU | NOT run (no GPU credit: Modal closed, AMD credits pending) |
 | Higgsfield analysis as QA | piloted, adopted (about 1 credit per shot) |
-| Whether guides help LTX-2.5 22B int8 | UNVERIFIED |
+| Layout-To-Render on LTX-2.5 bf16 | motion transfer worked in projects/az; product glide UNVERIFIED |
+| Depth / edge guides on LTX-2.5 | UNVERIFIED (adapter is trained on LTX-2.3) |
+
+## 8. Sources
+- Layout-To-Render card: https://huggingface.co/Lightricks/LTX-2.5-22b-IC-LoRA-Layout-To-Render (gated, LTX-2.x Community License)
+- Union Control card: https://huggingface.co/Lightricks/LTX-2.3-22b-IC-LoRA-Union-Control
+- Adapter list and compatibility note: https://docs.ltx.io/open-source-model/integration-tools/ic-lo-ra-adapters

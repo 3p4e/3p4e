@@ -25,7 +25,7 @@ Status words: **USE** (in routine use) | **ADOPTED** (set up, use when the task 
 ## 2. Wireframe and low-poly previz: how they fit
 - **Low poly (beauty/depth)** answers "is the shot worth making and does the camera work". Fast, free, CPU; also the source of exact depth.
 - **Wireframe (`wire`, `wirecam`)** is an edge-style guide for the same camera path: lighter than depth, easy to read for layout, and the natural candidate for a Canny-type control. Camera-only versions for client products.
-- **Depth camera-only (`camera`)** stays the delivery candidate until the A/B test shows a winner.
+- **Clay (`clay`)** feeds LTX-2.5 Layout-To-Render, the adapter made for previz input. First candidate; depth and edge guides are the fallback (methodology, section 5).
 - All guides, previz stills and clay frames are guides, never keyframes or deliverables.
 
 ## 3. Connectors and plugins available in this workspace (what we do with each)
@@ -42,7 +42,7 @@ Status words: **USE** (in routine use) | **ADOPTED** (set up, use when the task 
 | Browser/Playwright | screenshots, site checks, email previews (USE) | Chromium is preinstalled |
 
 ## 4. Open trials (what we will try next, in order, all owner-gated)
-1. A/B test of guides on one GPU hour: A text-only, B depth-camera, E wirecam, optional Wan Fun Camera. Decides whether any guide goes into production.
+1. A/B test, stage 1: A text-only against F clay with Layout-To-Render (6 clips). Stage 2 only if F fails: B depth-camera, E edges, optional Wan Fun Camera. Decides whether any guide goes into production.
 2. Higgsfield analysis over the 40 branded films and every new render (about 1 credit per shot) as a standing QA pass; add to CLAUDE.md auto-use if the owner agrees.
 3. Prompt Master on 5 prompts; Humanizer + Copywriting on 2 email drafts; STE on one runbook (all free, reversible).
 4. HyperFrames for an animated end card; OpenCut only when its headless mode ships.
