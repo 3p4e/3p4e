@@ -1,6 +1,7 @@
 """ATP synthase at work in its membrane, built from three measured positions (PDB 6N2Y, 6N2Z, 6N30; Guo et al. 2019, doi 10.7554/eLife.43128).
 
 python atp_synthase.py check|strip|preview|final DATA_DIR [OUT_DIR first last]     (needs bpy==5.3.1 biotite scipy; uses a GPU if there is one)
+python atp_synthase.py clay|depth|id|plate DATA_DIR OUT_DIR first last [IMAGE]     guides for AI video, 1280x704; plate = finished film with IMAGE behind the exact model
 DATA_DIR (fetch_data.sh): 6n2y.cif.gz 6n2z.cif.gz 6n30.cif.gz from files.rcsb.org, 6n2y_opm.pdb from the OPM database (membrane planes)
 
 Measured: every protein atom at the three rest points; where ADP sits in the closed pocket. Calculated by OPM: height, tilt and thickness of the membrane.
@@ -169,10 +170,39 @@ def wobble(own, w, u):
 COL = {"alpha": (.27, .31, .37), "beta": (.60, .61, .60), "gamma": (.95, .47, .06), "epsilon": (.80, .22, .05), "c": (.92, .64, .20), "mark": (.62, .07, .03), "a": (.09, .19, .24), "b": (.12, .25, .30), "delta": (.16, .29, .33), "lipid head": (.30, .19, .23), "lipid tail": (.50, .43, .34)}; MINT = (.04, .72, .30)
 
 
-def render(m, lig, mode, out, first, last):
+def guides(bpy, sc, mode, out, chains, fats, mol):
+    """Turn the finished scene into a guide: grey clay, distance, or one flat colour per chain (lipids black: they are not checked)."""
+    import colorsys, json, os
+    sc.camera.data.dof.use_dof = False; vl = sc.view_layers[0]; sc.view_settings.look = "None"
+
+    def flat(name, colour=None):
+        mt = bpy.data.materials.new(name); mt.use_nodes = True; nt = mt.node_tree; nt.nodes.clear(); em, o = nt.nodes.new("ShaderNodeEmission"), nt.nodes.new("ShaderNodeOutputMaterial"); nt.links.new(em.outputs[0], o.inputs[0])
+        if colour: em.inputs[0].default_value = (*colour, 1)
+        else:
+            c, mp = nt.nodes.new("ShaderNodeCameraData"), nt.nodes.new("ShaderNodeMapRange")
+            for i, v in zip((1, 2, 3, 4), (66, 126, 1, 0)): mp.inputs[i].default_value = v
+            nt.links.new(c.outputs["View Z Depth"], mp.inputs[0]); nt.links.new(mp.outputs[0], em.inputs[0])
+        return mt
+    bg = sc.world.node_tree.nodes["Background"].inputs[0]
+    if mode == "clay":
+        mt = bpy.data.materials.new("clay"); b = next(x for x in mt.node_tree.nodes if x.type == "BSDF_PRINCIPLED"); b.inputs["Base Color"].default_value = (.5, .5, .5, 1); b.inputs["Roughness"].default_value = .9; vl.material_override = mt
+        bg.default_value = (.12, .12, .12, 1)
+        for o in sc.objects:
+            if o.type == "LIGHT": o.data.color = (1, 1, 1)
+        return
+    sc.view_settings.view_transform = "Raw"; sc.render.filter_size = .01; sc.cycles.use_denoising = False; sc.cycles.max_bounces = 0; bg.default_value = (0, 0, 0, 1)
+    if mode == "depth": vl.material_override = flat("depth"); return
+    names = {}
+    for i, (n, pc) in enumerate(chains + mol): names[n] = colorsys.hsv_to_rgb(i * .618 % 1, .55 + .45 * (i % 2), 1 - .22 * (i % 3)); pc.materials[0] = flat(f"id {n}", names[n])
+    for pc in fats: pc.materials[0] = flat("id lipid", (0, 0, 0))
+    os.makedirs(out, exist_ok=True); json.dump({k: [round(255 * x) for x in c] for k, c in names.items()}, open(f"{out}/parts.json", "w"), indent=0)
+
+
+def render(m, lig, mode, out, first, last, image=None):
     import bpy
     from mathutils import Vector
-    w, h, spp, frames = dict(strip=(640, 360, 20, (1, 33, 65, 96, 112, 125, 136, 145, 158)), preview=(480, 270, 6, range(first, last + 1)), final=(1280, 720, 28, range(first, last + 1)))[mode]
+    w, h, spp, frames = dict(strip=(640, 360, 20, (1, 33, 65, 96, 112, 125, 136, 145, 158)), preview=(480, 270, 6, range(first, last + 1)), final=(1280, 720, 28, range(first, last + 1)),
+                             clay=(1280, 704, 16, range(first, last + 1)), depth=(1280, 704, 1, range(first, last + 1)), id=(1280, 704, 1, range(first, last + 1)), plate=(1280, 704, 28, range(first, last + 1)))[mode]; guide = mode in ("clay", "depth", "id")
     bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; clouds = []; n = dict.fromkeys(KINDS, 0)
     front = {k: min((i for i, p in enumerate(m.parts) if p[0] == k), key=lambda i: m.parts[i][2][0][:, 1].mean()) for k in ("alpha", "beta")}   # camera looks along +y
     RAD = {"C": .17, "N": .155, "O": .152}; mats = {}
@@ -196,7 +226,7 @@ def render(m, lig, mode, out, first, last):
         nt = mats[name].node_tree; ob = next(x for x in nt.nodes if x.type == "OUTPUT_MATERIAL"); sh = ob.inputs[0].links[0].from_socket
         cd, mr, em, mx = (nt.nodes.new(x) for x in ("ShaderNodeCameraData", "ShaderNodeMapRange", "ShaderNodeEmission", "ShaderNodeMixShader")); em.inputs[0].default_value = bg
         mr.inputs[1].default_value = 88; mr.inputs[2].default_value = 122; mr.interpolation_type = "SMOOTHSTEP"; nt.links.new(cd.outputs["View Distance"], mr.inputs[0])
-        nt.links.new(mr.outputs[0], mx.inputs[0]); nt.links.new(sh, mx.inputs[1]); nt.links.new(em.outputs[0], mx.inputs[2]); nt.links.new(mx.outputs[0], ob.inputs[0])
+        nt.links.new(mr.outputs[0], mx.inputs[0]); nt.links.new(sh, mx.inputs[1]); tr = nt.nodes.new("ShaderNodeBsdfTransparent"); nt.links.new((tr if image else em).outputs[0], mx.inputs[2]); nt.links.new(mx.outputs[0], ob.inputs[0])
     mol = []; betas = [i for i, p in enumerate(m.parts) if p[0] == "beta"]
     for j, i in enumerate(betas):
         if i in front.values(): continue
@@ -221,6 +251,11 @@ def render(m, lig, mode, out, first, last):
             sc.cycles.device = "GPU"; sc.cycles.denoiser = "OPTIX" if kind == "OPTIX" else "OPENIMAGEDENOISE"; break
     print("device", sc.cycles.device, sc.cycles.denoiser)
     sc.render.use_persistent_data = True; sc.render.resolution_x, sc.render.resolution_y = w, h; sc.view_settings.view_transform = "AgX"; sc.view_settings.look = "AgX - Medium High Contrast"
+    if guide: guides(bpy, sc, mode, out, [(pc.name, pc) for _, pc in clouds], [pc for _, pc in fats], [(pc.name, pc) for _, _, pc in mol])
+    if image:                                       # the AI picture stands 60 nm behind the exact model, so it moves with the camera by itself
+        bpy.ops.mesh.primitive_plane_add(size=1, location=mid + Vector((0, 60, -12)), rotation=(pi / 2, 0, 0)); pl = bpy.context.object; pl.scale = (112, 63, 1); pl.visible_shadow = pl.visible_diffuse = False; sc.cycles.transparent_max_bounces = 256
+        mt = bpy.data.materials.new("plate"); mt.use_nodes = True; nt = mt.node_tree; nt.nodes.clear(); tx, em, o = (nt.nodes.new(x) for x in ("ShaderNodeTexImage", "ShaderNodeEmission", "ShaderNodeOutputMaterial"))
+        tx.image = bpy.data.images.load(image); nt.links.new(tx.outputs[0], em.inputs[0]); em.inputs[1].default_value = .8; nt.links.new(em.outputs[0], o.inputs[0]); pl.data.materials.append(mt)
     for f in frames:
         u = (f - 1) / FRAMES; pos = m.at(u); az = radians(5 * sin(2 * pi * u))          # slow sway, back at the start for the loop
         for i, pc in clouds: put(pc, pos[i])
@@ -232,10 +267,10 @@ def render(m, lig, mode, out, first, last):
             put(pc, y); col = tuple(a + (c - a) * glow for a, c in zip((.62, .74, .66), MINT)); b.inputs["Base Color"].default_value = (*col, 1)
             b.inputs["Emission Color"].default_value = (*MINT, 1); b.inputs["Emission Strength"].default_value = .08 + .75 * glow
         cam.location = mid + 84 * Vector((sin(az) * cos(.21), -cos(az) * cos(.21), sin(.21))); aim(cam, mid)
-        sc.render.filepath = f"{out}/{mode}_{f:04d}.png"; bpy.ops.render.render(write_still=True)
+        sc.render.filepath = f"{out}/{mode}/{f:04d}.png" if guide else f"{out}/{mode}_{f:04d}.png"; bpy.ops.render.render(write_still=True)
 
 
 if __name__ == "__main__":
     parts, scene = match(sys.argv[2]); motor = Motor(parts); lig = Ligands(sys.argv[2], motor, scene); mode = sys.argv[1]
     if mode == "check": check(motor, lig)
-    else: render(motor, lig, mode, sys.argv[3], *(map(int, sys.argv[4:6]) if len(sys.argv) > 5 else (1, FRAMES)))
+    else: render(motor, lig, mode, sys.argv[3], *(map(int, sys.argv[4:6]) if len(sys.argv) > 5 else (1, FRAMES)), *sys.argv[6:7])
