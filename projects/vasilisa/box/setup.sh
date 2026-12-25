@@ -21,6 +21,7 @@ ltx_models() {
   get $L/latent_upscale_models/ltx-2.5-latent-spatial-upscaler-x2-bf16-1.0.safetensors $M/latent_upscale_models || ok=0
   get Lightricks/LTX-2.3-22b-IC-LoRA-Union-Control/resolve/main/ltx-2.3-22b-ic-lora-union-control-ref0.5.safetensors $M/loras || ok=0
   get $L/text_encoders/gemma4-12b-with-proj-ltx-2.5-comfy-int8-convrot.safetensors $M/text_encoders || ok=0
+  get Comfy-Org/ace_step_1.5_ComfyUI_files/resolve/main/checkpoints/ace_step_1.5_turbo_aio.safetensors $M/checkpoints || ok=0   # music bed, music.py
   get $L/diffusion_models/ltx-2.5-22b-distilled-transformer-comfy-int8-convrot.safetensors $M/diffusion_models || ok=0
 }
 if [ "$ROLE" = ltxget ]; then ltx_models; [ $ok = 1 ] && echo LTX_MODELS_HERE || echo LTXGET_FAILED; exit; fi

@@ -11,8 +11,8 @@ export const WHO = {
   mother: 'a gentle pale woman of about thirty with long loose honey-blonde hair, blue-grey eyes and a white linen nightgown',
   father: 'a sturdy merchant of about fifty with a full brown beard, a red fur-trimmed hat, a brown embroidered coat with a gold band and a heavy dark fur-collared cloak',
   stepmother: 'a stern, handsome merchant wife of about forty-five with greying black hair, tired narrow eyes and tight lips, in a heavy dark plum velvet gown with worn gold embroidery, a black fur collar and an old Russian kika, a tall plum brocade headdress that ends in two soft rounded points',
-  sister_a: 'a tall, thin young woman with a long nose, blonde braid, haughty expression, a magenta gown with white fur collar and a magenta fan-shaped headdress with gold beads',
-  sister_b: 'a short, round young woman with a brown braid, smug expression, an amber gown with white fur collar and an amber fan-shaped headdress with dark red beads',
+  sister_a: 'a tall, thin young noblewoman of about twenty with a narrow haughty face, lowered eyelids and a blonde braid, in a deep rose silk gown with a white fur collar and a rose velvet kokoshnik, a stiff crescent headdress embroidered with gold thread and pearls',
+  sister_b: 'a short, round young noblewoman of about twenty with full cheeks, a smug half smile and a brown braid, in an ochre gold silk gown with a white fur collar and an ochre velvet kokoshnik, a stiff crescent headdress embroidered with dark red beads',
   yaga: 'a very old, tall, stooped woman of ninety with a big crooked human nose, a pointed chin, deep wrinkles, sharp amber-brown eyes, long wild grey hair that covers her ears and a ragged moss-green and black cloak',
   seamstress: 'a small, plump, kind old woman with rosy wrinkled cheeks, a white headscarf tied under her chin, a rust-red dress, cream sleeves and a cream apron',
   tsar: 'a noble young tsar of about twenty-five with shoulder-length dark hair, a short dark beard, a golden crown, a crimson robe with a gold band, a white fur collar and a crimson cloak',
@@ -25,9 +25,9 @@ const cap = s => s[0].toUpperCase() + s.slice(1), name = k => NAME[k] || 'the yo
 // tested on the box 25 Dec 2026: 20 steps with real guidance; the layout picture is blurred and 95 % repainted, which keeps every position and drops the model's hard edges
 const PAINT = 'Soft blended oil paint, smooth transitions, deep transparent brown shadows, one warm light. The painting fills the whole picture.';
 const HUMAN = 'Living human beings with natural proportions: normal-sized heads, real skin with pores and wrinkles, moist living eyes, fine loose hair, heavy real cloth with soft folds.';
-const plain = s => s.replace(/\b(?:the |a |an )?(?:(?:small|hunched|old|ancient|tall) )*witch\b(?! hut)/gi, 'old Yaga').replace(/witch hut/g, 'old log hut').replace(/(long )?hooked nose/g, 'big crooked nose').replace(/horned headdress/g, 'two-pointed plum headdress').replace(/purple/g, 'dark plum'); // the word "witch" gave a beak and elf ears
+const plain = s => s.replace(/\b(?:the |a |an )?(?:(?:small|hunched|old|ancient|tall) )*witch\b(?! hut)/gi, 'old Yaga').replace(/witch hut/g, 'old log hut').replace(/(long )?hooked nose/g, 'big crooked nose').replace(/horned headdress/g, 'two-pointed plum headdress').replace(/purple/g, 'dark plum').replace(/fan-shaped headdress/g, 'kokoshnik headdress').replace(/magenta/g, 'deep rose').replace(/amber(?=,| gown|, both| who|,? scheming)/g, 'ochre gold'); // the word "witch" gave a beak and elf ears
 const sheets = Object.entries(WHO).map(([k, d], i) => { const child = /^vasilisa_/.test(k), prop = k === 'doll' || k === 'staff';
-  return { id: k, src: child ? ['sheets/vasilisa.png'] : [], size: [1024, 1024], full: 1, blur: 0, seeds: [(k === 'stepmother' ? 301 : 101) + i],
+  return { id: k, src: child ? ['sheets/vasilisa.png'] : [], size: [1024, 1024], full: 1, blur: 0, seeds: [(/^(stepmother|sister_.)$/.test(k) ? 301 : 101) + i],
     prompt: `${child ? 'The young woman of image 1, with exactly the same face, eyes and hair, painted again in other clothes. ' : ''}Oil portrait in the manner of Rembrandt van Rijn, 1650s: ${d}. ${prop ? 'The whole object upright in the middle, real carved wood grain and worn paint' : 'Seen from the knees up, turned slightly, both hands visible, the whole costume clear to see'}, plain dark brown background. ${prop ? '' : HUMAN + ' '}${PAINT} ${LOOK2}` }; });
 const keyframes = [], clips = [];
 for (const s of SHOTS) {
