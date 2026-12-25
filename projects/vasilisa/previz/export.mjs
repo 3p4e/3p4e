@@ -51,6 +51,7 @@ for (const s of SHOTS) if (!PLACE[s.set]) throw new Error(`${s.id}: describe the
 const MOV2 = {
   S09: 'She walks steadily to the right in side profile with a pail in each hand, and the camera slides right beside her at the same speed and distance, so her full figure keeps the same size in the middle of the picture while the log house and the two sisters drift out at the left and snowy firs pass behind her',
   S10: 'The stepmother shakes her finger while the young woman stands upright and still with her hands folded, lowering only her eyes, as the fire flickers calmly behind them',
+  S14: 'The camera pushes in slowly on her calm face as she looks out into the night, her natural blue eyes wide with wonder, soft cold moonlight resting on her cheek and the warm candle behind her',
   S20: 'The camera tracks left beside her at walking pace past bare dark trunks and empty drifting mist, she is alone in the forest, then she turns her head sharply and listens',
 };
 const TAKE2 = {
