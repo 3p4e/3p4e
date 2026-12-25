@@ -1,5 +1,6 @@
-// node render.mjs <clay|wire|beauty|stills|sheets> [ids comma separated | all] [workers]
-//   clay, wire  guide clips  -> out/<mode>/<id>.mp4   (what the box gets)
+// node render.mjs <clay|wire|depth|beauty|stills|sheets> [ids comma separated | all] [workers]
+//   depth       exact depth guide (near = white) -> out/depth/<id>.mp4   (what the box gets for Union Control)
+//   clay, wire  other guide clips  -> out/<mode>/<id>.mp4
 //   beauty      colour previz -> out/beauty/<id>.mp4  (blocking check, never a deliverable)
 //   stills      out/kf_in/<id>.png frame 0 in colour (input for the painted keyframe) + out/clay0/<id>.jpg, plus out/check.json (head positions)
 //   sheets      out/sheet_in/<who>.png turnarounds
@@ -8,15 +9,16 @@ import http from 'node:http'; import fs from 'node:fs'; import path from 'node:p
 const require = createRequire(import.meta.url), { chromium } = require(process.env.PLAYWRIGHT_PATH || 'playwright');
 const here = path.dirname(new URL(import.meta.url).pathname), lib = path.resolve(here, '../../b2b-studio/render/previz'), out = path.join(here, 'out');
 const mode = process.argv[2], pick = (process.argv[3] || 'all').split(','), N = +(process.argv[4] || 2), STEP = +(process.env.STEP || 1);
-if (!['clay', 'wire', 'beauty', 'stills', 'sheets', 'styles', 'paint'].includes(mode)) { console.error('mode: clay | wire | beauty | stills | sheets'); process.exit(2); }
+if (!['clay', 'wire', 'depth', 'beauty', 'stills', 'sheets', 'styles', 'paint', 'film'].includes(mode)) { console.error('mode: clay | wire | beauty | stills | sheets'); process.exit(2); }
 const { SHOTS, FPS } = await import('./shots.js'); const WHO = ['girl', 'vasilisa', 'vasilisa_work', 'vasilisa_shawl', 'vasilisa_bride', 'mother', 'father', 'stepmother', 'sister_a', 'sister_b', 'yaga', 'seamstress', 'tsar', 'servant_a', 'servant_b', 'guest_a', 'guest_b', 'guest_c', 'doll', 'staff'];
 const types = { '.html': 'text/html', '.js': 'text/javascript' };
 const srv = http.createServer((q, s) => { const u = decodeURIComponent(q.url.split('?')[0]), [base, rel] = u.startsWith('/lib/') ? [lib, u.slice(4)] : u.startsWith('/node_modules/') ? [lib, u] : [here, u], p = path.join(base, rel); if (!p.startsWith(base) || !fs.existsSync(p) || !fs.statSync(p).isFile()) { s.writeHead(404); return s.end(); } s.writeHead(200, { 'content-type': types[path.extname(p)] || 'application/octet-stream' }); fs.createReadStream(p).pipe(s); }).listen(0);
 const base = `http://127.0.0.1:${srv.address().port}/film.html`, list = (mode === 'paint' ? ['vangogh', 'rembrandt', 'leonardo'] : mode === 'styles' ? ['russian', 'chinese', 'greek', 'roman', 'indian', 'tokyo'] : mode === 'sheets' ? WHO : SHOTS.map(s => s.id)).filter(x => pick[0] === 'all' || pick.includes(x)); let bad = 0; const check = {};
-const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--no-sandbox'] });
+const launch = () => chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--no-sandbox'] }); const B = await Promise.all([...Array(mode === 'depth' ? N : 1)].map(launch)); // depth frames are cheap: one browser per worker, so all cores are used
 const load = async (pg, q) => { let err = null; const f = e => err ??= e.message; pg.on('pageerror', f); await pg.goto((mode === 'styles' || mode === 'paint' ? base.replace('film.html', 'styles.html') : base) + q); const t0 = Date.now(); while (!(await pg.evaluate('window.ready === true'))) { if (err || Date.now() - t0 > 90000) throw new Error(err || 'page did not become ready'); await new Promise(r => setTimeout(r, 100)); } pg.off('pageerror', f); };
 const png = (b64, file, ext) => { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, Buffer.from(b64, 'base64')); };
 async function job(pg, id) {
+  if (mode === 'film') { const at = +(process.env.AT || .5); for (const m of (process.env.VIEWS || 'beauty,normal,ids').split(',')) { await load(pg, `?shot=${id}&mode=${m}`); await pg.evaluate(k => setFrame(Math.round((info.frames - 1) * k)), at); png(await pg.evaluate("document.querySelector('canvas').toDataURL('image/png').slice(22)"), `${out}/film/${id}_${m}.png`); } return; }
   if (mode === 'paint') { for (const v of ['wide', 'close']) for (const m of ['beauty', 'normal', 'ids']) { await load(pg, `?style=russian&paint=${id}&w=1920&mode=${m}${v === 'close' ? '&close=1' : ''}`); png(await pg.evaluate("document.querySelector('canvas').toDataURL('image/png').slice(22)"), `${out}/paint/${id}_${v}_${m}.png`); } return; }
   if (mode === 'styles') { for (const m of (process.env.VIEWS || 'beauty,close,clay,wire').split(',')) { await load(pg, `?style=${id}${m === 'close' ? '&close=1' : '&mode=' + m}`); png(await pg.evaluate("document.querySelector('canvas').toDataURL('image/png').slice(22)"), `${out}/styles/${id}_${m}.png`); } console.log(id, (await pg.evaluate('info')).tris, 'triangles'); return; }
   if (mode === 'sheets') { await load(pg, `?who=${id}`); return png((await pg.evaluate("document.querySelector('canvas').toDataURL('image/png').slice(22)")), `${out}/sheet_in/${id}.png`); }
@@ -25,6 +27,6 @@ async function job(pg, id) {
   const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-c:v', 'mjpeg', '-framerate', String(FPS / STEP), '-i', '-', '-c:v', 'libx264', '-crf', '12', '-preset', 'fast', '-pix_fmt', 'yuv420p', '-r', String(FPS), tmp], { stdio: ['pipe', 'inherit', 'inherit'] }), done = new Promise((ok, no) => ff.on('close', c => c ? no(new Error('ffmpeg ' + c)) : ok()));
   for (let i = 0; i < n; i += STEP) { const d = Buffer.from(await pg.evaluate(k => grab(k), i), 'base64'); if (!ff.stdin.write(d)) await new Promise(r => ff.stdin.once('drain', r)); } ff.stdin.end(); await done; fs.renameSync(tmp, f);
 }
-const t0 = Date.now(); let k = 0; await Promise.all([...Array(N)].map(async () => { const pg = await b.newPage({ viewport: { width: 1280, height: 704 } }); while (k < list.length) { const id = list[k++], t = Date.now(); try { await job(pg, id); console.log(id, ((Date.now() - t) / 1000).toFixed(1) + 's'); } catch (e) { bad++; console.log(id, 'FAILED', e.message.split('\n')[0]); } } }));
-await b.close(); srv.close(); if (mode === 'stills') { const f = `${out}/check.json`, old = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f)) : {}; fs.writeFileSync(f, JSON.stringify({ ...old, ...check }, null, 0)); }
+const t0 = Date.now(); let k = 0; await Promise.all([...Array(N)].map(async (_, w) => { const pg = await B[w % B.length].newPage({ viewport: { width: 1280, height: 704 } }); while (k < list.length) { const id = list[k++], t = Date.now(); try { await job(pg, id); console.log(id, ((Date.now() - t) / 1000).toFixed(1) + 's'); } catch (e) { bad++; console.log(id, 'FAILED', e.message.split('\n')[0]); } } }));
+await Promise.all(B.map(x => x.close())); srv.close(); if (mode === 'stills') { const f = `${out}/check.json`, old = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f)) : {}; fs.writeFileSync(f, JSON.stringify({ ...old, ...check }, null, 0)); }
 console.log(`${mode}: ${list.length - bad}/${list.length} ok in ${((Date.now() - t0) / 1000).toFixed(0)}s`); process.exit(bad ? 1 : 0);

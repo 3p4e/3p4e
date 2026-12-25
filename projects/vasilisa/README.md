@@ -1,13 +1,23 @@
 # Story 32: Vasilisa and Baba Yaga
 
-Status 25 Dec 2026: design stage. The style is not chosen yet; nothing has been rendered on a GPU and nothing has been spent.
+Film pair (film rule 9, `film_style.json`): **Russian folk countryside + Rembrandt**, chosen by the owner on 25 Dec 2026. 50 shots, 171.7 s, music only.
 
-- `style_gallery.html`: open in a browser. Six design styles (Russian, Chinese, Greek, Roman, Indian, Tokyo) in colour, clay and wireframe, the prince-and-eagle frames, and the written looks.
-- Painting styles (Van Gogh, Rembrandt, Leonardo) come first in the gallery. Make them: `cd previz && node render.mjs paint all 3`, then `python3 painter.py` (needs `opencv-python-headless`), then `python3 gallery.py`.
-- `previz/styles.html`: the scene behind the six styles, one story moment (S22). Render: `cd previz && node render.mjs styles all 3`, then `python3 gallery.py`. First run `npm ci` in `projects/b2b-studio/render/previz`.
-- `previz/shots.js`, `cast.js`, `sets.js`, `film.html`: blocking and cameras for all 50 shots. These still use the OLD plain design and must be rebuilt in the chosen style.
-- `render/jobs.json`: draft jobs from the old design; re-export with `previz/export.mjs` once the style is chosen.
-- `box/`, `tools/`: GPU box and assembly scripts. Syntax-checked only; never run on a box.
+## How the film is made
+1. **Low-poly 3D film (free, on our machine).** `previz/` builds every shot in JavaScript (three.js): sets, characters, poses, camera. It gives two things per shot: a colour picture of frame 0 and a depth film (near = white).
+2. **Painted first frames (GPU box).** Qwen-Image-Edit-2511 repaints frame 0 in the film's look, with the character sheets as reference.
+3. **Final clips (GPU box).** LTX-2.5 starts from the painted frame and follows the depth film (`run_ltx.py`, Lightricks' Union Control workflow). The low-poly picture never appears in the film.
+4. **Cut.** `tools/assemble.py`: trim, one music bed, studio outro, one 720p file; then the QA gate.
 
-The local renders are guides for camera, layout and design. The final film look comes from approved keyframes.
-Blocked: the Hugging Face token has expired, so the gated LTX Layout-To-Render adapter cannot be downloaded.
+## Commands
+```bash
+cd previz && node render.mjs stills all 4 && node render.mjs sheets all 4 && node render.mjs depth all 4 && node export.mjs   # once before: npm ci in projects/b2b-studio/render/previz
+python3 tools/preflight.py --net
+bash tools/make_onstart.sh 200 225 > /tmp/on.sh; python3 ../b2b-studio/tools/vast_box.py create OFFER /tmp/on.sh 140          # 48 GB card; destroys itself after 225 min
+python3 tools/boxio.py key ID; export BOX="IP PORT"      # SSH goes through our relay: a cloud session can only send HTTPS
+python3 tools/boxio.py put box/setup.sh /workspace/setup.sh; python3 tools/boxio.py run 'cd /workspace; setsid nohup bash setup.sh kf > setup.log 2>&1 < /dev/null &'
+# pictures: run_kf.py sheets | keyframes    then `setup.sh ltx` (deletes the image models, installs LTX)    then run_ltx.py --check, proof, full
+python3 tools/boxio.py pull /workspace/vas/cand work/cand; python3 tools/approve.py status
+```
+Choices are recorded in `work/approvals.json` (`tools/approve.py`); nothing downstream runs without them. `box/`: scripts for the box. `style_gallery.html`: the style comparison that led to the choice.
+
+The gated Layout-To-Render adapter is not used: the Hugging Face token has expired. Union Control is open, but its card says it was trained on LTX-2.3; Lightricks ships an official workflow for it with LTX-2.5.

@@ -17,7 +17,8 @@ def load(p):
     if j.get("drawing_style") not in D: e.append(f"drawing style {j.get('drawing_style')!r} is not in the catalogue")
     if not str(j.get("owner_approved") or "").strip(): e.append("the owner's approval of the pair is not recorded")
     return j, e
-def prompt(j): s, d = S[j["setting"]], D[j["drawing_style"]]; return f"Setting: {s['prompt']}. Drawing style: {d['prompt']}."
+def prompt(j):   # clothes stay in the character descriptions: in a shared sentence they would dress every figure alike
+    s, d = S[j["setting"]], D[j["drawing_style"]]; return f"Setting: {s['name']} ({s['time']}), {s['place']}, {s['ornament']}. Drawing style: {d['prompt']}."
 def main(a):
     if not a:
         for t, m in (("SETTINGS", S), ("DRAWING STYLES", D)): print(f"{t} ({len(m)})"); [print(f"  {k:18} {v['name']}") for k, v in m.items()]
