@@ -275,6 +275,8 @@ Evidence, limits and the adopt / try / reject table: `docs/LTX25_VFX_TUTORIALS_L
 - **Layout guide (official method):** grey blocky playblast, strength 1.0, first frame = the finished look made from the first layout frame. Prompt the look, not the geometry.
   It copies the shapes it gets, so a client product needs a camera-only guide or proxy geometry from official photos or CAD, never generic blocks.
 - **Repeatability:** record model sha256, ComfyUI and node commits, workflow and seed with every delivered film; unload models before a run that must match an earlier one.
-  Not built yet: `setup_full.sh` still installs the newest commits.
-- **QA addition:** compare product and wardrobe colour between the first and last frame of every clip.
+  Installer with fixed versions: `render/clean_box/` (README there). It awaits the owner's GPU test; until it passes, `setup_full.sh` stays in use and installs the newest commits.
+- **QA addition:** put the first and last frame of every clip side by side: same person, same colours, same number of parts and limbs, same light on the set. Then watch the critical second in slow motion:
+  a correct last frame does not prove a correct clip.
+- **Comparing models or seeds:** label the clips A, B, C and score them before looking at the names.
 - **Engine:** LTX-2.5 stays the default. Explosions and mechanical assembly are its weak spots; a Wan 2.2 trial on such a shot needs the owner's approval first.

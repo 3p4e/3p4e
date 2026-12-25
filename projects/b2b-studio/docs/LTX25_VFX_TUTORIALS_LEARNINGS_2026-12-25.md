@@ -46,7 +46,7 @@ So everything below is **said by the presenter** unless it is marked *official c
 | **Adopt** | Two-stage and guided jobs: both sides divisible by 64; frames 8n+1 | official card + S1 |
 | **Adopt** | Record per job: model file sha256, ComfyUI and node commits, workflow, seed. Unload models before a run that must be repeatable | S1; our gap 2.6 |
 | **Adopt** | With a guide, prompt the finished look and not the geometry [S1 9:25]; never write "clay" or "3D" *(official card)* | the guide already carries geometry |
-| **Adopt** | QA: compare product and wardrobe colour in the first and last frame | all three models drifted the suit colour while running [S3 22:24] |
+| **Adopt** | QA: compare product and wardrobe colour in the first and last frame | all three models changed the suit colour while running [S3 20:57, 22:33] |
 | **Adopt** | One approved portrait; every other keyframe is an edit of that same portrait [S3 2:56-3:46] | matches our "edit the approved keyframe" rule |
 | **Try** | Layout guide at 1.0 in the A/B test, with accurate proxy geometry | gap 2.2 |
 | **Try** | Wan 2.2 for one explosion/physics shot and one mechanical-assembly shot, against LTX with the same keyframe | S3 scored Wan 9 to LTX 6 and 9 to 7; LTX's fin "melted" and its robot had rubber legs |
@@ -77,6 +77,13 @@ Both hold only if client products get either a camera-only guide or proxy geomet
 - H3's lead with people does not change our licence rule (section 6 of the standard).
 - The comparison used fast low-step versions of Wan and H3, so it says little about their full quality.
 
+**Second reading (a fourth document from the owner, 25 Dec, is a cleaner transcript of this same video, not a new source). What it adds:**
+- **Defects that a single frame hides.** A different person in the frame (a man with a beard) [8:05]; a crack that heals after the flash [14:05]; a figure walking out of smoke [14:14]; an extra arm or leg for a moment
+  [18:55-19:05]; the light on the whole set turning teal [20:41]. In the robot test every clip reached the given last picture, yet two lost their large arms on the way [18:47-18:55]: a correct last frame does not prove a correct clip.
+- **How it checks:** first and last frame side by side, count the fixed parts [11:50]; slow motion on the one critical second [13:16]; clips judged as A, B, C before the names are shown [2:12].
+- **Three questions, 0 to 3 points each:** same thing from start to end, natural motion, did what was asked [1:49-1:57]. Short enough for our A/B sheet.
+- **One job per clip:** "remove the old part, insert the new one, light comes on" within 5 s was finished by one model of three [8:15-8:32]. This supports our one-action rule.
+
 ## 5. Alpha Gen in one box (only if we run the trial)
 Empty prompt; negative = one space; remap -0.4 to 1.03; save 16-bit; review on checkerboard and as a black/white matte [S1 13:00-13:41]. Official limit about 145 frames and 1088 px; longer clips ran with some change in behaviour
 [S2 1:26-3:29, 9:11]. You cannot choose the subject [S2 20:11]; isolate it first with a mask and Clean Plate [S1 15:17-16:19]. Look for: shadow at the bottom, halo, holes in open mouths,
@@ -94,7 +101,7 @@ The run on the owner's own computer (`yt2agent fetch` then `yt2agent frames`), o
 ## 7. Next steps, in order
 1. DONE 25 Dec: layout and `wirecam` variants in `ab_test.py`, `clay` mode in `render/previz`. Lesson: a plain background hides the camera move (mid-glide the first clay guide
    was a still image), so a layout guide needs set detail. The model copies that detail, so the keyframe must show the same set.
-2. Pin commits and record model hashes in `setup_full.sh` and `ltx_batch.py` (free; needs one test on a box).
+2. WRITTEN 25 Dec, owner tests on a GPU: `render/clean_box/` installs fixed versions with checksums, writes a build record and compares two renders frame by frame.
 3. Owner accepts the Hugging Face terms for Alpha-Gen, Clean-Plate and Water-Simulation, so their cards can be read.
 4. One GPU session for the A/B test and the Wan trial, after owner approval of the spend.
 5. Legal point: the LTX licence summary says transfer of fine-tunes may need a paid licence. Check before a LoRA is ever handed to a client.
