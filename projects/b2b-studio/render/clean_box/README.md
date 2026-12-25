@@ -42,6 +42,6 @@ Change one thing at a time in `versions.env`, repeat the test, then commit. For 
 `uv pip compile` with `--python-version 3.12 --python-platform x86_64-manylinux_2_28 --index https://download.pytorch.org/whl/cu126 --index-strategy unsafe-best-match --exclude-newer <date> --generate-hashes`.
 
 ## Known open points
-- **Text encoder:** our file comes from a third-party copy made 13 Aug. The official file is 2,612 bytes smaller, so it is not the same file. We keep the one our films used. Moving to the official
+- **Text encoder:** our file comes from a third-party copy made 13 Aug. The official file is 2,412 bytes smaller, so it is not the same file. We keep the one our films used. Moving to the official
   file needs a Hugging Face login, a new checksum and a new test.
 - `setup_full.sh` is unchanged and still installs the newest versions. Replace it only after this test passes.

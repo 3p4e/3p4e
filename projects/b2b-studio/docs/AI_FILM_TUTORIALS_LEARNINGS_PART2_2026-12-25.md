@@ -66,7 +66,7 @@ S6 found HappyWan better than Seedance 2.5 in every test, but with one shown tak
 - BytePlus gives 2 million free tokens per model, about 8 clips of 5 s at 1080p by the presenter's count [S4 6:06-6:25]. "Unlimited" is not true there. The owner has excluded Seedance.
 - Client pictures never go to sites whose terms we have not read. The free upscaler is said to run on the user's own computer [S4 10:55-11:03]; it sharpens 480p, while we already deliver 720p.
 
-## 5. Proposed trial: Blender for one mechanical shot (not started)
+## 5. Trial: Blender for one mechanical shot (running; scripts in `render/blender/`)
 - **Why:** AI video invents parts. S7 found the same with AI-built models: built from nothing they look like plastic or a cartoon; a ready-made model fixed it [S7 1:05-1:21, 5:53-6:20].
 - **How:** a client's CAD file or an own model, one 5 s exploded view or cutaway, our three gates, Blender's EEVEE renderer. Compare with LTX on the same shot, scored blind (A/B).
 - **Limits:** needs a CAD file or a properly licensed model; free download sites have a different licence per model. Realistic materials and light take skill, so it may look worse than LTX at first.
@@ -99,6 +99,19 @@ wrong size [S5 8:44]; glow around the eyes at a blink [S8 7:05]; a jump towards 
 - **What it means for our budget (our estimate):** at our measured 88 s and $0.57/h, 355 LTX clips of 5 s would take about 8.7 hours and $5. Rendering is cheap; **reviewing 355 clips is the real cost**. Plan several takes for hero shots only, and review them blind.
 - S9 and S5 agree on two points: cast and empty places come before video, and corrections are given as "what I see, what I want to see".
 
+## 8. S10: animation made only with code
+S10 shows 40 animations written as code by an AI model, no video model and no images [S10 0:22-0:45]. Read from the owner's transcript, video not watched. Weak evidence: the maker chose the best results and sells a course [S10 0:45, 5:36-5:54].
+
+| Verdict | What | Source |
+|---|---|---|
+| **Adopt** | Look at the film in motion before calling it done. The model there judged only still pictures and "never saw a single one of them move" | [S10 14:53-15:12] |
+| **Adopt** | Check in numbers that solid parts do not pass through each other: a wing went through an arm, a sleeve through a face | [S10 13:39, 14:45] |
+| **Adopt** | Motion must have a cause: the page pulls the paper up, so nothing just appears | [S10 7:36-7:43] |
+| **Try** | Code animation for maps, diagrams, technical and line-drawn films: one continuous camera move, sharp lines | [S10 8:34-8:42, 12:18-12:35] |
+| **Reject** | Code-made people for premium films: skin "a bit like plastic", a child "more like a doll" | [S10 15:34-15:40] |
+
+Cost named there: about $680 at pay-per-use prices for 40 films, so about $17 each, one attempt per film [S10 0:38, 15:21].
+
 ## References
 1. S4: "China Just Changed AI Video FOREVER! 3 FREE AND UNLIMITED Higgsfield Alternatives". https://www.youtube.com/watch?v=1iZdW7L1J68 (owner's transcript; video not watched; the same applies to 2-5)
 2. S5: "How to Make Ultra-Realistic AI Short Film With HappyWan (Full Breakdown)". https://www.youtube.com/watch?v=XRfKURAs0nw
@@ -111,3 +124,4 @@ wrong size [S5 8:44]; glow around the eyes at a blink [S8 7:05]; a jump towards 
 9. pi-H3 model card and licence. https://huggingface.co/Lakonik/pi-H3 ; method paper: https://doi.org/10.48550/arXiv.2611.22287 (not read, listed by the card)
 10. S9: "Muse Video 2 Makes Absolute Cinema (Full Breakdown)". https://www.youtube.com/watch?v=s2-LIwEI2cQ (owner's transcript; video not watched)
 11. Our own H3 licence notes: `MINIMAX_H3_LICENCE_AND_PLAN.md`
+12. S10: "I Pushed Claude Opus 5.6 to Its Limit: 40 Animations in One Night". https://www.youtube.com/watch?v=jbFwfwpiu3I (owner's transcript; video not watched)
