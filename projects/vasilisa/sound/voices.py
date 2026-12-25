@@ -10,7 +10,7 @@ CAST = {"N": ("Sulafat", "Warm, unhurried storyteller by the fire, native Macedo
 L = json.load(open(f"{R}/plan.json"))["lines"]
 wd = lambda s: re.sub(r"[^\w\s]", " ", s.lower().replace("ѝ", "и")).split()
 def take(i, k):
-    l = L[i]; v, st = CAST[l["who"]]; f = f"{W}/{i:02d}_{l['who']}_{k}.wav"
+    l = L[i]; v, st = CAST[l["who"]]; st += ", every word distinct" if i in (14, 16) else ""; f = f"{W}/{i:02d}_{l['who']}_{k}.wav"
     if not os.path.exists(f):
         r = gemini.call("gemini-3.8-flash-tts", {"contents": [{"role": "user", "parts": [{"text": l["mk"], "speech_metadata": {"style": st}}]}], "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {"voiceConfig": {"voice": v}}}})
         a, m = gemini.audio(r); open(f + ".raw", "wb").write(a)

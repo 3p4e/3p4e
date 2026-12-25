@@ -22,7 +22,7 @@ LINES = [
  (97.7, 103.7, "N", "Метеше, готвеше. А ноќе куклата ѝ помагаше.", "She swept, she cooked. And at night the doll helped her.", "Sweeping, then the glowing grain"),
  (107.6, 110.3, "N", "Сè беше сторено.", "Everything was done.", "On her tired smile"),
  (117.6, 120.4, "B", "Земи го твојот оган.", "Take your fire.", "Her back is to us"),
- (124.8, 127.4, "N", "Дома ја чекаа.", "They were waiting at home.", "Dry and short; the calm before the light"),
+ (124.8, 127.4, "N", "Дома ја чекаше маќеата.", "At home the stepmother was waiting.", "Dry and short; the calm before the light"),
  (139.0, 146.0, "N", "Во големиот град ја прибра една стара шивачка.", "In the great city an old seamstress took her in.", "City, then the bow"),
  (146.9, 152.3, "N", "Со игла и злато, Василиса извезе птица.", "With needle and gold, Vasilisa embroidered a bird.", "Ends on the golden bird"),
  (158.5, 159.9, "T", "Кој го извезе ова?", "Who made this?", "His mouth opens in wonder just here"),
