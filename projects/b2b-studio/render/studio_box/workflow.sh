@@ -6,7 +6,7 @@
 #   workflow.sh ltx FILE.json                       5 s clips from keyframes with LTX-2.5 -> /workspace/out
 set -euo pipefail
 export PATH=/venv/main/bin:$PATH; W=/workspace; R=$W/render; HERE=$(cd "$(dirname "$0")" && pwd); say() { echo "$(date +%T) $*" | tee -a $W/workflow.log; }
-UV=$W/uvtool/bin/uv; HD_REV=0b0901d99f200389e138c61946af1185f5f49a13; FILMS=$W/out3d; KF=$W/v3bundle/kf; mkdir -p $FILMS $KF
+UV=$W/uvtool/bin/uv; HD_CODE=2c2d29ff729e48f33e41f49edfdbd81d5ac103b4; HD_REV=0b0901d99f200389e138c61946af1185f5f49a13; FILMS=$W/out3d; KF=$W/v3bundle/kf; mkdir -p $FILMS $KF
 uvtool() { [ -x $UV ] || { source $R/clean_box/versions.env; python3 -m venv $W/uvtool; $W/uvtool/bin/pip install -q "uv==$UV_VERSION"; }; }
 
 setup_blender() {
@@ -18,8 +18,8 @@ setup_blender() {
   (cd $R/blender && $W/venv3d/bin/python check_mesh.py && $W/venv3d/bin/python atp_synthase.py check $W/pdb | tail -2); say BLENDER_READY
 }
 setup_keyframes() {
-  uvtool; [ -d $W/HiDream-O1-Image ] || git clone -q --depth 1 https://github.com/HiDream-ai/HiDream-O1-Image $W/HiDream-O1-Image
-  git -C $W/HiDream-O1-Image rev-parse HEAD > $W/hidream_commit.txt                        # write this commit down with the first accepted keyframe
+  uvtool; [ -d $W/HiDream-O1-Image ] || { git init -q $W/HiDream-O1-Image; git -C $W/HiDream-O1-Image fetch -q --depth 1 https://github.com/HiDream-ai/HiDream-O1-Image $HD_CODE; git -C $W/HiDream-O1-Image checkout -q --detach FETCH_HEAD; }
+  git -C $W/HiDream-O1-Image rev-parse HEAD > $W/hidream_commit.txt
   [ -d $W/venv_img ] || python3 -m venv --system-site-packages $W/venv_img
   python3 -m pip freeze | grep -iE '^(torch|torchvision|torchaudio)==' > $W/torch_pin.txt
   $W/venv_img/bin/pip install -q -c $W/torch_pin.txt "transformers==4.57.1" "diffusers==0.36.0" accelerate einops scipy safetensors sentencepiece "huggingface_hub[hf_transfer]"

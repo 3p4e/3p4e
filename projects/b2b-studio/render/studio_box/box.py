@@ -8,7 +8,7 @@ Rent with tools/vast_box.py create OFFER render/studio_box/onstart.sh 180, then:
 Not for H3 material: the relay is in Germany."""
 import base64, hashlib, os, shlex, shutil, sys, time
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../tools")); import remote as r
-K = "/opt/abra-v3/abra_v3_key"; UP = "/opt/stacks/_upload"; CH = 1_500_000
+K = "/opt/abra-v3/abra_v3_key"; UP = "/opt/stacks/_upload"; CH = 1_000_000
 
 
 def opt(ip, port): return f"-i {K} -o BatchMode=yes -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile=/tmp/kh_{ip}_{port} -o ConnectTimeout=20 -o ServerAliveInterval=15"

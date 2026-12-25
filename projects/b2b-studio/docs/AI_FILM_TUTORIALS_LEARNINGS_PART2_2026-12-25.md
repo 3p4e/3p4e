@@ -66,11 +66,12 @@ S6 found HappyWan better than Seedance 2.5 in every test, but with one shown tak
 - BytePlus gives 2 million free tokens per model, about 8 clips of 5 s at 1080p by the presenter's count [S4 6:06-6:25]. "Unlimited" is not true there. The owner has excluded Seedance.
 - Client pictures never go to sites whose terms we have not read. The free upscaler is said to run on the user's own computer [S4 10:55-11:03]; it sharpens 480p, while we already deliver 720p.
 
-## 5. Trial: Blender for one mechanical shot (running; scripts in `render/blender/`)
+## 5. Trial: Blender for one mechanical shot (done 25 Dec; scripts in `render/blender/`)
 - **Why:** AI video invents parts. S7 found the same with AI-built models: built from nothing they look like plastic or a cartoon; a ready-made model fixed it [S7 1:05-1:21, 5:53-6:20].
 - **How:** a client's CAD file or an own model, one 5 s exploded view or cutaway, our three gates, Blender's EEVEE renderer. Compare with LTX on the same shot, scored blind (A/B).
 - **Limits:** needs a CAD file or a properly licensed model; free download sites have a different licence per model. Realistic materials and light take skill, so it may look worse than LTX at first.
 - **Pass:** every part keeps its shape and count, and the owner finds it premium.
+- **Result:** first half passed: Blender keeps every part; LTX, given the same first and last frame, added a fourth planet gear and melted teeth (one clip, distilled model, not scored blind). The owner has not judged the look yet. Times: `render/studio_box/README.md`.
 
 ## 6. Additions to the defect list
 The same action happens twice [S6 6:28]; an invented logo appears on clothing [S6 9:16-9:32]; an object folds into itself [S6 11:52]; a foot slides off its support [S6 7:38-7:47]; place and direction stop making sense [S6 10:08-10:22];

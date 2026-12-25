@@ -1,6 +1,6 @@
 # Studio box: one Vast box for the whole generation workflow (25 Dec 2026)
 
-**Status: written, not yet run on a GPU box.** The Blender stage is tested on a processor. HiDream setup follows our 5 Dec bake-off scripts; LTX uses `clean_box`.
+**Status: every stage ran on a real box on 25 Dec 2026** (RTX 6000 Ada, Taiwan, $0.72 per hour).
 
 | Stage | Engine | When |
 |---|---|---|
@@ -10,5 +10,29 @@
 | Motion | LTX-2.5 distilled (`clean_box`) | everything that needs people, nature, atmosphere |
 
 **Box:** 48 GB RTX 6000 Ada, L40S or similar, driver 560+, 180 GB disk, 700+ Mbit/s, allowed territory. Not the RTX PRO 5000/6000 generation: our pinned PyTorch is built for CUDA 12.6.
-**First run:** `workflow.sh setup all`, `blender atp`, `blender gearbox`, `keyframes jobs/test_keyframes.json`, `ltx jobs/ab_blender_vs_ltx.json`. Pull everything, check it, destroy the box.
-**Rules:** pre-rent checklist and self-destroy cap from `VIDEO_STANDARD_PRACTICE.md`, section 7. No account keys on the box.
+**Access:** cloud sessions have no SSH, so everything goes through our relay (`box.py`). The relay dropped connections often during the run; downloads resume in 1 MB pieces. Not for H3 material.
+
+```bash
+python3 tools/vast_box.py credit && python3 tools/vast_box.py scan 46
+python3 tools/vast_box.py create OFFER_ID render/studio_box/onstart.sh 180
+python3 render/studio_box/box.py key BOX_ID
+tar czf /tmp/render.tgz render/blender render/studio_box render/clean_box render/ltx_batch.py && python3 render/studio_box/box.py put IP PORT /tmp/render.tgz /workspace/render.tgz
+python3 render/studio_box/box.py run IP PORT 'cd /workspace && tar xzf render.tgz && bash render/studio_box/first_run.sh && bash render/studio_box/rest.sh'
+python3 render/studio_box/box.py get IP PORT /workspace/pack.tgz pack.tgz
+python3 tools/vast_box.py destroy BOX_ID
+```
+
+| Measured on this box | Time |
+|---|---|
+| Blender ATP film, final, 192 frames | 0.8 s per frame (about 40 s on our 4 processor cores) |
+| Blender gearbox, final, 120 frames | about 2.2 s per frame |
+| HiDream keyframe, 2560x1440, 50 steps | about 80 s with loading |
+| LTX-2.5 distilled, 1280x704, 121 frames | 88 to 112 s per clip |
+| Setup of all three stages | about 15 minutes |
+
+**Repeat test:** the same LTX job rendered twice gave 121 identical frames on this box. A second box is not tested.
+**LTX against Blender, gearbox:** LTX got the exact first and last frame, still added a fourth planet gear and melted teeth in between. 
+**LTX on ATP synthase (first frame only):** the shaft became a gold wheel and the head came apart.
+**HiDream on the gearbox prompt:** handsome picture, impossible machine (loose collar, no planet gears), faint square blocks on the plain wall. Look for those blocks on every plain background.
+Mechanics and molecules stay in Blender.
+**Rules:** pre-rent checklist from `VIDEO_STANDARD_PRACTICE.md`, section 7. The box destroys itself after 3 hours. No account keys on the box.

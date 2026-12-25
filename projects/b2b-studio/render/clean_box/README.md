@@ -2,7 +2,7 @@
 
 Installs LTX-2.5 on an empty GPU box with exact versions and checksums, and stops on the first mismatch.
 
-**Status:** rehearsed locally without a GPU: full package install, ComfyUI start, the node check, and correct stops on a changed file, wrong checksum, old driver and busy port. **Not yet run on a GPU**: the 38 GB model download and real rendering are untested. That is the owner's test below.
+**Status: run on a real GPU on 25 Dec 2026** (RTX 6000 Ada, driver 595.91, image from `tools/vast_box.py`): install without a mismatch, one job rendered twice, all 121 frames identical. Not tested: a second box, other GPU models. Rehearsed locally: correct stops on a changed file, wrong checksum, old driver and busy port.
 
 | Part | Fixed to | Where |
 |---|---|---|
