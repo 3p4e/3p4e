@@ -43,6 +43,19 @@ Fallback models that do list Macedonian. We have **not** run any model on this p
 | B | Baba Yaga | Very old woman, low, dry, raspy, amused. Not a cartoon witch |
 | T | Tsar | Man, calm, clear, full of wonder |
 
+**Ready voice descriptions for VoxCPM2** (`voice=` in section 6). Make three versions of each: A as written, B with a darker or lighter tone, C older or younger. Send the owner A, B and C for the storyteller and Baba Yaga to choose from.
+
+| Code | Description |
+|---|---|
+| N | A woman in her fifties, warm dark velvety voice, low pitch, slow and intimate, telling a bedtime story by the fire |
+| M | A woman in her thirties, soft thin breathy voice, weak and very tender, slow, almost whispering but every word clear |
+| S | A woman in her forties, cold hard bright voice, sharp and haughty, giving an order, no warmth |
+| V | A girl of fourteen, light clear high voice, shy and frightened, polite, a little breathless |
+| B | A very old woman, low dry cracked raspy voice, slow, amused and dangerous |
+| T | A man in his forties, deep round resonant voice, calm, quietly amazed |
+
+The description sets the voice and the mood. It does not teach the model Macedonian pronunciation, so judge the accent separately.
+
 **Keep each voice the same.** For each role, first make one clean 5-10 s Macedonian clip you like. Then use that clip as the reference voice for all lines of that role. This matters most for the storyteller. A reference clip with a foreign accent passes that accent on, so choose it for the accent first. If no invented voice sounds Macedonian, ask the owner for a 10 s recording of a Macedonian speaker who agrees to it.
 
 ## 5. The lines
