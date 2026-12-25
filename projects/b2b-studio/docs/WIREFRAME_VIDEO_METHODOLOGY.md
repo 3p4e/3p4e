@@ -41,10 +41,15 @@ swap, Cloudflare purge.
 Lightricks publishes an adapter trained on LTX-2.5 for exactly this job: `LTX-2.5-22b-IC-LoRA-Layout-To-Render`. Input: a clay viewport or "a blocky playblast of
 simple shapes" plus a first frame that sets the look; it keeps the camera path and object placement. We already ran it at 1280x704 in `projects/az/clay/run_mt.py`;
 the log there says "follows reference" (`WORKFLOW_AZ.md` pipeline 1; it failed on the face and the fast spins melted). That is evidence for motion transfer, not yet for a product glide.
-- Clips: ab_A_text and ab_F10_clay, 3 seeds each = 6 clips, about $0.80 of render time at $2/h (estimate at 240 s per clip, setup extra).
+- Clips: ab_A_text, A2 (below) and ab_F10_clay, 3 seeds each = 9 clips, about $1.20 of render time at $2/h (estimate at 240 s per clip, setup extra).
 - Keyframe: painted over the clay's frame 0 (`kf/clay_first_frame.png` in the bundle), owner-approved. The grey frame itself is never the keyframe.
 - The blocks DO appear as objects. Fine for our generic First Stroke; for a real client product the blocks must match the approved product shape, or do not use it.
-- Known limit: A and F run in different pipelines (one stage int8, two stage bf16). Judge camera and geometry, not sharpness.
+- **Fix before renting: A and F run in different pipelines** (one stage int8, two stage bf16), so a win for F could come from the pipeline. Add a control A2: text-only through Lightricks' two-stage
+  `ltx_pipelines.distilled`, same bf16 weights, size, seeds and keyframe. F against A2 decides; A stays as the "what we do today" reference. Not yet in `ab_test.py`.
+  Small remaining difference: `distilled` checks that pictures lie inside the clip, so A2 takes the keyframe at frame 0, while F takes it at -1.
+- `--image <file> -1 1.0` is right: -1 means just before the first frame, not the last frame (official card and code). The first output frame can therefore differ slightly from the keyframe.
+- Size: the card's recipe is 1920x1088 (stage 1 at 960x544). Our 1280x704 runs stage 1 at 640x352. It worked in AZ; if small parts melt, repeat at 1920x1088 before failing the method.
+- If the look drifts, add a middle and a last keyframe (`--image <file> <frame> 1.0`), as the card advises. Run this as its own variant.
 ### 5b. Stage 2: only if stage 1 fails
 B06/B09 camera depth, E06/E09 camera edges, D09 full depth (diagnostic, never delivery), optional Wan 2.2 Fun. There is no depth or edge adapter trained on LTX-2.5: the
 official LTX-2.5 workflow loads the LTX-2.3 Union Control adapter, and the docs say an LTX-2.3 card is not by itself a guarantee of LTX-2.5 compatibility.
@@ -59,13 +64,15 @@ measures sideways moves. `ltx_batch.py` now refuses jobs with a guide; before, i
 ### Tutorial example (portal2), the first real test (25 Dec)
 High-detail low-poly rebuild of the tutorial scene: chiselled rocks, hewn and carved portal blocks, leaf-by-leaf trees, equipped vehicle (`scene.js`, `detail.js`, `car_detail.js`),
 2x supersampled with contact shadow. Per shot, 73 frames, 1280x704: `node render.mjs portal2 clay 3` (also `wire`, `beauty`). Guides leave out light, dust and glow; the keyframe and prompt carry those.
+Requested detail level: "ultra high detailed low poly" (owner, 25 Dec). The card says simple blocks are enough, so detail is a style choice here, not a proven gain.
 Jobs and keyframe prompts: `render/previz/portal2_ltx_jobs.json`. Test shot: p04 (portal reveal); then p03 (side tracking).
 The motion score works on p04 (same camera +0.98, reversed -0.97, still +0.17). It does NOT work on p03 (same camera scores -0.25): the camera turns with the car, and the roof load and dust sit in the
 measured band. Judge p03 by eye against the clay clip.
 Check frame 0 of every shot first: shot 9 used to open inside a portal pillar.
 
 ## 6. When to use it
-ALL true: the camera move is the point; subject simple and rigid (vehicle, machine, architecture, product on a rail); no hands or faces; the move failed or drifted in text-only
+If every part must be exact (gears, molecules, client CAD), skip the video model and render the final in Blender (standard practice, section 14).
+Otherwise ALL true: the camera move is the point; subject simple and rigid (vehicle, machine, architecture, product on a rail); no hands or faces; the move failed or drifted in text-only
 tests. Skip for beauty shots, atmosphere, crowds, food, people. Expected share under 10 % of clips.
 
 ## 7. Status on 25 Dec 2026
@@ -74,14 +81,17 @@ tests. Skip for beauty shots, atmosphere, crowds, food, people. Expected share u
 | three.js previz, clay, depth, camera-only guide, wire, wirecam | done, tested on fs04 (free) |
 | CineBox blocking, cinebox-previz skill | done (aid only) |
 | ab_test.py plan/build/score/selftest | done, incl. clay (F) and edge (E) variants; not run on a GPU |
-| Tutorial example (portal2) | scene, clay and wire guides, prompts and test bundle done; keyframes and GPU test NOT run (Hugging Face token expired; keyframes and spend need the owner) |
+| Tutorial example (portal2) | scene, clay and wire guides, prompts and test bundle done; keyframes and GPU test NOT run (the adapter needs a valid Hugging Face token with its licence accepted; keyframes and spend need the owner) |
 | Photoreal keyframes for First Stroke | not made; need image-model GPU time and owner approval |
-| A/B test on a GPU | NOT run (no GPU credit: Modal closed, AMD credits pending) |
+| A/B test on a GPU | NOT run. Vast works (25 Dec, `render/studio_box`), but that setup has int8 LTX, HiDream and Blender only: still to add are the bf16 weights, the adapter, the LTX-2 code and Qwen-Image-Edit-2511 |
+| Same-pipeline control (A2) | NOT built; needed before the test |
+| LTX with exact first and last frames, no guide | tried 25 Dec on the gearbox: ends right, parts invented in between |
 | Higgsfield analysis as QA | piloted, adopted (about 1 credit per shot) |
 | Layout-To-Render on LTX-2.5 bf16 | motion transfer worked in projects/az; product glide UNVERIFIED |
 | Depth / edge guides on LTX-2.5 | UNVERIFIED (adapter is trained on LTX-2.3) |
 
 ## 8. Sources
 - Layout-To-Render card: https://huggingface.co/Lightricks/LTX-2.5-22b-IC-LoRA-Layout-To-Render (gated, LTX-2.x Community License)
+- Official pipeline code: https://github.com/Lightricks/LTX-2/tree/main/packages/ltx-pipelines (read 25 Dec 2026)
 - Union Control card: https://huggingface.co/Lightricks/LTX-2.3-22b-IC-LoRA-Union-Control
 - Adapter list and compatibility note: https://docs.ltx.io/open-source-model/integration-tools/ic-lo-ra-adapters

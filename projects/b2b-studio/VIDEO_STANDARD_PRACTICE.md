@@ -102,7 +102,9 @@ Motion prompt = **camera move + one clear action with physical cause + "X holds 
   not this cloud container. Move them box → Mumbai directly (Mumbai pulls over SSH); review them on the box/Mumbai or let the owner review.
 - Display only via the geo-gated path `pitch.bigdogma.tech/<token>/h3/` (files in `/opt/h3/web/<token>/`, nginx 404 for blocked IPs,
   list built monthly by `/opt/h3/tools/build_geo.py`). Credit "Made with MiniMax H3", label AI, no downloads, not as email attachments,
-  never on bigdogma.tech. Clean masters stay clean; anything handed out comes from `/opt/h3/marked/`. Rules file: `cut/h3_geo/README_H3_LICENCE.txt`.
+  never on bigdogma.tech, **never on open YouTube or social media** (viewable from the excluded territories). Clean masters stay clean; anything handed out comes from `/opt/h3/marked/`. Rules file: `cut/h3_geo/README_H3_LICENCE.txt`.
+- **Check the source before publishing or emailing.** `qa_gate.py` does not know which model made a film; so a pass says nothing about the licence. Trace every clip to its source file;
+  one H3 clip makes the whole film H3. An owner approval records a decision; it does not change the licence.
 - Studio revenue cap (US$20M/yr) and pass-through clause: `MINIMAX_H3_LICENCE_AND_PLAN.md`.
 
 ## 7. Boxes (Vast) — operating rules learned the hard way
@@ -278,8 +280,9 @@ Evidence, limits and the adopt / try / reject table: `docs/LTX25_VFX_TUTORIALS_L
   1536x864 is one-stage only (two-stage: 1536x896). 1280x720 fits neither. Frames stay 8n+1.
 - **Layout guide (official method):** grey blocky playblast, strength 1.0, first frame = the finished look made from the first layout frame. Prompt the look, not the geometry.
   It copies the shapes it gets, so a client product needs a camera-only guide or proxy geometry from official photos or CAD, never generic blocks.
+- **Holding the look:** a middle and a last keyframe help the picture hold through a layout shot *(official card)*.
 - **Repeatability:** record model sha256, ComfyUI and node commits, workflow and seed with every delivered film; unload models before a run that must match an earlier one.
-  Installer with fixed versions: `render/clean_box/` (README there). It awaits the owner's GPU test; until it passes, `setup_full.sh` stays in use and installs the newest commits.
+  Installer with fixed versions: `render/clean_box/` (README there). Passed on one GPU box on 25 Dec: same job twice, 121 identical frames. A second box is not tested. `setup_full.sh` still installs the newest commits.
 - **QA addition:** put the first and last frame of every clip side by side: same person, same colours, same number of parts and limbs, same light on the set. Then watch the critical second in slow motion:
   a correct last frame does not prove a correct clip.
 - **Comparing models or seeds:** label the clips A, B, C and score them before looking at the names.
@@ -300,3 +303,28 @@ Evidence and the adopt / try / reject table: `docs/AI_FILM_TUTORIALS_LEARNINGS_P
   Test only the faulty part in a 5 s clip, then keep the fix as a rule for the whole film. A frame from the approved take is the best reference for the next one.
 - **QA addition:** action repeated twice, invented logo on clothing, object folding into itself, wrong size, foot sliding off its support, jump towards the last frame.
 - **Watermarks:** never remove another tool's watermark. Free generator sites are not used for studio or client work.
+
+## 14. Shots built on a 3D scene (25 Dec 2026, from pull requests 123, 124 and 127 and our first GPU run)
+Method and test plan: `docs/WIREFRAME_VIDEO_METHODOLOGY.md`. Tool map: `docs/VIDEO_WORKFLOW_TOOLKIT_2026-12-24.md`. Box: `render/studio_box/README.md`.
+
+**Choose the route first**
+| The shot needs | Route | State |
+|---|---|---|
+| Every part exact: mechanics, molecules, client CAD | Render the final picture in Blender; no video model | two films rendered 25 Dec |
+| An exact camera path; subject simple and rigid; its shape may be approximate or matches approved geometry | Grey clay guide + LTX-2.5 Layout-To-Render at 1.0 | **not proven** on a product shot; test first |
+| Calm product, atmosphere, food, people | Keyframe + text | default |
+
+- **Exact first and last frames do not hold the middle.** LTX got both from Blender for the gearbox, and still added a fourth planet gear and melted teeth (one clip, distilled model, no layout guide).
+- **Clay guide:** grey shapes, camera and object motion only. Leave out light, dust and glow; the keyframe and prompt carry those. Give the set some detail, or a glide shows no movement.
+  Simple blocks are enough *(official card)*. Fine leaves and grass may flicker (our guess, untested).
+- **Client products:** the clay shapes appear in the film. Use geometry from official photos or CAD, or do not use this route. Depth and edge guides are a fallback only: that adapter is trained on LTX-2.3.
+- **Keyframe:** repaint the first clay frame with an image editor (Qwen-Image-Edit-2511), same framing, owner approves. The grey frame itself is never the keyframe.
+- **Look at frame 0 of every shot** before rendering. One shot opened with the camera inside a pillar.
+
+**Tests that can be trusted**
+- **Check the scorer on cases with a known answer first** (`ab_test.py selftest`), then score the guide against its own plan. A low score there means the scorer does not fit the shot: judge by eye. Portal shot 4 scores +0.98, shot 3 scores -0.25.
+- **Three seeds per variant.** The guide wins only if its lowest score beats the median of text-only, and the owner likes the clip.
+- **Change one thing only.** Guided and text-only clips must use the same pipeline, weights, size and seeds.
+- **A tool that cannot do the job must stop.** `ltx_batch.py` once ignored the guide and saved text-only clips under a guided name. Compare guided and text-only clips; identical files mean the guide was not used.
+- **A document can be older than the code.** Check the code and the latest merge before repeating "still open".
+- **Repository is public (checked 25 Dec).** No client data, keys, private links or unreleased pitches in it, its pull requests or its comments.
