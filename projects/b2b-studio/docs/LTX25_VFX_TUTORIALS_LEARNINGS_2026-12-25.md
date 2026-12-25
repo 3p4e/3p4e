@@ -83,6 +83,8 @@ Empty prompt; negative = one space; remap -0.4 to 1.03; save 16-bit; review on c
 shiny badges, glints in eyes. Fixes: new seed, more pixels with fewer frames, crop. The result is a matte; edge colour still needs correction [S2 11:11].
 
 ## 6. What to look at when the videos can be opened
+**Owner decision, 25 Dec 2026: frame check skipped.** Claims stay graded "said"; our own A/B test decides what we adopt. The list is kept for reference.
+
 - S1: 7:19 ID pass; 9:14 workflow; 11:12 rough comp against final; 13:24-14:45 mattes; 18:34 HDR; 24:24 LoRA leak; 26:25 difference test.
 - S2: 4:16 ghost; 7:25 halo; 12:06 mouth holes; 17:24 badge; 22:06 glass.
 - S3: 5:44 face; 8:05 hands; 11:50 flight; 14:05 explosion; 18:28 robot; 20:49 run.
