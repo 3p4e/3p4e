@@ -6,7 +6,7 @@ import gemini
 R = os.path.dirname(os.path.abspath(__file__)); W = os.path.join(R, "../work/sound/voice"); os.makedirs(W, exist_ok=True)
 CAST = {"N": ("Sulafat", "Warm, unhurried storyteller by the fire, native Macedonian, quiet and intimate"), "M": ("Vindemiatrix", "Very quiet, tender, tired, close to a whisper, clear words, native Macedonian"),
         "S": ("Kore", "Cold, haughty order, native Macedonian"), "V": ("Leda", "Young girl, shy and frightened but polite, native Macedonian"),
-        "B": ("Gacrux", "Very old woman, low, dry, raspy, amused, native Macedonian"), "T": ("Charon", "Quiet wonder, almost to himself, native Macedonian")}
+        "B": ("Gacrux", "Very old woman, low, dry, raspy, amused, native Macedonian"), "T": ("Charon", "A tsar full of wonder, calm and clear, speaking at normal volume, every word distinct, native Macedonian")}
 L = json.load(open(f"{R}/plan.json"))["lines"]
 wd = lambda s: re.sub(r"[^\w\s]", " ", s.lower().replace("ѝ", "и")).split()
 def take(i, k):
