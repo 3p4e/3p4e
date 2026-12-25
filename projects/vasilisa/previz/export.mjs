@@ -52,6 +52,9 @@ const MOV2 = {
   S09: 'She walks steadily to the right in side profile with a pail in each hand, and the camera slides right beside her at the same speed and distance, so her full figure keeps the same size in the middle of the picture while the log house and the two sisters drift out at the left and snowy firs pass behind her',
   S10: 'The stepmother shakes her finger while the young woman stands upright and still with her hands folded, lowering only her eyes, as the fire flickers calmly behind them',
   S14: 'The camera pushes in slowly on her calm face as she looks out into the night, her natural blue eyes wide with wonder, soft cold moonlight resting on her cheek and the warm candle behind her',
+  S16: 'The camera pushes in very slowly on the one glowing coal among the ashes as it dims and dies, and a thin thread of smoke rises, still and deserted',
+  S26: 'The camera pushes in slowly past her shoulder toward the open door as green light pours out and old Yaga steps forward onto the threshold, tall in the doorway, her grey hair stirring in the wind, only the two of them in the empty forest',
+  S33: 'She stands alone in the tidy room, wipes her brow with the back of her hand and smiles with relief, the camera pushes in gently on her as the fire glows brighter',
   S20: 'The camera tracks left beside her at walking pace past bare dark trunks and empty drifting mist, she is alone in the forest, then she turns her head sharply and listens',
 };
 const TAKE2 = {
