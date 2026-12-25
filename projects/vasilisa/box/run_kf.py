@@ -8,19 +8,23 @@ import argparse, json, os, shutil, subprocess, sys, time, urllib.error, urllib.r
 V = os.environ.get("VAS", "/workspace/vas"); C = os.environ.get("COMFY", "/workspace/ComfyUI"); BASE = "http://127.0.0.1:8188"
 UNET, TE, VAE = "qwen_image_edit_2511_fp8mixed.safetensors", "qwen_2.5_vl_7b_fp8_scaled.safetensors", "qwen_image_vae.safetensors"
 LORA = "Qwen-Image-Edit-2511-Lightning-8steps-V1.0-bf16.safetensors"
-T2I, T2I_LORA = "qwen_image_2512_fp8_e4m3fn_scaled.safetensors", "Qwen-Image-2512-Lightning-8steps-V1.0-bf16.safetensors"
+T2I, T2I_LORA = UNET, LORA   # the edit model also paints from text alone; lightx2v's Qwen-Image-2512 fp8 file gave pure noise in ComfyUI (25 Dec 2026)
 
 
 def log(*a): print(time.strftime("%H:%M:%S"), *a, flush=True)
 
 
-def graph(names, prompt, seed, w, h):
+NEG = "wooden doll, toy, figurine, mannequin, plastic, polygon model, cartoon, game graphics, palette knife blocks, oversaturated, text, signature, picture frame, canvas border, bird beak, elf ears"
+
+
+def graph(names, prompt, seed, w, h, full=0.0, blur=0):   # full = share of the layout that is repainted (20 steps, real guidance); 0 = fast 8-step mode
     if not names:   # text to image
         g = {"2": ("UNETLoader", {"unet_name": T2I, "weight_dtype": "default"}), "3": ("LoraLoaderModelOnly", {"model": ["2", 0], "lora_name": T2I_LORA, "strength_model": 1.0}),
              "4": ("ModelSamplingAuraFlow", {"model": ["3", 0], "shift": 3.1}), "5": ("CLIPLoader", {"clip_name": TE, "type": "qwen_image"}), "6": ("VAELoader", {"vae_name": VAE}),
              "7": ("CLIPTextEncode", {"clip": ["5", 0], "text": prompt}), "8": ("CLIPTextEncode", {"clip": ["5", 0], "text": ""}), "9": ("EmptySD3LatentImage", {"width": w, "height": h, "batch_size": 1}),
              "10": ("KSampler", {"model": ["4", 0], "positive": ["7", 0], "negative": ["8", 0], "latent_image": ["9", 0], "seed": seed, "steps": 8, "cfg": 1.0, "sampler_name": "euler", "scheduler": "simple", "denoise": 1.0}),
              "11": ("VAEDecode", {"samples": ["10", 0], "vae": ["6", 0]}), "13": ("SaveImage", {"images": ["11", 0], "filename_prefix": "vas"})}
+        if full: g["10"][1].update(model=["4", 0], steps=20, cfg=4.0); g["4"][1]["model"] = ["2", 0]; g["8"][1]["text"] = NEG; del g["3"]
         return {k: {"class_type": c, "inputs": v} for k, (c, v) in g.items()}
     g = {"2": ("UNETLoader", {"unet_name": UNET, "weight_dtype": "default"}),
          "1": ("ModelSamplingAuraFlow", {"model": ["2", 0], "shift": 3.1}), "3": ("CFGNorm", {"model": ["1", 0], "strength": 1.0}),
@@ -36,6 +40,9 @@ def graph(names, prompt, seed, w, h):
          "11": ("VAEDecode", {"samples": ["10", 0], "vae": ["6", 0]}),
          "12": ("ImageScale", {"image": ["11", 0], "upscale_method": "lanczos", "width": w, "height": h, "crop": "center"}),
          "13": ("SaveImage", {"images": ["12", 0], "filename_prefix": "vas"})}
+    if full:
+        g["10"][1].update(model=["3", 0], steps=20, cfg=4.0, denoise=full); g["8"][1]["prompt"] = NEG; del g["4"]
+        if blur: g["16"] = ("ImageBlur", {"image": ["21", 0], "blur_radius": blur, "sigma": blur / 3}); g["9"][1]["pixels"] = ["16", 0]   # soft colours keep the positions and drop the model's hard edges
     for i, n in enumerate(names):
         g[str(21 + i)] = ("LoadImage", {"image": n})
         for k in ("7", "8"): g[k][1][f"image{i + 1}"] = [str(21 + i), 0]
@@ -47,12 +54,12 @@ def req(path, data=None, t=60):
     return json.load(urllib.request.urlopen(r, timeout=t))
 
 
-def edit(src, dst, prompt, seed, size=None):
+def edit(src, dst, prompt, seed, size=None, full=0.0, blur=0):
     from PIL import Image
     names = []
     for s in src: names.append("vas_" + s.replace("/", "_")); shutil.copy(f"{V}/{s}", f"{C}/input/{names[-1]}")
     w, h = size or Image.open(f"{V}/{src[0]}").size; t0 = time.time()
-    try: pid = req("/prompt", {"prompt": graph(names, prompt, seed, w, h)}, 120)["prompt_id"]
+    try: pid = req("/prompt", {"prompt": graph(names, prompt, seed, w, h, full, blur)}, 120)["prompt_id"]
     except urllib.error.HTTPError as x: log("SUBMIT_ERR", dst, x.read().decode()[:600]); return False
     while time.time() - t0 < 900:
         time.sleep(1.5)
@@ -81,7 +88,7 @@ def todo(stage, only):
         if miss: wait.append((j["id"], miss)); continue
         for s in j["seeds"]:
             d = f"{V}/cand/{'sheets' if stage == 'sheets' else 'kf'}/{j['id']}_{s}.png"
-            if not os.path.exists(d): out.append((j["src"], d, j["prompt"], s))
+            if not os.path.exists(d): out.append((j["src"], d, j["prompt"], s, j.get("size"), j.get("full", 0), j.get("blur", 0)))
     return out, wait
 
 

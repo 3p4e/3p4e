@@ -8,7 +8,7 @@ BOX="IP PORT" names the box."""
 import base64, hashlib, os, shlex, sys, time
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.realpath(__file__)), "../../b2b-studio/tools")); import remote as r
-K, UP, CH = "/opt/abra-v3/abra_v3_key", "/opt/stacks/_upload", 1_500_000
+K, UP, CH = "/opt/abra-v3/abra_v3_key", "/opt/stacks/_upload", 1_000_000   # the relay cuts answers near 2 MB of base64
 def box(): return os.environ["BOX"].split()
 def opt(): ip, port = box(); return f"-i {K} -o BatchMode=yes -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile=/tmp/kh_{ip}_{port} -o ConnectTimeout=20 -o ServerAliveInterval=15 -o LogLevel=ERROR"
 def run(cmd, t=90): ip, port = box(); b = base64.b64encode(cmd.encode()).decode(); return r.relay(f"echo {b} | base64 -d | ssh {opt()} -p {port} root@{ip} bash 2>&1 | grep -v '^Welcome to vast.ai\\|^Have fun!'", t)
