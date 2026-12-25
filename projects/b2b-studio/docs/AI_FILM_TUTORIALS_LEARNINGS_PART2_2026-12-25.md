@@ -1,7 +1,7 @@
-# Five more AI film tutorials against our standard practice (25 Dec 2026)
+# Six more AI film tutorials against our standard practice (25 Dec 2026)
 
-Part 2 of `LTX25_VFX_TUTORIALS_LEARNINGS_2026-12-25.md` (S1-S3). The owner's Drive folder holds nine documents: the four already covered (two are the same video) and these five new ones.
-All five were read in full as transcripts. **The videos were not watched**, so every quality claim is "said", not "seen". Tags are `[source minute:second]`. Method in our own words.
+Part 2 of `LTX25_VFX_TUTORIALS_LEARNINGS_2026-12-25.md` (S1-S3). The owner's Drive folder holds ten documents: the four already covered (two are the same video) and these six new ones.
+All six were read in full as transcripts. **The videos were not watched**, so every quality claim is "said", not "seen". Tags are `[source minute:second]`. Method in our own words.
 
 ## 1. Sources and how far to trust them
 | Key | Video | Interest of the speaker | Weight |
@@ -11,6 +11,7 @@ All five were read in full as transcripts. **The videos were not watched**, so e
 | S6 | "One-Shot 45-Second Movie Scenes with HappyWan" (16 min) | **sponsored by Higgsfield** [S6 2:20-2:27] | low for the ranking (one take per model); useful for the defects it admits |
 | S7 | "Viral 3D Shorts with Antigravity" (12 min, Hindi) | gives away own skills; edits in Filmora | useful for the working order; income claims ignored |
 | S8 | "Best & Fastest Local AI Video Model? 24x Faster" (14 min) | Patreon | good: same image, prompt, size and frame count for every version; the card used for the main timing is not named |
+| S9 | "Muse Video 2 Makes Absolute Cinema" (19 min) | promotes Higgsfield and a free-use offer | **best of the six for method**; gives its real hit rate and shows its failures |
 
 ## 2. The three lessons worth most
 1. **Direct the scene, then write the prompt** (S5). Our prompts describe camera and action well, but rarely give **size** and **weight**, two things that make AI look fake.
@@ -75,6 +76,29 @@ S6 found HappyWan better than Seedance 2.5 in every test, but with one shown tak
 The same action happens twice [S6 6:28]; an invented logo appears on clothing [S6 9:16-9:32]; an object folds into itself [S6 11:52]; a foot slides off its support [S6 7:38-7:47]; place and direction stop making sense [S6 10:08-10:22];
 wrong size [S5 8:44]; glow around the eyes at a blink [S8 7:05]; a jump towards the last frame [S8 8:49].
 
+## 7. S9 in detail: how a four-minute trailer was kept consistent
+**The number to remember:** 355 generations, 46 used in the final edit, about 1 in 8 [S9 15:30]. Even this showcase threw most of its clips away. Quality came from selection and hard trimming: a 15 s scene gave 4 s to the trailer [S9 14:24].
+
+| Decision | Practice | Source |
+|---|---|---|
+| **Adopt** | **Look block:** four short headings (light, colour, lens and camera, film) at the top of every prompt. Lens and film stay the same; light and colour change with the place. A 500-rule style file failed, because the chat picked different rules each time | [S9 7:05-8:09] |
+| **Adopt** | Write rules that can be carried out ("light only from the lamps in the room"), not impressions ("moody", "cinematic") | [S9 1:45-1:57] |
+| **Adopt** | Settle the story before generating. A one-sentence change made finished clips useless | [S9 9:32-9:56] |
+| **Adopt** | Smallest test: when one thing is wrong, test only that in 5 s, then put the fix back | [S9 6:14-6:38, 18:53] |
+| **Adopt** | Turn every accepted fix into a standing rule for the film | [S9 5:08, 5:29-5:32] |
+| **Adopt** | Track a prop: where it is in each shot and when it moves | [S9 10:16, 10:44-10:58] |
+| **Adopt** | For a push-in write: one fixed lens, the operator walks closer, near things grow, far things keep their size. Otherwise it looks like a cheap zoom | [S9 12:06-12:22] |
+| **Adopt** | Use a frame from the approved take as the place reference for the next take | [S9 12:52-12:58] |
+| **Try** | Film faces from the shadow side: camera on the dark side, light from behind and across | [S9 10:07-10:38] |
+| **Try** | Acting block: why the person feels it, how they hide it, when control slips | [S9 8:32-9:04] |
+| **Try** | A few neutral city or detail shots as air between scenes | [S9 13:01-13:08, 15:24] |
+| **Reject** | Lists of what to avoid ("no pretty tears") | our positive-wording rule; S9 uses them [S9 8:58] |
+| **Not now** | Muse Video 2 through Higgsfield | hosted and closed to us; needs the owner's request. Free use is a limited offer, then 1 credit per second [S9 18:25-18:49] |
+
+- **What does not carry over:** Muse makes a 15 s scene with seven cuts and sound in one go. LTX gives us one 5 s shot, so we cut in the edit. The tricks above are said for Muse and are **untested on LTX**.
+- **What it means for our budget (our estimate):** at our measured 88 s and $0.57/h, 355 LTX clips of 5 s would take about 8.7 hours and $5. Rendering is cheap; **reviewing 355 clips is the real cost**. Plan several takes for hero shots only, and review them blind.
+- S9 and S5 agree on two points: cast and empty places come before video, and corrections are given as "what I see, what I want to see".
+
 ## References
 1. S4: "China Just Changed AI Video FOREVER! 3 FREE AND UNLIMITED Higgsfield Alternatives". https://www.youtube.com/watch?v=1iZdW7L1J68 (owner's transcript; video not watched; the same applies to 2-5)
 2. S5: "How to Make Ultra-Realistic AI Short Film With HappyWan (Full Breakdown)". https://www.youtube.com/watch?v=XRfKURAs0nw
@@ -85,4 +109,5 @@ wrong size [S5 8:44]; glow around the eyes at a blink [S8 7:05]; a jump towards 
 7. "Alibaba AI video model HappyWan creates 45-second clips with sound", YourStory. https://yourstory.com/ai-story/alibaba-ai-video-model-happywan-45-second-clips
 8. European Commission, Code of Practice on AI-generated content. https://digital-strategy.ec.europa.eu/en/policies/code-practice-ai-generated-content
 9. pi-H3 model card and licence. https://huggingface.co/Lakonik/pi-H3 ; method paper: https://doi.org/10.48550/arXiv.2611.22287 (not read, listed by the card)
-10. Our own H3 licence notes: `MINIMAX_H3_LICENCE_AND_PLAN.md`
+10. S9: "Muse Video 2 Makes Absolute Cinema (Full Breakdown)". https://www.youtube.com/watch?v=s2-LIwEI2cQ (owner's transcript; video not watched)
+11. Our own H3 licence notes: `MINIMAX_H3_LICENCE_AND_PLAN.md`

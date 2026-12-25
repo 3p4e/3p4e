@@ -1,6 +1,6 @@
 # LTX-2.5 tutorials against our standard practice (25 Dec 2026)
 
-Part 2 (five more videos): `AI_FILM_TUTORIALS_LEARNINGS_PART2_2026-12-25.md`.
+Part 2 (six more videos): `AI_FILM_TUTORIALS_LEARNINGS_PART2_2026-12-25.md`.
 
 Three YouTube tutorials, read in full from the owner's transcripts and compared with `VIDEO_STANDARD_PRACTICE.md`, the previz docs, the AZ work and
 `higgsfield/59-60`. Method in our own words, short quotes only. Tags are `[source minute:second]`.
