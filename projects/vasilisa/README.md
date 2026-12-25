@@ -35,8 +35,16 @@ The gated Layout-To-Render adapter is not used: the Hugging Face token has expir
 - `tools/fix_cap.py` repaints the bare model head in S47. S48 loses its first 9 frames so that the smile plays out.
 - Final picks: `takes.txt`.
 
-## Voices (owner decision, 2026-12-25)
-Speech is allowed for this film (exception to film rule 3, this film only); a music-and-effects version is kept beside it.
-Narrator: **Brielle** (owner's choice; `elevenlabs_v4` through Higgsfield). Proposed, waiting for the owner's ear: Vasilisa = Daisy, Baba Yaga = Opal or
-Gemini Gacrux, tsar = Desmond (Higgsfield); mother = Vindemiatrix, stepmother = Kore (Gemini TTS). Samples are in `work/sound/samples/` (not in git).
-Higgsfield stopped after 5 jobs on 2026-12-25 with a daily limit for an account in its "grace period": check the plan before the full recording.
+## Sound (owner decisions, 2026-12-25)
+Speech is allowed for this film (exception to film rule 3, recorded in `projects/b2b-studio/qa/SPEECH_ALLOWED.json` for `vasilisa_32_mk` only). No Higgsfield:
+only the Gemini API or free/open sources. The earlier Higgsfield samples (Brielle, Daisy, Opal, Desmond) are not used.
+
+| Part | Source | Script |
+|---|---|---|
+| Voices | Gemini TTS: narrator Sulafat, mother Vindemiatrix, stepmother Kore, Vasilisa Leda, Baba Yaga **Gacrux (owner's pick)**, tsar Charon | `sound/voices.py` |
+| Music | Lyria 4, the whole film in one timed request, take 3 (about $0.10 a take; carries Google's SynthID watermark) | `sound/score.py` |
+| Effects | BigSoundBank.com recordings (CC0), numbers in the `FX` list; doll shimmer made in code | `sound/mix.py` |
+
+Order: `plan.py`, `voices.py`, `score.py 1 2 3`, then `mix.py out/vasilisa_32.mp4`. It copies the picture and writes `out/vasilisa_32_mk.mp4` (voices) and
+`out/vasilisa_32_me.mp4` (music and effects only, for other markets). Recordings live in `work/sound/` (not in git).
+Lesson: a model asked to describe a 3-minute score reported silences and hits that are not there; trust measured levels.
