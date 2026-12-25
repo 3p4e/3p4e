@@ -1,5 +1,5 @@
 # Custom synthetic voices for our films: VoxCPM in ComfyUI (25 Dec 2026)
-Read from the maker's documentation, repositories and report. **Tested on a rented box the same day: results in section 7.** Nobody has listened yet; the owner's ear decides.
+Read from the maker's documentation, repositories and report. **Tested on a rented box the same day: results in section 7.** **The owner approved all six voices (A to F) on 25 Dec 2026** ("ALL GOOD").
 Standing rule unchanged: every film is music only; a voiced version is made only when a customer asks for it.
 
 ## 1. Answer
@@ -52,11 +52,11 @@ RTX 6000 Ada in Taiwan, 40 minutes, **$0.62** of the approved $1; box destroyed.
 
 | Test | Result | State |
 |---|---|---|
-| 1. A voice fit for a paid film | six voices, three takes each | **owner to judge** |
-| 2. Same person in 10 lines | see the table below | numbers good; **owner to judge** |
+| 1. A voice fit for a paid film | six voices, three takes each | **pass: all six approved by the owner** |
+| 2. Same person in 10 lines | see the table below | numbers good; covered only by the owner's general "ALL GOOD" |
 | 3. Words match the script | 140 English lines: no wrong word, brand, price or date | **pass** |
-| 4. Macedonian | same ten sentences, same transcriber [11]: Gemini 9% word errors, VoxCPM2 31% and 34% | **fail: keep Gemini** |
-| 5. Speaking close-up | LTX-2.5 with our voice file: mouth moves with the words, natural skin; 200 to 228 s per 5 to 6 s clip, with the card shared | looks right in stills; **owner to judge the timing** |
+| 4. Macedonian | same ten sentences, same transcriber [11]: Gemini 9% word errors, VoxCPM2 31% and 34% | **fail: keep Gemini** (the owner's "ALL GOOD" did not name Macedonian) |
+| 5. Speaking close-up | LTX-2.5 with our voice file: mouth moves with the words, natural skin; 200 to 228 s per 5 to 6 s clip, with the card shared | looks right in stills; covered only by the owner's general "ALL GOOD", so check the timing again on the first real clip |
 
 **How to hold one voice.** Similarity to the frozen reference (speaker recognition, ECAPA [10]; higher = more alike, average over ten lines):
 
