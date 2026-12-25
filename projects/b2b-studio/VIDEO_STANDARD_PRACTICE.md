@@ -37,7 +37,11 @@ Full wording: repository `CLAUDE.md`, "Film delivery rules".
 |---|---|---|---|---|
 | LTX-2.5 (ComfyUI, `render/setup_full.sh`, `render/ltx_batch.py`) | **default for every generation** (site, sector films, regen, brand concept films) | 1× 48 GB (RTX 6000 Ada / A40) | ~88 s per 5 s clip; ~$0.57/h; 378 clips + setup ≈ $6.70 | public-safe, any territory |
 | MiniMax H3 FL2VA (SGLang, `--model-variant fl2va --tp-size 2 --performance-mode speed`) | premium company films, pickups/action, anything needing native engine/ambient sound | 2× ≥80–96 GB in an **allowed territory** (not EU/UK/US/KR; used: Japan, Norway) | ~7.5 min per 5 s 768p clip (8/h); setup ≈ 40 min (image ~30 GB + FL2VA weights) ; $3.2/h | licence: §6 |
-| Qwen-Image-Edit-2509 (fp8 + Lightning 8-step) | keyframe edits | LTX box | seconds per image | do **not** describe the defect in the edit text (it draws the defect; the slop-regen edits were dropped for this) |
+| HiDream-O1-Image, full model, 50 steps (adopted after the 5 Dec comparison) | new photoreal keyframes from text | 48 GB box, about 35 GB | not measured yet | MIT licence. It added people, lettering and a window in the comparison: check every keyframe against the prompt |
+| Ming-Image-0.2-Design | clean product hero shots | same box and Python setup | not measured yet | MIT licence; won the perfume shot |
+| Qwen-Image-Edit-2511 bf16, 40 steps, CFG 4 | keyframe edits; official product photo into a scene | same box | not measured yet | do **not** describe the defect in the edit text (it draws the defect; the slop-regen edits were dropped for this) |
+| Qwen-Image-Edit-2509 (fp8 + Lightning 8-step) | older setup, only to repeat older work | LTX box | seconds per image | same edit-text rule |
+| Blender 5.3.1 (`render/blender`) | keyframes and films where every part must be exact: mechanics, molecules, client CAD | processor, or any NVIDIA box | seconds to a minute per frame | image models invent parts; use them only where that is acceptable |
 | Keyframes from a reference photo (Gemini image / gpt-image when keys allow) | put a real product (vehicle, pack) into a new scene before motion | API | — | product must match the official photo exactly; logos/packs on end cards come from official files, never AI |
 
 ## 2. Prompts (what works)

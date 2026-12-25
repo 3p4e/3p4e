@@ -5,14 +5,15 @@
 #   workflow.sh keyframes FILE.json                 photoreal keyframes with HiDream-O1 -> /workspace/v3bundle/kf
 #   workflow.sh ltx FILE.json                       5 s clips from keyframes with LTX-2.5 -> /workspace/out
 set -euo pipefail
-W=/workspace; R=$W/render; HERE=$(cd "$(dirname "$0")" && pwd); say() { echo "$(date +%T) $*" | tee -a $W/workflow.log; }
+export PATH=/venv/main/bin:$PATH; W=/workspace; R=$W/render; HERE=$(cd "$(dirname "$0")" && pwd); say() { echo "$(date +%T) $*" | tee -a $W/workflow.log; }
 UV=$W/uvtool/bin/uv; HD_REV=0b0901d99f200389e138c61946af1185f5f49a13; FILMS=$W/out3d; KF=$W/v3bundle/kf; mkdir -p $FILMS $KF
 uvtool() { [ -x $UV ] || { source $R/clean_box/versions.env; python3 -m venv $W/uvtool; $W/uvtool/bin/pip install -q "uv==$UV_VERSION"; }; }
 
 setup_blender() {
   uvtool; [ -x $W/venv3d/bin/python ] || $UV venv -q --python 3.13 --managed-python $W/venv3d
   $UV pip install -q --python $W/venv3d/bin/python bpy==5.3.1 biotite scipy shapely
-  command -v ffmpeg >/dev/null || { apt-get update -qq; DEBIAN_FRONTEND=noninteractive apt-get install -y -qq ffmpeg libxi6 libxkbcommon0 libsm6 libgl1; }
+  { command -v ffmpeg && $W/venv3d/bin/python -c "import bpy"; } >/dev/null 2>&1 || { apt-get update -qq; DEBIAN_FRONTEND=noninteractive apt-get install -y -qq ffmpeg libsm6 libice6 libxi6 libxkbcommon0 libgl1 libegl1 libxrender1 libxfixes3 libxxf86vm1; }
+  $W/venv3d/bin/python -c "import bpy"
   [ -s $W/pdb/6n2y_opm.pdb ] || bash $R/blender/fetch_data.sh $W/pdb
   (cd $R/blender && $W/venv3d/bin/python check_mesh.py && $W/venv3d/bin/python atp_synthase.py check $W/pdb | tail -2); say BLENDER_READY
 }
@@ -23,7 +24,7 @@ setup_keyframes() {
   python3 -m pip freeze | grep -iE '^(torch|torchvision|torchaudio)==' > $W/torch_pin.txt
   $W/venv_img/bin/pip install -q -c $W/torch_pin.txt "transformers==4.57.1" "diffusers==0.36.0" accelerate einops scipy safetensors sentencepiece "huggingface_hub[hf_transfer]"
   HF_HUB_ENABLE_HF_TRANSFER=1 $W/venv_img/bin/hf download HiDream-ai/HiDream-O1-Image --revision $HD_REV --local-dir $W/hf/hidream > $W/hidream_dl.log 2>&1
-  $W/venv_img/bin/python $R/../tools/bake/patch_hidream.py 2>/dev/null || $W/venv_img/bin/python $HERE/patch_hidream.py; say KEYFRAMES_READY
+  $W/venv_img/bin/python $HERE/patch_hidream.py; say KEYFRAMES_READY
 }
 setup_ltx() { bash $R/clean_box/setup_clean_box.sh; say LTX_READY; }
 
