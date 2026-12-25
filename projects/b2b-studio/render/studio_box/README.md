@@ -49,6 +49,9 @@ python3 tools/vast_box.py destroy BOX_ID
 
 Stopping `portal.py` or `run.py` leaves the finished file only in ComfyUI's own `output/` folder: copy it by hand.
 
+## Voices and speaking close-ups: `voice_test/` (run 25 Dec 2026, 40 minutes, $0.62)
+`go.sh` installs VoxCPM2 and LTX; `vox.py` makes and scores the voices; `lips.py` makes a person speak a voice file; `baseline.py` compares Macedonian with Gemini; `page.py` builds the listening page. Results: `docs/SYNTHETIC_VOICES_VOXCPM_2026-12-25.md`, section 7.
+
 **Repeat test:** the same LTX job rendered twice gave 121 identical frames on this box. A second box is not tested.
 **LTX against Blender, gearbox:** LTX got the exact first and last frame, still added a fourth planet gear and melted teeth in between. 
 **LTX on ATP synthase (first frame only):** the shaft became a gold wheel and the head came apart.
