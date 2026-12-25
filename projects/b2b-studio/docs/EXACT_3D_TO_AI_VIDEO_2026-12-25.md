@@ -17,7 +17,7 @@ If the object fills the frame, skip the AI video model: finish in Blender, and u
 | Rendered video to realistic video: repainted first and last frame plus **edges** in between beat depth. Repainting a frame every 0.5 s caused flicker | RealMaster [3] | authors test their own method, on game footage |
 | Wan 2.2 with a depth guide follows an animated Blender mesh roughly; richer guides (tracking, position, normals) follow it better | DAR [4] | authors test their own method; no weights found |
 | Exact first + last frame, no guide: 48 % of the true part edges in the right place; the true film reaches 93 % | our own test, `geometry_check.py` | one clip, LTX-2.5 distilled. The number mixes wrong shape with wrong timing, because nothing told the model when to move; the missing gear and melted teeth were seen by eye |
-Nobody has published a part count for a guided model, or any test on ATP synthase. That is what our test must show.
+We found no published part count for a guided model and no test on ATP synthase, so we ran our own (section 7).
 
 ## 3. Which route for which shot
 | Shot | Route | AI makes | Blender makes |
@@ -26,7 +26,7 @@ Nobody has published a part count for a guided model, or any test on ATP synthas
 | Same, but the object needs a "filmed" look | **B. Guided, then protected** | the whole clip from the guide; kept where `geometry_check.py` passes | the object again wherever it does not pass |
 | Car, building, portal, furniture without exact claims | **C. Low-poly guide** | the final picture | low-poly scene, camera path, clay and edge guides |
 | Calm product, food, people, atmosphere | **D. Keyframe + text** | everything | nothing |
-ATP synthase stays on route A: thousands of small atoms give edges too dense for a video model to follow (our judgement, untested).
+ATP synthase stays on route A: guided clips kept the overall shape but showed a false rotation (section 7).
 Low-poly and wireframe belong to route C. For route A and B the guide comes from the exact model, never from a simplified one.
 
 ## 4. What each guide is for (`render/blender/passes.py`)
@@ -44,8 +44,8 @@ Use clean edges from Blender, not a mesh wireframe with every triangle: the mode
 **Video**
 | Model | Guide | Licence | Use |
 |---|---|---|---|
-| LTX-2.5 + Layout-To-Render | clay + keyframes at any frame | free under $10M yearly revenue, worldwide; gated; AI disclosure and provenance marks must stay | **first test** |
-| Wan 2.2 VACE-Fun A14B | edges, depth, lines, tracks + reference | Apache 2.0 | **second test**; 81 frames at 16 per second |
+| LTX-2.5 + Layout-To-Render | clay + keyframes at any frame | free under $10M yearly revenue, worldwide; gated; AI disclosure and provenance marks must stay | **works**, section 7 |
+| Wan 2.2 VACE-Fun A14B | edges, depth, lines, tracks + reference | Apache 2.0 | works on the gearbox but recolours; about twice as slow; 81 frames at 16 per second |
 | Cosmos3-Nano | edges + depth + segments together | OpenMDW 1.1, no territory limit found | third, only if the first two fail |
 | LTX-2.3 Union Control | edges, depth, pose | older LTX licence | not proven on 2.5 |
 | HunyuanVideo, MiniMax H3 (also its Fun control) | | excludes EU, UK, South Korea (H3 also USA) | **no** for public films |
@@ -75,8 +75,22 @@ Licences were read from the official pages by a research agent; this is not lega
 RTX L40S box (48 GB), `render/studio_box/exact_test/`. Same shot and same keyframes for each object, 1280x704, 5 s. Score = share of the true part edges found in the clip (`geometry_check.py`); the true film itself reaches 0.92 (gearbox) and 0.90 (ATP synthase).
 | Clip | Setup | Gearbox | ATP synthase |
 |---|---|---|---|
-@@TABLE@@
-@@NOTES@@
+| T0 | LTX-2.5, exact first and last frame, no guide | 0.46 / 0.44 / 0.47: **failed** | 0.72 / 0.72 / 0.72: **failed** |
+| T1 | same + clay guide, three seeds | 0.87 / 0.87 / 0.87: **shape kept** | 0.85 / 0.84 / 0.85: failed narrowly |
+| T2 | Wan 2.2 VACE-Fun + edge guide | 0.94 / 0.94: **shape kept**, look not | 0.78 / 0.79: failed |
+| T3 | real Blender object over an AI background, two backgrounds | 0.94 / 0.93: **shape kept** | 0.92 / 0.91: **shape kept** |
+
+**What we learned**
+- **The moving guide is the big step, not the keyframes.** Without it the gearbox fell apart in all three seeds. With it, three planet gears, eight screws and clean teeth in the frames we looked at (six per clip), again in all three seeds.
+  I had expected the guide to fail on the teeth; that was wrong.
+- **A guided clip can look right and say something false.** The film marks one ring segment red so that the viewer can follow the rotation. In four of five guided ATP clips (all three LTX, one of two Wan) a second red segment appeared for part of the film.
+  The guide shows shape, not colour, so the model guesses. The score cannot see this either: look at the marked part yourself.
+- **Colours and surroundings drift** in guided clips: molecules turned orange, the far membrane turned grey (LTX); the sun gear turned orange, the ATP background got stripes (Wan). The second Wan seed invented a whole room and turned the shadow into extra ghost parts, and still scored 0.94: the score cannot see added parts.
+- **Only T3 is a guarantee**, because the object is never redrawn. It also costs least: one background picture and a lay-over.
+- **Speed:** clay guide 150 to 245 s per clip, Wan about 370 to 530 s, with other jobs on the same card.
+
+**So we use:** T3 for ATP synthase, client CAD and anything a specialist will check. T1 for mechanics that need a filmed look, when a person counts the parts afterwards. T0 never for exact objects.
+Not tested: a real client product, 1080p guidance, longer clips. Whole run, including the portal film: $3.42.
 
 ## 8. References
 1. Jain R, Patel M, et al. MechVerse: Evaluating Physical Motion Consistency in Video Generation Models. 2026. https://doi.org/10.48550/arXiv.2605.14843

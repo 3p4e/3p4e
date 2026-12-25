@@ -30,6 +30,25 @@ python3 tools/vast_box.py destroy BOX_ID
 | LTX-2.5 distilled, 1280x704, 121 frames | 88 to 112 s per clip |
 | Setup of all three stages | about 15 minutes |
 
+## Exact objects and 3D-guided films: `exact_test/` (run 25 Dec 2026 on an L40S, 48 GB, $0.83 per hour)
+| File | Does |
+|---|---|
+| `go.sh` | fresh box to ready box: Blender guides, models by checksum (`models.lock`, `models_portal.lock`), then the tests |
+| `run.py [ids]` | gearbox and ATP clips T0 to T3; skips finished ones |
+| `portal.py kf`, `fix`, `ltx` | low-poly frame to photo, one-instruction repair, guided clip |
+| `music.py` | our own instrumental bed with ACE-Step 1.5 |
+| `cut_portal.sh` | ten shots, one music bed, outro, 1280x720 |
+
+| Measured with two or three jobs sharing the card | Time |
+|---|---|
+| Qwen-Image-Edit picture, 1280x704, 30 steps | 170 to 220 s |
+| LTX-2.5 + clay guide, 1280x704, 73 frames | about 200 s |
+| LTX-2.5 + clay guide, 1280x704, 121 frames | about 225 s |
+| Wan 2.2 VACE-Fun, 81 frames | about 420 s |
+| ACE-Step, 50 s of music | about 260 s |
+
+Stopping `portal.py` or `run.py` leaves the finished file only in ComfyUI's own `output/` folder: copy it by hand.
+
 **Repeat test:** the same LTX job rendered twice gave 121 identical frames on this box. A second box is not tested.
 **LTX against Blender, gearbox:** LTX got the exact first and last frame, still added a fourth planet gear and melted teeth in between. 
 **LTX on ATP synthase (first frame only):** the shaft became a gold wheel and the head came apart.

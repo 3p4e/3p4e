@@ -315,7 +315,7 @@ Method and test plan: `docs/WIREFRAME_VIDEO_METHODOLOGY.md`. Tool map: `docs/VID
 | The shot needs | Route | State |
 |---|---|---|
 | Every part exact: mechanics, molecules, client CAD | Render the final picture in Blender; no video model | two films rendered 25 Dec |
-| An exact camera path; subject simple and rigid; its shape may be approximate or matches approved geometry | Grey clay guide + LTX-2.5 Layout-To-Render at 1.0 | **not proven** on a product shot; test first |
+| An exact camera path; subject simple and rigid; its shape may be approximate or matches approved geometry | Grey clay guide + LTX-2.5 Layout-To-Render at 1.0 | **works** (25 Dec): ten portal shots and the gearbox followed the clay. Not yet tried on a real client product |
 | Calm product, atmosphere, food, people | Keyframe + text | default |
 
 - **Never feed only keyframes for an exact object** (`docs/EXACT_3D_TO_AI_VIDEO_2026-12-25.md`, the merged method with models and licences). Three layers: the whole moving guide from Blender, two or three repainted keyframes,
@@ -324,9 +324,12 @@ Method and test plan: `docs/WIREFRAME_VIDEO_METHODOLOGY.md`. Tool map: `docs/VID
 - **Low-poly and wireframe guides** are for shots without exact claims: cars, buildings, portals. Give the model clean edges, not a mesh with every triangle.
 - **Exact first and last frames do not hold the middle.** LTX got both from Blender for the gearbox, and still added a fourth planet gear and melted teeth (one clip, distilled model, no layout guide).
 - **Clay guide:** grey shapes, camera and object motion only. Leave out light, dust and glow; the keyframe and prompt carry those. Give the set some detail, or a glide shows no movement.
-  Simple blocks are enough *(official card)*. Fine leaves and grass may flicker (our guess, untested).
+  Simple blocks are enough *(official card)*. Leaves and grass worked in our ten shots.
 - **Client products:** the clay shapes appear in the film. Use geometry from official photos or CAD, or do not use this route. Depth and edge guides are a fallback only: that adapter is trained on LTX-2.3.
 - **Keyframe:** repaint the first clay frame with an image editor (Qwen-Image-Edit-2511), same framing, owner approves. The grey frame itself is never the keyframe.
+- **The first picture decides the clip.** Recipe: Qwen-Image-Edit-2511, 30 steps, CFG 4, started from the 3D frame at strength 0.95. Write the text from the 3D frame itself, name which end of the car is seen, and leave out what is not there.
+  Repair one small thing per instruction. Approve all pictures before any clip.
+- **The clay guide holds shape, not colour.** In four of our five guided ATP clips the one red ring segment became two, so the clip showed a false rotation although it looked right. Where colour carries meaning, use the Blender picture.
 - **Look at frame 0 of every shot** before rendering. One shot opened with the camera inside a pillar.
 
 **Tests that can be trusted**
@@ -354,8 +357,8 @@ So the best route improves the decision before the render and the choice after i
 | Blender, final picture | machines, exploded views, cutaways, molecules, client CAD | parts keep their shape and number; no video-model licence or flicker | **proven**: two films live |
 | Brief with size, weight and cause (S5, S9, S10) | every shot | costs nothing, and these are the faults that make AI look fake | in use from now; effect not measured |
 | Look block with four headings (S9) | every film | one look over many clips; a 500-rule style file failed there | in use from now; untested on LTX |
-| Grey clay guide + Layout-To-Render (S1, PR 123-127) | exact camera path around a simple object with approved geometry | the only method here that sets the path itself | **test first** (below) |
-| Exact Blender object over an AI background | gearbox, ATP synthase, client product with an AI room or landscape | the object is never redrawn | layers built and tested; no AI background made yet |
+| Grey clay guide + Layout-To-Render (S1, PR 123-127) | camera path and layout: cars, places, portals, simple products | camera, objects and cuts are decided in free 3D before any render | **proven** on ten portal shots |
+| Exact Blender object over an AI background | gearbox, ATP synthase, client product with an AI room or landscape | the object is never redrawn | **proven**: 0.94 gearbox and 0.92 ATP on the shape check, same as the true film |
 | Blender keyframes alone, then LTX | nothing with exact parts | gears changed in number and teeth melted; 48 % of the true edges in place (shape and timing together), the real film reaches 93 % | rejected for exact objects |
 | Code animation (S10) | maps, diagrams, line-drawn explainers | sharp lines, one continuous move, no invented parts | try; never for people |
 | Alpha Gen (S1, S2) | real label or end-card text behind a moving subject | keeps names real instead of generated | try on one shot; needs matte checks |
@@ -366,9 +369,8 @@ So the best route improves the decision before the render and the choice after i
 | Free generator sites, HDR pipeline (S4, S1) | none | unclear terms and watermarks; we deliver one normal 720p file | rejected |
 
 **Tests worth paying for, in this order**
-0. **Gearbox: clay guide in LTX, edge guide in Wan 2.2 VACE-Fun, and Blender object over an AI background** (plan in `docs/EXACT_3D_TO_AI_VIDEO_2026-12-25.md`, section 7). It has a true answer to measure against, so it comes first.
-1. **Guided against text-only on portal shot 4** (method document). Needs first: the text-only control in the same pipeline, a valid Hugging Face token with the adapter terms accepted, approved keyframes and an approved spend.
-   Stop rule: if the guide does not win by the rule in §14, keep keyframe + text and close the topic.
+0. **Done 25 Dec:** gearbox and ATP synthase, four routes (`docs/EXACT_3D_TO_AI_VIDEO_2026-12-25.md`, section 7), and the ten portal shots.
+1. **Clay guide on one real client product**, with approved geometry. Not yet tried.
 2. **Brief with size and weight against our old prompt**, same keyframe and seeds, three shots, judged blind. Cheap, and it concerns every film.
 3. **Alpha Gen on one label shot.**
 Do not start with Wan, LoRA training or new hosted models: they serve few shots.

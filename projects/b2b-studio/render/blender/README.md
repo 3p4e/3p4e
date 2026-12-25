@@ -41,4 +41,4 @@ bash fetch_data.sh DATA_DIR && python atp_synthase.py check DATA_DIR && python a
 `passes.py OUT MODE` writes one picture per frame (121 frames, 1280x704) for `clay`, `depth`, `normal`, `id`, `object`; then `passes.py OUT edges`. On 4 processor cores: about 0.5 to 4 s per frame, `clay` 14 s, `object` 36 s.
 `ffmpeg -framerate 24 -i OUT/clay/%04d.png -pix_fmt yuv420p -crf 12 clay.mp4` makes the guide clip. Wan needs 81 frames at 16 per second: add `-vf fps=16`.
 `geometry_check.py CLIP OUT --truth BLENDER_CLIP --sheet sheet.jpg`. Tested on four cases: true film passes, true film regraded with noise passes (0.90 of 0.93), LTX from first + last frame fails (0.48), true film 8 frames late fails (0.54).
-Only the gearbox scene is connected to `passes.py` so far. How to use all this: `docs/EXACT_3D_TO_AI_VIDEO_2026-12-25.md`.
+Both scenes are connected (gearbox and ATP synthase); `render/studio_box/exact_test/plates.json` holds the settings for laying the object over an AI background (wall for the gearbox, plate for the molecule). How to use all this: `docs/EXACT_3D_TO_AI_VIDEO_2026-12-25.md`.

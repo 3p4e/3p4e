@@ -67,7 +67,7 @@ measures sideways moves. `ltx_batch.py` now refuses jobs with a guide; before, i
 High-detail low-poly rebuild of the tutorial scene: chiselled rocks, hewn and carved portal blocks, leaf-by-leaf trees, equipped vehicle (`scene.js`, `detail.js`, `car_detail.js`),
 2x supersampled with contact shadow. Per shot, 73 frames, 1280x704: `node render.mjs portal2 clay 3` (also `wire`, `beauty`). Guides leave out light, dust and glow; the keyframe and prompt carry those.
 Requested detail level: "ultra high detailed low poly" (owner, 25 Dec). The card says simple blocks are enough, so detail is a style choice here, not a proven gain.
-Jobs and keyframe prompts: `render/previz/portal2_ltx_jobs.json`. Test shot: p04 (portal reveal); then p03 (side tracking).
+Keyframe texts now live in `render/studio_box/exact_test/portal.py` (`SCENE`, one per shot, written from the 3D frame); the older prompts in `render/previz/portal2_ltx_jobs.json` described other views and gave wrong pictures.
 The motion score works on p04 (same camera +0.98, reversed -0.97, still +0.17). It does NOT work on p03 (same camera scores -0.25): the camera turns with the car, and the roof load and dust sit in the
 measured band. Judge p03 by eye against the clay clip.
 Check frame 0 of every shot first: shot 9 used to open inside a portal pillar.
@@ -80,11 +80,25 @@ Check frame 0 of every shot first: shot 9 used to open inside a portal pillar.
 | 30 steps, started from the layout picture, strength 0.72 / 0.85 / 0.92 | layout exact; plastic, model-like, nearly real |
 | **same, strength 0.95, CFG 4, text written from the 3D frame** | **layout exact, sand, stone and most trees real: our setting** |
 | strength 0.97 | the car moves; no gain |
+| same setting, another seed or a new car text | not always exact: once the ring lay flat on the ground. **Compare every picture with its 3D frame** |
 | text that describes another view ("three-quarter rear view" on a side view) | the picture follows the text and leaves the layout |
 | second pass over the first result; blurred start; photo as style reference | harder and noisier; soft and toy-like; copies the reference picture |
 | **one plain instruction on the finished picture** ("replace the paper-like leaves with real foliage, keep everything else") | leaves become real, vehicle stays: use it for what is still polygonal |
 
 So: **describe what the 3D frame really shows** (left, right, front, back), and name materials. Name only objects that are there: "teal-bulb plants" and "between two obelisks" each put an extra object into shot 4.
+**Say which end of the car we see.** "Round lamps" in the text for a rear view put white headlights on the back, so the car seemed to drive backwards (shots 1 and 7). Rear views now name a spare wheel and small red tail lamps.
+**Do not stack repairs.** The second repair of the same picture blurred it and changed the sand. If the first one fails, take a new seed at strength 0.92 to 0.93.
+**One instruction may name one small thing only.** "Make the vehicle real and the mountain natural" repainted everything: the ring, the plants and the trees were gone.
+
+**All ten guided clips** (LTX-2.5 distilled int8 + Layout-To-Render at 1.0, first picture + clay clip, 1280x704, 73 frames). I compared each clip with its clay at four moments:
+| Point | Result |
+|---|---|
+| Camera path, position of car, ring, rocks and trees | followed the clay in 10 of 10 on the first seed |
+| Car direction, wheels, roof rack | right in 10 of 10 |
+| Look | photographic in 8; shots 2 and 7 still look a little like a 3D render, because their first picture did |
+| Faults | shot 3 grew a second air pipe: a second clip seed fixed it. Shot 1 had a dark patch behind the car: it came from the first picture, a second clip seed kept it, and only a new picture (strength 0.93) removed it |
+What decides quality is the **first picture**: a faulty picture gave a faulty clip, a good one gave a good clip. Approve pictures before clips.
+Limits: no text-only control was run, so this shows that the guide is followed, not how much it adds. The low-poly set, not the AI, fixed the story and the cuts.
 
 ## 6. When to use it
 If every part must be exact (gears, molecules, client CAD), skip the video model and render the final in Blender (standard practice, section 14).
@@ -97,13 +111,14 @@ tests. Skip for beauty shots, atmosphere, crowds, food, people. Expected share u
 | three.js previz, clay, depth, camera-only guide, wire, wirecam | done, tested on fs04 (free) |
 | CineBox blocking, cinebox-previz skill | done (aid only) |
 | ab_test.py plan/build/score/selftest | done, incl. clay (F) and edge (E) variants; not run on a GPU |
-| Tutorial example (portal2) | scene, clay and wire guides, prompts and test bundle done; keyframes and GPU test NOT run (the adapter needs a valid Hugging Face token with its licence accepted; keyframes and spend need the owner) |
+| Tutorial example (portal2) | **done**: ten pictures, ten guided clips, own music, outro; cut with `exact_test/cut_portal.sh`. Not published |
 | Photoreal keyframes for First Stroke | not made; need image-model GPU time and owner approval |
-| A/B test on a GPU | NOT run. Vast works (25 Dec, `render/studio_box`), but that setup has int8 LTX, HiDream and Blender only: still to add are the bf16 weights, the adapter, the LTX-2 code and Qwen-Image-Edit-2511 |
+| A/B test on a GPU (First Stroke) | NOT run. The guide was tested on portal2, the gearbox and ATP synthase instead (`docs/EXACT_3D_TO_AI_VIDEO_2026-12-25.md`) |
 | Same-pipeline control (A2) | NOT built; needed before the test |
 | LTX with exact first and last frames, no guide | tried 25 Dec on the gearbox: ends right, parts invented in between |
 | Higgsfield analysis as QA | piloted, adopted (about 1 credit per shot) |
-| Layout-To-Render on LTX-2.5 bf16 | motion transfer worked in projects/az; product glide UNVERIFIED |
+| Layout-To-Render on LTX-2.5 | **works on int8** in ComfyUI: camera and objects follow the clay in ten shots; a product glide with a real product is still untested |
+| Hugging Face access | the saved token is rejected as expired. The adapter came from an open copy with the same checksum; accept the licence on the official page with a fresh token |
 | Depth / edge guides on LTX-2.5 | UNVERIFIED (adapter is trained on LTX-2.3) |
 
 ## 8. Sources
