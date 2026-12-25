@@ -3,6 +3,7 @@
 NEVER run with --send without the owner's explicit approval of this exact message (standing rule: no emails without owner approval).
   send_eml.py <email.eml>            show who it would go to, size, parts (no network)
   send_eml.py --check                log in to the SMTP server and quit, no message sent (tests the credentials)
+  send_eml.py <email.eml> --draft    save it in INBOX.Drafts over IMAP (nothing is sent)
   send_eml.py <email.eml> --send     send it, then file a copy in INBOX.Sent over IMAP
 Credentials come from the environment (BD_EMAIL_USER, BD_EMAIL_PASS), are never printed. Hostinger: SMTP 465 SSL, IMAP 993 SSL."""
 import email, email.policy, email.utils, imaplib, os, smtplib, sys, time
@@ -25,6 +26,11 @@ def main():
     rcpt = [x[1] for x in email.utils.getaddresses([m["To"] or "", m["Cc"] or "", m["Bcc"] or ""])]
     kinds = [p.get_content_type() for p in m.walk() if not p.is_multipart()]
     print(f"From: {m['From']}\nTo: {m['To']}\nCc: {m['Cc']}\nSubject: {m['Subject']}\nSize: {len(raw) / 1e6:.1f} MB; parts: {len(kinds)} ({', '.join(sorted(set(kinds)))})")
+    if "--draft" in a:
+        u, p = creds()
+        with imaplib.IMAP4_SSL(HOST_IMAP, 993) as im:
+            im.login(u, p); im.append("INBOX.Drafts", "\\Draft", imaplib.Time2Internaldate(time.time()), raw)
+        print("saved in INBOX.Drafts; nothing sent"); return
     if "--send" not in a:
         print("DRY RUN: nothing sent. Add --send only after the owner approved this exact message."); return
     u, p = creds()
