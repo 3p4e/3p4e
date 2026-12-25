@@ -280,3 +280,13 @@ Evidence, limits and the adopt / try / reject table: `docs/LTX25_VFX_TUTORIALS_L
   a correct last frame does not prove a correct clip.
 - **Comparing models or seeds:** label the clips A, B, C and score them before looking at the names.
 - **Engine:** LTX-2.5 stays the default. Explosions and mechanical assembly are its weak spots; a Wan 2.2 trial on such a shot needs the owner's approval first.
+
+## 13. Directing and approval order (25 Dec 2026, from five more tutorials)
+Evidence and the adopt / try / reject table: `docs/AI_FILM_TUTORIALS_LEARNINGS_PART2_2026-12-25.md`. Read as transcripts, not watched.
+- **Three gates, in this order:** (1) storyboard strip of keyframes, (2) cheap moving preview (previz), (3) final render. No final render before 1 and 2 are passed.
+- **Brief every shot with:** place, action beat by beat, mood, **size against something visible in the frame**, **weight** (what bends, what stays still), camera and why it moves, sound.
+- **Locations first and empty:** leave room where the action happens, and keep one shared light for the whole film. If a place is seen from inside and outside, make both stills before any video.
+- **One picture, one job:** each reference shows the place, the person or the product. A camera move must reveal something new.
+- **Fixing a take:** name the fault, then restate size, path and end state in positive words. Leave the rest of the prompt alone.
+- **QA addition:** action repeated twice, invented logo on clothing, object folding into itself, wrong size, foot sliding off its support, jump towards the last frame.
+- **Watermarks:** never remove another tool's watermark. Free generator sites are not used for studio or client work.
