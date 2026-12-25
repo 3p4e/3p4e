@@ -56,16 +56,25 @@ The old score compared pixels with the previz beauty render, whose background is
 background motion with the real camera path (`camera.json`, written by `render.mjs`): the same clip now scores +1.00. `ab_test.py selftest` checks five known cases. It only
 measures sideways moves. `ltx_batch.py` now refuses jobs with a guide; before, it ignored the guide and rendered text-only clips under a guided name.
 
+### Tutorial example (portal2), the first real test (25 Dec)
+High-detail low-poly rebuild of the tutorial scene: chiselled rocks, hewn and carved portal blocks, leaf-by-leaf trees, equipped vehicle (`scene.js`, `detail.js`, `car_detail.js`),
+2x supersampled with contact shadow. Per shot, 73 frames, 1280x704: `node render.mjs portal2 clay 3` (also `wire`, `beauty`). Guides leave out light, dust and glow; the keyframe and prompt carry those.
+Jobs and keyframe prompts: `render/previz/portal2_ltx_jobs.json`. Test shot: p04 (portal reveal); then p03 (side tracking).
+The motion score works on p04 (same camera +0.98, reversed -0.97, still +0.17). It does NOT work on p03 (same camera scores -0.25): the camera turns with the car, and the roof load and dust sit in the
+measured band. Judge p03 by eye against the clay clip.
+Check frame 0 of every shot first: shot 9 used to open inside a portal pillar.
+
 ## 6. When to use it
 ALL true: the camera move is the point; subject simple and rigid (vehicle, machine, architecture, product on a rail); no hands or faces; the move failed or drifted in text-only
 tests. Skip for beauty shots, atmosphere, crowds, food, people. Expected share under 10 % of clips.
 
-## 7. Status on 24 Dec 2026
+## 7. Status on 25 Dec 2026
 | Item | State |
 |---|---|
 | three.js previz, clay, depth, camera-only guide, wire, wirecam | done, tested on fs04 (free) |
 | CineBox blocking, cinebox-previz skill | done (aid only) |
 | ab_test.py plan/build/score/selftest | done, incl. clay (F) and edge (E) variants; not run on a GPU |
+| Tutorial example (portal2) | scene, clay and wire guides, prompts and test bundle done; keyframes and GPU test NOT run (Hugging Face token expired; keyframes and spend need the owner) |
 | Photoreal keyframes for First Stroke | not made; need image-model GPU time and owner approval |
 | A/B test on a GPU | NOT run (no GPU credit: Modal closed, AMD credits pending) |
 | Higgsfield analysis as QA | piloted, adopted (about 1 credit per shot) |

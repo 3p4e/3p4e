@@ -10,15 +10,63 @@ const sc = new THREE.Scene(); sc.fog = new THREE.FogExp2('#fbc994', 0.0085);
 sc.add(new THREE.HemisphereLight('#ffe3bd', '#8a5a3a', 1.5));
 const pm = new THREE.PMREMGenerator(r); sc.environment = pm.fromScene(new RoomEnvironment(), .04).texture; sc.environmentIntensity = .55;
 const fill = new THREE.DirectionalLight('#9ec4ff', 1.1); fill.position.set(-30, 20, -10); sc.add(fill);
-const sun = new THREE.DirectionalLight('#fff0d2', 3.4); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0004;
+const sun = new THREE.DirectionalLight('#fff0d2', 3.4); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); sun.shadow.bias = -.0008; sun.shadow.normalBias = .09;
 Object.assign(sun.shadow.camera, { left: -45, right: 45, top: 45, bottom: -45, near: 1, far: 160 }); sc.add(sun, sun.target);
 const W = buildWorld(sc, r); const car = makeCar(); sc.add(car);
 const carZ = t => t < 17 ? lerp(0, -37, t/17) : t < 22.5 ? lerp(-37, -44, (t-17)/5.5) : lerp(-44, -78, (t-22.5)/7.5);
 const cam = new THREE.PerspectiveCamera(50, S.width / S.height, .1, 900);
-const DEPTH = new URLSearchParams(location.search).get('depth') === '1';
+const Q = new URLSearchParams(location.search), DEPTH = Q.get('depth') === '1', CLAY = Q.get('clay') === '1', WIRE = Q.get('wire') === '1';
+// only=<1..10>: render one shot as its own clip of 73 frames (LTX needs 8n+1), without running into the next shot
+const ONLY = Q.get('only') ? +Q.get('only') - 1 : null, PER = 3 * S.fps; if (ONLY !== null) S.frames = PER + 1;
+if (DEPTH || CLAY || WIRE) W.fx.forEach(o => o.visible = false);
 if (DEPTH) { sc.overrideMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.BasicDepthPacking }); sc.background = new THREE.Color('#000'); }
+if (CLAY) {   // grey playblast for LTX-2.5 Layout-To-Render: solid geometry only, neutral light; water is a lighter grey so it reads against the cliff
+  const g = c => new THREE.MeshStandardMaterial({ color: c, roughness: 1, metalness: 0, side: THREE.DoubleSide, fog: false, flatShading: true }), grey = g('#a8a8a8'), pale = g('#e8e8e8');
+  sc.traverse(o => { if (o.isInstancedMesh) o.instanceColor = null; if (o.isMesh) o.material = W.falls.includes(o) ? pale : grey; if (o.isLight) o.color.set('#ffffff'); if (o.isHemisphereLight) o.groundColor.set('#777777'); if (o.isPointLight) o.visible = false; });
+  sc.background = new THREE.Color('#8a8a8a'); sc.environment = null; r.toneMapping = THREE.NoToneMapping; fill.intensity = .3; sun.intensity = 1.6;
+}
+// beauty and clay: 2x supersampled, with contact shadow (ambient occlusion from depth) so every facet, gap and joint reads
+const compose = () => {
+  const k = 2, rt = new THREE.WebGLRenderTarget(S.width * k, S.height * k, { type: THREE.HalfFloatType }); rt.depthTexture = new THREE.DepthTexture(S.width * k, S.height * k, THREE.FloatType); rt.depthTexture.minFilter = rt.depthTexture.magFilter = THREE.NearestFilter;
+  const m = new THREE.ShaderMaterial({ uniforms: { c: { value: rt.texture }, d: { value: rt.depthTexture }, px: { value: new THREE.Vector2(1 / S.width / k, 1 / S.height / k) }, near: { value: 0 }, far: { value: 0 }, foc: { value: 1 } },
+    vertexShader: 'varying vec2 v; void main(){ v = uv; gl_Position = vec4(position.xy, 0., 1.); }',
+    fragmentShader: `varying vec2 v; uniform sampler2D c, d; uniform vec2 px; uniform float near, far, foc;
+      float lin(vec2 u){ float z = texture2D(d, u).x; return near * far / (far - z * (far - near)); }
+      float asp = 0.;
+      vec3 P(vec2 u){ u = (floor(u / px) + .5) * px; float z = lin(u); return vec3((u * 2. - 1.) * vec2(px.y / px.x, 1.) / foc * z, -z); }
+      float ao(vec2 u){ vec3 p = P(u); if (-p.z > 160.) return 1.; vec3 dx = P(u + vec2(px.x * 2., 0.)) - p, dx2 = p - P(u - vec2(px.x * 2., 0.)), dy = P(u + vec2(0., px.y * 2.)) - p, dy2 = p - P(u - vec2(0., px.y * 2.));
+        vec3 n = normalize(cross(abs(dx.z) < abs(dx2.z) ? dx : dx2, abs(dy.z) < abs(dy2.z) ? dy : dy2)); float s = 0., rad = clamp(-p.z * .045, .25, 1.6);
+        for (int i = 0; i < 18; i++) { float f = (float(i) + .5) / 18., a = float(i) * 2.399963 ; vec2 o = vec2(cos(a), sin(a)) * sqrt(f) * rad * foc * .5 / -p.z; o.x *= px.x / px.y; vec3 q = P(u + o) - p; float l = length(q); s += max(0., dot(q, n) / (l + .001) - .12) * smoothstep(rad * 2.2, rad * .4, l); }
+        return clamp(1. - s / 18. * 2.1, .25, 1.); }
+      void main(){ vec3 s = vec3(0.); for (int x = 0; x < 2; x++) for (int y = 0; y < 2; y++) s += texture2D(c, v + (vec2(float(x), float(y)) - .5) * px).rgb; gl_FragColor = vec4(s * .25 * ao(v), 1.);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }` });
+  const qs = new THREE.Scene(), quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), m), qc = new THREE.Camera(); quad.frustumCulled = false; qs.add(quad);
+  return () => { m.uniforms.near.value = cam.near; m.uniforms.far.value = cam.far; m.uniforms.foc.value = 1 / Math.tan(cam.fov * Math.PI / 360); r.setRenderTarget(rt); r.render(sc, cam); r.setRenderTarget(null); r.render(qs, qc); };
+};
+// line guide: outlines and creases found in screen space from depth + normals. EdgesGeometry would leave smooth trees, rocks and dunes blank.
+let post = null;
+if (WIRE) {
+  sc.overrideMaterial = new THREE.MeshNormalMaterial({ side: THREE.DoubleSide, flatShading: true }); sc.background = new THREE.Color('#000'); r.toneMapping = THREE.NoToneMapping;
+  const k = 2, rt = new THREE.WebGLRenderTarget(S.width * k, S.height * k, { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter }); rt.depthTexture = new THREE.DepthTexture(S.width * k, S.height * k, THREE.FloatType);
+  const m = new THREE.ShaderMaterial({ uniforms: { n: { value: rt.texture }, d: { value: rt.depthTexture }, px: { value: new THREE.Vector2(1 / S.width / k, 1 / S.height / k) }, near: { value: 0 }, far: { value: 0 } },
+    vertexShader: 'varying vec2 v; void main(){ v = uv; gl_Position = vec4(position.xy, 0., 1.); }',
+    fragmentShader: `varying vec2 v; uniform sampler2D n, d; uniform vec2 px; uniform float near, far;
+      float inv(vec2 u){ float z = texture2D(d, u).x; return (far - z * (far - near)) / (near * far); }          // 1/distance: linear across any flat surface, so flat ground gives no line
+      vec3 nm(vec2 u){ return texture2D(n, u).xyz * 2. - 1.; }
+      float e(vec2 u){ vec2 a = vec2(px.x, 0.), b = vec2(0., px.y); float c = inv(u);
+        float dd = (abs(inv(u + a) + inv(u - a) - 2. * c) + abs(inv(u + b) + inv(u - b) - 2. * c)) / c;
+        vec3 c0 = nm(u); float nn = max(1. - dot(c0, nm(u + a)), 1. - dot(c0, nm(u + b)));
+        float vis = smoothstep(48., 26., 1. / c);   // far foliage: outlines only
+        return max(smoothstep(.03, .08, dd), smoothstep(.18, .4, nn) * vis); }
+      void main(){ float s = 0.; for (int x = -1; x <= 1; x++) for (int y = -1; y <= 1; y++) s += e(v + vec2(float(x), float(y)) * px); gl_FragColor = vec4(vec3(min(1., s / 4.) * .95), 1.); }` });
+  const qs = new THREE.Scene(), quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), m); quad.frustumCulled = false; qs.add(quad); const qc = new THREE.Camera();
+  post = () => { m.uniforms.near.value = cam.near; m.uniforms.far.value = cam.far; r.setRenderTarget(rt); r.render(sc, cam); r.setRenderTarget(null); r.render(qs, qc); };
+}
+if (!WIRE && !DEPTH) post = compose();
 window.setFrame = i => {
-  const t = i / S.fps, k = Math.min(S.shots.length - 1, Math.floor(t / 3)), u = sm((t - k*3) / 3), sh = S.shots[k];
+  const t = (i + (ONLY ?? 0) * PER) / S.fps, k = ONLY ?? Math.min(S.shots.length - 1, Math.floor(t / 3)), u = sm((t - k*3) / 3), sh = S.shots[k];
   const z = carZ(t), dz = (carZ(t + .05) - carZ(t - .05)) / .1, bob = Math.sin(t * 9) * .02 * (t < 24 ? 1 : .4);
   car.position.set(0, W.groundY(0, z) + bob, z); car.rotation.x = -Math.sin(t * 5) * .006;
   const spin = (z / .68); for (const w of car.userData.wheels) w.rotation.z = w.rotation.y ? spin : -spin;
@@ -28,7 +76,9 @@ window.setFrame = i => {
   cam.position.y += Math.sin(t * 7.3) * .02; cam.position.x += Math.sin(t * 5.1) * .02;  // subtle handheld
   const L = sh.look === 'car' ? [car.position.x, car.position.y + 1.3, z] : sh.look; cam.lookAt(...L);
   sun.position.set(car.position.x + 40, 50, z + 25); sun.target.position.set(car.position.x, 0, z); sun.target.updateMatrixWorld();
-  W.update(t, cam, car.position, carZ); r.render(sc, cam);
+  W.update(t, cam, car.position, carZ); post ? post() : r.render(sc, cam);
 };
+window.MODES = ['depth', 'clay', 'wire'];
+window.camState = () => { cam.updateMatrixWorld(); return { pos: cam.position.toArray(), right: new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 0).toArray() }; };
 window.S = S; window.ready = true; setFrame(0);
 </script>

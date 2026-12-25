@@ -1,0 +1,130 @@
+{
+ "model": "LTX-2.5 distilled + IC-LoRA Layout-To-Render",
+ "status": "Tutorial example. Guides rendered; keyframes need the owner's approval before any GPU render.",
+ "negative": "watermark, text, logo",
+ "fps": 24,
+ "steps": 8,
+ "cfg": 1.0,
+ "jobs": [
+  {
+   "id": "p01",
+   "note": "aerial desert",
+   "start": "p01.png",
+   "prompt": "Aerial view from high above of a rugged red expedition off-road vehicle with dusty paint, roof rack with crates and a thin antenna, chunky tyres, driving across an alien desert of orange sand and weathered rock under a hazy amber sky, slender dark-violet alien plants each topped with a glowing teal bulb. The camera descends and glides forward behind the vehicle as it drives, a dust trail rising behind it.",
+   "kf_prompt": "Turn this grey 3D layout into a real photograph. Keep the exact camera angle, framing, and the position, size and outline of every object. Aerial view from high above of a rugged red expedition off-road vehicle with dusty paint, roof rack with crates and a thin antenna, chunky tyres, driving across an alien desert of orange sand and weathered rock under a hazy amber sky, slender dark-violet alien plants each topped with a glowing teal bulb. Photorealistic live-action film still, anamorphic lens, natural film grain, real materials.",
+   "frames": 73,
+   "w": 1280,
+   "h": 704,
+   "strength": 1.0,
+   "seed": 9301
+  },
+  {
+   "id": "p02",
+   "note": "low angle",
+   "start": "p02.png",
+   "prompt": "Low three-quarter rear view of a rugged red expedition off-road vehicle with dusty paint, roof rack with crates and a thin antenna, chunky tyres, on orange sand, part of an enormous weathered stone ring at the left edge, an alien desert of orange sand and weathered rock under a hazy amber sky, slender dark-violet alien plants each topped with a glowing teal bulb, sandstone mountain behind. The camera tracks low beside the vehicle and drifts toward its front as the wheels turn and throw sand.",
+   "kf_prompt": "Turn this grey 3D layout into a real photograph. Keep the exact camera angle, framing, and the position, size and outline of every object. Low three-quarter rear view of a rugged red expedition off-road vehicle with dusty paint, roof rack with crates and a thin antenna, chunky tyres, on orange sand, part of an enormous weathered stone ring at the left edge, an alien desert of orange sand and weathered rock under a hazy amber sky, slender dark-violet alien plants each topped with a glowing teal bulb, sandstone mountain behind. Photorealistic live-action film still, anamorphic lens, natural film grain, real materials.",
+   "frames": 73,
+   "w": 1280,
+   "h": 704,
+   "strength": 1.0,
+   "seed": 9302
+  },
+  {
+   "id": "p03",
+   "note": "side tracking",
+   "start": "p03.png",
+   "prompt": "Side view of a rugged red expedition off-road vehicle with dusty paint, roof rack with crates and a thin antenna, chunky tyres, driving through an alien desert of orange sand and weathered rock under a hazy amber sky, slender dark-violet alien plants each topped with a glowing teal bulb, large rocks and a sandstone mountain behind. The camera tracks alongside at the same speed, plants and rocks sliding past behind the vehicle.",
+   "kf_prompt": "Turn this grey 3D layout into a real photograph. Keep the exact camera angle, framing, and the position, size and outline of every object. Side view of a rugged red expedition off-road vehicle with dusty paint, roof rack with crates and a thin antenna, chunky tyres, driving through an alien desert of orange sand and weathered rock under a hazy amber sky, slender dark-violet alien plants each topped with a glowing teal bulb, large rocks and a sandstone mountain behind. Photorealistic live-action film still, anamorphic lens, natural film grain, real materials.",
+   "frames": 73,
+   "w": 1280,
+   "h": 704,
+   "strength": 1.0,
+   "seed": 9303
+  },
+  {
+   "id": "p04",
+   "note": "portal reveal",
+   "start": "p04.png",
+   "prompt": "Wide view of an enormous ancient ring portal of weathered carved grey stone blocks with stone obelisks at each side at the edge of the desert, a rugged red expedition off-road vehicle with dusty paint, roof rack with crates and a thin antenna, chunky tyres approaching at the lower left, green jungle and distant waterfalls seen through and behind the ring, a large orange boulder in the right foreground. The camera rises and drifts sideways around the ring while the vehicle drives toward it.",
+   "kf_prompt": "Turn this grey 3D layout into a real photograph. Keep the exact camera angle, framing, and the position, size and outline of every object. Wide view of an enormous ancient ring portal of weathered carved grey stone blocks with stone obelisks at each side at the edge of the desert, a rugged red expedition off-road vehicle with dusty paint, roof rack with crates and a thin antenna, chunky tyres approaching at the lower left, green jungle and distant waterfalls seen through and behind the ring, a large orange boulder in the right foreground. Photorealistic live-action film still, anamorphic lens, natural film grain, real materials.",
+   "frames": 73,
+   "w": 1280,
+   "h": 704,
+   "strength": 1.0,
+   "seed": 9304
+  },
+  {
+   "id": "p05",
+   "note": "head-on rush",
+   "start": "p05.png",
+   "prompt": "Head-on view of a rugged red expedition off-road vehicle with dusty paint, roof rack with crates and a thin antenna, chunky tyres, round headlights on, driving straight toward the camera across an alien desert of orange sand and weathered rock under a hazy amber sky, slender dark-violet alien plants each topped with a glowing teal bulb. The vehicle rushes toward the camera, growing in the frame, dust rising behind it.",
+   "kf_prompt": "Turn this grey 3D layout into a real photograph. Keep the exact camera angle, framing, and the position, size and outline of every object. Head-on view of a rugged red expedition off-road vehicle with dusty paint, roof rack with crates and a thin antenna, chunky tyres, round headlights on, driving straight toward the camera across an alien desert of orange sand and weathered rock under a hazy amber sky, slender dark-violet alien plants each topped with a glowing teal bulb. Photorealistic live-action film still, anamorphic lens, natural film grain, real materials.",
+   "frames": 73,
+   "w": 1280,
+   "h": 704,
+   "strength": 1.0,
+   "seed": 9305
+  },
+  {
+   "id": "p06",
+   "note": "portal glow",
+   "start": "p06.png",
+   "prompt": "Close view up at an enormous ancient ring portal of weathered carved grey stone blocks with stone obelisks at each side, its carved runes glowing electric blue, a thin veil of blue light filling the ring, jungle visible through it. The camera glides slowly across in front of the ring while the blue light swirls and brightens.",
+   "kf_prompt": "Turn this grey 3D layout into a real photograph. Keep the exact camera angle, framing, and the position, size and outline of every object. Close view up at an enormous ancient ring portal of weathered carved grey stone blocks with stone obelisks at each side, its carved runes glowing electric blue, a thin veil of blue light filling the ring, jungle visible through it. Photorealistic live-action film still, anamorphic lens, natural film grain, real materials.",
+   "frames": 73,
+   "w": 1280,
+   "h": 704,
+   "strength": 1.0,
+   "seed": 9306
+  },
+  {
+   "id": "p07",
+   "note": "aerial follow",
+   "start": "p07.png",
+   "prompt": "High view from behind of a rugged red expedition off-road vehicle with dusty paint, roof rack with crates and a thin antenna, chunky tyres, driving up to an enormous ancient ring portal of weathered carved grey stone blocks with stone obelisks at each side filled with swirling blue light, dust behind the wheels. The camera descends and follows the vehicle from behind as it reaches the glowing ring.",
+   "kf_prompt": "Turn this grey 3D layout into a real photograph. Keep the exact camera angle, framing, and the position, size and outline of every object. High view from behind of a rugged red expedition off-road vehicle with dusty paint, roof rack with crates and a thin antenna, chunky tyres, driving up to an enormous ancient ring portal of weathered carved grey stone blocks with stone obelisks at each side filled with swirling blue light, dust behind the wheels. Photorealistic live-action film still, anamorphic lens, natural film grain, real materials.",
+   "frames": 73,
+   "w": 1280,
+   "h": 704,
+   "strength": 1.0,
+   "seed": 9307
+  },
+  {
+   "id": "p08",
+   "note": "crossing",
+   "start": "p08.png",
+   "prompt": "View from behind of a rugged red expedition off-road vehicle with dusty paint, roof rack with crates and a thin antenna, chunky tyres, passing through an enormous ancient ring portal of weathered carved grey stone blocks with stone obelisks at each side, blue light washing over the bodywork, jungle ahead. The camera follows close behind as the vehicle drives through the blue light into the jungle.",
+   "kf_prompt": "Turn this grey 3D layout into a real photograph. Keep the exact camera angle, framing, and the position, size and outline of every object. View from behind of a rugged red expedition off-road vehicle with dusty paint, roof rack with crates and a thin antenna, chunky tyres, passing through an enormous ancient ring portal of weathered carved grey stone blocks with stone obelisks at each side, blue light washing over the bodywork, jungle ahead. Photorealistic live-action film still, anamorphic lens, natural film grain, real materials.",
+   "frames": 73,
+   "w": 1280,
+   "h": 704,
+   "strength": 1.0,
+   "seed": 9308
+  },
+  {
+   "id": "p09",
+   "note": "jungle reveal",
+   "start": "p09.png",
+   "prompt": "Three-quarter rear view of a rugged red expedition off-road vehicle with dusty paint, roof rack with crates and a thin antenna, chunky tyres, driving across mossy green ground in a dense tropical jungle with tall trees, ferns, mist and high waterfalls on mossy cliffs, soft daylight. The camera follows and drifts alongside as the vehicle drives deeper into the jungle.",
+   "kf_prompt": "Turn this grey 3D layout into a real photograph. Keep the exact camera angle, framing, and the position, size and outline of every object. Three-quarter rear view of a rugged red expedition off-road vehicle with dusty paint, roof rack with crates and a thin antenna, chunky tyres, driving across mossy green ground in a dense tropical jungle with tall trees, ferns, mist and high waterfalls on mossy cliffs, soft daylight. Photorealistic live-action film still, anamorphic lens, natural film grain, real materials.",
+   "frames": 73,
+   "w": 1280,
+   "h": 704,
+   "strength": 1.0,
+   "seed": 9309
+  },
+  {
+   "id": "p10",
+   "note": "jungle pull-up",
+   "start": "p10.png",
+   "prompt": "View over a dense tropical jungle with tall trees, ferns, mist and high waterfalls on mossy cliffs, a rugged red expedition off-road vehicle with dusty paint, roof rack with crates and a thin antenna, chunky tyres small on a green clearing, soft daylight and drifting mist. The camera rises high above the treetops, revealing the waterfalls as the vehicle drives away.",
+   "kf_prompt": "Turn this grey 3D layout into a real photograph. Keep the exact camera angle, framing, and the position, size and outline of every object. View over a dense tropical jungle with tall trees, ferns, mist and high waterfalls on mossy cliffs, a rugged red expedition off-road vehicle with dusty paint, roof rack with crates and a thin antenna, chunky tyres small on a green clearing, soft daylight and drifting mist. Photorealistic live-action film still, anamorphic lens, natural film grain, real materials.",
+   "frames": 73,
+   "w": 1280,
+   "h": 704,
+   "strength": 1.0,
+   "seed": 9310
+  }
+ ]
+}
