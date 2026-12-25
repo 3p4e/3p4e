@@ -1,4 +1,4 @@
-# Video standard practice (consolidated 2026-11-29, updated 2026-12-24)
+# Video standard practice (consolidated 2026-11-29, updated 2026-12-25)
 
 How BIG DOGMA · AI STUDIO | MK makes, checks, fixes and ships AI films. It replaces the scattered notes as the place to start;
 the detailed files are linked where they still matter. Owner rules come first, then the lessons the work has taught.
@@ -267,3 +267,14 @@ Owner: films for new leads must show off what the AI can do, as striking animati
   one caption 16 times) and `showcase/deploy_pitch.sh` (Mumbai `/opt/stacks/ai-studio-pitch/site`, checks page, PDF and film return 200).
   Tokens: scratchpad `cut/page_tokens_new.json` plus a private copy in `/opt/bd_work/private/` (the scratchpad copy was lost once).
 - **Costs of the run:** Vast ≈ $3.60 for keyframes, 101 clips, re-rolls and music.
+
+## 12. Guided renders, sizes and repeatability (25 Dec 2026, from three tutorials + the official card)
+Evidence, limits and the adopt / try / reject table: `docs/LTX25_VFX_TUTORIALS_LEARNINGS_2026-12-25.md`. The tutorials were read as transcripts, not watched.
+- **Size:** one-stage LTX needs both sides divisible by 32; two-stage and Layout-To-Render need **64**. Safe for both: 1280x704, 704x1280, 1920x1088.
+  1536x864 is one-stage only (two-stage: 1536x896). 1280x720 fits neither. Frames stay 8n+1.
+- **Layout guide (official method):** grey blocky playblast, strength 1.0, first frame = the finished look made from the first layout frame. Prompt the look, not the geometry.
+  It copies the shapes it gets, so a client product needs a camera-only guide or proxy geometry from official photos or CAD, never generic blocks.
+- **Repeatability:** record model sha256, ComfyUI and node commits, workflow and seed with every delivered film; unload models before a run that must match an earlier one.
+  Not built yet: `setup_full.sh` still installs the newest commits.
+- **QA addition:** compare product and wardrobe colour between the first and last frame of every clip.
+- **Engine:** LTX-2.5 stays the default. Explosions and mechanical assembly are its weak spots; a Wan 2.2 trial on such a shot needs the owner's approval first.

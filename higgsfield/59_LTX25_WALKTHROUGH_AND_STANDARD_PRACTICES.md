@@ -109,7 +109,7 @@ LTX-2.5 I2V two-stage template + Union/Pose IC-LoRA (ComfyUI-LTXVideo/example_wo
 | Steps (stage 1) | 8 | distilled fixed |
 | CFG | 1.0 | baked in |
 | Frames | 121 (8n+1) | ~5s @ 24fps |
-| Resolution | 1280×720 / 736 | ÷32 |
+| Resolution | 1280×704 | corrected 25 Dec: two-stage needs ÷64; 1280×736 is ÷32 only, 1280×720 is neither |
 | IC-LoRA strength | 1.0 | lower only if it fights first frame |
 | First-frame strength | 0.75-0.85 (stg1) | higher stg2 |
 | Character LoRA | 0.8-1.2 | total stack < ~2.0 |

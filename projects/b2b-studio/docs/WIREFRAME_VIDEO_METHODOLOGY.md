@@ -39,6 +39,8 @@ swap, Cloudflare purge.
 Shot fs04, same keyframe, same seed, same prompt: A text-only | B06 / B09 camera depth guide | **E06 / E09 wirecam guide (new)** | optional C Wan 2.2 Fun Camera/Control |
 diagnostic D09 full depth (never for delivery). Score with `render/ab_test.py` (`plan`, `build`, `discover`, `score`). Pass: one continuous glide, camera follows the previz
 path at 25/50/75/100 %, no new machine shape, no slop. Record setup minutes, seconds per clip, VRAM, credits. Fail or tie: previz stays a planning tool and prompt source.
+**Gap found 25 Dec:** the test has no variant for the official method (grey layout playblast at 1.0, finished-look first frame). Add it before spending GPU money, or a failed
+depth test proves nothing about guides. See `LTX25_VFX_TUTORIALS_LEARNINGS_2026-12-25.md`.
 TODO: add the `wirecam` variants to `ab_test.py` (the guide folders already render).
 
 ## 6. When to use it
@@ -54,4 +56,5 @@ tests. Skip for beauty shots, atmosphere, crowds, food, people. Expected share u
 | Photoreal keyframes for First Stroke | not made; need image-model GPU time and owner approval |
 | A/B test on a GPU | NOT run (no GPU credit: Modal closed, AMD credits pending) |
 | Higgsfield analysis as QA | piloted, adopted (about 1 credit per shot) |
-| Whether guides help LTX-2.5 22B int8 | UNVERIFIED |
+| Guides on LTX-2.5 22B distilled **bf16** | Works: AZ project, 30 Nov-1 Dec, Layout-To-Render IC-LoRA at 1.0; motion followed, fast spins melted (corrected 25 Dec) |
+| Guides on our **int8** ComfyUI path, on product shots, and any gain over text-only | UNVERIFIED |
