@@ -17,7 +17,7 @@ Everything else (calm product, atmosphere, food, people) stays text + keyframe.
 |---|---|---|---|
 | (none) | `out/<shot>` | beauty render, low-poly | review of timing, framing, contact sheet |
 | `clay` | `out/<shot>_clay` | grey playblast, product and room columns, soft light | **first choice**: input for LTX-2.5 Layout-To-Render (section 5a) |
-| `clay` + boxes | `out/<shot>_clay_box1`, `_box2` | portal2 only: `node render.mjs portal2 clay 3 2`; 1 = one box per thing, 2 = blocky car | test A of 26 Dec: how much detail a guide needs |
+| `clay` + boxes | `out/<shot>_clay_box1`, `_box2` | portal2 only: `node render.mjs portal2 clay 3 2`; 1 = one box per thing, 2 = blocky car | for trying movement only: path and camera held in 12 of 12 clips, but grey blocks stayed in the background of the car shot (26 Dec) |
 | `depth` | `out/<shot>_depth` | grey depth, near = bright, per-shot range | LTX depth control; diagnostic when it contains invented product blocks |
 | `camera` | `out/<shot>_depthcam` | depth of neutral parallax columns only, product hidden | stage 2 candidate. Risk: the guide shows columns and no product, so the model may print columns or lose the product |
 | `wire` | `out/<shot>_wire` | visible object edges, white on black, full scene (no triangle diagonals, no see-through back edges since the fix of 24 Dec) | edge/Canny-style control candidate; layout and framing checks; **new 24 Dec** |

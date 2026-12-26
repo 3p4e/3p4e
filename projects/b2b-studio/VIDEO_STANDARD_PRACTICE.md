@@ -364,12 +364,12 @@ So the best route improves the decision before the render and the choice after i
 | Blender, final picture | machines, exploded views, cutaways, molecules, client CAD | parts keep their shape and number; no video-model licence or flicker | **proven**: two films live |
 | Brief with size, weight and cause (S5, S9, S10) | every shot | costs nothing, and these are the faults that make AI look fake | in use from now; effect not measured |
 | Look block with four headings (S9) | every film | one look over many clips; a 500-rule style file failed there | in use from now; untested on LTX |
-| Grey clay guide + Layout-To-Render (S1, PR 123-127) | camera path and layout: cars, places, portals, simple products | camera, objects and cuts are decided in free 3D before any render | **proven** on ten portal shots |
+| Grey clay guide + Layout-To-Render (S1, PR 123-127) | camera path and layout: cars, places, portals, simple products | camera, objects and cuts are decided in free 3D before any render | **proven** on ten portal shots; without it the path was wrong in 6 of 6 clips (26 Dec) |
 | Exact Blender object over an AI background | gearbox, ATP synthase, client product with an AI room or landscape | the object is never redrawn | **proven**: 0.94 gearbox and 0.92 ATP on the shape check, same as the true film |
 | Blender keyframes alone, then LTX | nothing with exact parts | gears changed in number and teeth melted; 48 % of the true edges in place (shape and timing together), the real film reaches 93 % | rejected for exact objects |
 | Code animation (S10) | maps, diagrams, line-drawn explainers | sharp lines, one continuous move, no invented parts | try; never for people |
-| Alpha Gen (S1, S2, S15) | real label, logo or end-card text behind a moving subject; one clear subject, 8n+1 frames, at film size | keeps names real instead of generated | test E ready; waits for the owner to accept the maker's licence page |
-| Day-To-Night add-on for LTX-2.5 | night version of a finished daylight film | movement and place stay | test F ready; same licence step |
+| Alpha Gen (S1, S2, S15) | real label, logo or end-card text behind a moving subject; one clear subject, 8n+1 frames, at film size | keeps names real instead of generated | **tested 26 Dec, usable**: 6 of 6 right; clean the light rim on dark backgrounds, give a car a new ground shadow (`docs/AI_FILM_TUTORIALS_LEARNINGS_PART3_2026-12-26.md`, section 13) |
+| Day-To-Night add-on for LTX-2.5 | night version of a finished daylight film | movement and place stay | **tested 26 Dec, first choice for night versions**: 3 of 3 held; look for added lamps on the product |
 | Wan 2.2 (S3) | one explosion or one physical assembly shot | LTX is weakest there, but Wan was about 7.7 times slower | only if Blender cannot do the shot; owner approves the spend |
 | Character LoRA in a mask (S1) | a recurring person | the look leaks onto everyone else in the shot | only for a project with one fixed character |
 | pi-H3, 4 steps (S8) | only if the owner reopens H3 | 14 times faster than H3, but the same territory limits | parked |
@@ -383,9 +383,15 @@ So the best route improves the decision before the render and the choice after i
 0. **Done 25 Dec:** gearbox and ATP synthase, four routes (`docs/EXACT_3D_TO_AI_VIDEO_2026-12-25.md`, section 7), and the ten portal shots.
 1. **Clay guide on one real client product**, with approved geometry. Not yet tried.
 2. **Brief with size and weight against our old prompt**, same keyframe and seeds, three shots, judged blind. Cheap, and it concerns every film.
-3. **Plain boxes against detailed clay** (kit ready with 4 below, plus night version and style words: `render/studio_box/guide_test/`), same first picture, three seeds each. Seedance turned a box into a full animal (S12); LTX is expected to keep the box. The answer decides how much modelling a guided film needs.
-4. **Picture repair against text repair** for one wrong position, three seeds each.
-5. **Alpha Gen on hair, glass and a car in dust, with our logo behind** (test E), and the maker's night add-on (test F); in the same kit.
+3. **Done 26 Dec** (`docs/AI_FILM_TUTORIALS_LEARNINGS_PART3_2026-12-26.md`, section 13): guide detail, stop line, night, style words, cut-out, night add-on. One scene each, judged from stills: a direction, not proof.
+
+**Rules from these tests**
+- **Every shot with a planned path gets a guide.** Boxes are enough to try movement. In the final guide the visible things keep their real outline, otherwise grey blocks can stay in the picture.
+- **An exact stop or position needs both** a view that shows the gap and a text with distance, early braking and final state (4 of 4; other combinations 2 of 12).
+- **Lay each repaired start picture beside its 3D layout** and count lines, signs and objects before rendering. The image model invented road markings.
+- **Keep the word "tripod" out of prompts**; write "the camera stands still". A tripod appeared in three clips.
+- **Style words changed nothing visible** once guide and start picture were given. Put the effort into the picture.
+
 Do not start with Wan, LoRA training or new hosted models: they serve few shots.
 
 **Checks added from S10:** motion must have a visible cause; solid parts must not pass through each other (measure this in Blender scenes); still pictures cannot approve a film.

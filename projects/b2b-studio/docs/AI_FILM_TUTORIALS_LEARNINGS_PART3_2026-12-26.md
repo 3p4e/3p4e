@@ -115,7 +115,7 @@ Nothing changes: films go out with music only. Speech is made only when a custom
 | **Known limit** | It chooses the subject by itself | [S2 20:11] | a shot needs one clear subject |
 | **Not needed** | Cutting out our own 3D objects | | Blender gives an exact cut-out already |
 
-**Found while checking (26 Dec):** Lightricks also offers **Day-To-Night** for LTX-2.5, a direct rival to our test C, so it became test F. Alpha Gen and Day-To-Night are both behind the maker's licence page. Our account has not accepted them and the stored access token has expired; the settings on their cards are therefore unread. Unofficial open copies exist; we do not use them to get past the licence page.
+**Found while checking (26 Dec):** Lightricks also offers **Day-To-Night** for LTX-2.5, a direct rival to our test C, so it became test F. Both add-ons are behind the maker's licence page; the owner accepted it on 26 Dec and both cards were read [10]. Alpha Gen: empty prompt, up to 145 frames, 8n+1. Day-To-Night: 30 steps with guidance 3 to 4 on the full model; we ran our fast distilled one. Unofficial open copies are not used.
 
 ## 11. S16: free sites and Muse in a chat
 "Long videos with AI-generated audio, FREE and UNLIMITED" (Spanish), 25 min. **Sponsored by OpenArt** [S16 9:12-10:45]. Single lucky takes, no failures counted. Weight: low.
@@ -127,7 +127,7 @@ Nothing changes: films go out with music only. Speech is made only when a custom
 | **Warning** | A chat assistant mixed **earlier private conversations** into a new film (a trip, a whale picture) | [S16 5:53-6:22] | never plan two clients in one chat with memory |
 | **Reject** | Free sites without registration, "watermark off with one click", 100 videos a day | [S16 16:51-17:24, 20:17-20:48, 22:49-23:07] | nobody named who holds the uploaded picture or what rights the result has. Two of the free offers are LTX-2.5 and MiniMax H3: the first we run ourselves for a few cents, the second we parked for its licence |
 
-## 12. The tests: ready, nothing rented yet (needs the owner's yes)
+## 12. The tests: plan and price (rented and finished on 26 Dec; results in section 13)
 Kit: `render/studio_box/guide_test/` (`run.py plan` lists every clip). LTX-2.5, up to 63 clips, 9 start pictures. Links between all steps are checked here; the check against the real ComfyUI is the first step on the box.
 
 | Test | Question | Clips | Passes when |
@@ -141,10 +141,28 @@ Kit: `render/studio_box/guide_test/` (`run.py plan` lists every clip). LTX-2.5, 
 
 - "No guide" in test A is also the control that was missing on 25 Dec.
 - `run.py sheets` hides the names behind random codes; the key is opened after judging. C to F are too small for proof: they show a direction. B went from 6 to 4 seeds to pay for E and F.
-- E and F start only when their files are on the box; without them the other 52 clips run as planned. Settings of F are our guess until the card is read.
 - What the test cannot say: nothing about real client products, faces, or other models.
 - **Price:** about 2 to 3.6 hours (our estimate; the length depends on how fast the shared card renders). Prices of 26 Dec, 16:45 UTC, downloads included: Taiwan RTX 6000 Ada at $0.83 per hour, or Quebec L40S at $0.76 plus about $0.30 for downloads.
   **Expected $1.70 to $3.00.** The box destroys itself after 4 hours, so at most about **$3.40**. The cheaper boxes seen earlier that day ($0.60 to $0.63) were taken; scan again before renting.
+
+## 13. Results (63 clips, 26 Dec 2026)
+Judged by the agent from still frames (four per clip; the last frame at full size for B), codes opened after the verdicts were written. **Motion was not watched by a person yet, and the owner's blind choice for A and D is open.** One scene per test: a direction, not proof.
+
+| Test | Result | What we do now |
+|---|---|---|
+| **A** guide detail | **Without a guide the camera or car path was wrong in 6 of 6 clips.** With any guide, boxes included, path and camera were right in 18 of 18. But both simplified guides left small grey blocks in the background of the car shot in 3 of 3 seeds; the detailed guide left none | boxes are enough to try out movement; for the final render the visible things keep their real outline |
+| **B** stop line | Car stops before the line: **precise text + view from behind 4 of 4**; simple text + same view 1 of 4; precise text + diagonal view 1 of 4; simple text + diagonal view 0 of 4 | change **both**: a view that shows the gap between car and target, and a text that gives the distance, the early braking and the final state |
+| **C** night by repainted picture | night, camera and drive held in 6 of 6, strong headlight beam. Simple text did as well as the described light. Car nearly black, a large moon nobody asked for, the air intake changed shape in some clips | for mood shots; the repainted picture decides, not the text |
+| **D** style words | no difference visible in the stills of 3 of 3 pairs | our style tail stays; it is not worth more tests when guide and picture are given |
+| **E** cut-out | right subject in 6 of 6; curls, clear glass and dust kept; two attempts differ by 0.3 to 1.3 % of the frame. No flicker found by measurement: the outline changes smoothly with the movement. Faults: thin light rim, small grey holes in the hair, hard lower edge where the ground is cut | **usable** for real logos behind a subject; dark background needs edge clean-up, a car needs a new ground shadow |
+| **F** night add-on | camera, car, colour and nearly all stones held in 3 of 3; adds small lamps on roof and antenna; weaker beam than C | **first choice for a night version of a finished film**; check the product for added lamps |
+
+- **Test B, strength:** four of four against two of twelve for the other three groups together (Fisher's exact test, two-sided, p = 0.008; grouped after seeing the result, so treat it as a hint). Text alone and view alone each give 5 of 8 against 1 of 8 (p = 0.12): not shown separately.
+- **Weak point of test B:** the image model painted two thick white lines into the diagonal start picture that the 3D layout does not have. The car may have aimed at those. The view and the wrong lines cannot be told apart.
+- **New rule from it:** lay every repaired start picture beside its 3D layout and count lines, signs and objects before rendering. All three seeds of the diagonal view had invented road markings.
+- **New fault for the review list:** a camera tripod appeared in 3 clips (hair source, two stop-line clips). Every one of them had "locked off on a tripod" in its text. Write **"the camera stands still"** instead (untested).
+- The camera drifted in the stop-line clips although the text said it was fixed: text alone does not hold a camera, a guide does (test A).
+- **Cost:** L40S in Turkey, $0.644 per hour, 2 h 53 min = about **$1.90** plus a little traffic (limit was $3.40). The account cannot show the exact figure per box here, and another session's box was running at the same time. Box deleted 19:44 UTC after all 63 files passed their checksums.
 
 ## References
 Videos and web pages have no page numbers; minutes are given in the text.
@@ -157,5 +175,5 @@ Videos and web pages have no page numbers; minutes are given in the text.
 7. S14: "AI VFX: Add Stunning Effects to Real Footage (Muse Video 2)". https://www.youtube.com/watch?v=Znhhv1xUVaE (owner's transcript; video not watched)
 8. S15: Jonathan Wimbush. "LTX Alpha Gen Changed My Entire VFX Pipeline (ComfyUI Tutorial)". https://www.youtube.com/watch?v=mzn9R9RJIHs (same)
 9. S16: "Finally... Long videos with AI-generated audio, FREE and UNLIMITED" (Spanish; the document carries the English title). https://www.youtube.com/watch?v=N8gHhtN7aM4 (same)
-10. Lightricks. Model pages of the two add-ons (cards closed to us, file list only). https://huggingface.co/Lightricks/LTX-2.5-22b-IC-LoRA-Alpha-Gen and https://huggingface.co/Lightricks/LTX-2.5-22b-IC-LoRA-Day-To-Night (26 Dec 2026)
+10. Lightricks. Model cards of Alpha Gen 0.9 and Day-To-Night 0.9. https://huggingface.co/Lightricks/LTX-2.5-22b-IC-LoRA-Alpha-Gen and https://huggingface.co/Lightricks/LTX-2.5-22b-IC-LoRA-Day-To-Night (read 26 Dec 2026, after the owner accepted the licence)
 11. Our own tests: `EXACT_3D_TO_AI_VIDEO_2026-12-25.md` section 7, `WIREFRAME_VIDEO_METHODOLOGY.md` section 5, `SYNTHETIC_VOICES_VOXCPM_2026-12-25.md`
