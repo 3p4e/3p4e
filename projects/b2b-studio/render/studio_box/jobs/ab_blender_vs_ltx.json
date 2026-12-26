@@ -1,0 +1,28 @@
+{
+ "negative": "low quality, blurry, distorted parts, text, subtitles, logos, watermark, oversaturated, cartoon",
+ "fps": 24,
+ "steps": 8,
+ "cfg": 1.0,
+ "strength": 0.7,
+ "jobs": [
+  {
+   "id": "ab_gearbox",
+   "start": "gearbox_first.png",
+   "end": "gearbox_last.png",
+   "seed": 9101,
+   "w": 1280,
+   "h": 704,
+   "frames": 121,
+   "prompt": "Slow camera move around a planetary gearbox that assembles itself: the carrier, three bronze planet gears and the steel sun gear slide into the toothed ring, the clamp ring closes, eight black screws turn in, then the gears run smoothly. The assembled running gearbox holds on the final frame. Photorealistic commercial cinematography, crisp detail, calm precise pacing. Soft mechanical sound only."
+  },
+  {
+   "id": "ab_atp",
+   "start": "atp_first.png",
+   "seed": 9102,
+   "w": 1280,
+   "h": 704,
+   "frames": 121,
+   "prompt": "A molecular machine stands in a cell membrane. Its golden ring and orange central shaft rotate steadily while the grey head and the teal outer stalk stay still. The camera holds almost still. The machine holds on the final frame. Photorealistic commercial cinematography, crisp detail, calm precise pacing. Soft mechanical sound only."
+  }
+ ]
+}

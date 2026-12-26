@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Find speech and its language in every unique audio stream on the pitch pages and the studio site (owner rule 2026-12-23: only English speech may stay).
+"""Find speech and its language in every unique audio stream on the pitch pages and the studio site (owner rule 2026-12-24: no speech in any language; the script's own English / not English split is outdated).
 Runs ON the Mumbai host (uses the NVIDIA NIM key from the offer .env like vqa.py; the key is never printed). Resumable.
   speech_scan.py <scan.json from the audio inventory> <out.jsonl>
 One 14 s clip per stream (a second clip at mid-film when the first has no speech). Language names from the model are a guide: Macedonian is often

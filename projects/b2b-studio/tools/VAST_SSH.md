@@ -15,6 +15,16 @@ Sources: docs.vast.ai/instances/sshscp, /guides/instances/connect/overview, /gui
 5. Long jobs: start with `setsid nohup ... < /dev/null & disown` in its own ssh call; upload with a separate `cat > file` call
    (`cat > f && nohup ...` in one ssh call hangs or arrives empty). Watchdog in onstart self-destroys on /workspace/DRAINED or at the time limit.
 
+## Which SSH route works from where (checked 25 Dec 2026)
+| From | To a Vast box | State |
+|---|---|---|
+| Our relay (KVM4) or the owner's own computer | `ssh -p <port of 22/tcp> root@<public ip>` | works; used for the whole run of 25 Dec |
+| A Claude cloud session, directly | any SSH port | connection refused, even with network access "unrestricted": only HTTPS leaves the container. No setting in the repo changes this |
+| A Claude cloud session, through the relay | `render/studio_box/box.py key / run / put / get` | works; this is SSH, one hop later |
+
+Weak point: the relay drops connections, so repeat reads only, never commands that change something. Direct IP or `sshN.vast.ai` depends on `runtype` (point 2); `higgsfield/64_DEPLOYMENT_LESSONS_AND_GUARDS.md`
+says "never the direct IP", which was true for boxes rented with `runtype: ssh`.
+
 ## Lessons of 5-6 Dec 2026 (O1 re-render)
 6. **Interruptible (bid) boxes are paused by any on-demand renter**, whatever the bid: box 64308667 (bid $0.70, minimum $0.47-0.51)
    stopped twice in 3 h ("resources_unavailable, state change queued") and came back only when the GPU freed. Use them only for work
