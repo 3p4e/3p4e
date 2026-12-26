@@ -174,7 +174,10 @@ After the dragon example in S14 [S14 1:05-4:15]: real drone shot, one picture of
 - **The fortress is a stand-in.** Wall about 10 to 11 m high, up to 2.85 m thick, round tower about 11.5 m are published figures (ancient-history-sites.com, Skopje Fortress; seen as a search summary). Battlements, stone pattern, the other towers and the city are invented.
 - Order of cause and effect is built in: wing beat, then dust and trees; touch-down, then shake and falling grit; no fire. This avoids the faults S14 reports.
 - The dragon's action is 241 frames; our clips end at 121, so the LTX pass needs two clips that share the middle frame.
-- **Before the paid step:** owner's approval of the movement, and footage with rights. Drone flights in Skopje were banned according to the Interior Ministry (state unknown); permission for commercial filming at the fortress is not clarified.
+- **Owner's choice (26 Dec 2026): the air view, `kale_drone`.** The landing was softened afterwards: hardest speed change about 9 g before, about 3 g now; hind feet touch at 5.62 s, front feet at 5.79 s, largest slip afterwards 3 cm (measured in the scene, not judged by eye). `kale_drone clay` is the guide for LTX.
+- **Footage, own flight:** Regulation on unmanned aircraft 115/24 applies EU Regulation 2019/947 directly from 1 January 2025 (Art. 2, p. 1; Art. 11, p. 4). Operators are registered (Art. 6(1), p. 3); the Civil Aviation Agency can set no-fly zones and must publish them with their validity (Art. 7, p. 3). The ban reported by MIA on 24 March 2025 named streets around Macedonia Square, Parliament and Government; the Kale is not named and no end date is given. So: check the Agency's current zone list and ask the fortress manager about commercial filming before any flight.
+- **Footage, bought:** search results list drone clips of the Kale at Adobe Stock (no. 480323965) and Pond5 (bvstudio). Both pages refused our reader, so movement, resolution, price and terms are not checked. Needed: slow circle, round tower in view, daylight, 10 s or more, commercial licence that allows changes and AI processing.
+- **The 3D camera must follow the footage, never the other way round:** any real clip has its own path, so the scene is matched to it before the final guide is rendered.
 
 ## References
 Videos and web pages have no page numbers; minutes are given in the text.
