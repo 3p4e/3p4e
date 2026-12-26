@@ -148,7 +148,9 @@ def gate(p, fid, stage, qa):
         res.append(("GRADE", valid, "earlier grade D: needs a sign-off for this file"))
     else:
         res.append(("GRADE", True, f"earlier grade {g['grade']}"))
+    speech_ok = jload(f"{qa}/SPEECH_ALLOWED.json", {}).get("allowed", {}).get(fid)          # owner exception to rule 3, one film id at a time
     for n, ok, det in auto_checks(p, stage):
+        if speech_ok and n.startswith("no speech"): n, ok, det = "speech allowed by the owner", True, f"{speech_ok['date']}, {det}"
         res.append(("AUTO " + n, ok if ok is not None else (stage != "publish"), det))
     if not valid:
         res.append(("SIGNOFF", False, "no sign-off for this exact file (sha256 " + sha[:10] + "...)" + (" - the file changed since the sign-off" if so else "")))
