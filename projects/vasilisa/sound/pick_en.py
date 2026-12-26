@@ -7,7 +7,7 @@ H = os.path.dirname(os.path.realpath(__file__)); T = json.load(open(f"{H}/../box
 A = "silenceremove=start_periods=1:start_threshold=-45dB"
 def prep(n):
     f = f"{OUT}/all/{n}.wav"
-    if not os.path.exists(f): subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{RAW}/{n}.wav", "-af", f"{A},areverse,{A},areverse,loudnorm=I=-19:TP=-2:LRA=11,aresample=48000", "-ac", "1", "-c:a", "pcm_s16le", f], check=True)
+    if not os.path.exists(f): subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", next(p for p in (f"{RAW}/{n}.flac", f"{RAW}/{n}.wav") if os.path.exists(p)), "-af", f"{A},areverse,{A},areverse,loudnorm=I=-19:TP=-2:LRA=11,aresample=48000", "-ac", "1", "-c:a", "pcm_s16le", f], check=True)
     return n, (os.path.getsize(f) - 44) / 96000
 names = [n for n in S if n[3] in V and n[4] == V[n[3]]]; dur = dict(ThreadPoolExecutor(4).map(prep, names)); K = {}
 for i, l in enumerate(T["lines"]):
