@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Choose and prepare the English VoxCPM2 takes.  pick_en.py RAW_DIR OUT_DIR [N=C M=C S=C V=B B=A T=B] [6=act0 ...]
+"""Choose and prepare the English VoxCPM2 takes.  pick_en.py RAW_DIR OUT_DIR [N=C M=C S=C V=B B=C T=B] [6=act0 ...]
 Keeps takes with every word right that fit the picture unhurried, then balances closeness to its role's voice with a slow storytelling pace. A line number = take name fixes that line by hand. Writes 21 WAV files + picked.json for mix.py --voices OUT_DIR --name en"""
 import json, os, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
-H = os.path.dirname(os.path.realpath(__file__)); T = json.load(open(f"{H}/../box/voice/en.json")); RAW, OUT = sys.argv[1:3]; V = dict(N="C", M="C", S="C", V="B", B="A", T="B") | dict(x.split("=") for x in sys.argv[3:]); S = json.load(open(f"{RAW}/scores.json"))["clips"]; os.makedirs(f"{OUT}/all", exist_ok=True)
+H = os.path.dirname(os.path.realpath(__file__)); T = json.load(open(f"{H}/../box/voice/en.json")); RAW, OUT = sys.argv[1:3]; V = dict(N="C", M="C", S="C", V="B", B="C", T="B") | dict(x.split("=") for x in sys.argv[3:]); S = json.load(open(f"{RAW}/scores.json"))["clips"]; os.makedirs(f"{OUT}/all", exist_ok=True)
 A = "silenceremove=start_periods=1:start_threshold=-45dB"
 def prep(n):
     f = f"{OUT}/all/{n}.wav"
