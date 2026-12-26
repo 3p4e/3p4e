@@ -16,7 +16,7 @@ We already have a finished Macedonian voice track made with Google Gemini. The b
 - Do not change the text. If a line cannot be said well, report it and suggest new words.
 
 ## 3. Models
-Facts are from the model pages, read on 2026-12-25 and 26. We have **not** run any of these ourselves.
+Facts are from the model pages, read on 2026-12-25 and 26. We have run only VoxCPM2 ourselves, not the MOSS models.
 
 | Job | Model | Licence on its page | Notes |
 |---|---|---|---|
@@ -90,17 +90,20 @@ Job A uses `text_en` for all 21 lines. Job B uses `text_mk` for lines 0, 12 and 
 - If the model stumbles on accented letters, send "и" for "ѝ" and "се" for "сѐ". They sound the same.
 
 ## 6. How to make them
-Starting point for VoxCPM2, adapted from its model page. **Not tested by us.** Install: `pip install voxcpm` (Python 3.10+, PyTorch 2.5+, CUDA 12+).
+Starting point for VoxCPM2, adapted from its model page. **This exact code is not tested by us.** Install: `pip install voxcpm` (Python 3.10+, PyTorch 2.5+, CUDA 12+).
 
 ```python
 from voxcpm import VoxCPM
-import soundfile as sf
+import soundfile as sf, torch
 model = VoxCPM.from_pretrained("openbmb/VoxCPM2", load_denoiser=False)
 
-def say(text, out, voice=None, acting=None, ref=None):
-    """voice: description that invents a voice (no ref). ref: reference clip of the role; acting: directions for this line."""
-    hint = acting if ref else voice
+def say(text, out, voice=None, acting=None, ref=None, ref_words=None, seed=1):
+    """voice: description that invents a voice (no ref). ref: reference clip of the role; acting: directions for this line.
+    ref_words: exact words of the ref clip; holds the voice best, then leave acting out."""
+    torch.manual_seed(seed)                            # generate() has no seed option in version 2.0.3
+    hint = (None if ref_words else acting) if ref else voice
     kw = {"reference_wav_path": ref} if ref else {}
+    if ref_words: kw.update(prompt_wav_path=ref, prompt_text=ref_words)
     wav = model.generate(text=(f"({hint})" if hint else "") + text, cfg_value=2.0, inference_timesteps=10, **kw)
     sf.write(out, wav, model.tts_model.sample_rate)
 
@@ -110,6 +113,11 @@ say("Once, in snowy Russia, there lived a girl named Vasilisa.", "ref_N.wav", vo
 # 2. every storyteller line with that same voice
 say("At home, the stepmother was waiting.", "16_take1.wav", ref="ref_N.wav", acting="slow, quiet threat, every word distinct")
 ```
+**Learned in our own VoxCPM2 test (25 Dec 2026):**
+- A description gives a different voice every time. The saved clip is the voice: level it first (peak about 0.7), because a quiet clip makes every later line quiet.
+- The clip **plus its exact words** (`ref_words`) kept the voice most alike (0.78-0.84 against 0.69-0.75 for the clip alone). Use it for the storyteller; use the clip with `acting` only where a line needs a special mood.
+- In Macedonian VoxCPM2 failed: 31-34% wrong words. That is why job B uses another model.
+
 Directions go in round brackets in front of the text. Check that they are not read aloud. The model page says results change from run to run, so make several takes.
 
 1. **Voices first:** send the owner the versions of the storyteller and Baba Yaga (section 4) and wait for the choice.

@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Mix the film's sound: Lyria score + BigSoundBank effects (CC0) + Gemini voices, laid on the finished picture (video stream is copied).
-  mix.py film.mp4 [--take 3]   -> out/vasilisa_32_mk.mp4 (voices) and out/vasilisa_32_me.mp4 (music and effects only)"""
+  mix.py film.mp4 [--take 3]   -> out/vasilisa_32_mk.mp4 (voices) and out/vasilisa_32_me.mp4 (music and effects only)
+  mix.py film.mp4 --voices DIR --name en   -> only out/vasilisa_32_en.mp4, from DIR/picked.json + 21 WAV files (see SPEECH_HANDOFF.md); these are never sped up"""
 import argparse, json, os, subprocess
 import numpy as np
 R = os.path.realpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")); W = f"{R}/work/sound"; SR = 48000
-ap = argparse.ArgumentParser(); ap.add_argument("film"); ap.add_argument("--take", default="3"); a = ap.parse_args()
+ap = argparse.ArgumentParser(); ap.add_argument("film"); ap.add_argument("--take", default="3"); ap.add_argument("--voices"); ap.add_argument("--name", default="mk"); a = ap.parse_args()
+if a.voices and a.name in ("mk", "me"): raise SystemExit("give the other language its own --name, for example en")
 def load(f, ss=0, t=None, af=None):
     c = ["ffmpeg", "-v", "error", "-ss", str(ss)] + (["-t", str(t)] if t else []) + ["-i", f] + (["-af", af] if af else []) + ["-ac", "2", "-ar", str(SR), "-f", "f32le", "-"]
     return np.frombuffer(subprocess.run(c, capture_output=True, check=True).stdout, np.float32).reshape(-1, 2).astype(np.float64).copy()
@@ -54,10 +56,12 @@ mu = load(f"{W}/score/score_{a.take}.wav"); mu = np.vstack([mu, np.zeros((max(0,
 pts = [(0, 5), (17, 5), (21, 2), (56, 2), (60, 1), (79.4, 0), (80.2, -60), (83.9, -60), (84.6, 0), (130.55, 0), (130.75, 4), (134.5, 3), (137.5, 0), (157.9, 0), (158.3, -5), (159.7, -5), (160.3, 0), (D - 2.0, 0), (D, -60)]
 mu *= db(np.interp(np.arange(N) / SR, *zip(*pts)))[:, None]; mu *= db(-18.5) / np.sqrt((mu ** 2).mean() * 2) * 1.0
 # voices
-P = json.load(open(f"{R}/sound/plan.json"))["lines"]; K = json.load(open(f"{W}/voice/picked.json")); vo = np.zeros((N, 2)); end = 0
+P = json.load(open(f"{R}/sound/plan.json"))["lines"]; VD = a.voices or f"{W}/voice"; K = json.load(open(f"{VD}/picked.json")); vo = np.zeros((N, 2)); end = 0
+miss = [i for i in range(len(P)) if str(i) not in K or not os.path.exists(f"{VD}/{K[str(i)]['file']}")]
+if miss: raise SystemExit(f"voice files missing for lines {miss}")
 for i, l in enumerate(P):
-    k = K[str(i)]; room = l["end"] - l["start"]; sp = min(1.1, max(1, k["dur"] / room)); x = load(f"{W}/voice/{k['file']}", af=f"atempo={sp:.3f}" + (",aecho=0.8:0.5:60:0.18" if l["who"] == "M" else ""))
-    t = max(l["start"], end + .25); put(vo, x, t, db({"M": 1, "T": 6}.get(l["who"], 2)), .01, .04); end = t + k["dur"] / sp
+    k = K[str(i)]; room = l["end"] - l["start"]; sp = 1 if a.voices else min(1.1, max(1, k["dur"] / room)); x = load(f"{VD}/{k['file']}", af=f"atempo={sp:.3f}" + (",aecho=0.8:0.5:60:0.18" if l["who"] == "M" else ""))
+    k["dur"] = len(x) / SR * (1 if a.voices else sp); t = max(l["start"], end + .25); put(vo, x, t, db({"M": 1, "T": 6}.get(l["who"], 2)), .01, .04); end = t + k["dur"] / sp
     print(f"{i:2d} {l['who']} {t:6.2f}-{end:6.2f} x{sp:.2f}" + ("  over its room by %.2f" % (end - l["end"]) if end > l["end"] + .05 else ""))
 k = SR // 100; act = np.array([np.abs(vo[j:j + k]).max() > .01 for j in range(0, N, k)], float); g = np.zeros_like(act); v = 0
 hold = np.convolve(act, np.ones(60), "same") > 0
@@ -70,5 +74,6 @@ def out(x, name):
     o = f"{R}/out/vasilisa_32_{name}.mp4"
     if os.path.exists(o): os.replace(o, o[:-4] + ".prev.mp4")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", a.film, "-i", f, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-af", f"volume={-16 - I:.2f}dB,alimiter=limit=0.8:level=0:attack=3:release=80,aresample=48000", "-c:a", "aac", "-b:a", "256k", "-t", f"{D:.3f}", "-movflags", "+faststart", o], check=True); print(name, "was", I, "LUFS ->", o)
-out(mu * db(-6.5 * duck) + fx * db(-4 * duck) + vo, "mk"); out(mu + fx, "me")
-np.savez_compressed(f"{W}/stems.npz", mu=(mu * db(-6.5 * duck)).mean(1)[::6].astype(np.float32), fx=fx.mean(1)[::6].astype(np.float32), vo=vo.mean(1)[::6].astype(np.float32))
+out(mu * db(-6.5 * duck) + fx * db(-4 * duck) + vo, a.name)
+if not a.voices: out(mu + fx, "me")
+np.savez_compressed(f"{W}/stems{'_' + a.name if a.voices else ''}.npz", mu=(mu * db(-6.5 * duck)).mean(1)[::6].astype(np.float32), fx=fx.mean(1)[::6].astype(np.float32), vo=vo.mean(1)[::6].astype(np.float32))
