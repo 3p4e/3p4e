@@ -10,7 +10,7 @@ Test B: same junction, car and distance to the line. Two pictures (A diagonal, B
 Test C: shot p03, same clay guide, night start picture x two texts (night = only says so, light = names each light and what it falls on) x three seeds. Pass = same drive and camera, night holds to the last frame, headlight beam moves with the car.
 Test D: shot p03, same guide, picture and seeds; only the last sentence differs: ad = our style tail from the standard, section 2; camera = says how it was filmed. The owner judges blind which looks filmed.
 Test E (only with loras/ltx-2.5-22b-ic-lora-alpha-gen-0.9.safetensors): cut a moving subject out, two seeds each: hair and glass (made here as S_hair, S_glass), car = our finished shot p03 with dust. Empty prompt. Pass = clean edges on checkerboard and with our logo behind, no holes, no flicker, right subject.
-Test F (only with loras/ltx-2.5-22b-ic-lora-day-to-night-0.9.safetensors): finished daylight shot p03 to night, three seeds; same pass rule as C, compared with C. Read the official card first: the settings here are our guess."""
+Test F (only with loras/ltx-2.5-22b-ic-lora-day-to-night-0.9.safetensors): finished daylight shot p03 to night, three seeds; same pass rule as C, compared with C. Prompt and strength follow the official card; the card uses 30 steps with guidance 3-4 on the full model, we use the fast distilled one, so a weak result is no verdict on the add-on."""
 import json, os, random, shutil, subprocess, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(H, "../exact_test")); import portal as T; R, n, W = T.R, T.n, T.W; IN, G = T.IN, f"{W}/gt"
 STREET = {"A": "View across an empty city junction from the opposite corner. A dark red boxy off-road car with a roof rack comes toward us in its lane on the far side of the junction, with a white stop line painted on the asphalt in front of it. ",
@@ -22,6 +22,7 @@ NIGHT = {"night": "It is night in the desert. ",
          "light": "Night in the desert. Cold blue moonlight from the upper left lies on the roof of the vehicle, on the sand ridges and on the mountain. The two round headlights of the vehicle throw a warm beam forward onto the sand and the stones ahead, and the beam moves with the vehicle. The teal bulbs light the violet stalks beside them and the dust behind the wheels glows softly in the moonlight. "}
 STYLE = {"ad": "Photorealistic commercial cinematography, crisp detail, energetic pacing.",
          "camera": "Filmed from a second car that drives alongside, hand-held on a 50 mm lens; the operator corrects the framing slightly late, the focus settles on the front wheel, dust drifts between lens and vehicle."}
+DUSK_TEXT = "A realistic nighttime outdoor scene. " + NIGHT["light"] + "Photorealistic moonlight, deep natural shadows. Only the lighting changes from day to night; identical composition, framing, camera movement and motion."
 SOURCE = {"hair": "A woman in a dark green coat with long loose curly hair walks slowly past a plain pale plaster wall from left to right. Every step makes the curls swing, single strands stand out against the wall. Soft daylight from the window side. ",
           "glass": "A clear wine glass, half full of red wine, turns slowly on a small round stand in front of a plain grey studio wall. The wall is visible through the empty upper half of the glass. Soft light from the left makes one long highlight on the rim. "}
 ALPHA, DUSK = "ltx-2.5-22b-ic-lora-alpha-gen-0.9.safetensors", "ltx-2.5-22b-ic-lora-day-to-night-0.9.safetensors"
@@ -95,7 +96,7 @@ def jobs():
         for k in range(2):
             for w in ("hair", "glass", "car"): yield f"E_{w}_s{k + 1}", lambda w=w, k=k: addon(ALPHA, "p03_film.mp4" if w == "car" else f"S_{w}.mp4", "", 9911 + k)
     if have(DUSK):
-        for k in range(3): yield f"F_addon_s{k + 1}", lambda k=k: addon(DUSK, "p03_film.mp4", NIGHT["light"], 9801 + k)
+        for k in range(3): yield f"F_addon_s{k + 1}", lambda k=k: addon(DUSK, "p03_film.mp4", DUSK_TEXT, 9801 + k)
 
 
 def check():
