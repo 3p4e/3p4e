@@ -1,6 +1,6 @@
 #!/bin/bash
 # Studio box (image vastai/pytorch:2.8.0-cuda-12.8.1-py312: sshd + torch 2.8 cu128 in /venv/main).
-# Watchdog: self-destroy at 240 min (four tests, two of them need a look at pictures in between), or at once on /workspace/DRAINED. sshd is in the image; apt only for
+# Watchdog: self-destroy at 240 min (six tests, two of them need a look at pictures in between), or at once on /workspace/DRAINED. sshd is in the image; apt only for
 # aria2/ffmpeg, in the background (does not block access).
 mkdir -p /workspace; cd /workspace
 eval "$(tr '\0' '\n' < /proc/1/environ | grep -E '^(CONTAINER_ID|CONTAINER_API_KEY)=' | sed 's/^/export /')"

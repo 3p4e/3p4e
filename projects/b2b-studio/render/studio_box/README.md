@@ -49,9 +49,10 @@ python3 tools/vast_box.py destroy BOX_ID
 
 Stopping `portal.py` or `run.py` leaves the finished file only in ComfyUI's own `output/` folder: copy it by hand.
 
-## Four small tests: `guide_test/` (prepared 26 Dec 2026, not run yet)
-How much detail a guide needs, picture or text repair, night version, style words. Plan and price: `docs/AI_FILM_TUTORIALS_LEARNINGS_PART3_2026-12-26.md`, section 10. Use its own `onstart.sh` (4 hours).
-Inputs in `/workspace/gt`: `start/*.png`, guide clips `p03|p04_full|blocky|box.mp4` and `stop_A|B_layout.png` from `render/previz` (`portal2 clay 3|4 [1|2]`, `stopline`). `go.sh` runs A and D; B and C wait for `run.py choose`.
+## Six small tests: `guide_test/` (prepared 26 Dec 2026, not run yet)
+How much detail a guide needs, picture or text repair, night version, style words, cut-out, night add-on. Plan and price: `docs/AI_FILM_TUTORIALS_LEARNINGS_PART3_2026-12-26.md`, section 12. Use its own `onstart.sh` (4 hours).
+Inputs in `/workspace/gt`: `start/*.png`, guide clips `p03|p04_full|blocky|box.mp4` and `stop_A|B_layout.png` from `render/previz` (`portal2 clay 3|4 [1|2]`, `stopline`). Also `p03_film.mp4` (finished shot) and `logo.png` for the cut-out.
+`go.sh` runs A, D (and E, F when their files are there); B and C wait for `run.py choose`. The two add-ons are gated: list them in `gt/addons.txt` as `file short-lived-link`, made outside the box; no account key goes on the box.
 
 ## Voices and speaking close-ups: `voice_test/` (run 25 Dec 2026, 40 minutes, $0.62)
 `go.sh` installs VoxCPM2 and LTX; `vox.py` makes and scores the voices; `lips.py` makes a person speak a voice file; `baseline.py` compares Macedonian with Gemini; `page.py` builds the listening page. Results: `docs/SYNTHETIC_VOICES_VOXCPM_2026-12-25.md`, section 7.

@@ -1,6 +1,6 @@
 # Six more AI film tutorials against our standard practice (25 Dec 2026)
 
-Part 2 of `LTX25_VFX_TUTORIALS_LEARNINGS_2026-12-25.md` (S1-S3); part 3 is `AI_FILM_TUTORIALS_LEARNINGS_PART3_2026-12-26.md` (S11-S14). The owner's Drive folder holds ten documents: the four already covered (two are the same video) and these six new ones.
+Part 2 of `LTX25_VFX_TUTORIALS_LEARNINGS_2026-12-25.md` (S1-S3); part 3 is `AI_FILM_TUTORIALS_LEARNINGS_PART3_2026-12-26.md` (S11-S16). The owner's Drive folder holds ten documents: the four already covered (two are the same video) and these six new ones.
 All six were read in full as transcripts. **The videos were not watched**, so every quality claim is "said", not "seen". Tags are `[source minute:second]`. Method in our own words.
 
 ## 1. Sources and how far to trust them

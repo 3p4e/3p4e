@@ -344,10 +344,11 @@ Method and test plan: `docs/WIREFRAME_VIDEO_METHODOLOGY.md`. Tool map: `docs/VID
 - **Change one thing only.** Guided and text-only clips must use the same pipeline, weights, size and seeds.
 - **A tool that cannot do the job must stop.** `ltx_batch.py` once ignored the guide and saved text-only clips under a guided name. Compare guided and text-only clips; identical files mean the guide was not used.
 - **A document can be older than the code.** Check the code and the latest merge before repeating "still open".
+- **One client, one chat.** An assistant with memory put earlier private conversations into a new film (S16). Never plan two clients in the same chat with memory.
 - **Repository is public (checked 25 Dec).** No client data, keys, private links or unreleased pitches in it, its pull requests or its comments.
 
 ## 15. Best use of the material the owner supplied (25 Dec 2026)
-The record for fourteen tutorials (S1-S14, read as transcripts, not watched), pull requests 123, 124 and 127, and our own GPU run. Evidence and minute tags are in the documents linked from §12, §13 and §14; S11-S14 were added on 26 Dec.
+The record for sixteen tutorials (S1-S16, read as transcripts, not watched), pull requests 123, 124 and 127, and our own GPU run. Evidence and minute tags are in the documents linked from §12, §13 and §14; S11-S16 were added on 26 Dec.
 "Proven" means that we ran it ourselves. Everything else is a presenter's or maker's claim until our own test.
 
 **Main conclusion.** Rendering is cheap; good clips are scarce. S9 kept 46 of 355 clips, about 1 in 8; S11 kept 32 of a little over 100, tests not counted. At our measured speed, 355 LTX clips take about 9 hours and $5. Reviewing them takes far more.
@@ -367,7 +368,8 @@ So the best route improves the decision before the render and the choice after i
 | Exact Blender object over an AI background | gearbox, ATP synthase, client product with an AI room or landscape | the object is never redrawn | **proven**: 0.94 gearbox and 0.92 ATP on the shape check, same as the true film |
 | Blender keyframes alone, then LTX | nothing with exact parts | gears changed in number and teeth melted; 48 % of the true edges in place (shape and timing together), the real film reaches 93 % | rejected for exact objects |
 | Code animation (S10) | maps, diagrams, line-drawn explainers | sharp lines, one continuous move, no invented parts | try; never for people |
-| Alpha Gen (S1, S2) | real label or end-card text behind a moving subject | keeps names real instead of generated | try on one shot; needs matte checks |
+| Alpha Gen (S1, S2, S15) | real label, logo or end-card text behind a moving subject; one clear subject, 8n+1 frames, at film size | keeps names real instead of generated | test E ready; waits for the owner to accept the maker's licence page |
+| Day-To-Night add-on for LTX-2.5 | night version of a finished daylight film | movement and place stay | test F ready; same licence step |
 | Wan 2.2 (S3) | one explosion or one physical assembly shot | LTX is weakest there, but Wan was about 7.7 times slower | only if Blender cannot do the shot; owner approves the spend |
 | Character LoRA in a mask (S1) | a recurring person | the look leaks onto everyone else in the shot | only for a project with one fixed character |
 | pi-H3, 4 steps (S8) | only if the owner reopens H3 | 14 times faster than H3, but the same territory limits | parked |
@@ -375,7 +377,7 @@ So the best route improves the decision before the render and the choice after i
 | Reference sheet with front and side face equally large; thoughts in order for a changing expression (S11) | films with a recurring person | said to hold the face better when the angle changes | try on LTX when a film needs it |
 | HappyWan, Muse Video 2, Seedance 2.6 (S5, S6, S9, S11, S12) | none now; keep their directing lessons | hosted only, and the tests were sponsored | not used |
 | VoxCPM2 designed voice (ComfyUI_RH_VoxCPM) | spoken customer version on request, in its 30 listed languages | a new voice from a description, no real person copied, Apache-2.0; **Macedonian failed our test: use Gemini.** Freeze one levelled take and pass its exact words with every line (`docs/SYNTHETIC_VOICES_VOXCPM_2026-12-25.md`) | tested 25 Dec: 140 English lines without a wrong word; **voices A to F are samples, not our set voices (owner, 26 Dec)**: choose a voice per film, only when a customer asks for speech |
-| Free generator sites, HDR pipeline (S4, S1) | none | unclear terms and watermarks; we deliver one normal 720p file | rejected |
+| Free generator sites, HDR pipeline (S4, S16, S1) | none | unclear terms and watermarks; we deliver one normal 720p file | rejected |
 
 **Tests worth paying for, in this order**
 0. **Done 25 Dec:** gearbox and ATP synthase, four routes (`docs/EXACT_3D_TO_AI_VIDEO_2026-12-25.md`, section 7), and the ten portal shots.
@@ -383,7 +385,7 @@ So the best route improves the decision before the render and the choice after i
 2. **Brief with size and weight against our old prompt**, same keyframe and seeds, three shots, judged blind. Cheap, and it concerns every film.
 3. **Plain boxes against detailed clay** (kit ready with 4 below, plus night version and style words: `render/studio_box/guide_test/`), same first picture, three seeds each. Seedance turned a box into a full animal (S12); LTX is expected to keep the box. The answer decides how much modelling a guided film needs.
 4. **Picture repair against text repair** for one wrong position, three seeds each.
-5. **Alpha Gen on one label shot.**
+5. **Alpha Gen on hair, glass and a car in dust, with our logo behind** (test E), and the maker's night add-on (test F); in the same kit.
 Do not start with Wan, LoRA training or new hosted models: they serve few shots.
 
 **Checks added from S10:** motion must have a visible cause; solid parts must not pass through each other (measure this in Blender scenes); still pictures cannot approve a film.

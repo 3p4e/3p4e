@@ -1,7 +1,7 @@
-# Four more tutorials against our standard practice (26 Dec 2026)
+# Six more tutorials against our standard practice (26 Dec 2026)
 
-Part 3, after `LTX25_VFX_TUTORIALS_LEARNINGS_2026-12-25.md` (S1-S3) and `AI_FILM_TUTORIALS_LEARNINGS_PART2_2026-12-25.md` (S4-S10). With these, all 16 documents in the owner's folder are read (state 26 Dec, 16:25 UTC).
-Read in full as transcripts; S11 and S12 in the original Korean. **The videos were not watched**, so results are "said", not "seen". Tags are `[source minute:second]`. Method in our own words.
+Part 3, after `LTX25_VFX_TUTORIALS_LEARNINGS_2026-12-25.md` (S1-S3) and `AI_FILM_TUTORIALS_LEARNINGS_PART2_2026-12-25.md` (S4-S10). With these, all 18 documents in the owner's folder are read (state 26 Dec, 16:45 UTC).
+Read in full as transcripts; S11 and S12 in the original Korean, S16 in Spanish. **The videos were not watched**, so results are "said", not "seen". Tags are `[source minute:second]`. Method in our own words.
 
 ## 1. Sources and how far to trust them
 | Key | Video | Interest of the speaker | Weight |
@@ -51,7 +51,7 @@ S12: a plain pink box became a scorpion with legs and tail; too much detail is c
 Both can be true, because the models differ: Seedance read the box as a placeholder, LTX is trained to follow the layout. So for LTX:
 - **Exact object or client product:** true shape. No change.
 - **Generic object, look comes from the first picture:** not known. Our portal film used a very detailed set, and we never tested whether that detail was worth the work.
-- **Cheap test (test A, section 10):** same first picture, same three seeds, detailed clay against plain boxes. If boxes hold, building a scene takes much less time. If the car turns boxy, the question is closed.
+- **Cheap test (test A, section 12):** same first picture, same three seeds, detailed clay against plain boxes. If boxes hold, building a scene takes much less time. If the car turns boxy, the question is closed.
 
 ## 6. C++ or Blender: the numbers, and why we need neither change
 | S12, two scenes together | Blender | C++ | C++ saves |
@@ -104,21 +104,47 @@ Nothing changes: films go out with music only. Speech is made only when a custom
 
 **New points for the defect list:** effect before its cause (trees burn before the fire comes) [S14 2:58]; shadow stays behind when the object moves [S14 3:04]; wet ground without a splash [S14 4:30]; cars that were never asked for [S14 7:15]; a head turn before the event [S14 17:20]; a camera move that was not asked for [S14 17:34].
 
-## 10. The tests: ready, nothing rented yet (needs the owner's yes)
-Kit: `render/studio_box/guide_test/` (`run.py plan` lists every clip). LTX-2.5, 60 clips, 9 start pictures. Links between all steps are checked here; the check against the real ComfyUI is the first step on the box.
+## 10. S15: cutting a subject out with LTX Alpha Gen
+"LTX Alpha Gen Changed My Entire VFX Pipeline", Jonathan Wimbush, 15 min. No sponsor named; the speaker says they are not "shilling" [S15 8:48-8:56]. Runs on **our own model, LTX-2.5**, on a laptop. Weight: medium. It is all praise and almost no faults, while S2 (paid by the maker) listed many. **Where the two differ, we believe the faults.**
+
+| Decision | Practice | Source | For us |
+|---|---|---|---|
+| **Try** (test E) | One finished clip in, a black and white cut-out clip out; loose hair, a glass, smoke and curtains were shown | [S15 3:28-3:49, 5:32-6:20, 7:25-8:48] | our logo, a real label or end-card text can stand **behind** a moving person: the name stays real instead of drawn by the model |
+| **Adopt when used** | Feed it clips of 8n+1 frames. A clip of 2 s 16 f came back as 2 s 9 f | [S15 5:04-5:23] | our clips already have 73 or 121 frames |
+| **Adopt when used** | Work at the size of the film. The default 960x544 is enlarged afterwards; 1080 took 11 min for about 6 s | [S15 2:43-2:57, 12:21-12:45] | we run it at 1280x704, our delivery size |
+| **Known limit** | It chooses the subject by itself | [S2 20:11] | a shot needs one clear subject |
+| **Not needed** | Cutting out our own 3D objects | | Blender gives an exact cut-out already |
+
+**Found while checking (26 Dec):** Lightricks also offers **Day-To-Night** for LTX-2.5, a direct rival to our test C, so it became test F. Alpha Gen and Day-To-Night are both behind the maker's licence page. Our account has not accepted them and the stored access token has expired; the settings on their cards are therefore unread. Unofficial open copies exist; we do not use them to get past the licence page.
+
+## 11. S16: free sites and Muse in a chat
+"Long videos with AI-generated audio, FREE and UNLIMITED" (Spanish), 25 min. **Sponsored by OpenArt** [S16 9:12-10:45]. Single lucky takes, no failures counted. Weight: low.
+
+| Decision | Practice | Source | For us |
+|---|---|---|---|
+| **Confirmed** | Ask for a six-picture storyboard and approve it before the long render | [S16 8:15-9:04] | our picture strip, gate 1 |
+| **Not for LTX now** | A 30 s prompt that says what happens in every 3 s | [S16 6:38-8:15] | made for a 30 s model; ours makes 3 to 5 s clips with one action. Our shot table does this job |
+| **Warning** | A chat assistant mixed **earlier private conversations** into a new film (a trip, a whale picture) | [S16 5:53-6:22] | never plan two clients in one chat with memory |
+| **Reject** | Free sites without registration, "watermark off with one click", 100 videos a day | [S16 16:51-17:24, 20:17-20:48, 22:49-23:07] | nobody named who holds the uploaded picture or what rights the result has. Two of the free offers are LTX-2.5 and MiniMax H3: the first we run ourselves for a few cents, the second we parked for its licence |
+
+## 12. The tests: ready, nothing rented yet (needs the owner's yes)
+Kit: `render/studio_box/guide_test/` (`run.py plan` lists every clip). LTX-2.5, up to 63 clips, 9 start pictures. Links between all steps are checked here; the check against the real ComfyUI is the first step on the box.
 
 | Test | Question | Clips | Passes when |
 |---|---|---|---|
 | **A** | How much detail does the 3D guide need? Detailed set, blocky car, one box per thing, no guide | 2 shots x 4 x 3 seeds = 24 | the simpler guide keeps the car, the ring and the place as well as the detailed one, in all three seeds |
-| **B** | Wrong position: repair the picture or the text? Two viewpoints x two texts | 2 x 2 x 6 seeds = 24 | the whole car stands before the line at the end and the line is still there |
+| **B** | Wrong position: repair the picture or the text? Two viewpoints x two texts | 2 x 2 x 4 seeds = 16 | the whole car stands before the line at the end and the line is still there |
 | **C** | Night version from one repainted picture: "it is night" against named lights | 2 x 3 seeds = 6 | same drive and camera; night holds; the headlight beam moves with the car |
 | **D** | Style words: our advertising sentence against how it was filmed | 2 x 3 seeds = 6 | the owner chooses blind which looks filmed |
+| **E** (needs the licence) | Can LTX cut out hair, a wine glass and a car in dust well enough to put our logo behind? | 2 sources + 3 x 2 seeds = 8 | clean edges on a checkerboard and over the logo, no holes, no flicker, right subject |
+| **F** (needs the licence) | Does the maker's night add-on beat test C? | 3 seeds | same rule as C |
 
 - "No guide" in test A is also the control that was missing on 25 Dec.
-- `run.py sheets` hides the names behind random codes; the key is opened after judging. C and D are too small for proof: they show a direction.
+- `run.py sheets` hides the names behind random codes; the key is opened after judging. C to F are too small for proof: they show a direction. B went from 6 to 4 seeds to pay for E and F.
+- E and F start only when their files are on the box; without them the other 52 clips run as planned. Settings of F are our guess until the card is read.
 - What the test cannot say: nothing about real client products, faces, or other models.
-- **Price:** about 2 to 3.6 hours on a 48 GB RTX 6000 Ada in Taiwan at $0.63 per hour, plus about $0.20 for 70 GB of downloads: **about $1.50 to $2.50**. The box destroys itself after 4 hours, which limits this box to about $2.75.
-  Prices of 26 Dec, 16:20 UTC. If it is taken, the next suitable one costs $0.83 per hour, at most about $3.30.
+- **Price:** about 2 to 3.6 hours (our estimate; the length depends on how fast the shared card renders). Prices of 26 Dec, 16:45 UTC, downloads included: Taiwan RTX 6000 Ada at $0.83 per hour, or Quebec L40S at $0.76 plus about $0.30 for downloads.
+  **Expected $1.70 to $3.00.** The box destroys itself after 4 hours, so at most about **$3.40**. The cheaper boxes seen earlier that day ($0.60 to $0.63) were taken; scan again before renting.
 
 ## References
 Videos and web pages have no page numbers; minutes are given in the text.
@@ -129,4 +155,7 @@ Videos and web pages have no page numbers; minutes are given in the text.
 5. Layout-To-Render card. https://huggingface.co/Lightricks/LTX-2.5-22b-IC-LoRA-Layout-To-Render (read 25 Dec 2026)
 6. TechNode, "ByteDance launches Seedance 2.6 with improved video editing and extension", 16 Dec 2026. https://technode.com/2026/12/16/bytedance-launches-seedance-2-6-with-improved-video-editing-and-extension/ (search summary only; no open weights mentioned)
 7. S14: "AI VFX: Add Stunning Effects to Real Footage (Muse Video 2)". https://www.youtube.com/watch?v=Znhhv1xUVaE (owner's transcript; video not watched)
-8. Our own tests: `EXACT_3D_TO_AI_VIDEO_2026-12-25.md` section 7, `WIREFRAME_VIDEO_METHODOLOGY.md` section 5, `SYNTHETIC_VOICES_VOXCPM_2026-12-25.md`
+8. S15: Jonathan Wimbush. "LTX Alpha Gen Changed My Entire VFX Pipeline (ComfyUI Tutorial)". https://www.youtube.com/watch?v=mzn9R9RJIHs (same)
+9. S16: "Finally... Long videos with AI-generated audio, FREE and UNLIMITED" (Spanish; the document carries the English title). https://www.youtube.com/watch?v=N8gHhtN7aM4 (same)
+10. Lightricks. Model pages of the two add-ons (cards closed to us, file list only). https://huggingface.co/Lightricks/LTX-2.5-22b-IC-LoRA-Alpha-Gen and https://huggingface.co/Lightricks/LTX-2.5-22b-IC-LoRA-Day-To-Night (26 Dec 2026)
+11. Our own tests: `EXACT_3D_TO_AI_VIDEO_2026-12-25.md` section 7, `WIREFRAME_VIDEO_METHODOLOGY.md` section 5, `SYNTHETIC_VOICES_VOXCPM_2026-12-25.md`
