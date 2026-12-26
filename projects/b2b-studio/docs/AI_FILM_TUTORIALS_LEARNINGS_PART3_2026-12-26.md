@@ -164,6 +164,18 @@ Judged by the agent from still frames (four per clip; the last frame at full siz
 - The camera drifted in the stop-line clips although the text said it was fixed: text alone does not hold a camera, a guide does (test A).
 - **Cost:** L40S in Turkey, $0.644 per hour, 2 h 53 min = about **$1.90** plus a little traffic (limit was $3.40). The account cannot show the exact figure per box here, and another session's box was running at the same time. Box deleted 19:44 UTC after all 63 files passed their checksums.
 
+## 14. Dragon on Skopje's Kale: free 3D preview (26 Dec 2026, asked for by the owner)
+After the dragon example in S14 [S14 1:05-4:15]: real drone shot, one picture of the dragon on the castle, one short instruction to Muse Video 2, 10 seconds, one action.
+
+**Our route, not yet proven for a creature:** real footage of the Kale stays real -> dragon animated in 3D -> LTX with clay guide makes it look real -> Alpha Gen cuts it out -> placed on the footage with shadow, dust and shake. Steps 3 and 4 were tested on cars, hair and glass only.
+
+- Files: `render/previz/dragon.js` (own model, no third-party parts; about 24 m long), `kale.html`, `shots/kale.json` (phone on a tripod, eye height), `shots/kale_drone.json` (slow circle in the air). `node render.mjs kale` or `kale_drone`; add `clay` for the guide.
+- The CC0 dragon on OpenGameArt was opened and rejected: its wings are ornaments, too small for flight.
+- **The fortress is a stand-in.** Wall about 10 to 11 m high, up to 2.85 m thick, round tower about 11.5 m are published figures (ancient-history-sites.com, Skopje Fortress; seen as a search summary). Battlements, stone pattern, the other towers and the city are invented.
+- Order of cause and effect is built in: wing beat, then dust and trees; touch-down, then shake and falling grit; no fire. This avoids the faults S14 reports.
+- The dragon's action is 241 frames; our clips end at 121, so the LTX pass needs two clips that share the middle frame.
+- **Before the paid step:** owner's approval of the movement, and footage with rights. Drone flights in Skopje were banned according to the Interior Ministry (state unknown); permission for commercial filming at the fortress is not clarified.
+
 ## References
 Videos and web pages have no page numbers; minutes are given in the text.
 1. S11: Deno. "Realistic AI Video Tutorial (Muse Video 2 + Opus 5.6)" (Korean title; the document carries the English one). https://www.youtube.com/watch?v=6eOvZnWAmPc (owner's transcript; video not watched)

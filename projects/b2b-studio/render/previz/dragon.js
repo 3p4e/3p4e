@@ -1,0 +1,79 @@
+// Our own dragon, built from numbers (no third-party model). Units are metres: about 24 m long, wings about 27 m across.
+// Local axes: x forward, y up, z to its right. pose() rebuilds every surface, so there is no rig and nothing can drift between frames.
+import * as THREE from 'three';
+const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), D = Math.PI / 180, mix = (a, b, k) => a + (b - a) * k;
+function tube(n, m) {                                                    // n rings of m points; colours: 0 back, 1 belly
+  const g = new THREE.BufferGeometry(), ix = [], uv = [], col = new Float32Array(n * (m + 1) * 3);
+  for (let i = 0; i < n; i++) for (let j = 0; j <= m; j++) { uv.push(j / m * 3, i * .55); if (i < n - 1 && j < m) { const a = i * (m + 1) + j, b = a + m + 1; ix.push(a, a + 1, b, b, a + 1, b + 1); } }
+  g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * (m + 1) * 3), 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setAttribute('color', new THREE.BufferAttribute(col, 3)); g.setIndex(ix);
+  return { g, n, m };
+}
+function loft(T, P, R, up, tint) {                                       // P centres, R [half height, half width]
+  const a = T.g.attributes.position.array, c = T.g.attributes.color.array, t = V(), s = V(), u = V(); let q = 0;
+  for (let i = 0; i < T.n; i++) {
+    t.subVectors(P[Math.min(i + 1, T.n - 1)], P[Math.max(i - 1, 0)]).normalize(); s.crossVectors(t, up).normalize(); u.crossVectors(s, t).normalize();
+    for (let j = 0; j <= T.m; j++) { const w = j / T.m * 2 * Math.PI, cu = Math.cos(w), cs = Math.sin(w), h = R[i][0] * cu, d = R[i][1] * cs;
+      a[q] = P[i].x + u.x * h + s.x * d; a[q + 1] = P[i].y + u.y * h + s.y * d; a[q + 2] = P[i].z + u.z * h + s.z * d;
+      const b = tint ? THREE.MathUtils.smoothstep(-cu, .35, .8) : 0, dk = .82 + .18 * Math.sin(i * 1.7 + j * 2.3); c[q] = mix(1, 2.1, b) * dk; c[q + 1] = mix(1, 2.2, b) * dk; c[q + 2] = mix(1, 2.0, b) * dk; q += 3; } }
+  T.g.attributes.position.needsUpdate = T.g.attributes.color.needsUpdate = true; T.g.computeVertexNormals();
+}
+function scales() {                                                      // bump map: overlapping scales
+  const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'); x.fillStyle = '#555'; x.fillRect(0, 0, 256, 256);
+  for (let r = 17; r >= -1; r--) for (let k = -1; k < 9; k++) { const X = k * 32 + (r & 1 ? 16 : 0), Y = r * 16, g = x.createRadialGradient(X + 16, Y + 6, 2, X + 16, Y + 10, 19); g.addColorStop(0, '#fff'); g.addColorStop(.75, '#888'); g.addColorStop(1, '#111'); x.fillStyle = g; x.beginPath(); x.ellipse(X + 16, Y + 8, 16, 17, 0, 0, 7); x.fill(); }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t;
+}
+export function makeDragon({ clay = false } = {}) {
+  const G = new THREE.Group(), bump = clay ? null : scales(), mat = (c, o = {}) => new THREE.MeshStandardMaterial(clay ? { color: '#9c9c9c', roughness: 1, side: o.side } : { color: c, roughness: .62, metalness: .05, ...o });
+  const skin = mat('#74402f', { vertexColors: true, bumpMap: bump, bumpScale: 5 }), horn = mat('#4a423c', { roughness: .4 }), web = mat('#97462f', { side: THREE.DoubleSide, roughness: .75, vertexColors: false }), dark = mat('#1c0d0c'), tooth = mat('#d9cfb8'), eye = clay ? mat('#fff') : new THREE.MeshStandardMaterial({ color: '#ffb01f', emissive: '#ff8a00', emissiveIntensity: .9 });
+  const add = (g, m, p = G) => { const o = new THREE.Mesh(g, m); o.castShadow = o.receiveShadow = true; o.frustumCulled = false; p.add(o); return o; };
+  const NT = 13, NB = 6, NN = 10, body = tube(NT + NB + NN, 18); add(body.g, skin);
+  const spikes = []; for (let i = 0; i < 30; i++) spikes.push(add(new THREE.ConeGeometry(.17, 1, 5).translate(0, .42, 0), horn));
+  // ---- head, fixed shape
+  const H = new THREE.Group(), J = new THREE.Group(); G.add(H); H.add(J); J.position.set(.1, -.12, 0);
+  const fixed = (P, R, par, m = skin, sides = 12) => { const T = tube(P.length, sides); loft(T, P.map(p => V(...p)), R, V(0, 1, 0), m === skin); return add(T.g, m, par); };
+  fixed([[-.75, -.02, 0], [-.3, .1, 0], [.2, .2, 0], [.65, .17, 0], [1.1, .06, 0], [1.6, .02, 0], [2.0, .02, 0], [2.18, -.02, 0]], [[.5, .46], [.55, .56], [.46, .6], [.36, .47], [.25, .35], [.22, .3], [.18, .24], [.02, .03]], H);
+  fixed([[-.35, -.12, 0], [.2, -.2, 0], [.9, -.2, 0], [1.5, -.18, 0], [1.88, -.15, 0]], [[.2, .44], [.2, .46], [.14, .32], [.12, .25], [.03, .05]], J);
+  fixed([[.1, .02, 0], [.8, -.06, 0], [1.6, -.08, 0]], [[.05, .3], [.04, .24], [.03, .15]], J, dark, 8);
+  for (const s of [-1, 1]) {
+    fixed([[-.25, .42, s * .34], [-.85, .78, s * .5], [-1.5, .92, s * .62], [-2.15, .78, s * .66]], [[.17, .17], [.13, .13], [.08, .08], [.01, .01]], H, horn, 8);
+    fixed([[-.35, .02, s * .5], [-.85, .02, s * .82], [-1.25, .14, s * .96]], [[.11, .11], [.07, .07], [.01, .01]], H, horn, 6);
+    fixed([[-.05, .5, s * .34], [.4, .48, s * .42], [.8, .32, s * .32]], [[.09, .12], [.1, .13], [.02, .04]], H, horn, 6);
+    const e = add(new THREE.SphereGeometry(.1, 10, 8), eye, H); e.position.set(.52, .29, s * .42);
+    for (let k = 0; k < 7; k++) { const x = .75 + k * .19, w = mix(.34, .17, k / 6), a = add(new THREE.ConeGeometry(.035, k === 5 ? .3 : .17, 5), tooth, H); a.rotation.x = Math.PI; a.position.set(x, -.2, s * w); const b = add(new THREE.ConeGeometry(.03, .15, 5), tooth, J); b.position.set(x - .1, -.02, s * w * .85); }
+  }
+  // ---- wings
+  const W = [-1, 1].map(side => { const bones = [tube(9, 8), ...Array.from({ length: 4 }, () => tube(8, 6))]; bones.forEach((b, i) => add(b.g, i ? horn : skin));
+    const A = 9, B = 12, S = [0, 1, 2, 3].map(() => { const g = new THREE.BufferGeometry(), ix = []; g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(A * B * 3), 3)); for (let i = 0; i < A - 1; i++) for (let j = 0; j < B - 1; j++) { const p = i * B + j; ix.push(p, p + 1, p + B, p + B, p + 1, p + B + 1); } g.setIndex(ix); add(g, web); return g; });
+    return { side, bones, S, A, B }; });
+  const L = []; for (const side of [-1, 1]) for (const hind of [1, 0]) { const T = tube(9, 10); add(T.g, skin); const foot = new THREE.Group(); G.add(foot); for (const k of [-1, 0, 1, 2]) { const back = k === 2; const c = tube(5, 6); loft(c, back ? [V(0, .1), V(-.3, .12), V(-.5, .02), V(-.62, -.12), V(-.66, -.2)] : [V(.1, .1, k * .15), V(.45, .22, k * .32), V(.8, .1, k * .46), V(1.02, -.06, k * .52), V(1.12, -.22, k * .54)], [[.2, .18], [.17, .16], [.12, .12], [.07, .07], [.01, .01]], V(0, 1, 0)); add(c.g, back ? horn : skin, foot); } L.push({ side, hind, T, foot }); }
+  const OPEN = [[0, 0, 0], [3.3, -1.0, .1], [6.7, 1.9, 0], [13.6, -.9, 0], [12.4, -5.6, 0], [9.2, -7.9, 0], [5.4, -7.6, 0]], SHUT = [[0, 0, 0], [1.5, -2.5, .9], [2.1, 1.2, 2.3], [2.3, -8.6, 1.5], [2.0, -8.1, 1.1], [1.7, -7.2, .6], [1.4, -6.0, .1]];
+  // p: pos, yaw, pitch, roll (deg), neck [base, top, head] and tail [base, tip] as world angles, look and swing (deg), flap, bend, fold, jaw, squash, legs(q) -> foot target
+  G.pose = p => {
+    const Q = new THREE.Quaternion().setFromAxisAngle(V(0, 1, 0), -p.yaw * D).multiply(new THREE.Quaternion().setFromAxisAngle(V(0, 0, 1), p.pitch * D)).multiply(new THREE.Quaternion().setFromAxisAngle(V(1, 0, 0), p.roll * D)); G.position.copy(p.pos); G.quaternion.copy(Q);
+    const P = [], R = [], br = 1 + .02 * Math.sin(p.t * 5), tail = [], neck = []; let c = V(-2.3, .05, 0);
+    for (let i = 1; i <= NT; i++) { const k = i / NT, a = (mix(p.tail[0], p.tail[1], k ** .8) + 7 * Math.sin(p.t * 3.1 - k * 4.2) * k + p.pitch) * D, y = p.swing * k * D + .16 * Math.sin(p.t * 2.3 - k * 3.6) * k; c = c.clone().add(V(-Math.cos(a) * Math.cos(y), Math.sin(a), Math.sin(y) * Math.cos(a)).multiplyScalar(.9)); tail.push(c); }   // the world angle turns with the body: its nose-up is the tail's down
+    tail.reverse().forEach((q, i) => { const k = 1 - i / NT, r = mix(.8, .05, k ** .75); P.push(q); R.push([r, r * .92]); });
+    [[-2.3, .05, .95, .85], [-1.4, .1, 1.18, 1.06], [-.4, .02, 1.28, 1.12], [.7, .05, 1.42, 1.22], [1.7, .22, 1.3, 1.12], [2.5, .5, .98, .84]].forEach(q => { P.push(V(q[0], q[1] - p.squash * .3, 0)); R.push([q[2] * br, q[3] * br]); });
+    c = V(2.5, .5 - p.squash * .3, 0); let last = V(1, 0, 0);
+    for (let i = 1; i <= NN; i++) { const k = i / NN, a = (mix(p.neck[0], p.neck[1], k) - p.pitch) * D, y = p.look * k * D; last = V(Math.cos(a) * Math.cos(y), Math.sin(a), Math.sin(y) * Math.cos(a)); c = c.clone().add(last.clone().multiplyScalar(.62)); P.push(c); const r = mix(.82, .44, k ** .7); R.push([r, r * .88]); }
+    loft(body, P, R, V(0, 1, .0001), true);
+    spikes.forEach((s, i) => { const f = 1.5 + i / 29 * (P.length - 4), a = Math.floor(f), k = f - a, q = P[a].clone().lerp(P[a + 1], k), t = P[a + 1].clone().sub(P[a]).normalize(), u = V().crossVectors(V().crossVectors(t, V(0, 1, 0)).normalize(), t).normalize(), r = mix(R[a][0], R[a + 1][0], k); s.position.copy(q).addScaledVector(u, r * .9); s.quaternion.setFromUnitVectors(V(0, 1, 0), u.addScaledVector(t, -.55).normalize()); const h = .35 + 1.0 * Math.sin(Math.PI * Math.min(1, (i + 2) / 31)) ; s.scale.set(1, h, 1); });
+    H.position.copy(c).addScaledVector(last, .45); { const a = (p.neck[2] - p.pitch) * D, y = p.look * D, x = V(Math.cos(a) * Math.cos(y), Math.sin(a), Math.sin(y) * Math.cos(a)), z = V().crossVectors(x, V(0, 1, 0)).normalize(), u = V().crossVectors(z, x); H.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, u, z)); } J.rotation.z = -p.jaw * D;
+    for (const w of W) {
+      const at = (i, k = 1) => OPEN[i].map((o, q) => mix(o, SHUT[i][q], p.fold)), pt = ([s, f, h]) => { const a = (p.flap + p.bend * Math.min(1, s / 13)) * D, tw = p.twist * s / 13; return V(1.75 + f * Math.cos(tw) , .75 + s * Math.sin(a) + h * Math.cos(a) - f * Math.sin(tw), w.side * (.75 + s * Math.cos(a) - h * Math.sin(a))); };
+      const K = OPEN.map((_, i) => at(i)), line = (a, b, k, bow) => a.map((v, i) => mix(v, b[i], k) + (i === 0 ? bow * Math.sin(Math.PI * k) : 0)), arm = k => k < .5 ? line(K[0], K[1], k * 2, 0) : line(K[1], K[2], k * 2 - 1, 0), fin = i => k => line(K[2], K[3 + i], k, (.9 - i * .25) * (1 - p.fold)), hip = [.05, -4.6, -.35], inner = k => k < .3 ? line(K[2], K[1], k / .3, 0) : k < .62 ? line(K[1], K[0], (k - .3) / .32, 0) : line(K[0], hip, (k - .62) / .38, 0);
+      loft(w.bones[0], Array.from({ length: 9 }, (_, i) => pt(arm(i / 8))), Array.from({ length: 9 }, (_, i) => { const r = [.5, .42, .34, .3, .32, .27, .23, .2, .2][i]; return [r, r]; }), V(1, .01, 0));
+      for (let i = 0; i < 4; i++) loft(w.bones[i + 1], Array.from({ length: 8 }, (_, k) => pt(fin(i)(k / 7))), Array.from({ length: 8 }, (_, k) => { const r = mix(.15, .03, k / 7); return [r, r]; }), V(1, .02, .3));
+      for (let i = 0; i < 4; i++) { const a = fin(i), b = i < 3 ? fin(i + 1) : inner, arr = w.S[i].attributes.position.array; let q = 0;
+        for (let m = 0; m < w.A; m++) for (let n = 0; n < w.B; n++) { const k = m / (w.A - 1), sc = 1 - (.2 - .08 * p.fold) * Math.sin(Math.PI * k), z = n / (w.B - 1) * sc, c0 = a(z), c1 = b(z), s = c0.map((v, r) => mix(v, c1[r], k)); s[2] += (p.billow * 1.25 + .12 * Math.sin(p.t * 17 + z * 7 + i * 2) * (1 - p.fold)) * Math.sin(Math.PI * k) * z; const o = pt(s); arr[q++] = o.x; arr[q++] = o.y; arr[q++] = o.z; }
+        w.S[i].attributes.position.needsUpdate = true; w.S[i].computeVertexNormals(); }
+    }
+    const inv = Q.clone().invert();
+    for (const l of L) { const a = V(l.hind ? -1.75 : 1.95, -.35 - p.squash * .3, l.side * .92), world = p.legs(l.side, l.hind), b = world.pos.clone().sub(p.pos).applyQuaternion(inv).lerp(V(...world.local), 1 - world.w), d = b.clone().sub(a), U = l.hind ? 2.25 : 1.95, len = Math.min(d.length(), 2 * U * .995); l.stretch = d.length() / (2 * U); if (d.length() > len) b.copy(a).addScaledVector(d.normalize(), len); d.copy(b).sub(a).normalize();
+      const pole = V(l.hind ? 1 : -1, .15, l.side * .35); pole.addScaledVector(d, -pole.dot(d)).normalize(); const kn = a.clone().add(b).multiplyScalar(.5).addScaledVector(pole, Math.sqrt(Math.max(.01, U * U - len * len / 4)));
+      const C = [a, a.clone().lerp(kn, .3), a.clone().lerp(kn, .65), a.clone().lerp(kn, .92), kn, kn.clone().lerp(b, .12), kn.clone().lerp(b, .45), kn.clone().lerp(b, .8), b], r = l.hind ? [.75, .72, .55, .38, .34, .33, .28, .2, .2] : [.6, .58, .45, .32, .29, .29, .25, .18, .18]; loft(l.T, C, r.map(q => [q, q * .8]), V(.3, .02, 1), true);
+      l.foot.position.copy(b); const flat = inv.clone().multiply(new THREE.Quaternion().setFromAxisAngle(V(0, 1, 0), -p.yaw * D)), hang = new THREE.Quaternion().setFromAxisAngle(V(0, 0, 1), -.9); l.foot.quaternion.copy(hang).slerp(flat, world.w); l.foot.scale.setScalar(l.hind ? 1.1 : .95); }
+    G.updateMatrixWorld(true);
+  };
+  G.legs = L; return G;
+}
