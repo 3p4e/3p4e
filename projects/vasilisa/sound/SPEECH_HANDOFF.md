@@ -1,13 +1,13 @@
-# Speech job: "Vasilisa and Baba Yaga" (Macedonian voices)
+# Speech job: "Vasilisa and Baba Yaga" (English voices, then a Macedonian test)
 
-**For:** an AI agent that already has a rented Vast.ai GPU box with speech generation software. **From:** BIG DOGMA · AI STUDIO | MK. **Written:** 2026-12-25.
+**For:** an AI agent that already has a rented Vast.ai GPU box with VoxCPM2 or similar speech software. **From:** BIG DOGMA · AI STUDIO | MK. **Updated:** 2026-12-26.
 This page is complete on its own. You do not need the film or the rest of the repository.
 
 ## 1. The job
-Record 21 short lines in **Macedonian** (`mk`, Cyrillic, standard language) with six different voices, using **open models on the box you already have**.
-We already have a finished voice track made with Google Gemini. Yours is a trial: the owner will compare the two and choose. So the bar is acting and a native-sounding accent, not just clear words.
+- **Job A, now:** record 21 short lines in **English** with six different voices, using **VoxCPM2** (owner's choice).
+- **Job B, short test:** make three of the lines in **Macedonian** with **MOSS-TTS v1.5**, which already lists the language. The result decides whether Macedonian needs training at all ([training plan](MACEDONIAN_TRAINING.md)).
 
-**Deliver:** 21 WAV files, one `picked.json`, one short report (section 7).
+We already have a finished Macedonian voice track made with Google Gemini. The bar is acting, not just clear words.
 
 ## 2. Limits
 - Use only the box you were given. Rent nothing else, and ask the owner before stopping or destroying it. No paid APIs, and no Higgsfield.
@@ -15,23 +15,16 @@ We already have a finished voice track made with Google Gemini. Yours is a trial
 - Do not publish or upload the audio anywhere. Hand it to the owner. Never print or save keys or passwords in files.
 - Do not change the text. If a line cannot be said well, report it and suggest new words.
 
-## 3. Which model: VoxCPM2 first (owner's choice)
-**[VoxCPM2](https://huggingface.co/openbmb/VoxCPM2)**: Apache 2.0, commercial use allowed, about 8 GB of GPU memory, 48 kHz sound, invents voices from a description and takes acting directions.
+## 3. Models
+Facts are from the model pages, read on 2026-12-25 and 26. We have **not** run any of these ourselves.
 
-**Main risk: Macedonian is not one of its 30 official languages.** Its makers say you may test other languages directly. Expect a Russian accent, since Russian is the only Slavic language written in Cyrillic on its list. Do not try to teach it Macedonian: its guide asks for 500+ hours of recordings for a new language.
+| Job | Model | Licence on its page | Notes |
+|---|---|---|---|
+| A, English | [VoxCPM2](https://huggingface.co/openbmb/VoxCPM2) | Apache 2.0, commercial use allowed | 30 languages, English included, Macedonian not. About 8 GB of GPU memory, 48 kHz, invents voices from a description |
+| B, Macedonian | [MOSS-TTS v1.5](https://huggingface.co/OpenMOSS-Team/MOSS-TTS-v1.5) (8B) | Apache 2.0 | Set `language="Macedonian"` |
+| B, second try | [MOSS-TTS v1.5 voice acting](https://huggingface.co/laion/moss-tts-v1.5-8b-voice-acting) (8B) | Apache 2.0 | Takes acting directions. Partly trained on output of other speech models and on the Emolia set, so tell the owner before any commercial use |
 
-**So test before you work.** Make lines 0, 12 and 16 (4 takes each), check them as in section 6, and send them to the owner:
-- **Sounds Macedonian:** make all 21 lines with VoxCPM2.
-- **Words wrong or accent clearly foreign:** stop, say so, and make the same three lines with MOSS-TTS below. Do not hand over 21 lines with a foreign accent.
-
-Fallback models that do list Macedonian. We have **not** run any model on this page ourselves; facts are from their own pages, read on 2026-12-25.
-
-| Model | Licence on its page | Notes |
-|---|---|---|
-| [MOSS-TTS v1.5](https://huggingface.co/OpenMOSS-Team/MOSS-TTS-v1.5) (8B) | Apache 2.0 | **First fallback.** Set `language="Macedonian"`. Has `[pause 0.4s]` tags and length control |
-| [MOSS-TTS v1.5 voice acting](https://huggingface.co/laion/moss-tts-v1.5-8b-voice-acting) (8B) | Apache 2.0 | Tuned for acting, takes an `instruction`. Partly trained on output of other speech models and on the Emolia set, so tell the owner before any commercial use |
-| [ZONOS3-Small](https://huggingface.co/Zyphra/ZONOS3-Small) | Apache 2.0 | Voice from a description. Big: its page asks for an H100, about 40 GiB (`nvfp4`) or 73 GiB (`q8`) of GPU memory |
-| [OmniVoice](https://huggingface.co/k2-fsa/OmniVoice) | Code Apache 2.0, **model CC-BY-NC** | **Trial only: non-commercial.** Copies of it marked "Apache" do not change that |
+Do not use [OmniVoice](https://huggingface.co/k2-fsa/OmniVoice) for this: it lists Macedonian, but its model is licensed for non-commercial use only (CC-BY-NC).
 
 ## 4. The six voices
 | Code | Role | Voice |
@@ -54,44 +47,46 @@ Fallback models that do list Macedonian. We have **not** run any model on this p
 | B | A very old woman, low dry cracked raspy voice, slow, amused and dangerous |
 | T | A man in his forties, deep round resonant voice, calm, quietly amazed |
 
-The description sets the voice and the mood. It does not teach the model Macedonian pronunciation, so judge the accent separately.
+**Accent in English:** natural, neutral English for everyone. No fake Russian accent.
 
-**Keep each voice the same.** For each role, first make one clean 5-10 s Macedonian clip you like. Then use that clip as the reference voice for all lines of that role. This matters most for the storyteller. A reference clip with a foreign accent passes that accent on, so choose it for the accent first. If no invented voice sounds Macedonian, ask the owner for a 10 s recording of a Macedonian speaker who agrees to it.
+**Keep each voice the same.** For each role, first make one clean 5-10 s clip you like. Then use that clip as the reference voice for all lines of that role. This matters most for the storyteller.
 
 ## 5. The lines
-`max_seconds` is a hard limit set by the picture. `current_seconds` is our Gemini take, a good target. Never speed audio up to fit: make another take.
+`max_seconds` is a hard limit set by the picture. Never speed audio up to fit: make another take. The English text has not been timed with a voice yet, so report any line that cannot fit at a calm pace and suggest shorter words.
+Job A uses `text_en` for all 21 lines. Job B uses `text_mk` for lines 0, 12 and 16 only.
 
 ```json
 [
- {"id": 0, "role": "N", "start": 0.9, "max_seconds": 5.6, "current_seconds": 5.22, "text": "Си беше еднаш, во снежна Русија, девојче по име Василиса.", "meaning": "Once, in snowy Russia, there was a girl named Vasilisa.", "acting": "Opening. Unhurried, inviting"},
- {"id": 1, "role": "N", "start": 7.0, "max_seconds": 3.7, "current_seconds": 3.67, "text": "Мајка ѝ, на умирање, ѝ подари кукла.", "meaning": "Her dying mother gave her a doll.", "acting": "Simple and sad, no drama"},
- {"id": 2, "role": "M", "start": 11.2, "max_seconds": 5.2, "current_seconds": 3.25, "text": "Кога ќе ти биде тешко… зборувај со неа.", "meaning": "When times are hard… talk to her.", "acting": "Whisper; the listener must still get every word"},
- {"id": 3, "role": "N", "start": 20.6, "max_seconds": 6.9, "current_seconds": 5.06, "text": "Дојде маќеа со две ќерки. И ниту еден топол збор.", "meaning": "A stepmother came with two daughters. And not one warm word.", "acting": "Second sentence colder, after a short pause"},
- {"id": 4, "role": "N", "start": 28.0, "max_seconds": 3.0, "current_seconds": 2.68, "text": "Целата работа падна на Василиса.", "meaning": "All the work fell on Vasilisa.", "acting": "Flat, tired"},
- {"id": 5, "role": "N", "start": 33.7, "max_seconds": 6.2, "current_seconds": 5.32, "text": "А кога таткото замина на пат, се преселија крај темната шума.", "meaning": "And when the father left on a journey, they moved beside the dark forest.", "acting": "A shadow enters the voice"},
- {"id": 6, "role": "N", "start": 40.8, "max_seconds": 3.4, "current_seconds": 1.89, "text": "Таму живееше Баба Јага.", "meaning": "Baba Yaga lived there.", "acting": "Slow, quiet, ominous"},
- {"id": 7, "role": "N", "start": 47.8, "max_seconds": 5.2, "current_seconds": 4.2, "text": "Една ноќ, маќеата намерно го згасна огнот.", "meaning": "One night the stepmother put out the fire on purpose.", "acting": "Quiet menace; 'намерно' matters"},
- {"id": 8, "role": "S", "start": 54.6, "max_seconds": 3.2, "current_seconds": 2.77, "text": "Оди во шумата. Донеси оган!", "meaning": "Go into the forest. Bring fire!", "acting": "A cold order"},
- {"id": 9, "role": "N", "start": 61.6, "max_seconds": 5.6, "current_seconds": 3.24, "text": "Василиса тргна сама… само со куклата.", "meaning": "Vasilisa set out alone… with only the doll.", "acting": "Lonely; small pause before 'само'"},
- {"id": 10, "role": "N", "start": 70.6, "max_seconds": 3.4, "current_seconds": 1.96, "text": "Куќа на кокошкини нозе.", "meaning": "A house on chicken legs.", "acting": "Wonder and fear"},
- {"id": 11, "role": "V", "start": 91.4, "max_seconds": 2.8, "current_seconds": 2.59, "text": "Бабо… дојдов за оган.", "meaning": "Grandmother… I came for fire.", "acting": "Frightened but polite; small pause after 'Бабо'"},
- {"id": 12, "role": "B", "start": 94.5, "max_seconds": 2.95, "current_seconds": 2.94, "text": "Прво работи. Потоа оган.", "meaning": "First work. Then fire.", "acting": "Dry, amused; clear pause between the two sentences"},
- {"id": 13, "role": "N", "start": 97.7, "max_seconds": 6.0, "current_seconds": 5.89, "text": "Метеше, готвеше. А ноќе куклата ѝ помагаше.", "meaning": "She swept, she cooked. And at night the doll helped her.", "acting": "Warmer on the second sentence"},
- {"id": 14, "role": "N", "start": 107.6, "max_seconds": 2.7, "current_seconds": 2.03, "text": "Сѐ беше сторено.", "meaning": "Everything was done.", "acting": "Relief"},
- {"id": 15, "role": "B", "start": 117.6, "max_seconds": 2.8, "current_seconds": 2.25, "text": "Земи го твојот оган.", "meaning": "Take your fire.", "acting": "Short, grudging"},
- {"id": 16, "role": "N", "start": 124.8, "max_seconds": 2.6, "current_seconds": 2.58, "text": "Дома ја чекаше маќеата.", "meaning": "At home the stepmother was waiting.", "acting": "Quiet threat; 'маќеата' must be crystal clear"},
- {"id": 17, "role": "N", "start": 139.0, "max_seconds": 7.0, "current_seconds": 3.92, "text": "Во големиот град ја прибра една стара шивачка.", "meaning": "In the great city an old seamstress took her in.", "acting": "Warm, hope returns"},
- {"id": 18, "role": "N", "start": 146.9, "max_seconds": 5.4, "current_seconds": 3.7, "text": "Со игла и злато, Василиса извезе птица.", "meaning": "With needle and gold, Vasilisa embroidered a bird.", "acting": "Admiration"},
- {"id": 19, "role": "T", "start": 158.5, "max_seconds": 1.4, "current_seconds": 1.32, "text": "Кој го извезе ова?", "meaning": "Who made this?", "acting": "Amazed, clear, not loud"},
- {"id": 20, "role": "N", "start": 165.6, "max_seconds": 6.0, "current_seconds": 5.3, "text": "Василиса стана царица. А куклата… секогаш беше со неа.", "meaning": "Vasilisa became tsaritsa. And the doll… was always with her.", "acting": "Closing. Pause before 'секогаш', tender"}
+ {"id": 0, "role": "N", "start": 0.9, "max_seconds": 5.6, "text_en": "Once, in snowy Russia, there lived a girl named Vasilisa.", "text_mk": "Си беше еднаш, во снежна Русија, девојче по име Василиса.", "acting": "Opening. Unhurried, inviting"},
+ {"id": 1, "role": "N", "start": 7.0, "max_seconds": 3.7, "text_en": "Her dying mother gave her a doll.", "text_mk": "Мајка ѝ, на умирање, ѝ подари кукла.", "acting": "Simple and sad, no drama"},
+ {"id": 2, "role": "M", "start": 11.2, "max_seconds": 5.2, "text_en": "When life is hard… talk to her.", "text_mk": "Кога ќе ти биде тешко… зборувај со неа.", "acting": "Whisper; the listener must still get every word"},
+ {"id": 3, "role": "N", "start": 20.6, "max_seconds": 6.9, "text_en": "Then came a stepmother, with two daughters. And not one warm word.", "text_mk": "Дојде маќеа со две ќерки. И ниту еден топол збор.", "acting": "Last sentence colder, after a short pause"},
+ {"id": 4, "role": "N", "start": 28.0, "max_seconds": 3.0, "text_en": "All the work fell on Vasilisa.", "text_mk": "Целата работа падна на Василиса.", "acting": "Flat, tired"},
+ {"id": 5, "role": "N", "start": 33.7, "max_seconds": 6.2, "text_en": "When her father went away, they moved beside the dark forest.", "text_mk": "А кога таткото замина на пат, се преселија крај темната шума.", "acting": "A shadow enters the voice"},
+ {"id": 6, "role": "N", "start": 40.8, "max_seconds": 3.4, "text_en": "There lived Baba Yaga.", "text_mk": "Таму живееше Баба Јага.", "acting": "Slow, quiet, ominous"},
+ {"id": 7, "role": "N", "start": 47.8, "max_seconds": 5.2, "text_en": "One night, the stepmother put out the fire. On purpose.", "text_mk": "Една ноќ, маќеата намерно го згасна огнот.", "acting": "Quiet menace; 'On purpose' after a pause"},
+ {"id": 8, "role": "S", "start": 54.6, "max_seconds": 3.2, "text_en": "Go into the forest. Bring fire!", "text_mk": "Оди во шумата. Донеси оган!", "acting": "A cold order"},
+ {"id": 9, "role": "N", "start": 61.6, "max_seconds": 5.6, "text_en": "Vasilisa set out alone… with only her doll.", "text_mk": "Василиса тргна сама… само со куклата.", "acting": "Lonely; small pause before 'with only'"},
+ {"id": 10, "role": "N", "start": 70.6, "max_seconds": 3.4, "text_en": "A hut on chicken legs.", "text_mk": "Куќа на кокошкини нозе.", "acting": "Wonder and fear"},
+ {"id": 11, "role": "V", "start": 91.4, "max_seconds": 2.8, "text_en": "Grandmother… I came for fire.", "text_mk": "Бабо… дојдов за оган.", "acting": "Frightened but polite; small pause after 'Grandmother'"},
+ {"id": 12, "role": "B", "start": 94.5, "max_seconds": 2.95, "text_en": "First, work. Then, fire.", "text_mk": "Прво работи. Потоа оган.", "acting": "Dry, amused; clear pause between the two sentences"},
+ {"id": 13, "role": "N", "start": 97.7, "max_seconds": 6.0, "text_en": "She swept, she cooked. And at night, the doll helped her.", "text_mk": "Метеше, готвеше. А ноќе куклата ѝ помагаше.", "acting": "Warmer on the second sentence"},
+ {"id": 14, "role": "N", "start": 107.6, "max_seconds": 2.7, "text_en": "Everything was done.", "text_mk": "Сѐ беше сторено.", "acting": "Relief"},
+ {"id": 15, "role": "B", "start": 117.6, "max_seconds": 2.8, "text_en": "Take your fire.", "text_mk": "Земи го твојот оган.", "acting": "Short, grudging"},
+ {"id": 16, "role": "N", "start": 124.8, "max_seconds": 2.6, "text_en": "At home, the stepmother was waiting.", "text_mk": "Дома ја чекаше маќеата.", "acting": "Quiet threat"},
+ {"id": 17, "role": "N", "start": 139.0, "max_seconds": 7.0, "text_en": "In the great city, an old seamstress took her in.", "text_mk": "Во големиот град ја прибра една стара шивачка.", "acting": "Warm, hope returns"},
+ {"id": 18, "role": "N", "start": 146.9, "max_seconds": 5.4, "text_en": "With needle and gold, Vasilisa embroidered a bird.", "text_mk": "Со игла и злато, Василиса извезе птица.", "acting": "Admiration"},
+ {"id": 19, "role": "T", "start": 158.5, "max_seconds": 1.4, "text_en": "Who made this?", "text_mk": "Кој го извезе ова?", "acting": "Amazed, clear, not loud"},
+ {"id": 20, "role": "N", "start": 165.6, "max_seconds": 6.0, "text_en": "Vasilisa became the tsaritsa. And the doll… was always with her.", "text_mk": "Василиса стана царица. А куклата… секогаш беше со неа.", "acting": "Closing. Pause before 'was always', tender"}
 ]
 ```
 
-**Pronunciation**
-- Stress is on the third syllable from the end, or on the first syllable in shorter words: Ва**си**лиса (not Васи**ли**са as in Russian), **ца**рица, ма**ќе**ата, ко**кош**кини, **до**неси.
+**Names in English:** Vasilisa = va-see-LEE-sa. Baba Yaga = BAH-bah yah-GAH. Tsaritsa = tsa-REET-sa. If a name comes out wrong, respell it in the text you send and note that in the report.
+
+**Macedonian pronunciation (Job B)**
+- Stress is on the third syllable from the end, or on the first syllable in shorter words: Ва**си**лиса (not Васи**ли**са as in Russian), ма**ќе**ата.
 - Vowels are never reduced: an unstressed "о" stays "о".
-- ќ is one soft sound, not "кт" or "т". Our own takes failed on "маќеата" (heard as "макетата"), so listen for it in lines 3, 7 and 16.
-- Baba Yaga is written Баба Јага.
+- ќ is one soft sound, not "кт" or "т". Our own takes failed on "маќеата" (heard as "макетата").
 - If the model stumbles on accented letters, send "и" for "ѝ" and "се" for "сѐ". They sound the same.
 
 ## 6. How to make them
@@ -111,34 +106,35 @@ def say(text, out, voice=None, acting=None, ref=None):
 
 # 1. invent the storyteller, make several, keep the best as her reference
 N = "A mature woman, warm low voice, unhurried storyteller by the fire, quiet and intimate"
-say("Си беше еднаш, во снежна Русија, девојче по име Василиса.", "ref_N.wav", voice=N)
+say("Once, in snowy Russia, there lived a girl named Vasilisa.", "ref_N.wav", voice=N)
 # 2. every storyteller line with that same voice
-say("Дома ја чекаше маќеата.", "16_take1.wav", ref="ref_N.wav", acting="slow, quiet threat, every word distinct")
+say("At home, the stepmother was waiting.", "16_take1.wav", ref="ref_N.wav", acting="slow, quiet threat, every word distinct")
 ```
 Directions go in round brackets in front of the text. Check that they are not read aloud. The model page says results change from run to run, so make several takes.
 
-1. **Test first:** lines 0, 12 and 16 only, as described in section 3.
+1. **Voices first:** send the owner the versions of the storyteller and Baba Yaga (section 4) and wait for the choice.
 2. Make 4-6 takes of every line.
 3. Trim, level and convert each take (tested by us):
 ```bash
 T=silenceremove=start_periods=1:start_threshold=-45dB
 ffmpeg -y -i take.wav -af "$T,areverse,$T,areverse,loudnorm=I=-19:TP=-2:LRA=11,aresample=48000" -ac 1 -c:a pcm_s16le 00_N.wav
 ```
-4. **Check the words:** transcribe every take at least 3 times, or with 2 different speech recognisers, and compare with the text. [Whisper large-v3](https://huggingface.co/openai/whisper-large-v3) lists `mk`. Ignore case, punctuation, ѝ/и and ѐ/е. Repeat the check with wind or soft music about 15 dB below the voice, because that is where our takes failed.
+4. **Check the words:** transcribe every take at least 3 times, or with 2 different speech recognisers, and compare with the text. Ignore case and punctuation. English: [Whisper large-v3](https://huggingface.co/openai/whisper-large-v3). Macedonian: [Vezilka Whisper](https://huggingface.co/vezilka-ai/vezilka-whisper-large-v3-turbo-mk-lora), made for the language in Skopje. Repeat the check with wind or soft music about 15 dB below the voice, because that is where our takes failed.
 5. Keep the take with the best acting among those that fit `max_seconds` and pass the word check.
 
 ## 7. What to hand back
 One zip for the owner:
-- `00_N.wav` to `20_N.wav`: line number, role code; 48 kHz, mono, 16-bit, about -19 LUFS, no music, no echo, no long silence at the ends.
-- `picked.json`: `{"0": {"file": "00_N.wav", "dur": 5.22}, "1": {...}}`. Our mixer reads this format.
+- `en/00_N.wav` to `en/20_N.wav`: line number, role code; 48 kHz, mono, 16-bit, about -19 LUFS, no music, no echo, no long silence at the ends.
+- `en/picked.json`: `{"0": {"file": "00_N.wav", "dur": 4.90}, "1": {...}}`. Our mixer reads this format.
+- `mk_test/`: the three Macedonian lines, 4 takes each, with the model name in the file name.
 - `voices/`: the reference clip of each role, so lines can be re-recorded later in the same voice.
-- `report.md`: model and exact version, **its licence**, settings and seeds, GPU hours used, and a table with length and word-check score per line. List weak lines openly.
+- `report.md`: models and exact versions, **their licences**, settings and seeds, GPU hours used, and a table with length and word-check score per line. List weak lines openly.
 
-**Say what you could not check.** A transcription proves the words are clear. It does not prove the accent or the acting is good: only a Macedonian listener can judge that.
+**Say what you could not check.** A transcription proves the words are clear. It does not prove that the acting or the accent is good: only the owner can judge that.
 
 ## 8. Done when
-- [ ] 21 files, each within `max_seconds`, none sped up
+- [ ] 21 English files, each within `max_seconds`, none sped up
 - [ ] Every line understood in all word checks, also with background sound
 - [ ] The storyteller sounds like one person in all 15 lines
-- [ ] Licence of the model written in the report
-- [ ] Nothing published, nothing extra rented
+- [ ] Three Macedonian test lines delivered, whatever the result
+- [ ] Nothing published, nothing extra rented, no training started
