@@ -1,6 +1,7 @@
 # Speech job: "Vasilisa and Baba Yaga" (English voices, then a Macedonian test)
 
 **For:** an AI agent that already has a rented Vast.ai GPU box with VoxCPM2 or similar speech software. **From:** BIG DOGMA · AI STUDIO | MK. **Updated:** 2026-12-26.
+**Job A was done by us on 26 Dec 2026** (`box/voice/`); only job B is still open.
 This page is complete on its own. You do not need the film or the rest of the repository.
 
 ## 1. The job

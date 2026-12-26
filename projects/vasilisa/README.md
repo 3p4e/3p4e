@@ -48,3 +48,8 @@ only the Gemini API or free/open sources. The earlier Higgsfield samples (Briell
 Order: `plan.py`, `voices.py`, `score.py 1 2 3`, then `mix.py out/vasilisa_32.mp4`. It copies the picture and writes `out/vasilisa_32_mk.mp4` (voices) and
 `out/vasilisa_32_me.mp4` (music and effects only, for other markets). Recordings live in `work/sound/` (not in git).
 Lesson: a model asked to describe a 3-minute score reported silences and hits that are not there; trust measured levels.
+
+**English version (26 Dec 2026):** `vasilisa_32_en`, 21 lines by VoxCPM2 with invented voices, made on a rented RTX 3090 (about 35 minutes, $0.21, box destroyed). Kit: `box/voice/` (descriptions and lines in `en.json`, `go.sh`, `vox_en.py`).
+Storyteller, mother and stepmother use version C, Vasilisa and the tsar B, Baba Yaga A: a machine comparison, not yet the owner's choice. Baba Yaga B was rejected (sounds like a man). Rebuild:
+`python3 sound/pick_en.py work/sound/vox_en work/sound/en_pick 1=act0 6=act0 10=act1` and `python3 sound/mix.py out/vasilisa_32.mp4 --voices $PWD/work/sound/en_pick --name en`.
+All storyteller and Baba Yaga lines exist in versions A, B and C, so another choice needs no new rental. The voice files stay out of this public repository; the owner has them as a ZIP.
