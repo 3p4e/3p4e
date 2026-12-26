@@ -1,5 +1,5 @@
 # Custom synthetic voices for our films: VoxCPM in ComfyUI (25 Dec 2026)
-Read from the maker's documentation, repositories and report. **Tested on a rented box the same day: results in section 7.** **The owner approved all six voices (A to F) on 25 Dec 2026** ("ALL GOOD").
+Read from the maker's documentation, repositories and report. **Tested on a rented box the same day: results in section 7.** **Owner, 26 Dec 2026: the six voices are not frozen and are not our set voices for the next videos.** They are test samples. This replaces the approval noted on 25 Dec.
 Standing rule unchanged: every film is music only; a voiced version is made only when a customer asks for it.
 
 ## 1. Answer
@@ -25,6 +25,8 @@ A description alone gives a different voice each time; the maker says to expect 
 3. **Freeze:** level it first (peak about 0.7): some takes come out almost silent, and a quiet reference makes every later line quiet. Keep the chosen WAV, its exact words, description, seed, model version and checksum. This file is the voice.
 4. **Reuse:** every line is made with that file **and its exact words** (Ultimate Cloning, `prompt_wav_path` + `prompt_text` + `reference_wav_path`), one or two sentences at a time; long text gets unstable [7]. Start at guidance 2.0, 10 steps; lower guidance to 1.5-1.6 if it buzzes.
 5. **Only if the voice still drifts:** train a small LoRA on 5 to 50 clips of our own synthetic voice, about 20 GB of GPU memory (maker's estimate) [3].
+
+**No fixed cast (owner, 26 Dec 2026).** When a customer asks for speech, choose the voice for that film: design new ones or offer others. Section 3 only keeps one voice steady inside that film.
 
 ## 4. Where it joins the film
 | Use | Route | State |
@@ -52,11 +54,11 @@ RTX 6000 Ada in Taiwan, 40 minutes, **$0.62** of the approved $1; box destroyed.
 
 | Test | Result | State |
 |---|---|---|
-| 1. A voice fit for a paid film | six voices, three takes each | **pass: all six approved by the owner** |
-| 2. Same person in 10 lines | see the table below | numbers good; covered only by the owner's general "ALL GOOD" |
+| 1. A voice fit for a paid film | six voices, three takes each | **no voice chosen** (owner, 26 Dec) |
+| 2. Same person in 10 lines | see the table below | numbers good, but the owner says the voices are not frozen (26 Dec): **open** |
 | 3. Words match the script | 140 English lines: no wrong word, brand, price or date | **pass** |
-| 4. Macedonian | same ten sentences, same transcriber [11]: Gemini 9% word errors, VoxCPM2 31% and 34% | **fail: keep Gemini** (the owner's "ALL GOOD" did not name Macedonian) |
-| 5. Speaking close-up | LTX-2.5 with our voice file: mouth moves with the words, natural skin; 200 to 228 s per 5 to 6 s clip, with the card shared | looks right in stills; covered only by the owner's general "ALL GOOD", so check the timing again on the first real clip |
+| 4. Macedonian | same ten sentences, same transcriber [11]: Gemini 9% word errors, VoxCPM2 31% and 34% | **fail: keep Gemini** |
+| 5. Speaking close-up | LTX-2.5 with our voice file: mouth moves with the words, natural skin; 200 to 228 s per 5 to 6 s clip, with the card shared | looks right in stills; timing not confirmed by the owner |
 
 **How to hold one voice.** Similarity to the frozen reference (speaker recognition, ECAPA [10]; higher = more alike, average over ten lines):
 
@@ -81,7 +83,7 @@ RTX 6000 Ada in Taiwan, 40 minutes, **$0.62** of the approved $1; box destroyed.
 - Package downloads timed out next to the 38 GB model download: long timeout and retries.
 
 **Listening page:** the owner has it as one offline file. Macedonian samples are blind; key: X = VoxCPM2 voice B, Y = Gemini, Z = VoxCPM2 voice A.
-**The frozen voices are not in this public repository,** because anyone could reuse them. The owner has them as a ZIP with checksums; copy it to our own storage.
+**The six test voices are not in this public repository,** because anyone could reuse them. The owner has them as a ZIP with checksums; copy it to our own storage.
 
 ## 8. References
 Web pages and preprints have no page numbers for these points; sections are named. Read 25 Dec 2026.
