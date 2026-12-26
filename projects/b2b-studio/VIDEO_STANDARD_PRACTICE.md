@@ -297,20 +297,21 @@ Evidence and the adopt / try / reject table: `docs/AI_FILM_TUTORIALS_LEARNINGS_P
 - **Before gate 1:** the story is settled. Changing it later wastes finished clips.
 - **Three gates, in this order:** (1) storyboard strip of keyframes, (2) cheap moving preview (previz), (3) final render. No final render before 1 and 2 are passed.
 - **Brief every shot with:** place, action beat by beat, mood, **size against something visible in the frame**, **weight** (what bends, what stays still), camera and why it moves, sound.
-- **Look block:** the same four headings open every prompt of a film: light (colour and direction; name its source only if it may appear in the picture), colour, lens and camera, film. Lens and film stay fixed; light and colour follow the place.
+- **Look block:** the same four headings open every prompt of a film: light (colour, direction and what it falls on; name its source only if it may appear in the picture), colour, lens and camera, film. Lens and film stay fixed; light and colour follow the place.
   Write rules that can be carried out, not "cinematic" or "moody".
 - **Push-in:** one fixed lens, the camera moves closer, near things grow, far things keep their size.
 - **Props:** say where each prop is in every shot and when it moves.
 - **Locations first and empty:** leave room where the action happens, and keep one shared light for the whole film. If a place is seen from inside and outside, make both stills before any video.
 - **One picture, one job:** each reference shows the place, the person or the product. A camera move must reveal something new.
 - **Wrong position (person in the road, car over the line):** repair the picture first, not the text. The right place must be clearly visible and seen from a viewpoint that makes it obvious.
-  In S11 text changes failed in 10 of 13 clips; a new background worked in 8 of 8 (another model; it agrees with our portal film). Evidence for this and the next three rules: `docs/AI_FILM_TUTORIALS_LEARNINGS_PART3_2026-12-26.md`.
+  In S11 text changes failed in 10 of 13 clips; a new background worked in 8 of 8 (another model; it agrees with our portal film). Evidence for this and the next four rules: `docs/AI_FILM_TUTORIALS_LEARNINGS_PART3_2026-12-26.md`.
 - **Brief is not prompt:** plan with the full brief, then write only what the camera can see. Cross out actions outside the frame and every object that must not appear. LTX prompts stay literal and in time order, up to 200 words *(official README)*.
+- **Effects** (explosion, splash, fire) are written as a chain of causes: what bursts first, what it pushes, what falls after (S14).
 - **Contact between bodies or objects** must be said in words ("both hold the bag and pull in opposite directions"); a guide with simple shapes cannot show it.
 - **Gate 2 shows the whole film with its cuts,** built from the shot table. Lengths, rhythm and camera are changed there, never by re-rolling a finished clip.
 - **Fixing a take:** name the fault, then restate size, path and end state in positive words. Leave the rest of the prompt alone.
   Test only the faulty part in a 5 s clip, then keep the fix as a rule for the whole film. A frame from the approved take is the best reference for the next one.
-- **QA addition:** action repeated twice, invented logo on clothing, object folding into itself, wrong size, foot sliding off its support, jump towards the last frame.
+- **QA addition:** effect before its cause, shadow left behind, wet ground without a splash, extra cars, head turn before the event, unasked camera move, action repeated twice, invented logo on clothing, object folding into itself, wrong size, foot sliding off its support, jump towards the last frame.
 - **Watermarks:** never remove another tool's watermark. Free generator sites are not used for studio or client work.
 
 ## 14. Shots built on a 3D scene (25 Dec 2026, from pull requests 123, 124 and 127 and our first GPU run)
@@ -346,7 +347,7 @@ Method and test plan: `docs/WIREFRAME_VIDEO_METHODOLOGY.md`. Tool map: `docs/VID
 - **Repository is public (checked 25 Dec).** No client data, keys, private links or unreleased pitches in it, its pull requests or its comments.
 
 ## 15. Best use of the material the owner supplied (25 Dec 2026)
-The record for thirteen tutorials (S1-S13, read as transcripts, not watched), pull requests 123, 124 and 127, and our own GPU run. Evidence and minute tags are in the documents linked from §12, §13 and §14; S11-S13 were added on 26 Dec.
+The record for fourteen tutorials (S1-S14, read as transcripts, not watched), pull requests 123, 124 and 127, and our own GPU run. Evidence and minute tags are in the documents linked from §12, §13 and §14; S11-S14 were added on 26 Dec.
 "Proven" means that we ran it ourselves. Everything else is a presenter's or maker's claim until our own test.
 
 **Main conclusion.** Rendering is cheap; good clips are scarce. S9 kept 46 of 355 clips, about 1 in 8; S11 kept 32 of a little over 100, tests not counted. At our measured speed, 355 LTX clips take about 9 hours and $5. Reviewing them takes far more.
@@ -380,7 +381,7 @@ So the best route improves the decision before the render and the choice after i
 0. **Done 25 Dec:** gearbox and ATP synthase, four routes (`docs/EXACT_3D_TO_AI_VIDEO_2026-12-25.md`, section 7), and the ten portal shots.
 1. **Clay guide on one real client product**, with approved geometry. Not yet tried.
 2. **Brief with size and weight against our old prompt**, same keyframe and seeds, three shots, judged blind. Cheap, and it concerns every film.
-3. **Plain boxes against detailed clay**, one portal shot, same first picture, three seeds each. Seedance turned a box into a full animal (S12); LTX is expected to keep the box. The answer decides how much modelling a guided film needs.
+3. **Plain boxes against detailed clay** (kit ready with 4 below, plus night version and style words: `render/studio_box/guide_test/`), same first picture, three seeds each. Seedance turned a box into a full animal (S12); LTX is expected to keep the box. The answer decides how much modelling a guided film needs.
 4. **Picture repair against text repair** for one wrong position, three seeds each.
 5. **Alpha Gen on one label shot.**
 Do not start with Wan, LoRA training or new hosted models: they serve few shots.

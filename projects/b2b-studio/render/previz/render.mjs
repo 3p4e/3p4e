@@ -1,5 +1,6 @@
-// Usage: node render.mjs <shot> [clay|depth|camera|wire|wirecam|beauty] [n]   (needs: npm i, playwright, ffmpeg)
+// Usage: node render.mjs <shot> [clay|depth|camera|wire|wirecam|beauty] [n] [boxes 1|2]   (needs: npm i, playwright, ffmpeg)
 //   n: one shot of a multi-shot film as its own 73-frame clip (portal2) -> out/<id>_s<n>...
+//   boxes (portal2 clay only): plain stand-ins, 1 = one box per thing, 2 = blocky car -> _clay_box1 / _clay_box2
 //   (none) beauty -> out/<id> | depth: near = bright -> _depth | camera: depth, product hidden -> _depthcam
 //   clay: grey playblast with product and room columns, the input for LTX-2.5 Layout-To-Render -> _clay
 //   wire: visible edges, white on black -> _wire | wirecam: edges, product hidden -> _wirecam
@@ -9,15 +10,15 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.PLAYWRIGHT_PATH || 'playwright');
 const id = process.argv[2] || 'fs04', root = path.dirname(new URL(import.meta.url).pathname);
-const mode = process.argv[3] === 'beauty' ? undefined : process.argv[3], only = process.argv[4]; if (mode && !['clay', 'depth', 'camera', 'wire', 'wirecam'].includes(mode)) { console.error('unknown mode', mode); process.exit(2); }
+const mode = process.argv[3] === 'beauty' ? undefined : process.argv[3], only = process.argv[4], boxes = +(process.argv[5] || 0); if (boxes && (mode !== 'clay' || id !== 'portal2')) { console.error('boxes work only with portal2 clay'); process.exit(2); } if (mode && !['clay', 'depth', 'camera', 'wire', 'wirecam'].includes(mode)) { console.error('unknown mode', mode); process.exit(2); }
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json' };
 const srv = http.createServer((req, res) => { const p = path.join(root, decodeURIComponent(req.url.split('?')[0]).replace(/^\/$/, '/previz.html'));
   if (!p.startsWith(root) || !fs.existsSync(p)) { res.writeHead(404); return res.end(); }
   res.writeHead(200, { 'content-type': types[path.extname(p)] || 'application/octet-stream' }); fs.createReadStream(p).pipe(res); }).listen(0);
-const PAGE = JSON.parse(fs.readFileSync(path.join(root, 'shots', id + '.json'))).page || 'previz.html'; const port = srv.address().port, out = path.join(root, 'out', id + (only ? '_s' + only.padStart(2, '0') : '') + ({ clay: '_clay', depth: '_depth', camera: '_depthcam', wire: '_wire', wirecam: '_wirecam' }[mode] || '')); fs.mkdirSync(out, { recursive: true });
+const PAGE = JSON.parse(fs.readFileSync(path.join(root, 'shots', id + '.json'))).page || 'previz.html'; const port = srv.address().port, out = path.join(root, 'out', id + (only ? '_s' + only.padStart(2, '0') : '') + ({ clay: '_clay', depth: '_depth', camera: '_depthcam', wire: '_wire', wirecam: '_wirecam' }[mode] || '') + (boxes ? '_box' + boxes : '')); fs.mkdirSync(out, { recursive: true });
 const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--no-sandbox'] });
 const pg = await b.newPage(); pg.on('pageerror', e => console.log('PAGEERROR', e.message));
-await pg.goto(`http://127.0.0.1:${port}/${PAGE}?shot=${id}${{ clay: '&clay=1', depth: '&depth=1', camera: '&depth=1&guide=camera', wire: '&wire=1', wirecam: '&wire=1&guide=camera' }[mode] || ''}${only ? '&only=' + only : ''}`); await pg.waitForFunction('window.ready === true', null, { timeout: 60000 });
+await pg.goto(`http://127.0.0.1:${port}/${PAGE}?shot=${id}${{ clay: '&clay=1', depth: '&depth=1', camera: '&depth=1&guide=camera', wire: '&wire=1', wirecam: '&wire=1&guide=camera' }[mode] || ''}${only ? '&only=' + only : ''}${boxes ? '&boxes=' + boxes : ''}`); await pg.waitForFunction('window.ready === true', null, { timeout: 60000 });
 if (mode && !(await pg.evaluate('window.MODES || []')).includes(mode)) { console.error(`${PAGE} has no '${mode}' mode; it would have rendered beauty frames into a guide folder`); await b.close(); srv.close(); process.exit(2); }
 const S = await pg.evaluate('window.S');
 if (only && S.frames !== 3 * S.fps + 1) { console.error(`${PAGE} cannot render single shots`); await b.close(); srv.close(); process.exit(2); }

@@ -25,6 +25,23 @@ if (CLAY) {   // grey playblast for LTX-2.5 Layout-To-Render: solid geometry onl
   sc.traverse(o => { if (o.isInstancedMesh) o.instanceColor = null; if (o.isMesh) o.material = W.falls.includes(o) ? pale : grey; if (o.isLight) o.color.set('#ffffff'); if (o.isHemisphereLight) o.groundColor.set('#777777'); if (o.isPointLight) o.visible = false; });
   sc.background = new THREE.Color('#8a8a8a'); sc.environment = null; r.toneMapping = THREE.NoToneMapping; fill.intensity = .3; sun.intensity = 1.6;
 }
+// boxes=1|2 (with clay): plain stand-ins on the same places, same camera, same timing. 1 = one box per thing, the car one single box; 2 = blocky car (body, cabin, wheels).
+// Ground, mountains and cliffs stay: they are the place, not an object. Leaves, grass, pebbles and carvings go: a box cannot stand for them.
+const BOX = CLAY ? +(Q.get('boxes') || 0) : 0;
+if (BOX) {
+  const sz = new THREE.Vector3(), ce = new THREE.Vector3(), swap = o => { o.geometry.computeBoundingBox(); o.geometry.boundingBox.getSize(sz); o.geometry.boundingBox.getCenter(ce); o.geometry = new THREE.BoxGeometry(sz.x, sz.y, sz.z).translate(ce.x, ce.y, ce.z); };
+  const inCar = o => { for (let p = o; p; p = p.parent) if (p === car) return true; return false; }, all = []; sc.traverse(o => { if (o.isMesh && !W.fx.includes(o) && !W.falls.includes(o) && !inCar(o)) all.push(o); });
+  for (const o of all) { o.geometry.computeBoundingBox(); const b = o.geometry.boundingBox.getSize(sz), big = Math.max(b.x, b.y, b.z);
+    if (o.isInstancedMesh) { if (o.count > 700 || big < .6) o.visible = false; else swap(o); }        // many small things: leaves, grass, pebbles, ferns
+    else if (big > 20) continue; else if (big < 1.2) o.visible = false; else swap(o); }
+  car.updateMatrixWorld(true); const cb = new THREE.Box3().setFromObject(car), m = W.box = new THREE.MeshStandardMaterial({ color: '#a8a8a8', roughness: 1, metalness: 0, fog: false, flatShading: true }), old = [...car.children]; cb.min.sub(car.position); cb.max.sub(car.position); old.forEach(c => c.visible = false);
+  const bx = (x0, x1, y0, y1, z0, z1) => { const o = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, y1 - y0, z1 - z0), m); o.position.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2); o.castShadow = o.receiveShadow = true; car.add(o); };
+  const { min: a, max: b } = cb; if (BOX === 1) bx(-1.3, 1.3, 0, 2.7, a.z, b.z);   // roof height, without antenna
+  else {                                                                                            // front is -z: low bonnet, cabin box behind it, four plain wheels
+    bx(-1.27, 1.27, .55, 1.65, a.z + .15, b.z - .25); bx(-1.22, 1.22, 1.65, 2.5, -.75, 2.45);
+    for (const z of [-1.65, 1.55]) for (const x of [-1.25, 1.25]) { const w = new THREE.Mesh(new THREE.CylinderGeometry(.68, .68, .44, 20), m); w.rotation.z = Math.PI / 2; w.position.set(x, .68, z); w.castShadow = true; car.add(w); }
+  }
+}
 // beauty and clay: 2x supersampled, with contact shadow (ambient occlusion from depth) so every facet, gap and joint reads
 const compose = () => {
   const k = 2, rt = new THREE.WebGLRenderTarget(S.width * k, S.height * k, { type: THREE.HalfFloatType }); rt.depthTexture = new THREE.DepthTexture(S.width * k, S.height * k, THREE.FloatType); rt.depthTexture.minFilter = rt.depthTexture.magFilter = THREE.NearestFilter;

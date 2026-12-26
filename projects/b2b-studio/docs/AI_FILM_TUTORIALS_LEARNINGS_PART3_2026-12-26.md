@@ -1,6 +1,6 @@
-# Three more tutorials against our standard practice (26 Dec 2026)
+# Four more tutorials against our standard practice (26 Dec 2026)
 
-Part 3, after `LTX25_VFX_TUTORIALS_LEARNINGS_2026-12-25.md` (S1-S3) and `AI_FILM_TUTORIALS_LEARNINGS_PART2_2026-12-25.md` (S4-S10). With these, all 15 documents in the owner's folder are read.
+Part 3, after `LTX25_VFX_TUTORIALS_LEARNINGS_2026-12-25.md` (S1-S3) and `AI_FILM_TUTORIALS_LEARNINGS_PART2_2026-12-25.md` (S4-S10). With these, all 16 documents in the owner's folder are read (state 26 Dec, 16:25 UTC).
 Read in full as transcripts; S11 and S12 in the original Korean. **The videos were not watched**, so results are "said", not "seen". Tags are `[source minute:second]`. Method in our own words.
 
 ## 1. Sources and how far to trust them
@@ -51,7 +51,7 @@ S12: a plain pink box became a scorpion with legs and tail; too much detail is c
 Both can be true, because the models differ: Seedance read the box as a placeholder, LTX is trained to follow the layout. So for LTX:
 - **Exact object or client product:** true shape. No change.
 - **Generic object, look comes from the first picture:** not known. Our portal film used a very detailed set, and we never tested whether that detail was worth the work.
-- **Cheap test:** one portal shot, same first picture, same three seeds, detailed clay against plain boxes. If boxes hold, building a scene takes much less time. If the car turns boxy, the question is closed.
+- **Cheap test (test A, section 10):** same first picture, same three seeds, detailed clay against plain boxes. If boxes hold, building a scene takes much less time. If the car turns boxy, the question is closed.
 
 ## 6. C++ or Blender: the numbers, and why we need neither change
 | S12, two scenes together | Blender | C++ | C++ saves |
@@ -86,11 +86,39 @@ S11 also says that the AI writes plan and prompts well, but a person must still 
 
 Nothing changes: films go out with music only. Speech is made only when a customer asks, with a voice chosen for that film. Voices A to F are samples, not studio voices.
 
-## 9. What to test, in this order (nothing is rented; needs the owner's yes)
-1. **Boxes against detailed clay** on one portal shot (section 5). Six clips; at the 150 to 245 s per guided clip measured on 25 Dec, 15 to 25 minutes of render time plus setup. Decides how much modelling every future guided film needs.
-2. **Picture first**: one shot with a wrong position, repaired once by text and once by a new picture, three seeds each. Confirms lesson 1 on LTX.
-3. **Expression with thoughts, longer shot**: only when a film needs a face.
-Tests 1 and 2 fit into one rental, and next to the test "brief with size and weight" that is already planned.
+## 9. S14: effects on real footage (added later on 26 Dec)
+"AI VFX: Add Stunning Effects to Real Footage (Muse Video 2)", 23 min. **Sponsored by Higgsfield** [S14 1:12-1:31]. It compares three hosted models on the same footage and names failures of all three, usually from one or two takes. Medium weight for method, low for the ranking.
+
+| Decision | Practice | Source | For us |
+|---|---|---|---|
+| **Adopt** | Write an effect as a chain of causes: windows burst, fireball pushes out, car bounces on its springs. "It explodes" gave a glow before the blast and a burnt car at once | [S14 14:31-15:10] | sharpens "motion must have a visible cause" |
+| **Adopt** | One clear action per clip | [S14 2:04-2:19] | confirms our rule |
+| **Adopt** | Relight by saying where the light comes from and **what it falls on**; "make it night" is not enough | [S14 6:23-6:55] | completes the light rule: name the source when it is in the picture, colour and direction when it is not |
+| **Try** (test C) | Repaint the first picture for another time of day and keep the movement | [S14 6:23-7:15] | with our own 3D guide, one preview could give a day, night or winter version of a film: a real offer to a client |
+| **Try** (test D) | Say how it was filmed (where the camera is, how the focus behaves); leave out "cinematic", "blockbuster", "8K". Glossy reference pictures give a game look | [S14 18:04-19:06] | our style tail in the standard, section 2, still says "commercial cinematography, crisp detail" |
+| **Try later** | Clean picture without people as the target for removing them | [S14 13:02-13:43] | useful on client footage; needs such footage and an open tool |
+| **Not needed** | Frozen first second against "the clip continues instead of changing" | [S14 5:39-6:23] | a fault of Muse |
+| **Not needed** | Enlarging to 4K | [S14 7:50-8:31] | we deliver one 720p file |
+| **Reject without written consent** | New clothes, face or body for a real person | [S14 8:31-9:52] | likeness rule |
+| **Not now** | Muse, HappyWan, Seedance | | hosted; Muse costs a little over $1 per 10 s there [S14 7:04-7:15]. Our rented box makes a 5 s clip for a few cents |
+
+**New points for the defect list:** effect before its cause (trees burn before the fire comes) [S14 2:58]; shadow stays behind when the object moves [S14 3:04]; wet ground without a splash [S14 4:30]; cars that were never asked for [S14 7:15]; a head turn before the event [S14 17:20]; a camera move that was not asked for [S14 17:34].
+
+## 10. The tests: ready, nothing rented yet (needs the owner's yes)
+Kit: `render/studio_box/guide_test/` (`run.py plan` lists every clip). LTX-2.5, 60 clips, 9 start pictures. Links between all steps are checked here; the check against the real ComfyUI is the first step on the box.
+
+| Test | Question | Clips | Passes when |
+|---|---|---|---|
+| **A** | How much detail does the 3D guide need? Detailed set, blocky car, one box per thing, no guide | 2 shots x 4 x 3 seeds = 24 | the simpler guide keeps the car, the ring and the place as well as the detailed one, in all three seeds |
+| **B** | Wrong position: repair the picture or the text? Two viewpoints x two texts | 2 x 2 x 6 seeds = 24 | the whole car stands before the line at the end and the line is still there |
+| **C** | Night version from one repainted picture: "it is night" against named lights | 2 x 3 seeds = 6 | same drive and camera; night holds; the headlight beam moves with the car |
+| **D** | Style words: our advertising sentence against how it was filmed | 2 x 3 seeds = 6 | the owner chooses blind which looks filmed |
+
+- "No guide" in test A is also the control that was missing on 25 Dec.
+- `run.py sheets` hides the names behind random codes; the key is opened after judging. C and D are too small for proof: they show a direction.
+- What the test cannot say: nothing about real client products, faces, or other models.
+- **Price:** about 2 to 3.6 hours on a 48 GB RTX 6000 Ada in Taiwan at $0.63 per hour, plus about $0.20 for 70 GB of downloads: **about $1.50 to $2.50**. The box destroys itself after 4 hours, which limits this box to about $2.75.
+  Prices of 26 Dec, 16:20 UTC. If it is taken, the next suitable one costs $0.83 per hour, at most about $3.30.
 
 ## References
 Videos and web pages have no page numbers; minutes are given in the text.
@@ -100,4 +128,5 @@ Videos and web pages have no page numbers; minutes are given in the text.
 4. Lightricks. *LTX-2*, README, section on writing prompts ("Keep within 200 words"). https://github.com/Lightricks/LTX-2 (read 26 Dec 2026)
 5. Layout-To-Render card. https://huggingface.co/Lightricks/LTX-2.5-22b-IC-LoRA-Layout-To-Render (read 25 Dec 2026)
 6. TechNode, "ByteDance launches Seedance 2.6 with improved video editing and extension", 16 Dec 2026. https://technode.com/2026/12/16/bytedance-launches-seedance-2-6-with-improved-video-editing-and-extension/ (search summary only; no open weights mentioned)
-7. Our own tests: `EXACT_3D_TO_AI_VIDEO_2026-12-25.md` section 7, `WIREFRAME_VIDEO_METHODOLOGY.md` section 5, `SYNTHETIC_VOICES_VOXCPM_2026-12-25.md`
+7. S14: "AI VFX: Add Stunning Effects to Real Footage (Muse Video 2)". https://www.youtube.com/watch?v=Znhhv1xUVaE (owner's transcript; video not watched)
+8. Our own tests: `EXACT_3D_TO_AI_VIDEO_2026-12-25.md` section 7, `WIREFRAME_VIDEO_METHODOLOGY.md` section 5, `SYNTHETIC_VOICES_VOXCPM_2026-12-25.md`
