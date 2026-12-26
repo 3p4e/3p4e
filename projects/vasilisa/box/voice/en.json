@@ -1,0 +1,180 @@
+{
+ "cast": {
+  "N": {
+   "ref": "Come closer to the fire, and I will tell you a story. It is an old one, from a land of deep snow and dark woods. My grandmother told it to me, and now I give it to you.",
+   "voices": {
+    "A": "A woman in her fifties, warm dark velvety voice, low pitch, slow and intimate, telling a bedtime story by the fire",
+    "B": "A woman around sixty-five, soft textured voice, wise and gentle, slow, a grandmother telling an old tale at night",
+    "C": "A woman around forty, smooth low voice, close microphone, calm and mysterious, unhurried film narrator"
+   }
+  },
+  "M": {
+   "ref": "Do not cry, my little one. I will always be near you. Keep her close, and keep her secret.",
+   "voices": {
+    "A": "A woman in her thirties, soft thin breathy voice, weak and very tender, slow, almost whispering but every word clear",
+    "B": "A woman in her thirties, gentle warm voice, very quiet and tired, speaking slowly to her child",
+    "C": "A young mother, light fragile voice, loving and sad, whispering close to the microphone, clear words"
+   }
+  },
+  "S": {
+   "ref": "Why are you still standing there? The floor is dirty, the water is cold, and my patience is over.",
+   "voices": {
+    "A": "A woman in her forties, cold hard bright voice, sharp and haughty, giving an order, no warmth",
+    "B": "A woman around fifty, low icy voice, proud and strict, slow and cutting",
+    "C": "A woman in her forties, elegant severe voice, contemptuous, crisp words"
+   }
+  },
+  "V": {
+   "ref": "Please, do not be angry with me. I walked all night through the forest, and I am very cold.",
+   "voices": {
+    "A": "A girl of fourteen, light clear high voice, shy and frightened, polite, a little breathless",
+    "B": "A young girl, soft innocent voice, timid and polite, speaking quietly",
+    "C": "A teenage girl, clear gentle voice, nervous but brave, natural"
+   }
+  },
+  "B": {
+   "ref": "Well, well. I smell a girl at my gate. Come in, child, come in. Nobody leaves my house before the work is done.",
+   "voices": {
+    "A": "A very old woman, low dry cracked raspy voice, slow, amused and dangerous",
+    "B": "A very old woman, deep gravelly voice, heavy and slow, quietly menacing, dark humour",
+    "C": "An old woman of ninety, thin hoarse creaky voice, sly and playful, slow"
+   }
+  },
+  "T": {
+   "ref": "I have seen the treasures of many kingdoms, but I have never seen anything as beautiful as this.",
+   "voices": {
+    "A": "A man in his forties, deep round resonant voice, calm, quietly amazed",
+    "B": "A man around thirty-five, warm noble baritone voice, gentle, full of wonder",
+    "C": "A man around fifty, rich low voice, dignified and soft, surprised"
+   }
+  }
+ },
+ "lines": [
+  {
+   "who": "N",
+   "max": 5.6,
+   "en": "Once, in snowy Russia, there lived a girl named Vasilisa.",
+   "act": "slow, warm, inviting storyteller"
+  },
+  {
+   "who": "N",
+   "max": 3.7,
+   "en": "Her dying mother gave her a doll.",
+   "act": "slow, simple and sad"
+  },
+  {
+   "who": "M",
+   "max": 5.2,
+   "en": "When life is hard… talk to her.",
+   "act": "tender whisper, weak, slow"
+  },
+  {
+   "who": "N",
+   "max": 6.9,
+   "en": "Then came a stepmother, with two daughters. And not one warm word.",
+   "act": "calm, then cold on the last sentence"
+  },
+  {
+   "who": "N",
+   "max": 3.0,
+   "en": "All the work fell on Vasilisa.",
+   "act": "tired, flat, slow"
+  },
+  {
+   "who": "N",
+   "max": 6.2,
+   "en": "When her father went away, they moved beside the dark forest.",
+   "act": "slow, darker, a shadow in the voice"
+  },
+  {
+   "who": "N",
+   "max": 3.4,
+   "en": "There lived Baba Yaga.",
+   "act": "very slow, quiet, ominous"
+  },
+  {
+   "who": "N",
+   "max": 5.2,
+   "en": "One night, the stepmother put out the fire. On purpose.",
+   "act": "quiet menace, slow"
+  },
+  {
+   "who": "S",
+   "max": 3.2,
+   "en": "Go into the forest. Bring fire!",
+   "act": "cold sharp order"
+  },
+  {
+   "who": "N",
+   "max": 5.6,
+   "en": "Vasilisa set out alone… with only her doll.",
+   "act": "lonely, slow, soft"
+  },
+  {
+   "who": "N",
+   "max": 3.4,
+   "en": "A hut on chicken legs.",
+   "act": "slow, wonder and fear"
+  },
+  {
+   "who": "V",
+   "max": 2.8,
+   "en": "Grandmother… I came for fire.",
+   "act": "frightened, polite, quiet"
+  },
+  {
+   "who": "B",
+   "max": 2.95,
+   "en": "First, work. Then, fire.",
+   "act": "dry, amused, slow"
+  },
+  {
+   "who": "N",
+   "max": 6.0,
+   "en": "She swept, she cooked. And at night, the doll helped her.",
+   "act": "calm, warmer at the end"
+  },
+  {
+   "who": "N",
+   "max": 2.7,
+   "en": "Everything was done.",
+   "act": "soft relief, slow"
+  },
+  {
+   "who": "B",
+   "max": 2.8,
+   "en": "Take your fire.",
+   "act": "short, grudging, low"
+  },
+  {
+   "who": "N",
+   "max": 2.6,
+   "en": "At home, the stepmother was waiting.",
+   "act": "quiet threat, slow"
+  },
+  {
+   "who": "N",
+   "max": 7.0,
+   "en": "In the great city, an old seamstress took her in.",
+   "act": "warm, hopeful, slow"
+  },
+  {
+   "who": "N",
+   "max": 5.4,
+   "en": "With needle and gold, Vasilisa embroidered a bird.",
+   "act": "soft admiration, slow"
+  },
+  {
+   "who": "T",
+   "max": 1.4,
+   "en": "Who made this?",
+   "act": "quiet amazement"
+  },
+  {
+   "who": "N",
+   "max": 6.0,
+   "en": "Vasilisa became the tsaritsa. And the doll… was always with her.",
+   "act": "tender, slow, closing a story"
+  }
+ ]
+}
