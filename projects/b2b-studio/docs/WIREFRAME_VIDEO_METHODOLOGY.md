@@ -66,7 +66,7 @@ measures sideways moves. `ltx_batch.py` now refuses jobs with a guide; before, i
 ### Tutorial example (portal2), the first real test (25 Dec)
 High-detail low-poly rebuild of the tutorial scene: chiselled rocks, hewn and carved portal blocks, leaf-by-leaf trees, equipped vehicle (`scene.js`, `detail.js`, `car_detail.js`),
 2x supersampled with contact shadow. Per shot, 73 frames, 1280x704: `node render.mjs portal2 clay 3` (also `wire`, `beauty`). Guides leave out light, dust and glow; the keyframe and prompt carry those.
-Requested detail level: "ultra high detailed low poly" (owner, 25 Dec). The card says simple blocks are enough, so detail is a style choice here, not a proven gain.
+Requested detail level: "ultra high detailed low poly" (owner, 25 Dec). The card says simple blocks are enough, so detail is a style choice here, not a proven gain (test planned: `AI_FILM_TUTORIALS_LEARNINGS_PART3_2026-12-26.md`, section 5).
 Keyframe texts now live in `render/studio_box/exact_test/portal.py` (`SCENE`, one per shot, written from the 3D frame); the older prompts in `render/previz/portal2_ltx_jobs.json` described other views and gave wrong pictures.
 The motion score works on p04 (same camera +0.98, reversed -0.97, still +0.17). It does NOT work on p03 (same camera scores -0.25): the camera turns with the car, and the roof load and dust sit in the
 measured band. Judge p03 by eye against the clay clip.
