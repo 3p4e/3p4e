@@ -40,6 +40,18 @@ def colour(kind, seed):                                            # normal edit
     g = Q.T.edit("p03", seed, False, True, 1.0, 4.0); g["i1"]["inputs"]["image"] = "rep_dragon_raw.png"; g["p"]["inputs"]["prompt"] = COLOUR[kind]; g["o"]["inputs"]["filename_prefix"] = "qt/rep"; return g
 
 
+LORD = {"sovereign": "The head is long, heavy and noble: a broad wedge-shaped skull with strong jaw muscles, a high brow ridge that shades deep-set amber eyes with narrow pupils, fine lips over the teeth. Two long ivory horns sweep back from the brow in one smooth curve. A crown of old hand-forged gold with seven tall points and turquoise stones sits low on the forehead, fitted around the base of the horns. ",
+        "elder": "The head is long and narrow like a noble horse with the jaws of a monitor lizard, with high cheekbones and calm, wise golden eyes under a sharp brow. Behind the skull rises a crest of long overlapping sapphire plates edged with gold, like the ruff of a king. A slim crown of old hand-forged gold with seven tall points and turquoise stones rests in front of the crest and follows the shape of the skull. "}
+
+
+def hero(kind, seed):                                              # the design itself, large in the picture; the wide shot takes its look from here
+    g = Q.T.edit("p03", seed, False, True, 1.0, 4.0); g["i1"]["inputs"]["image"] = "rep_hero_base.jpg"; g["o"]["inputs"]["filename_prefix"] = "qt/rep"
+    g["p"]["inputs"]["prompt"] = ("Redesign the dragon in picture 1 as the king of all dragons, an old and powerful living animal, photographed from close by. " + LORD[kind] + "Two long thin feelers grow from the brow beside the crown. The neck is thick and arched like a stallion's, the chest deep and broad, the shoulders heavy with muscle that carries the wings. "
+        "It has four strong legs, each foot with four toes and dark curved claws that grip the stone, and two great wings held half open: long finger bones, thin violet skin between them with branching veins, low sun shining through the skin. "
+        "The hide is deep sapphire blue: small round scales on the face, larger overlapping scales on neck and flanks, broad gold plates down the throat and belly, a row of blue spines along the back, small scars and worn edges, a soft sheen where the light meets the scales. He stands upright and still on the round stone tower, head high, looking into the distance. "
+        "Low warm sun from the left, soft shadows on the right side, green park and city out of focus behind. The whole dragon is inside the picture. A real wildlife photograph taken with a long lens, sharp on the eye."); return g
+
+
 def clip(arm, seed, frames):                                       # first and last picture, text, no guide
     g = Q.length(Q.R.ltx("gear", seed, False), frames); g["i0"]["inputs"]["image"] = {"RH": "rep_place.png", "RC": "rep_start.png"}[arm]; g["i1"]["inputs"]["image"] = "rep_dragon.png"; g["p"]["inputs"]["text"] = TEXT + END[arm] + FILM
     return g | {"o": n("SaveVideo", video=["cv", 0], filename_prefix="qt/r", format="mp4", codec="h264")}
@@ -52,6 +64,7 @@ if __name__ == "__main__":
         for i, m, s, f in JOBS: g = clip(m, s, f); print(i, f, "frames", len(g["p"]["inputs"]["text"].split()), "words")
         for k in ("place", "dragon", "start"): picture(k, 1)
         for k in COLOUR: colour(k, 1)
+        for k in LORD: print("hero", k, len(hero(k, 1)["p"]["inputs"]["prompt"].split()), "words")
     if c in ("place", "dragon", "start"):
         for f in ("empty_near", "empty_far"): shutil.copy(f"{P}/{f}.jpg", f"{IN}/rep_{f}.jpg")
         if c == "dragon":                                          # paste the 3D dragon and its shadow into the chosen photo
@@ -68,6 +81,12 @@ if __name__ == "__main__":
             for k in COLOUR:
                 dst = f"{P}/dragon_{k}{s}.png"
                 if not os.path.exists(dst): Q.T.run(colour(k, 9200 + s), dst, f"colour {k} {s}")
+    if c == "hero":
+        shutil.copy(f"{P}/hero_base.jpg", f"{IN}/rep_hero_base.jpg")
+        for s in (1, 2):
+            for k in LORD:
+                dst = f"{P}/hero_{k}{s}.png"
+                if not os.path.exists(dst): Q.T.run(hero(k, 9300 + s), dst, f"hero {k} {s}")
     if c == "use":
         for x in a: k, s = x.split("="); shutil.copy(f"{P}/{k}_{s}.png", f"{IN}/rep_{k}.png"); print("chosen", k, s)
     if c == "clips":
