@@ -56,7 +56,21 @@ HEAD = "Close up of the head of a midnight blue dragon with a firmly closed mout
 TAIL_ = " Keep the head, the closed mouth, the burning golden eye, the spikes on the jaw, the golden throat, the sky and the light of picture 1. A real wildlife photograph, every scale sharp."
 CROWN = {"rings": HEAD + "Each large horn wears two or three heavy rings of old hammered gold, forged tightly around the horn like bracelets on an arm, some broad and engraved, some narrow, a few set with raw turquoise, scratched and dented by age, with dark horn visible between the rings." + TAIL_,
          "veins": HEAD + "Molten gold has run into the grooves and cracks of the horns and hardened there: bright gold veins climb from the roots to the sharp tips, thick at the bottom and thin at the top." + TAIL_}
-if args[0] == "crop":                                              # crop PICTURE x y w h : repair an enlarged part and lay it back with a soft edge
+PEARL_ON = "A huge white dragon with mother-of-pearl scales, golden antlers and a pale mane stands on the broken top of an old round stone tower high above a city in a valley, low golden sun from the right. "
+MOVE = {"alive": PEARL_ON + "He breathes slowly, his chest rises and falls. He turns his long neck and looks down at the city, his mane moves in the wind, his tail sways and his claws shift on the stone. Then he opens his wings wider and the thin skin tightens. The camera stands still. Real wildlife footage of a living animal, long lens, natural light.",
+        "takeoff": PEARL_ON + "He bends his legs, his shoulders tighten and he lifts both wings high. He pushes off with all four legs and beats his wings down with heavy force; small stones and dust fly off the tower. He rises into the air to the left with deep, slow wing beats, his legs fold under his body and his tail swings behind him. The camera stands still. Real wildlife footage of a living animal, long lens, natural light."}
+EMP_ON = "A colossal midnight blue dragon with a golden scaled chest, long dark horns ringed with gold sits on top of an old round stone tower at sunset, his long tail wrapped around the tower. "
+EMOVE = {"alive": EMP_ON + "He breathes slowly and heavily, the golden chest plates spread and close. He turns his long neck and head slowly to the left and looks down into the valley, his mouth closed. The tail slides along the stone, the claws tighten on the edge and both wings sink a little and rise again, the thin skin trembling in the wind. The camera stands still. Real wildlife footage of a living animal, long lens, natural light.",
+         "takeoff": EMP_ON + "He bends his legs, his shoulders tighten and he lifts both wings high. He pushes off with all four legs and beats his wings down with heavy force; stones break off the edge of the tower and dust flies. He rises into the sky with deep, slow wing beats, his mouth closed, his tail unwinding from the tower and swinging behind him. The camera stands still. Real wildlife footage of a living animal, long lens, natural light."}
+if args[0] == "move":                                              # first movement: one picture, one short text, one action, no 3D guide
+    import shutil
+    who = args[1] if len(args) > 1 else "pearl"; shutil.copy(f"{P}/{who}_first.jpg", f"{Q.IN}/{who}_first.jpg"); M = {"pearl": MOVE, "king": EMOVE}[who]
+    for s in (81, 82):
+        for k in M:
+            dst = f"{P}/{who}_{k}_{s}.mp4"
+            if not os.path.exists(dst): Q.T.run(Q.still(f"{who}_first.jpg", M[k], s, 121), dst, f"move {who} {k} {s}")
+    print("MOVE_DONE", flush=True)
+elif args[0] == "crop":                                              # crop PICTURE x y w h : repair an enlarged part and lay it back with a soft edge
     from PIL import Image, ImageFilter
     x, y, w, h = map(int, args[2:6]); im = Image.open(f"{P}/{args[1]}.png").convert("RGB"); im.crop((x, y, x + w, y + h)).resize((1280, 704), Image.LANCZOS).save(f"{Q.IN}/crop.png")
     for hold in (.8, .9):
