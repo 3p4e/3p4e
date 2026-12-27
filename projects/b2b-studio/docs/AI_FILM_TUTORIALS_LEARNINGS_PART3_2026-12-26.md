@@ -244,6 +244,16 @@ Two to four seeds each: a direction, not proof. X, F, Z, P and L are judged from
 3. The text of the long take had 249 words; the maker's limit is 200. `plan` now stops on this, on wrong clip lengths and on missing inputs.
 4. *Rule: rehearse the whole box run first.* All jobs were accepted by the real ComfyUI (same version, no graphics card, empty model files), and the start script ran from beginning to end against a stand-in. This cannot show picture quality, memory use or speed.
 
+### 15.1 Results so far (27 Dec; F, X and P sorted from coded sheets, six moments per clip, key opened afterwards)
+| Test | Result | Rule |
+|---|---|---|
+| **F** face, 8 clips | Sorted 8 of 8 correctly. Ordered thoughts: she reads, worries, and smiles only at the end. Plain text: she smiles from the middle on. Same at 5 s and 8 s | **Write a feeling as steps in order** (reads, frowns, stops, understands, smiles) |
+| **X** blast, 4 clips | Sorted 4 of 4 correctly. "The rock face explodes" gives a little sliding dust. The chain (jets, front moves out, breaks into blocks, falls, dust rolls forward) gives a real collapse | **Never write "explodes". Write the chain of causes** |
+| **P** push-in, 6 clips | Both texts move the camera forward with real depth. "Zooms in" went closer in all three seeds; the described walk with a fixed lens stayed further back | No gain from the long walk text. Short "the camera moves in" is enough; add the distance if it matters |
+| **T** camera at rest, 4 clips | No tripod in the picture any more. The camera still drifts in at least two of four, and in one the car rolls back | "The camera stands still" is the right wording, but not a guarantee. If it must stand still, use first and last picture from the same viewpoint |
+
+Two to four seeds each: a direction, not proof. Z, L, O and the rest of K: see the end of this section once finished.
+
 ## References
 Videos and web pages have no page numbers; minutes are given in the text.
 1. S11: Deno. "Realistic AI Video Tutorial (Muse Video 2 + Opus 5.6)" (Korean title; the document carries the English one). https://www.youtube.com/watch?v=6eOvZnWAmPc (owner's transcript; video not watched)
@@ -315,3 +325,23 @@ Weak: it beats the wings although the text only asks to open them; light on the 
 | Small faults: cut the part out, enlarge it to 1280 x 704, repair at strength 0.8 with the fault in the negative text, lay it back with a soft edge (`design.py crop`) | repairing the whole picture did not close the mouth and turned the head; the enlarged repair closed it and moved nothing else |
 | If a repair spoils something else, take only the repaired spot and keep the rest of the approved picture | the first antler repair softened the dragon's face |
 | Look at the picture before writing its caption | a grinning dragon was sent as "mouth closed" |
+
+### 17.2 From one dragon to a sequence (27 Dec, own box, LTX-2.5 and Qwen, no 3D guide)
+Four shots cut to 23 s: landing on the Kale, close shot with the gold starting to glow, portal, horde. Internal test, not through the QA gate, no music or outro yet. All clips judged from sampled moments, not every frame.
+
+| Rule | What happened |
+|---|---|
+| **Our own creature must be in the first AND the last picture** | with an empty first picture the model invented another dragon (2 of 2 takes); with ours in both it stayed ours (2 of 2) |
+| Paint a fault out before the model sees it | the tiara came back in every repair as long as it was in the source; negative text alone did not stop it |
+| Small repeated ornaments: place them by hand, then let the model add light and wear | the model's own horn rings looked like doughnuts (`rings.py`) |
+| Two pictures of one shot: make the second by editing the first, then line both up (`line.py`) | made separately, the fortress stood there twice and the city changed |
+| Crowd or horde: open portal as first picture, short text, **no end picture** | the edited end picture looked like a collage; from text alone hundreds of dragons stream out believably, but small as birds |
+| A named character never comes from text | the "white dragon with antlers" became a smooth glowing deer. He gets his own shot from his own picture |
+| New background for a character: cut him out of his own clip and place him by hand (`entrance.py`) | the model either painted a fantasy picture or left the new background out |
+| Join two shots with a close shot that carries the change | bright landing and dark portal did not fit; the glowing gold and darkening sky between them give the change a reason |
+| Eyes must point where the next shot shows the thing | he looks to the upper right, the portal opens in the upper right. The owner rejected the version in which he had his back to it |
+| Cut before the clip runs empty | with first and last picture the last 1 to 2 s are almost still |
+| For a glow, name where it starts and the order it travels | "from the veins around the eye into the rings, one after the other" worked in 2 of 2 takes |
+
+**Open:** the city in the portal and horde shots is invented and does not match the Kale shot; the landing is flatter than the rest; the horde needs a few large dragons near the camera.
+
