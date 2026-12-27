@@ -5,7 +5,7 @@ No 3D guide for the dragon: the video model makes the movement. (docs part 3, se
   replica.py dragon           the 3D dragon laid into that photo, made real  -> qt/rep/dragon_SEED.png    look, then: replica.py use dragon=SEED
   replica.py start            the same place from the drone's starting point -> qt/rep/start_SEED.png     look, then: replica.py use start=SEED
   replica.py clips [prefix]   RH = drone hovers (first and last picture from one point), RC = drone moves in (first picture from the starting point)
-Inputs in qt/rep: empty_far.png empty_near.png dragon_near.png mask_near.png"""
+Inputs in qt/rep: empty_far.jpg empty_near.jpg dragon_near.jpg mask_near.png"""
 import os, shutil, sys
 sys.argv, args = [sys.argv[0], "plan"], sys.argv[1:]
 import importlib.util as U
@@ -13,7 +13,7 @@ _s = U.spec_from_file_location("queue_run", os.path.join(os.path.dirname(os.path
 n, IN, P = Q.n, Q.IN, f"{Q.G}/rep"; os.makedirs(P, exist_ok=True)
 SCENE = "A drone view of a medieval hilltop fortress of pale beige limestone: a long curved wall with battlements, a round open stone tower in the foreground where the walls meet, a straight wall running back to the right, grass and footpaths inside the walls, dense dark green trees on the right, a curved asphalt road below, a wide modern city of pale apartment blocks and red roofs behind, a dark green mountain on the left, pale blue sky, low morning sun. "
 DRAGON = "a huge sapphire blue dragon with a gold scaled throat and belly, purple bat wings with gold bones, two long thin feelers and a golden crown"
-TEXT = SCENE + "The fortress is empty and quiet. At about two seconds " + DRAGON + " flies in from the upper right with deep, heavy wing beats, its neck curved and its long tail swinging behind it. The wind of its wings bends the trees. It spreads its wings wide, brakes in the air and drops onto the round stone tower with its full weight; the picture shakes at the impact and dust jumps from the stones. It folds its wings, lifts its head and breathes. "
+TEXT = "A drone view of a medieval hilltop fortress of pale beige limestone with a round open stone tower in the foreground, dark green trees on the right, a modern city behind, low morning sun. The fortress is empty and quiet. At about two seconds " + DRAGON + " flies in from the upper right with deep, heavy wing beats, its neck curved and its long tail swinging behind it. The wind of its wings bends the trees. It spreads its wings wide, brakes in the air and drops onto the round stone tower with its full weight; the picture shakes at the impact and dust jumps from the stones. It folds its wings, lifts its head and breathes. "
 END = {"RH": "The drone hovers in place. ", "RC": "The drone moves slowly forward and down toward the tower. "}
 FILM = "Real drone footage of a real animal, natural light."
 
@@ -21,7 +21,7 @@ FILM = "Real drone footage of a real animal, natural light."
 def picture(kind, seed):
     g = Q.T.edit("p03", seed, False, kind != "dragon", .9 if kind != "dragon" else .62, 4.0); g["o"]["inputs"]["filename_prefix"] = "qt/rep"
     if kind == "dragon": g = Q.T.edit("p03", seed, False, True, .72, 4.0); g["o"]["inputs"]["filename_prefix"] = "qt/rep"
-    g["i1"]["inputs"]["image"] = {"place": "rep_empty_near.png", "start": "rep_empty_far.png", "dragon": "rep_paste.png"}[kind]
+    g["i1"]["inputs"]["image"] = {"place": "rep_empty_near.jpg", "start": "rep_empty_far.jpg", "dragon": "rep_paste.png"}[kind]
     t = {"place": "Turn picture 1 into a real photograph. " + SCENE + "Every flat surface becomes a natural one: weathered limestone blocks with worn edges, real grass, real trees with fine leaves, real buildings with windows and balconies, real asphalt. Trace picture 1 exactly: the same camera angle, walls, tower, roads and houses. A real drone photograph with natural muted colours.",
          "dragon": "Make the dragon in picture 1 a real living animal photographed on this tower: thick wrinkled hide with fine irregular scales, folds of skin at the joints, strong muscles under the skin, thin leathery wing skin with veins, a heavy skull with brow ridges and wet eyes, worn claws that grip the stones, a real crown of scratched gold with turquoise stones. Its tail lies over the top of the wall. It casts a soft shadow on the stones. Keep its size, pose and place, and keep the fortress, trees, road, city, sky and camera exactly as they are. A real drone photograph with natural muted colours."}
     t["start"] = t["place"] + " Picture 2 is a photograph of the same place from closer: take from it the stone, the trees, the houses, the light and the haze."
@@ -43,10 +43,10 @@ if __name__ == "__main__":
         for i, m, s, f in JOBS: g = clip(m, s, f); print(i, f, "frames", len(g["p"]["inputs"]["text"].split()), "words")
         for k in ("place", "dragon", "start"): picture(k, 1)
     if c in ("place", "dragon", "start"):
-        for f in ("empty_near", "empty_far"): shutil.copy(f"{P}/{f}.png", f"{IN}/rep_{f}.png")
+        for f in ("empty_near", "empty_far"): shutil.copy(f"{P}/{f}.jpg", f"{IN}/rep_{f}.jpg")
         if c == "dragon":                                          # paste the 3D dragon and its shadow into the chosen photo
             import numpy as np; from PIL import Image, ImageFilter
-            L = lambda p: np.asarray(Image.open(p).convert("RGB"), float); ph, e, d = L(f"{IN}/rep_place.png"), L(f"{P}/empty_near.png"), L(f"{P}/dragon_near.png"); m = np.asarray(Image.open(f"{P}/mask_near.png").convert("L").filter(ImageFilter.GaussianBlur(.8)), float)[..., None] / 255
+            L = lambda p: np.asarray(Image.open(p).convert("RGB"), float); ph, e, d = L(f"{IN}/rep_place.png"), L(f"{P}/empty_near.jpg"), L(f"{P}/dragon_near.jpg"); m = np.asarray(Image.open(f"{P}/mask_near.png").convert("L").filter(ImageFilter.GaussianBlur(.8)), float)[..., None] / 255
             sh = np.clip(((d + 8) / (e + 8)).mean(2), .35, 1); sh = np.asarray(Image.fromarray((sh * 255).astype("uint8")).filter(ImageFilter.MedianFilter(5)).filter(ImageFilter.GaussianBlur(2)), float)[..., None] / 255
             Image.fromarray(np.clip(ph * sh * (1 - m) + d * m, 0, 255).astype("uint8")).save(f"{IN}/rep_paste.png"); shutil.copy(f"{IN}/rep_paste.png", P)
         for s in (9001, 9002):

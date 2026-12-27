@@ -270,3 +270,33 @@ Owner request: a crowned fairy dragon, lord of dragon kind, lands on the Kale, c
 - **Rule: measure it.** `probe(i).eye` in `render/previz/kale.html` gives the angle between the head and the event. Limit: under 3 degrees from the moment the act starts. Now: 0.8 degrees at 1.5 s, spell thread starts at 1.9 s.
 - **Three shots, one action each:** `kale_lord` (landing, tail breaks the wall), `kale_spell` (looks up, casts, portal opens), `kale_horde` (over his shoulder, the horde comes toward us).
 - **Design:** the Heroes of Might and Magic IV creature was looked at for general traits only (fairy dragon, feelers, spell caster). No picture of it is used in the scene, an AI step or this repository. Ours: sapphire skin, gold belly, veined violet wings, lit feelers, leaf-shaped tail, seven-point crown.
+
+## 17. Step back: the dragon example done the way the tutorial does it (27 Dec, asked for by the owner)
+**What went wrong.** S14 never animates the dragon. It gives a video model a real drone shot, **one picture** of the dragon sitting on that castle, and a **short text** with one action; the same request is run again when a take has faults [S14 1:05-3:21]. The speaker says the result "moves like a real animal with real muscles" [S14 2:50]. We animated a dragon by hand in 3D and polished it for days: the one part the video model brings with it. Hand-made movement stayed stiff, and each correction led to the next render.
+**Rule: replicate the source first, change one thing at a time afterwards.** A 3D guide is for the camera, a real place and exact products. It is not the source of living movement until a test shows that it is better.
+
+**What this test asks:** does LTX-2.5 on our own box give a flying and landing dragon with natural weight from pictures and text alone?
+Kit: `render/studio_box/queue_test/replica.py`. 241 frames (10 s), 4 seeds each. RH: the drone hovers (first and last picture from one point). RC: the drone moves in.
+**Pass:** in at least 2 of 4 takes wings beat, neck and tail bend, the landing shows weight, the dragon keeps one shape, fortress and city stay as in the picture. **Fail in all 8:** the shot needs shorter parts (flight, landing) or the 3D guide (group K), decided from the clips and not by another round of 3D polishing.
+
+| Lesson | Source | In this test |
+|---|---|---|
+| Picture of the subject on the real place first | S14 1:31-1:39 | yes: 3D dragon laid into the photo of the place, then made real by Qwen |
+| Short text, only what is seen, start time and direction named | S14 1:48-2:04 | yes: "at about two seconds ... from the upper right", 154 to 159 words (limit 200) |
+| One clear action, about 10 s | S14 2:04-2:19 | yes: fly in and land. Spell, portal and horde are separate shots later |
+| Same request again, choose the best | S14 3:04-3:21; S9 15:30; S11 15:06 | yes: 4 seeds per version |
+| Cause before effect | S14 14:31-15:10 | yes: wing wind, then trees; touch-down, then shake and dust |
+| Wrong position: repair the picture, not the words | S11 7:08-7:44; test B | yes: the place is fixed by first and last picture |
+| Empty place first, one shared light | S5 5:13-5:45 | yes: empty fortress picture is the first frame |
+| Each picture has one job | S5 8:22-8:33 | yes: place / dragon on the place |
+| Size tied to something visible | S5 12:01-12:08 | yes: by the last picture (dragon on the tower) |
+| Weight through what bends and what stays | S5 11:29-11:45 | yes in the text: trees bend, picture shakes, dust jumps |
+| "Shot on" wording, no "cinematic" | S14 18:04-19:06 | yes: "real drone footage of a real animal" |
+| Name only what the camera sees | S11 8:43-9:20 | yes |
+| Count objects in the repaired picture against the layout | test B | done by eye before any clip is started |
+| "Tripod" puts a tripod into the picture | section 13 | word not used |
+| Camera needs a guide | test A | **open risk**: no guide here, only fixed first and last pictures |
+| Three gates: picture, moving preview, final | S7 4:54-5:46 | pictures are checked before clips |
+| Real footage as the base | S14 1:05 | **not met**: we have no licensed drone clip of the Kale; the place is a photo made from our map-true 3D |
+| Sound effects | S14 2:04 | left out: our films carry music only |
+| Enlarge to 4K, night, snow, robots, octopus, faces, voices | S11, S13, S14 | not part of this shot |
