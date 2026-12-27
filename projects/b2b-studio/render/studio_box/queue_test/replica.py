@@ -15,7 +15,8 @@ SCENE = "A drone view of a medieval hilltop fortress of pale beige limestone: a 
 DRAGON = "a colossal midnight blue dragon with a golden scaled chest, broad violet bat wings and long dark horns ringed with gold"
 TEXT = "A drone view of a medieval hilltop fortress of pale beige limestone with a round stone tower in the foreground, dark green trees on the right, a modern city and mountains behind, low warm evening sun. The fortress is empty and quiet. At about two seconds " + DRAGON + " flies in over the city from the upper right with deep, heavy wing beats, his mouth closed, his neck curved and his long tail swinging behind him. The wind of his wings bends the trees. He spreads his wings wide, brakes in the air and drops onto the round stone tower with his full weight; stones break off the edge and fall, and dust bursts from the wall. He settles, holds his wings open and lifts his head. "
 FLY = "A drone view of a medieval hilltop fortress of pale beige limestone with a round stone tower in the foreground, dark green trees on the right, a modern city and mountains behind, low warm evening sun. " + DRAGON.replace("a colossal", "A colossal") + " is in the air behind the fortress and flies toward us and down to the tower with deep, heavy wing beats, his mouth closed, his long tail swinging behind him. The wind of his wings bends the trees. Above the tower he spreads his wings wide, brakes in the air and drops onto the round stone tower with his full weight; stones break off the edge and fall, and dust bursts from the wall. He settles, holds his wings open and stands still like a king. "
-END = {"RF": "The drone hovers in place. ", "RH": "The drone hovers in place. ", "RC": "The drone moves slowly forward and down toward the tower. "}
+PORTAL = "Seen from behind, a colossal midnight blue dragon with violet wings and dark horns ringed with gold sits on a round stone tower high above a modern city with a river and mountains, at dusk. He looks up into the wide empty sky. He breathes in, his back and shoulders rise, his spines lift and the gold on his horns begins to glow. The clouds above the city begin to turn. A small point of light tears open in the sky in front of him and grows quickly into a gigantic round portal: a black hole full of stars and violet mist inside a turning ring of torn clouds, golden sparks and blue lightning. The wind pulls at his wings, dust and leaves fly past him toward the portal, and its light runs over the roofs of the city and along his neck. He keeps his eyes on it and holds still. "
+END = {"RP": "The camera stands still. ", "RF": "The drone hovers in place. ", "RH": "The drone hovers in place. ", "RC": "The drone moves slowly forward and down toward the tower. "}
 FILM = "Real drone footage of a real animal, natural light."
 
 
@@ -54,11 +55,11 @@ def hero(kind, seed):                                              # the design 
 
 
 def clip(arm, seed, frames):                                       # first and last picture, text, no guide
-    g = Q.length(Q.R.ltx("gear", seed, False), frames); g["i0"]["inputs"]["image"] = {"RF": "rep_fly.png", "RH": "rep_place.png", "RC": "rep_start.png"}[arm]; g["i1"]["inputs"]["image"] = "rep_dragon.png"; g["p"]["inputs"]["text"] = (FLY if arm == "RF" else TEXT) + END[arm] + FILM
+    g = Q.length(Q.R.ltx("gear", seed, False), frames); g["i0"]["inputs"]["image"] = {"RP": "sky_a.png", "RF": "rep_fly.png", "RH": "rep_place.png", "RC": "rep_start.png"}[arm]; g["i1"]["inputs"]["image"] = "sky_b.png" if arm == "RP" else "rep_dragon.png"; g["p"]["inputs"]["text"] = {"RF": FLY, "RP": PORTAL}.get(arm, TEXT) + END[arm] + (FILM if arm != "RP" else "Real film footage, epic scale, natural light.")
     return g | {"o": n("SaveVideo", video=["cv", 0], filename_prefix="qt/r", format="mp4", codec="h264")}
 
 
-JOBS = [(f"{a}_{f}_s{k + 1}", a, 9101 + k, f) for k in range(4) for a, f in (("RF", 193), ("RH", 241))]
+JOBS = [(f"{a}_{f}_s{k + 1}", a, 9101 + k, f) for k in range(4) for a, f in (("RP", 193), ("RF", 193), ("RH", 241))]
 if __name__ == "__main__":
     c, a = args[0], args[1:]
     if c == "plan":
