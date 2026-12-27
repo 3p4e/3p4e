@@ -300,3 +300,18 @@ Kit: `render/studio_box/queue_test/replica.py`. 241 frames (10 s), 4 seeds each.
 | Real footage as the base | S14 1:05 | **not met**: we have no licensed drone clip of the Kale; the place is a photo made from our map-true 3D |
 | Sound effects | S14 2:04 | left out: our films carry music only |
 | Enlarge to 4K, night, snow, robots, octopus, faces, voices | S11, S13, S14 | not part of this shot |
+
+### 17.1 First result (27 Dec, clip `pearl_alive`, seed 81)
+One finished picture and one short text, LTX-2.5 on our own box, 121 frames, 1280 x 704, 215 s, no 3D guide: the dragon lowers its neck, beats its wings, crouches and spreads them again. Neck, back and tail bend; scales, antlers, tower and city keep their shape in the nine moments checked. **For a living creature this is the standard route: design the creature as a picture first, then let the video model move it.** One clip so far, not yet the landing on the Kale.
+Weak: it beats the wings although the text only asks to open them; light on the right gets stronger.
+
+**Creature design rules (each one paid for with a rejected picture)**
+| Rule | What happened |
+|---|---|
+| Start from a blank page (Qwen-Image-2512, text only, 40 steps, 1664 x 928). A 3D model may give place and size, never the look | every version traced from our 3D dragon stayed a small blue lizard |
+| Design the hero large and alone; place him in the wide shot afterwards | about 400 pixels in the drone picture are too few for a face |
+| Show several designs that differ in kind, let the owner choose, then improve only the chosen one | the version the agent liked best was the one the owner liked least |
+| No human headwear on an animal. Never write "crown": describe horns, antlers, rings on the horns | the word "crown" gave a metal crown on top of the head each time |
+| Small faults: cut the part out, enlarge it to 1280 x 704, repair at strength 0.8 with the fault in the negative text, lay it back with a soft edge (`design.py crop`) | repairing the whole picture did not close the mouth and turned the head; the enlarged repair closed it and moved nothing else |
+| If a repair spoils something else, take only the repaired spot and keep the rest of the approved picture | the first antler repair softened the dragon's face |
+| Look at the picture before writing its caption | a grinning dragon was sent as "mouth closed" |
