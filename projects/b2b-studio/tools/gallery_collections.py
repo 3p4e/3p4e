@@ -30,17 +30,19 @@ js = """const COLS=['com','sto','sci','bd'], SUBS=['food','home','retail','tech'
 const GMAP=%s;
 const GL=%s, GLI={en:0,mk:1,bg:2,sr:3,hr:4,sl:5,sq:6,zh:7};
 const gl=k=>GL[k][GLI[lang]??0];
+const TOP=['smoke_reveal','gold_cast','laser_steel','embroidery','truck_tracks','fireworks','chalkboard','lightning','snow_reveal','lanterns'].map(n=>'bd_'+n);   // owner's ten, 27 Dec 2026
+const inColl=k=>k==='bd'?TOP.map(id=>CAT.films.find(f=>f.id===id)).filter(Boolean):CAT.films.filter(f=>colOf(f)===k);
 const colOf=f=>/^bdx?_/.test(f.id)?'bd':(GMAP[f.id]?GMAP[f.id][0]:'com'), subOf=f=>(GMAP[f.id]||[])[1];
 const gChip=(attr,k,on,label,n)=>`<li><button class="chip" type="button" ${attr}="${k}" aria-pressed="${on}">${esc(label)} <b>${n}</b></button></li>`;
 function renderChips(){
   if(!COLS.includes(G.cat)){G.cat='com'} G.sub=G.sub||'all';
-  const inCol=k=>CAT.films.filter(f=>colOf(f)===k);
+  const inCol=inColl;
   $('#chips').innerHTML=COLS.map(k=>gChip('data-k',k,G.cat===k,gl(k),inCol(k).length)).join('');
   const sc=$('#subchips'); sc.hidden=G.cat!=='com';
   sc.innerHTML=G.cat!=='com'?'':gChip('data-s','all',G.sub==='all',tr('g.all'),inCol('com').length)+SUBS.map(k=>gChip('data-s',k,G.sub===k,gl(k),inCol('com').filter(f=>subOf(f)===k).length)).join('');
 }
 function renderGrid(){
-  const fs=CAT.films.filter(f=>colOf(f)===G.cat&&(G.cat!=='com'||G.sub==='all'||subOf(f)===G.sub)), vis=fs.slice(0,G.shown);
+  const fs=inColl(G.cat).filter(f=>G.cat!=='com'||G.sub==='all'||subOf(f)===G.sub), vis=fs.slice(0,G.shown);
 """ % (json.dumps(MAP), json.dumps(L, ensure_ascii=False))
 old = s[a:b]; body = old[old.index("  $('#vgrid').innerHTML="):]
 s = s[:a] + js + body + s[b:]
