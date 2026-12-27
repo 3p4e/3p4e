@@ -37,7 +37,24 @@ def hero(kind, seed):
     g = Q.T.edit("p03", seed, False, True, 1.0, 4.0); g["i1"]["inputs"]["image"] = "hero_emperor.png"; g["p"]["inputs"]["prompt"] = {"same": SAME, "whole": WHOLE}[kind]; g["o"]["inputs"]["filename_prefix"] = "qt/hero"; return g
 
 
-if args[0] == "hero":
+# second hero (owner, 27 Dec: "make them both"): the Pearl King, repaired from the approved picture pearl_41. "antlers" keeps his head; "horns" gives him a harder one
+PLIVE = " Keep this same dragon: the same body, stance, legs, tail and wings, the same white mother-of-pearl scales with green, rose and blue light, the pale mane, the pale green eyes, the same tower, mountains and low sun. The air around him is clear. Keep the camera. A real wildlife photograph."
+PEARL = {"antlers": "Edit the dragon in picture 1. The golden antlers themselves are his crown: a ring of short golden points grows out of the bone between them and joins both antlers, all one piece of living gold. His mouth is a straight closed line, his brow is heavy, his look is stern and wise like a ruler." + PLIVE,
+         "horns": "Edit the dragon in picture 1. In place of the antlers and ears, six long smooth horns of pale gold sweep back from his brow and rise together as a natural crown growing out of the bone, the tallest in the middle. The skull is longer and heavier with a strong jaw and a high brow ridge. His mouth is a straight closed line, his look is stern and wise like a ruler." + PLIVE}
+
+
+def pearl(kind, seed): g = hero("same", seed); g["i1"]["inputs"]["image"] = "hero_pearl.png"; g["p"]["inputs"]["prompt"] = PEARL[kind]; return g
+
+
+if args[0] == "pearlhero":
+    import shutil
+    shutil.copy(f"{P}/pearl_41.png", f"{Q.IN}/hero_pearl.png")
+    for s in (51, 52):
+        for k in PEARL:
+            dst = f"{P}/hero_{k}_{s}.png"
+            if not os.path.exists(dst): Q.T.run(pearl(k, s), dst, f"hero {k} {s}")
+    print("HERO_DONE", flush=True)
+elif args[0] == "hero":
     import shutil
     shutil.copy(f"{P}/emperor_41.png", f"{Q.IN}/hero_emperor.png")
     for s in (51, 52):
@@ -47,6 +64,7 @@ if args[0] == "hero":
     print("HERO_DONE", flush=True)
 elif args[0] == "plan":
     for k in KING: print(k, len(picture(k, 1)["p"]["inputs"]["text"].split()), "words")
+    for k in PEARL: print("pearl", k, len(pearl(k, 1)["p"]["inputs"]["prompt"].split()), "words")
     for k in ("whole", "fresh", "same"): g = hero(k, 1)["p"]["inputs"]; print("hero", k, len((g.get("text") or g["prompt"]).split()), "words")
 else:
     os.makedirs(P, exist_ok=True)
