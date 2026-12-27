@@ -37,7 +37,7 @@ COLOUR = {"skin": HIDE + KEEP, "wings": HIDE + " Open both wings half way, so th
 
 
 def colour(kind, seed):                                            # normal edit of the most lifelike dragon picture: one repair in the picture, not in the clip text
-    g = Q.T.edit("p03", seed, False); g["i1"]["inputs"]["image"] = "rep_dragon_raw.png"; g["p"]["inputs"]["prompt"] = COLOUR[kind]; g["o"]["inputs"]["filename_prefix"] = "qt/rep"; return g
+    g = Q.T.edit("p03", seed, False, True, 1.0, 4.0); g["i1"]["inputs"]["image"] = "rep_dragon_raw.png"; g["p"]["inputs"]["prompt"] = COLOUR[kind]; g["o"]["inputs"]["filename_prefix"] = "qt/rep"; return g
 
 
 def clip(arm, seed, frames):                                       # first and last picture, text, no guide
