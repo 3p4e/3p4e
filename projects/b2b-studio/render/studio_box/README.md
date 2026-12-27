@@ -54,6 +54,9 @@ How much detail a guide needs, picture or text repair, night version, style word
 Inputs in `/workspace/gt`: `start/*.png`, guide clips `p03|p04_full|blocky|box.mp4` and `stop_A|B_layout.png` from `render/previz` (`portal2 clay 3|4 [1|2]`, `stopline`). Also `p03_film.mp4` (finished shot) and `logo.png` for the cut-out.
 `go.sh` runs A, D (and E, F when their files are there); B and C wait for `run.py choose`. The two add-ons are gated: list them in `gt/addons.txt` as `file short-lived-link`, made outside the box; no account key goes on the box.
 
+## Second queue: `queue_test/` (prepared 27 Dec 2026)
+50 clips from the open points of the tutorials, the dragon first. Questions and reasons: `docs/AI_FILM_TUTORIALS_LEARNINGS_PART3_2026-12-26.md`, section 15. `inputs.sh` builds `/workspace/qt`, `go.sh` runs everything, own `onstart.sh` (4.5 hours). The dragon waits for two looks by eye: `run.py choose 0=SEED`, then `choose 96=SEED 192=SEED 288=SEED`; `touch SKIP_DRAGON` ends the wait. Wan 2.2 runs only if `qt/wan` exists.
+
 ## Voices and speaking close-ups: `voice_test/` (run 25 Dec 2026, 40 minutes, $0.62)
 `go.sh` installs VoxCPM2 and LTX; `vox.py` makes and scores the voices; `lips.py` makes a person speak a voice file; `baseline.py` compares Macedonian with Gemini; `page.py` builds the listening page. Results: `docs/SYNTHETIC_VOICES_VOXCPM_2026-12-25.md`, section 7.
 

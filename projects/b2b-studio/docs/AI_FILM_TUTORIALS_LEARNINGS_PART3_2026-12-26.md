@@ -214,6 +214,36 @@ After the dragon example in S14 [S14 1:05-4:15]: real drone shot, one picture of
 
 - Files: `bake_kale.py` (map and heights to `kale_map.json`), `skopje.js` (place), `kale.html` (performance), `shots/kale_drone.json` (camera).
 
+## 15. Second queue: what the tutorials left open (27 Dec 2026)
+Kit: `render/studio_box/queue_test/` (`run.py plan` lists all 50 clips). Every "Try" row of the three learning documents was checked. Results follow here after the run.
+
+| Test | Question | Clips | Source |
+|---|---|---|---|
+| **K** dragon on the Kale | Does guide + first and last picture turn the 3D dragon into a real-looking shot over three joined parts? One long take of 289 frames as rival (KL); cut-out with Alpha Gen (KA) | 6 + 1 + 3 | S14 1:05-4:15, S15 |
+| **X** blast | "It explodes" against a chain of causes; the chain also with Wan 2.2 (XW) | 4 + 2 | S14 14:31-15:10; S3 scored Wan higher here |
+| **F** changing face | Plain or ordered thoughts, each at 5 s and 8 s (invented person) | 8 | S11 10:29-11:55, S9 8:32-9:04 |
+| **Z** size | "Gigantic" against size and weight tied to things in the picture | 6 | S5 11:29-12:08 |
+| **P** push-in | "Zooms in" against a described walk with a fixed lens | 6 | S9 12:06-12:22 |
+| **L** look block | Four headings (light, colour, lens, film) against our style tail, without a guide | 6 | S9 7:05-8:09 |
+| **T** camera at rest | "The camera stands still" against the four "tripod" clips of 26 Dec, same picture and seeds | 4 | section 13 |
+| **O** effect first | Trembling water and a shadow before the creature is seen | 2 | S5 14:16-15:07 |
+
+Two to four seeds each: a direction, not proof. X, F, Z, P and L are judged from coded sheets before the key is opened.
+
+**Left out, with the reason**
+- Water-Simulation and Clean-Plate: the maker's licence pages are not accepted for these two.
+- Character LoRA and the caption question: need a training run and a recurring character.
+- Reference sheet of a person: only useful for a film with a recurring person.
+- Shadow side of faces, high diagonal angle, neutral shots between scenes: taste and editing, no measurable question.
+- Wan for assembly, style words with a guide, night, cut-out of hair and glass: already tested.
+- Real client product and a real drone clip of the Kale: material and rights are missing.
+
+**Faults found in our own preparation before any money was spent**
+1. The dragon text said grey-green; ours is dark red. It named a river that is not in the picture and put the wall break into the wrong part (it starts at frame 172, so in part 2). *Rule: write the text with the 3D frames open beside it, then read it once more against each frame.*
+2. The push-in text named grass; the picture shows sand.
+3. The text of the long take had 249 words; the maker's limit is 200. `plan` now stops on this, on wrong clip lengths and on missing inputs.
+4. *Rule: rehearse the whole box run first.* All jobs were accepted by the real ComfyUI (same version, no graphics card, empty model files), and the start script ran from beginning to end against a stand-in. This cannot show picture quality, memory use or speed.
+
 ## References
 Videos and web pages have no page numbers; minutes are given in the text.
 1. S11: Deno. "Realistic AI Video Tutorial (Muse Video 2 + Opus 5.6)" (Korean title; the document carries the English one). https://www.youtube.com/watch?v=6eOvZnWAmPc (owner's transcript; video not watched)
