@@ -14,7 +14,8 @@ n, IN, P = Q.n, Q.IN, f"{Q.G}/rep"; os.makedirs(P, exist_ok=True)
 SCENE = "A drone view of a medieval hilltop fortress of pale beige limestone: a long curved wall with battlements, a round open stone tower in the foreground where the walls meet, a straight wall running back to the right, grass and footpaths inside the walls, dense dark green trees on the right, a curved asphalt road below, a wide modern city of pale apartment blocks and red roofs behind, a dark green mountain on the left, pale blue sky, low morning sun. "
 DRAGON = "a colossal midnight blue dragon with a golden scaled chest, broad violet bat wings and long dark horns ringed with gold"
 TEXT = "A drone view of a medieval hilltop fortress of pale beige limestone with a round stone tower in the foreground, dark green trees on the right, a modern city and mountains behind, low warm evening sun. The fortress is empty and quiet. At about two seconds " + DRAGON + " flies in over the city from the upper right with deep, heavy wing beats, his mouth closed, his neck curved and his long tail swinging behind him. The wind of his wings bends the trees. He spreads his wings wide, brakes in the air and drops onto the round stone tower with his full weight; stones break off the edge and fall, and dust bursts from the wall. He settles, holds his wings open and lifts his head. "
-END = {"RH": "The drone hovers in place. ", "RC": "The drone moves slowly forward and down toward the tower. "}
+FLY = "A drone view of a medieval hilltop fortress of pale beige limestone with a round stone tower in the foreground, dark green trees on the right, a modern city and mountains behind, low warm evening sun. " + DRAGON.replace("a colossal", "A colossal") + " is in the air behind the fortress and flies toward us and down to the tower with deep, heavy wing beats, his mouth closed, his long tail swinging behind him. The wind of his wings bends the trees. Above the tower he spreads his wings wide, brakes in the air and drops onto the round stone tower with his full weight; stones break off the edge and fall, and dust bursts from the wall. He settles, holds his wings open and stands still like a king. "
+END = {"RF": "The drone hovers in place. ", "RH": "The drone hovers in place. ", "RC": "The drone moves slowly forward and down toward the tower. "}
 FILM = "Real drone footage of a real animal, natural light."
 
 
@@ -53,11 +54,11 @@ def hero(kind, seed):                                              # the design 
 
 
 def clip(arm, seed, frames):                                       # first and last picture, text, no guide
-    g = Q.length(Q.R.ltx("gear", seed, False), frames); g["i0"]["inputs"]["image"] = {"RH": "rep_place.png", "RC": "rep_start.png"}[arm]; g["i1"]["inputs"]["image"] = "rep_dragon.png"; g["p"]["inputs"]["text"] = TEXT + END[arm] + FILM
+    g = Q.length(Q.R.ltx("gear", seed, False), frames); g["i0"]["inputs"]["image"] = {"RF": "rep_fly.png", "RH": "rep_place.png", "RC": "rep_start.png"}[arm]; g["i1"]["inputs"]["image"] = "rep_dragon.png"; g["p"]["inputs"]["text"] = (FLY if arm == "RF" else TEXT) + END[arm] + FILM
     return g | {"o": n("SaveVideo", video=["cv", 0], filename_prefix="qt/r", format="mp4", codec="h264")}
 
 
-JOBS = [(f"{a}_{f}_s{k + 1}", a, 9101 + k, f) for k in range(4) for a, f in (("RH", 241),)]
+JOBS = [(f"{a}_{f}_s{k + 1}", a, 9101 + k, f) for k in range(4) for a, f in (("RF", 193), ("RH", 241))]
 if __name__ == "__main__":
     c, a = args[0], args[1:]
     if c == "plan":
