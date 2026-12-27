@@ -46,7 +46,15 @@ PEARL = {"antlers": "Edit the dragon in picture 1. The golden antlers themselves
 def pearl(kind, seed): g = hero("same", seed); g["i1"]["inputs"]["image"] = "hero_pearl.png"; g["p"]["inputs"]["prompt"] = PEARL[kind]; return g
 
 
-if args[0] == "pearlhero":
+# one repair at a time on a finished picture: design.py fix mouth hero_whole_51 -> hero_whole_51_mouth_SEED.png
+FIX = {"mouth": "Close the mouth of the dragon in picture 1 completely: the upper and lower jaw touch, scaly lips meet in one straight dark line and cover every tooth, the corners of the mouth point slightly down. His expression is stern, calm and proud. Keep everything else exactly as it is: the dragon, the crown, the wings, the tower, the sky, the light and the camera."}
+if args[0] == "fix":
+    import shutil
+    shutil.copy(f"{P}/{args[2]}.png", f"{Q.IN}/fix_{args[2]}.png")
+    for s in (61, 62):
+        g = hero("same", s); g["i1"]["inputs"]["image"] = f"fix_{args[2]}.png"; g["p"]["inputs"]["prompt"] = FIX[args[1]]; Q.T.run(g, f"{P}/{args[2]}_{args[1]}_{s}.png", f"fix {args[1]} {s}")
+    print("FIX_DONE", flush=True)
+elif args[0] == "pearlhero":
     import shutil
     shutil.copy(f"{P}/pearl_41.png", f"{Q.IN}/hero_pearl.png")
     for s in (51, 52):
