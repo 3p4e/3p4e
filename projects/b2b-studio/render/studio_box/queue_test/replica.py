@@ -12,8 +12,8 @@ import importlib.util as U
 _s = U.spec_from_file_location("queue_run", os.path.join(os.path.dirname(os.path.abspath(__file__)), "run.py")); Q = U.module_from_spec(_s); _s.loader.exec_module(Q)
 n, IN, P = Q.n, Q.IN, f"{Q.G}/rep"; os.makedirs(P, exist_ok=True)
 SCENE = "A drone view of a medieval hilltop fortress of pale beige limestone: a long curved wall with battlements, a round open stone tower in the foreground where the walls meet, a straight wall running back to the right, grass and footpaths inside the walls, dense dark green trees on the right, a curved asphalt road below, a wide modern city of pale apartment blocks and red roofs behind, a dark green mountain on the left, pale blue sky, low morning sun. "
-DRAGON = "a huge sapphire blue dragon with a gold scaled throat and belly, purple bat wings with gold bones, two long thin feelers and a golden crown"
-TEXT = "A drone view of a medieval hilltop fortress of pale beige limestone with a round open stone tower in the foreground, dark green trees on the right, a modern city behind, low morning sun. The fortress is empty and quiet. At about two seconds " + DRAGON + " flies in from the upper right with deep, heavy wing beats, its neck curved and its long tail swinging behind it. The wind of its wings bends the trees. It spreads its wings wide, brakes in the air and drops onto the round stone tower with its full weight; the picture shakes at the impact and dust jumps from the stones. It folds its wings, lifts its head and breathes. "
+DRAGON = "a colossal midnight blue dragon with a golden scaled chest, broad violet bat wings and long dark horns ringed with gold"
+TEXT = "A drone view of a medieval hilltop fortress of pale beige limestone with a round stone tower in the foreground, dark green trees on the right, a modern city and mountains behind, low warm evening sun. The fortress is empty and quiet. At about two seconds " + DRAGON + " flies in over the city from the upper right with deep, heavy wing beats, his mouth closed, his neck curved and his long tail swinging behind him. The wind of his wings bends the trees. He spreads his wings wide, brakes in the air and drops onto the round stone tower with his full weight; stones break off the edge and fall, and dust bursts from the wall. He settles, holds his wings open and lifts his head. "
 END = {"RH": "The drone hovers in place. ", "RC": "The drone moves slowly forward and down toward the tower. "}
 FILM = "Real drone footage of a real animal, natural light."
 
@@ -57,7 +57,7 @@ def clip(arm, seed, frames):                                       # first and l
     return g | {"o": n("SaveVideo", video=["cv", 0], filename_prefix="qt/r", format="mp4", codec="h264")}
 
 
-JOBS = [(f"{a}_{f}_s{k + 1}", a, 9101 + k, f) for k in range(4) for a, f in (("RH", 241), ("RC", 241))]
+JOBS = [(f"{a}_{f}_s{k + 1}", a, 9101 + k, f) for k in range(4) for a, f in (("RH", 241),)]
 if __name__ == "__main__":
     c, a = args[0], args[1:]
     if c == "plan":
