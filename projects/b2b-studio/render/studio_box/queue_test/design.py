@@ -70,6 +70,16 @@ if args[0] == "move":                                              # first movem
             dst = f"{P}/{who}_{k}_{s}.mp4"
             if not os.path.exists(dst): Q.T.run(Q.still(f"{who}_first.jpg", M[k], s, 121), dst, f"move {who} {k} {s}")
     print("MOVE_DONE", flush=True)
+elif args[0] == "portal":                                          # next shot: we stand behind the Emperor and look with him at the sky, so he always faces the portal
+    LOOK = "Picture 1 shows a midnight blue dragon with violet wings, a golden chest and dark horns ringed with gold. Picture 2 shows the place: an old pale stone fortress with a round tower above a modern city with mountains at sunset. Make a new photograph: the same dragon stands on the round stone tower of the fortress, seen from behind and a little from the left, from a low camera close behind him. We see his broad scaled back, the row of spines, the folded wing bones, his long neck stretched up and the back of his head with the ringed horns; he looks up into the sky away from us. In front of him and far below lies the whole city between the mountains. The upper two thirds of the picture are sky. "
+    SKY = {"calm": "The evening sky above the city is wide, clear and empty, with a few thin clouds.",
+           "open": "High in the sky straight in front of him a gigantic round portal has opened: a deep black hole full of stars and violet mist, wider than the city, its edge a slowly turning ring of torn clouds, golden sparks and cold blue lightning. The light of the portal falls on the roofs of the city, on the mountains and on the edges of his horns and wings."}
+    for s in (95, 96):
+        for k in SKY:
+            g = Q.T.edit("p03", s, True, True, 1.0, 4.0); g["i1"]["inputs"]["image"] = "king_look.jpg"; g["i2"]["inputs"]["image"] = "rep_place.png"; g["o"]["inputs"]["filename_prefix"] = "qt/hero"
+            g["p"]["inputs"]["prompt"] = LOOK + SKY[k] + " One single real photograph, epic scale, sharp, natural grain."; g["q"]["inputs"]["prompt"] = "dragon looking at the camera, dragon face from the front, two dragons, tiara, cartoon, plastic, 3D render, low quality"; g["q"]["inputs"]["image2"] = ["i2", 0]
+            Q.T.run(g, f"{P}/portal_{k}_{s}.png", f"portal {k} {s}")
+    print("PORTAL_DONE", flush=True)
 elif args[0] == "kale":                                            # settle the pasted Emperor into the photo of the fortress; picture 2 shows him large
     for hold in (.5, .65):
         g = Q.T.edit("p03", 91, True, True, hold, 4.0); g["i1"]["inputs"]["image"] = "kale_paste.jpg"; g["i2"]["inputs"]["image"] = "king_look.jpg"; g["o"]["inputs"]["filename_prefix"] = "qt/hero"
