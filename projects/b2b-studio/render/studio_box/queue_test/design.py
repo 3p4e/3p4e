@@ -70,6 +70,13 @@ if args[0] == "move":                                              # first movem
             dst = f"{P}/{who}_{k}_{s}.mp4"
             if not os.path.exists(dst): Q.T.run(Q.still(f"{who}_first.jpg", M[k], s, 121), dst, f"move {who} {k} {s}")
     print("MOVE_DONE", flush=True)
+elif args[0] == "kale":                                            # settle the pasted Emperor into the photo of the fortress; picture 2 shows him large
+    for hold in (.5, .65):
+        g = Q.T.edit("p03", 91, True, True, hold, 4.0); g["i1"]["inputs"]["image"] = "kale_paste.jpg"; g["i2"]["inputs"]["image"] = "king_look.jpg"; g["o"]["inputs"]["filename_prefix"] = "qt/hero"
+        g["p"]["inputs"]["prompt"] = "Picture 1 is a drone photograph of an old stone fortress above a city at sunset with a huge midnight blue dragon on its front tower. Picture 2 shows the same dragon close up. Make the dragon truly stand in the place: his claws grip the stone edge of the tower and press into it, his weight rests on the wall, a soft dark contact shadow lies under his feet and body, his long tail lies over the wall and throws a shadow on the stones, and the low warm evening light of the photo touches the edges of his wings and horns. Keep his size, his pose, his face with the closed mouth, the dark horns with gold rings, the golden chest and the violet wings. Keep the fortress, the towers, the walls, the trees, the houses, the road, the city, the mountains and the camera exactly as they are. One single real photograph, sharp, natural grain."
+        g["q"]["inputs"]["prompt"] = "pasted cut-out, floating, glowing outline, toy, statue, cartoon, plastic, 3D render, oversaturated, low quality"; g["p"]["inputs"].setdefault("image2", ["i2", 0]); g["q"]["inputs"]["image2"] = ["i2", 0]
+        Q.T.run(g, f"{P}/kale_king_{int(hold * 100)}.png", f"kale {int(hold * 100)}")
+    print("KALE_DONE", flush=True)
 elif args[0] == "crop":                                              # crop PICTURE x y w h : repair an enlarged part and lay it back with a soft edge
     from PIL import Image, ImageFilter
     x, y, w, h = map(int, args[2:6]); im = Image.open(f"{P}/{args[1]}.png").convert("RGB"); im.crop((x, y, x + w, y + h)).resize((1280, 704), Image.LANCZOS).save(f"{Q.IN}/crop.png")
