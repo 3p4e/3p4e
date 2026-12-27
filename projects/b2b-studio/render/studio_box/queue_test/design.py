@@ -97,6 +97,14 @@ elif args[0] == "horde":                                           # last pictur
         g["q"]["inputs"]["prompt"] = "birds, bats, identical copies, riders, dragon in front of the blue dragon, cartoon, plastic, 3D render, low quality"; g["q"]["inputs"]["image2"] = ["i2", 0]
         Q.T.run(g, f"{P}/horde_{s}.png", f"horde {s}")
     print("HORDE_DONE", flush=True)
+elif args[0] == "pour":                                            # the horde from the open portal: one picture, short text, no end picture (the edited end picture looked like a collage)
+    POUR = "Seen from behind, a colossal midnight blue dragon with violet wings and dark horns ringed with gold sits on a round stone tower high above a city with a river and mountains at dusk, and looks at a gigantic round portal in the sky, a black hole full of stars inside a turning ring of clouds and lightning. Deep in the black centre tiny dark shapes appear and grow quickly: a flock of living dragons flies out of the portal, first a few, then dozens, then hundreds, black, dark red and bronze, with heavy wing beats. They stream over the city in a long curve and spread over the whole sky, the far ones as small as birds; {} The blue dragon follows them with his head and slowly opens his wings. The camera stands still. Real film footage, epic scale, natural light."
+    ONE = {"wide": "a few pass close to the tower and their shadows run over the roofs.", "pearl": "at their head flies a great white dragon with golden antlers and rose coloured wings, and he comes toward the tower."}
+    for s in (111, 112):
+        for k in ONE:
+            dst = f"{P}/pour_{k}_{s}.mp4"
+            if not os.path.exists(dst): Q.T.run(Q.still("sky_b.png", POUR.format(ONE[k]), s, 193), dst, f"pour {k} {s}")
+    print("POUR_DONE", flush=True)
 elif args[0] == "kale":                                            # settle the pasted Emperor into the photo of the fortress; picture 2 shows him large
     for hold in (.5, .65):
         g = Q.T.edit("p03", 91, True, True, hold, 4.0); g["i1"]["inputs"]["image"] = "kale_paste.jpg"; g["i2"]["inputs"]["image"] = "king_look.jpg"; g["o"]["inputs"]["filename_prefix"] = "qt/hero"
