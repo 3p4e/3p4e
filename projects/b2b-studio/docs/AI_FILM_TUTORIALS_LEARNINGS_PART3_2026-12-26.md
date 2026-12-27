@@ -171,7 +171,7 @@ After the dragon example in S14 [S14 1:05-4:15]: real drone shot, one picture of
 
 - Files: `render/previz/dragon.js` (own model, no third-party parts; about 24 m long), `kale.html`, `shots/kale.json` (phone on a tripod, eye height), `shots/kale_drone.json` (slow circle in the air). `node render.mjs kale` or `kale_drone`; add `clay` for the guide.
 - The CC0 dragon on OpenGameArt was opened and rejected: its wings are ornaments, too small for flight.
-- **The fortress is a stand-in.** Wall about 10 to 11 m high, up to 2.85 m thick, round tower about 11.5 m are published figures (ancient-history-sites.com, Skopje Fortress; seen as a search summary). Battlements, stone pattern, the other towers and the city are invented.
+- *(Replaced on 27 Dec by the real ground plan, see 14.1.)* **The fortress was a stand-in.** Wall about 10 to 11 m high, up to 2.85 m thick, round tower about 11.5 m are published figures (ancient-history-sites.com, Skopje Fortress; seen as a search summary). Battlements, stone pattern, the other towers and the city are invented.
 - Order of cause and effect is built in: wing beat, then dust and trees; touch-down, then shake and falling grit; no fire. This avoids the faults S14 reports.
 - The dragon's action is 241 frames; our clips end at 121, so the LTX pass needs two clips that share the middle frame.
 - **Owner's choice (26 Dec 2026): the air view, `kale_drone`.** The landing was softened afterwards: hardest speed change about 9 g before, about 3 g now; hind feet touch at 5.62 s, front feet at 5.79 s, largest slip afterwards 3 cm (measured in the scene, not judged by eye). `kale_drone clay` is the guide for LTX.
@@ -186,6 +186,34 @@ After the dragon example in S14 [S14 1:05-4:15]: real drone shot, one picture of
 - **Footage, bought:** search results list drone clips of the Kale at Adobe Stock (no. 480323965) and Pond5 (bvstudio). Both pages refused our reader, so movement, resolution, price and terms are not checked. Needed: slow circle, round tower in view, daylight, 10 s or more, commercial licence that allows changes and AI processing.
 - **The 3D camera must follow the footage, never the other way round:** any real clip has its own path, so the scene is matched to it before the final guide is rendered.
 
+### 14.1 Critical review and rebuild (27 Dec 2026, asked for by the owner)
+**What was wrong.** The owner saw that the wall curved round the city. Correct: the Kale is a ring of thick walls on a hill with the city on every side. The error was ours: the shape was invented when public map data existed. Movement, breaking and wings had been polished on a wrong place.
+
+| Point | Before | Craft rule | Now |
+|---|---|---|---|
+| Place | One invented curved wall, city on one side | Reference before modelling | Ground plan, streets and 1700 footprints from OpenStreetMap, heights from public terrain tiles; closed hilltop ring, Vardar, Vodno |
+| Landing tower | Solid, with battlements, 11 m wide | Same | Open at the top, plain rim, about 1 m wall, 8.8 m wide (map and a drone photo) |
+| Colour | Yellow blocks, chosen by eye | Measure on photos | Sunlit wall #c9b38c, photo #c8bc94; tone mapping changed from ACES to Neutral, which keeps colours |
+| Light | Sun almost behind the camera, flat | Light from the side shows form | Sun 30 degrees high in the south-east (a mid-October morning), about 60 degrees to the side of the camera |
+| Camera | Constant circle, looking down on the dragon like a toy | A camera a person could operate [12]; "If you get too close, much of the scale starts to fall apart" [13] | Drone move with a reason: high and wide shows the place, then it sinks to the dragon's height. Slower than 5 m/s, 24 mm lens |
+| Frame | Wings cut off for 3 s | "Leave space, move the camera as if something's there" [13] | Dragon whole in the picture from the first frame |
+
+**Where we differ from the craft on purpose.** McGarvey (Godzilla, 2014) wanted the view of a person "rather than this floating, God's-eye perspective" [12]. The owner chose the air view. So the air view stays the wide shot, and a finished film needs at least two more: a person's view from the street looking up, and a close view of claws and falling stones. One 12 s shot is not a scene.
+
+**Rules from now on**
+1. A real place is never invented. Map, heights and photos come first; show the owner a plan view before any animation.
+2. Write down what is real, estimated and invented. Here: plan, land heights and footprints real; colours, wall and tower heights estimated from photos; windows, most building heights, most trees and houses beyond about 1 km invented.
+3. Order: place, camera, light, blocking, movement, effects. Get approval at each step. We did movement before place and paid for it.
+4. For the real shot, write down lens, camera height, distance, tilt and time of day: camera data from the original shot is used for line-up [14]. The 3D camera then follows the footage.
+5. Ask for changes with one sentence on place, one on action, one on feeling. Reference photos beat adjectives.
+6. Reference photos are for looking at only; they do not go into the film, the AI step or the repository without a licence.
+
+**Limits.** The wall that breaks is a straight line, at most 3.3 m off the mapped one. The ground behind it was lowered so the tail fits. Published wall thickness is up to 2.85 m; the drone photo shows about 1 m at the top; we use 2.0 to 2.4 m. The north-west corner is open because the map shows no wall there. The ground view `kale` was set for the old fortress and is not refitted.
+
+**Licence.** Any published picture made from this scene needs the credit "(c) OpenStreetMap contributors" [15]; `kale_map.json` is under the ODbL. The credit is not needed where only the dragon is used on real footage.
+
+- Files: `bake_kale.py` (map and heights to `kale_map.json`), `skopje.js` (place), `kale.html` (performance), `shots/kale_drone.json` (camera).
+
 ## References
 Videos and web pages have no page numbers; minutes are given in the text.
 1. S11: Deno. "Realistic AI Video Tutorial (Muse Video 2 + Opus 5.6)" (Korean title; the document carries the English one). https://www.youtube.com/watch?v=6eOvZnWAmPc (owner's transcript; video not watched)
@@ -199,3 +227,8 @@ Videos and web pages have no page numbers; minutes are given in the text.
 9. S16: "Finally... Long videos with AI-generated audio, FREE and UNLIMITED" (Spanish; the document carries the English title). https://www.youtube.com/watch?v=N8gHhtN7aM4 (same)
 10. Lightricks. Model cards of Alpha Gen 0.9 and Day-To-Night 0.9. https://huggingface.co/Lightricks/LTX-2.5-22b-IC-LoRA-Alpha-Gen and https://huggingface.co/Lightricks/LTX-2.5-22b-IC-LoRA-Day-To-Night (read 26 Dec 2026, after the owner accepted the licence)
 11. Our own tests: `EXACT_3D_TO_AI_VIDEO_2026-12-25.md` section 7, `WIREFRAME_VIDEO_METHODOLOGY.md` section 5, `SYNTHETIC_VOICES_VOXCPM_2026-12-25.md`
+12. D. E. Williams, "Godzilla: King of the Monsters", *American Cinematographer*, 1 June 2014 (Seamus McGarvey, ASC, BSC). https://theasc.com/article/king-of-the-monsters-2014/ (read 27 Dec 2026)
+13. J. Light, "You Can Sell Kaiju Scale Without a Blockbuster Budget", *No Film School*, 15 Oct 2026; the second quote is Takashi Yamazaki as cited there. https://nofilmschool.com/indie-monster-movie-vfx-scale (read 27 Dec 2026)
+14. S. Zwerman, J. A. Okun (eds.), *The VES Handbook of Visual Effects*, 2nd ed., Focal Press; excerpt "Acquisition/Shooting", *VFX Voice*, 24 June 2018. https://vfxvoice.com/acquisition-shooting/ (read 27 Dec 2026; the excerpt gives no page numbers)
+15. OpenStreetMap, copyright and licence. https://www.openstreetmap.org/copyright (map data taken 27 Dec 2026). Heights: AWS Terrain Tiles, https://registry.opendata.aws/terrain-tiles/
+16. Photos looked at for shape and colour (not stored in the repository): Atlas Obscura, https://www.atlasobscura.com/places/skopje-fortress; Komoot, https://www.komoot.com/highlight/187812; "Skopje fortress Kale walk & fly tour", preview pictures only, https://www.youtube.com/watch?v=enEYglssyWE; Ermakvagus, https://ermakvagus.com/Europe/Macedonia/Kale%20Fortress/Kale%20Fortress.htm
