@@ -90,6 +90,13 @@ elif args[0] == "sky":                                             # sky PICTURE
     for seed in (98, 99):
         one("sky_first", f"sky_last_{seed}", "In the sky above the city, in the empty space to the right of the dragon's head where he is looking, a gigantic round portal has opened: a deep black hole full of stars and violet mist, wider than the city below, its edge a turning ring of torn clouds, golden sparks and cold blue lightning. Its light falls on the roofs of the city, on the mountains and on the edges of his face, horns and wings.", "small portal, second dragon, neon sign, metal ring", seed)
     print("SKY_DONE", flush=True)
+elif args[0] == "horde":                                           # last picture of the horde shot; its first picture is the open portal (sky_b)
+    for s in (101, 102):
+        g = Q.T.edit("p03", s, True, True, 1.0, 4.0); g["i1"]["inputs"]["image"] = "sky_b.png"; g["i2"]["inputs"]["image"] = "pearl_first.jpg"; g["o"]["inputs"]["filename_prefix"] = "qt/hero"
+        g["p"]["inputs"]["prompt"] = "Picture 1 is a dragon sitting on a tower above a city, looking at a gigantic portal in the sky. Picture 2 shows another dragon: the white pearl dragon with golden antlers. Add to picture 1 a great horde of dragons pouring out of the black centre of the portal and spreading over the sky above the city. In front, large and clear, flies the white pearl dragon of picture 2 with golden antlers and wide rose coloured wings, coming toward the tower. Behind him come many other dragons of different kinds and sizes, black, dark red, bronze and grey green, with spread wings in different poses, the nearest ones large, the farther ones smaller and smaller, down to tiny dots deep inside the portal. Their shadows fall on the roofs of the city. Keep the dark blue dragon on the tower, his head, horns and wings, the portal, the city, the river, the mountains, the camera and the framing exactly as they are. One single real photograph, epic scale, sharp, natural grain."
+        g["q"]["inputs"]["prompt"] = "birds, bats, identical copies, riders, dragon in front of the blue dragon, cartoon, plastic, 3D render, low quality"; g["q"]["inputs"]["image2"] = ["i2", 0]
+        Q.T.run(g, f"{P}/horde_{s}.png", f"horde {s}")
+    print("HORDE_DONE", flush=True)
 elif args[0] == "kale":                                            # settle the pasted Emperor into the photo of the fortress; picture 2 shows him large
     for hold in (.5, .65):
         g = Q.T.edit("p03", 91, True, True, hold, 4.0); g["i1"]["inputs"]["image"] = "kale_paste.jpg"; g["i2"]["inputs"]["image"] = "king_look.jpg"; g["o"]["inputs"]["filename_prefix"] = "qt/hero"
