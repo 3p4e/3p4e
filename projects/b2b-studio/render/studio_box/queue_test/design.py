@@ -51,29 +51,20 @@ def pearl(kind, seed): g = hero("same", seed); g["i1"]["inputs"]["image"] = "her
 # owner, 27 Dec: Pearl King keeps his antlers (no metal, no other horns); the Emperor's gold band is good
 FIX = {"antlers": "Remove the small gold ornament that stands on the head between the two antlers of the dragon in picture 1. In its place there is only his own head: smooth white mother-of-pearl scales and a little pale mane between the roots of the antlers. Remove the water drops hanging from the antlers. Keep both golden antlers exactly as they are, with every branch, and keep the face, eyes, ears, mane, neck, body, wings, legs, tail, tower, valley, light and camera exactly as they are.",
        "mouth": "Close the mouth of the dragon in picture 1 completely: the upper and lower jaw touch, scaly lips meet in one straight dark line and cover every tooth, the corners of the mouth point slightly down. His expression is stern, calm and proud. Keep everything else exactly as it is: the dragon, the crown, the wings, the tower, the sky, the light and the camera."}
-CROP = "Close up of the head of a midnight blue dragon with dark horns and a gold band with turquoise stones, looking to the right. His mouth is firmly closed: the long upper lip of dark blue scales lies over the lower jaw and hides everything inside, one thin dark line runs from the nostril to the back of the jaw, straight and slightly downward at the end. A stern, calm, proud old ruler. Keep the direction of the head, the horns, the gold band, the eye, the golden throat, the sky and the light of picture 1. A real wildlife photograph."
-PEARL_ON = "A huge white dragon with mother-of-pearl scales, golden antlers and a pale mane stands on the broken top of an old round stone tower high above a city in a valley, low golden sun from the right. "
-MOVE = {"alive": PEARL_ON + "He breathes slowly, his chest rises and falls. He turns his long neck and looks down at the city, his mane moves in the wind, his tail sways and his claws shift on the stone. Then he opens his wings wider and the thin skin tightens. The camera stands still. Real wildlife footage of a living animal, long lens, natural light.",
-        "takeoff": PEARL_ON + "He bends his legs, his shoulders tighten and he lifts both wings high. He pushes off with all four legs and beats his wings down with heavy force; small stones and dust fly off the tower. He rises into the air to the left with deep, slow wing beats, his legs fold under his body and his tail swings behind him. The camera stands still. Real wildlife footage of a living animal, long lens, natural light."}
-EMP_ON = "A colossal midnight blue dragon with a golden scaled chest, dark horns and a gold band with turquoise stones on his brow sits on top of an old round stone tower at sunset, his long tail wrapped around the tower. "
-EMOVE = {"alive": EMP_ON + "He breathes slowly and heavily, the golden chest plates spread and close. He turns his long neck and head slowly to the left and looks down into the valley, his mouth closed. The tail slides along the stone, the claws tighten on the edge and both wings sink a little and rise again, the thin skin trembling in the wind. The camera stands still. Real wildlife footage of a living animal, long lens, natural light.",
-         "takeoff": EMP_ON + "He bends his legs, his shoulders tighten and he lifts both wings high. He pushes off with all four legs and beats his wings down with heavy force; stones break off the edge of the tower and dust flies. He rises into the sky with deep, slow wing beats, his mouth closed, his tail unwinding from the tower and swinging behind him. The camera stands still. Real wildlife footage of a living animal, long lens, natural light."}
-if args[0] == "move":                                              # first movement: one picture, one short text, one action, no 3D guide
-    import shutil
-    who = args[1] if len(args) > 1 else "pearl"; shutil.copy(f"{P}/{who}_first.jpg", f"{Q.IN}/{who}_first.jpg"); M = {"pearl": MOVE, "emperor": EMOVE}[who]
-    for s in (81, 82):
-        for k in M:
-            dst = f"{P}/{who}_{k}_{s}.mp4"
-            if not os.path.exists(dst): Q.T.run(Q.still(f"{who}_first.jpg", M[k], s, 121), dst, f"move {who} {k} {s}")
-    print("MOVE_DONE", flush=True)
-elif args[0] == "crop":                                              # crop PICTURE x y w h : repair an enlarged part and lay it back with a soft edge
+# owner, 27 Dec: no human headwear on a dragon; the horns themselves are the crown
+HEAD = "Close up of the head of a midnight blue dragon king with a firmly closed mouth, looking to the right. His forehead is bare: dark blue scales and a bony ridge run from the nose up to the roots of the horns. "
+TAIL_ = " Keep the direction and shape of the head, the closed mouth, the burning golden eye, the spikes on the jaw, the golden throat, the sky and the light of picture 1. A real wildlife photograph, every scale sharp."
+CROWN = {"rings": HEAD + "A high fan of long dark ribbed horns rises from the back of his skull, the tallest in the middle. Every horn wears heavy rings of old hammered gold forged tightly around it like bracelets, two or three on each horn, some broad and engraved, some narrow, some set with raw turquoise, scratched and dented by age. Thin gold chains hang in soft curves from horn to horn, and the tips of the horns are capped with gold." + TAIL_,
+         "veins": HEAD + "A high fan of long dark ribbed horns rises from the back of his skull like flames, the tallest in the middle. Molten gold has run into the grooves and cracks of the horns and hardened there: bright gold veins climb from the roots to the sharp tips, thick at the bottom and thin at the top, and small gold rings pierce the spikes along his jaw and brow. One raw turquoise is grown over by the bone at the root of the middle horn." + TAIL_}
+if args[0] == "crop":                                              # crop PICTURE x y w h : repair an enlarged part and lay it back with a soft edge
     from PIL import Image, ImageFilter
     x, y, w, h = map(int, args[2:6]); im = Image.open(f"{P}/{args[1]}.png").convert("RGB"); im.crop((x, y, x + w, y + h)).resize((1280, 704), Image.LANCZOS).save(f"{Q.IN}/crop.png")
-    for hold, s in ((.8, 71), (.9, 71), (1.0, 71)):
-        name = f"{args[1]}_crop{int(hold * 100)}"; g = Q.T.edit("p03", s, False, True, hold, 5.0); g["i1"]["inputs"]["image"] = "crop.png"; g["p"]["inputs"]["prompt"] = CROP; g["q"]["inputs"]["prompt"] = "teeth, fangs, open mouth, grin, smile, tongue, cartoon, plastic, 3D render, low quality"; g["o"]["inputs"]["filename_prefix"] = "qt/hero"
-        Q.T.run(g, f"{P}/{name}_part.png", f"crop {int(hold * 100)}")
-        if os.path.exists(f"{P}/{name}_part.png"):
-            part = Image.open(f"{P}/{name}_part.png").convert("RGB").resize((w, h), Image.LANCZOS); m = Image.new("L", (w, h), 0); m.paste(255, (24, 24, w - 24, h - 24)); out = im.copy(); out.paste(part, (x, y), m.filter(ImageFilter.GaussianBlur(9))); out.save(f"{P}/{name}.png")
+    for hold in (.9, 1.0):
+        for k in CROWN:
+            name = f"{args[1]}_{k}{int(hold * 100)}"; g = Q.T.edit("p03", 71, False, True, hold, 5.0); g["i1"]["inputs"]["image"] = "crop.png"; g["p"]["inputs"]["prompt"] = CROWN[k]; g["q"]["inputs"]["prompt"] = "headband, tiara, diadem, metal band across the forehead, human jewellery on the forehead, teeth, open mouth, grin, cartoon, plastic, 3D render, low quality"; g["o"]["inputs"]["filename_prefix"] = "qt/hero"
+            Q.T.run(g, f"{P}/{name}_part.png", f"crown {k} {int(hold * 100)}")
+            if os.path.exists(f"{P}/{name}_part.png"):
+                part = Image.open(f"{P}/{name}_part.png").convert("RGB").resize((w, h), Image.LANCZOS); m = Image.new("L", (w, h), 0); m.paste(255, (24, 0 if y == 0 else 24, w - 24, h - 24)); m = m.filter(ImageFilter.GaussianBlur(9)); out = im.copy(); out.paste(part, (x, y), m); out.save(f"{P}/{name}.png")
     print("CROP_DONE", flush=True)
 elif args[0] == "fix":
     import shutil
