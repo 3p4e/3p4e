@@ -148,7 +148,7 @@ elif args[0] == "bare_tower":                                      # the hero to
     Q.T.run(g, f"{P}/bare_tower.png", "bare tower"); print("TOWER_DONE", flush=True)
 elif args[0] == "sunset":                                          # the landing on the hero tower: our Emperor in the first and in the last picture
     for s in (191, 192):
-        g = Q.length(Q.R.ltx("gear", s, False), 121); g["i0"]["inputs"]["image"] = "sunset_first.png"; g["i1"]["inputs"]["image"] = "tail_wide.png"
+        g = Q.length(Q.R.ltx("gear", s, False), 121); g["i0"]["inputs"]["image"] = "sunset_fit.png"; g["i1"]["inputs"]["image"] = "tail_wide.png"
         g["p"]["inputs"]["text"] = "An old round stone tower stands against the evening sky with dark mountains far below. A colossal midnight blue dragon with violet wings, a golden throat and dark horns ringed with gold flies toward the tower with slow, heavy wing beats and grows larger. Close above the tower he throws his chest back, spreads his wings wide to brake, and swings his hind legs forward. His claws hit the battlements, his whole weight sinks into his legs, small stones break off and fall, and dust jumps up from the wall. He finds his balance, lowers his body, wraps his thick spiked tail around the tower, opens his wings and lifts his head like a king, with closed mouth. The camera stands still. Real film footage, natural light, heavy weight, natural motion blur."
         g["o"] = n("SaveVideo", video=["cv", 0], filename_prefix="qt/hero", format="mp4", codec="h264")
         Q.T.run(g, f"{P}/sunset_{s}.mp4", f"sunset {s}")
