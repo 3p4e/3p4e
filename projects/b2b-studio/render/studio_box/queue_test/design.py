@@ -80,6 +80,16 @@ elif args[0] == "portal":                                          # next shot: 
             g["p"]["inputs"]["prompt"] = LOOK + SKY[k] + " One single real photograph, epic scale, sharp, natural grain."; g["q"]["inputs"]["prompt"] = "dragon looking at the camera, dragon face from the front, two dragons, tiara, cartoon, plastic, 3D render, low quality"; g["q"]["inputs"]["image2"] = ["i2", 0]
             Q.T.run(g, f"{P}/portal_{k}_{s}.png", f"portal {k} {s}")
     print("PORTAL_DONE", flush=True)
+elif args[0] == "sky":                                             # sky PICTURE : clean the start picture, then open the portal in the SAME picture, so first and last frame line up
+    SAME_ = " Keep the dragon, his head looking up, his horns with gold rings, his back, his wings, the tower under him, the mountains, the camera and the framing exactly as they are. One single real photograph, sharp, natural grain."
+    def one(src, dst, text, neg, seed):
+        if os.path.exists(f"{P}/{dst}.png"): return
+        shutil.copy(f"{P}/{src}.png", f"{Q.IN}/{src}.png"); g = Q.T.edit("p03", seed, False, True, 1.0, 4.0); g["i1"]["inputs"]["image"] = f"{src}.png"; g["p"]["inputs"]["prompt"] = text + SAME_; g["q"]["inputs"]["prompt"] = neg + ", cartoon, plastic, 3D render, low quality"; g["o"]["inputs"]["filename_prefix"] = "qt/hero"; Q.T.run(g, f"{P}/{dst}.png", f"sky {dst}")
+    import shutil
+    one(args[1], "sky_first", "Replace the stone fortress with its walls and two round towers on the right side of the picture, and the grass inside it, with the continuing modern city: pale apartment blocks, red roofs, streets, a river with bridges and parks with trees, in the same evening light, reaching to the mountains.", "fortress on the right, castle walls, second tower", 97)
+    for seed in (98, 99):
+        one("sky_first", f"sky_last_{seed}", "In the sky above the city, in the empty space to the right of the dragon's head where he is looking, a gigantic round portal has opened: a deep black hole full of stars and violet mist, wider than the city below, its edge a turning ring of torn clouds, golden sparks and cold blue lightning. Its light falls on the roofs of the city, on the mountains and on the edges of his face, horns and wings.", "small portal, second dragon, neon sign, metal ring", seed)
+    print("SKY_DONE", flush=True)
 elif args[0] == "kale":                                            # settle the pasted Emperor into the photo of the fortress; picture 2 shows him large
     for hold in (.5, .65):
         g = Q.T.edit("p03", 91, True, True, hold, 4.0); g["i1"]["inputs"]["image"] = "kale_paste.jpg"; g["i2"]["inputs"]["image"] = "king_look.jpg"; g["o"]["inputs"]["filename_prefix"] = "qt/hero"
