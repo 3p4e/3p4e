@@ -124,10 +124,12 @@ elif args[0] == "pkclip":                                          # the placed 
     g = Q.T.edit("p03", 141, False, True, .5, 4.0); g["i1"]["inputs"]["image"] = "pk_last.png"; g["o"]["inputs"]["filename_prefix"] = "qt/hero"
     g["p"]["inputs"]["prompt"] = "Make picture 1 one single real photograph: the white dragon really flies in front of the portal. The violet and golden light of the portal shines from behind through the thin skin of his wings and along the edges of his body, soft warm evening light falls on his chest and face, and the outline of the body melts naturally into the air. Keep the dragon, his pose, size and place, his closed mouth, the golden antlers, the pearl scales, the portal, the lightning and the city exactly as they are. Sharp, natural grain."
     g["q"]["inputs"]["prompt"] = "sticker, white outline, cut out, painting, cartoon, plastic, 3D render, low quality"
-    Q.T.run(g, f"{P}/pk_blend.png", "pk blend"); shutil.copy(f"{P}/pk_blend.png", f"{src}/pk_blend.png")
+    if not os.path.exists(f"{P}/pk_blend2.png"): Q.T.run(g, f"{P}/pk_blend2.png", "pk blend")
+    shutil.copy(f"{P}/pk_blend2.png", f"{src}/pk_blend2.png")
     for s in (151, 152):
-        g = Q.length(Q.R.ltx("gear", s, False), 121); g["i0"]["inputs"]["image"] = "pk_first.png"; g["i1"]["inputs"]["image"] = "pk_blend.png"; g["o"]["inputs"]["filename_prefix"] = "qt/hero"
+        g = Q.length(Q.R.ltx("gear", s, False), 121); g["i0"]["inputs"]["image"] = "pk_first.png"; g["i1"]["inputs"]["image"] = "pk_blend2.png"
         g["p"]["inputs"]["text"] = "High above a city at dusk a gigantic round portal turns in the stormy sky, a black hole full of stars inside a ring of violet mist, golden clouds and blue lightning. A great white dragon with golden antlers, a white mane, pearl scales and rose coloured wings flies out of the deep black centre straight toward the camera. He beats his wide wings with slow, heavy strokes, his body rises and sinks with every beat, his tail swings behind him, and he grows larger until he fills the sky. The light of the portal shines through his wings. The clouds turn, the lightning flickers, sparks and mist stream past him. His mouth stays closed and his green eyes look ahead. The camera stands still. Real film footage, epic scale, natural motion blur."
+        g["o"] = n("SaveVideo", video=["cv", 0], filename_prefix="qt/hero", format="mp4", codec="h264")
         Q.T.run(g, f"{P}/pk_entrance_{s}.mp4", f"pk clip {s}")
     print("PK_DONE", flush=True)
 elif args[0] == "headclip":                                        # the gold begins to glow: bridge between the landing and the portal
