@@ -11,6 +11,10 @@ case $1 in
 pic) dl cb5636d852a0ea6a9075ab1bef496c0db7aef13c02350571e388aea959c5c0b4 cm/text_encoders/qwen_2.5_vl_7b_fp8_scaled.safetensors $Q/Comfy-Org/Qwen-Image_ComfyUI/resolve/1f12b17be14c89b026c51a91d67c32f84bb047bc/split_files/text_encoders/qwen_2.5_vl_7b_fp8_scaled.safetensors
  dl a70580f0213e67967ee9c95f05bb400e8fb08307e017a924bf3441223e023d1f cm/vae/qwen_image_vae.safetensors $Q/Comfy-Org/Qwen-Image_ComfyUI/resolve/1f12b17be14c89b026c51a91d67c32f84bb047bc/split_files/vae/qwen_image_vae.safetensors
  dl c9fdc158e46d3b61ef75f21ae866ca2fe808bf4a53643120d1c1e87c19280a4e cm/diffusion_models/qwen_image_edit_2511_fp8mixed.safetensors $Q/Comfy-Org/Qwen-Image-Edit_ComfyUI/resolve/f68ace85e60b4a02a323e394253731947657b7d2/split_files/diffusion_models/qwen_image_edit_2511_fp8mixed.safetensors; touch PIC_DL;;
+wan) dl c21c21efa368d529a982a7d89dd11d86608b5937cae9a125d0ffe5491918a100 cm/diffusion_models/wan2.2_i2v_high_noise_14B_fp16.safetensors $Q/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/5df3a4a3ed0628002308022198249dbbbd045d09/split_files/diffusion_models/wan2.2_i2v_high_noise_14B_fp16.safetensors
+ dl edb89340c8a6fbf1a70e76a839ae01eaf7d289f05ea1ebd6b1a3fc6f533826e9 cm/diffusion_models/wan2.2_i2v_low_noise_14B_fp16.safetensors $Q/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/5df3a4a3ed0628002308022198249dbbbd045d09/split_files/diffusion_models/wan2.2_i2v_low_noise_14B_fp16.safetensors
+ dl 2fc39d31359a4b0a64f55876d8ff7fa8d780956ae2cb13463b0223e15148976b cm/vae/wan_2.1_vae.safetensors $Q/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/5df3a4a3ed0628002308022198249dbbbd045d09/split_files/vae/wan_2.1_vae.safetensors
+ dl 7b8850f1961e1cf8a77cca4c964a358d303f490833c6c087d0cff4b2f99db2af cm/text_encoders/umt5_xxl_fp16.safetensors $Q/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/5df3a4a3ed0628002308022198249dbbbd045d09/split_files/text_encoders/umt5_xxl_fp16.safetensors; touch WAN_DL;;
 ltx) dl ef7243612fdae7a75cb4d5cee9433e81380675fb6c213bd98ae74a9cd16561d1 $M/te.safetensors "$(cat te.url)"; rm -f te.url
  dl 847e14ca7f3355debca0cea4eaa24ac0fbcdf0061da054ac89ca638a869ddba3 $M/vvae.safetensors $L/vae/ltx-2.5-video-vae-bf16.safetensors
  dl c52733d37f6a7fb7949c3dc0fb468c6cb2169e4d836983a73babb9f0d54837a5 $M/avae.safetensors $L/vae/ltx-2.5-audio-vae-bf16.safetensors
@@ -34,4 +38,5 @@ P
 for t in 1 2 3 4 5; do uv sync -q --python 3.12 --package ltx-pipelines && break; sleep 3; done
 .venv/bin/python -c "import torch,triton,ltx_pipelines.ti2vid_two_stages;assert torch.cuda.is_available();print('LTX_ENV', torch.__version__)" && touch ../LTX_ENV
 D
-for j in "dl.sh pic" "dl.sh ltx" env_pic.sh env_ltx.sh; do setsid nohup bash $j >> setup.log 2>&1 < /dev/null & done; echo started
+# SETS="wan ltx" (default) or "pic ltx"
+for j in $(for s in ${SETS:-wan ltx}; do echo "dl.sh:$s"; done) env_pic.sh env_ltx.sh; do setsid nohup bash ${j/:/ } >> setup.log 2>&1 < /dev/null & done; echo started
