@@ -52,7 +52,18 @@ def pearl(kind, seed): g = hero("same", seed); g["i1"]["inputs"]["image"] = "her
 FIX = {"antlers": "Remove the small gold ornament that stands on the head between the two antlers of the dragon in picture 1. In its place there is only his own head: smooth white mother-of-pearl scales and a little pale mane between the roots of the antlers. Remove the water drops hanging from the antlers. Keep both golden antlers exactly as they are, with every branch, and keep the face, eyes, ears, mane, neck, body, wings, legs, tail, tower, valley, light and camera exactly as they are.",
        "mouth": "Close the mouth of the dragon in picture 1 completely: the upper and lower jaw touch, scaly lips meet in one straight dark line and cover every tooth, the corners of the mouth point slightly down. His expression is stern, calm and proud. Keep everything else exactly as it is: the dragon, the crown, the wings, the tower, the sky, the light and the camera."}
 CROP = "Close up of the head of a midnight blue dragon with dark horns and a gold band with turquoise stones, looking to the right. His mouth is firmly closed: the long upper lip of dark blue scales lies over the lower jaw and hides everything inside, one thin dark line runs from the nostril to the back of the jaw, straight and slightly downward at the end. A stern, calm, proud old ruler. Keep the direction of the head, the horns, the gold band, the eye, the golden throat, the sky and the light of picture 1. A real wildlife photograph."
-if args[0] == "crop":                                              # crop PICTURE x y w h : repair an enlarged part and lay it back with a soft edge
+PEARL_ON = "A huge white dragon with mother-of-pearl scales, golden antlers and a pale mane stands on the broken top of an old round stone tower high above a city in a valley, low golden sun from the right. "
+MOVE = {"alive": PEARL_ON + "He breathes slowly, his chest rises and falls. He turns his long neck and looks down at the city, his mane moves in the wind, his tail sways and his claws shift on the stone. Then he opens his wings wider and the thin skin tightens. The camera stands still. Real wildlife footage of a living animal, long lens, natural light.",
+        "takeoff": PEARL_ON + "He bends his legs, his shoulders tighten and he lifts both wings high. He pushes off with all four legs and beats his wings down with heavy force; small stones and dust fly off the tower. He rises into the air to the left with deep, slow wing beats, his legs fold under his body and his tail swings behind him. The camera stands still. Real wildlife footage of a living animal, long lens, natural light."}
+if args[0] == "move":                                              # first movement: one picture, one short text, one action, no 3D guide
+    import shutil
+    shutil.copy(f"{P}/pearl_first.jpg", f"{Q.IN}/pearl_first.jpg")
+    for s in (81, 82):
+        for k in MOVE:
+            dst = f"{P}/pearl_{k}_{s}.mp4"
+            if not os.path.exists(dst): Q.T.run(Q.still("pearl_first.jpg", MOVE[k], s, 121), dst, f"move {k} {s}")
+    print("MOVE_DONE", flush=True)
+elif args[0] == "crop":                                              # crop PICTURE x y w h : repair an enlarged part and lay it back with a soft edge
     from PIL import Image, ImageFilter
     x, y, w, h = map(int, args[2:6]); im = Image.open(f"{P}/{args[1]}.png").convert("RGB"); im.crop((x, y, x + w, y + h)).resize((1280, 704), Image.LANCZOS).save(f"{Q.IN}/crop.png")
     for hold, s in ((.8, 71), (.9, 71), (1.0, 71)):
