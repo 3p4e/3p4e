@@ -112,6 +112,13 @@ elif args[0] == "head":                                            # close shot 
         g["q"]["inputs"]["prompt"] = "headband, tiara, blurry, soft, painting, open mouth, teeth, cartoon, plastic, 3D render, low quality"
         Q.T.run(g, f"{P}/head_{s}.png", f"head {s}")
     print("HEAD_DONE", flush=True)
+elif args[0] == "entrance":                                        # the Pearl King comes out of the portal: his own flying frame, only the background changes
+    for s, hold in ((131, 1.0), (132, .9)):
+        g = Q.T.edit("p03", s, True, True, hold, 4.0); g["i1"]["inputs"]["image"] = "pearl_fly.jpg"; g["i2"]["inputs"]["image"] = "portal_only.jpg"; g["o"]["inputs"]["filename_prefix"] = "qt/hero"
+        g["p"]["inputs"]["prompt"] = "Replace the background of picture 1 with the sky of picture 2: directly behind the white dragon stands the gigantic round portal, a black hole full of stars and violet mist inside a turning ring of torn golden clouds and blue lightning, in a dark stormy evening sky above the roofs of a city far below. He has just flown out of it. The violet and golden light of the portal shines from behind on the edges of his wings, his antlers and his back, and warm evening light falls on his face and chest. Far behind him a few small dark dragons fly out of the portal. Keep the white dragon exactly as he is in picture 1: his pose, size and place, the face with green eyes and closed mouth, the golden antlers, every pearl scale, the wings, legs and tail. One single real photograph, sharp, natural grain."
+        g["q"]["inputs"]["prompt"] = "day, blue sky, mountain valley, glowing body, smooth skin, cartoon, plastic, 3D render, cut out, low quality"; g["q"]["inputs"]["image2"] = ["i2", 0]
+        Q.T.run(g, f"{P}/entrance_{s}.png", f"entrance {s}")
+    print("ENTRANCE_DONE", flush=True)
 elif args[0] == "kale":                                            # settle the pasted Emperor into the photo of the fortress; picture 2 shows him large
     for hold in (.5, .65):
         g = Q.T.edit("p03", 91, True, True, hold, 4.0); g["i1"]["inputs"]["image"] = "kale_paste.jpg"; g["i2"]["inputs"]["image"] = "king_look.jpg"; g["o"]["inputs"]["filename_prefix"] = "qt/hero"
