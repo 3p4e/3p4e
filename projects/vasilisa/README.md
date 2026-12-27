@@ -53,3 +53,9 @@ Lesson: a model asked to describe a 3-minute score reported silences and hits th
 Baba Yaga is version C (owner's choice, 26 Dec 2026). Storyteller, mother and stepmother use C, Vasilisa and the tsar B (machine comparison). Rebuild:
 `python3 sound/pick_en.py work/sound/vox_en work/sound/en_pick B=C 1=act0 6=act0 10=act1 12=act2 15=act2` and `python3 sound/mix.py out/vasilisa_32.mp4 --voices $PWD/work/sound/en_pick --name en`.
 All storyteller and Baba Yaga lines exist in versions A, B and C, so another choice needs no new rental. The voice files stay out of this public repository; the owner has them as a ZIP.
+
+## YouTube (27 Dec 2026)
+One video with two audio languages: https://youtu.be/45o3ZkHVVOk , **private** until the Macedonian audio track is added. Owner approved both versions for the studio channel; publish gate passed for both files.
+- Done through Zapier: film with English sound, thumbnail (frame at 90 s), titles and descriptions in English and Macedonian, AI label, not made for kids, subtitles in both languages. Texts and subtitles: `youtube/`.
+- By hand, because YouTube's API cannot add an audio track: YouTube Studio on a computer, Languages, this video, Macedonian, Dub, Add, `vasilisa_audio_macedonian.m4a` (same length as the film). Needs "Advanced features" on the channel. Then set the video to public.
+- Lessons: descriptions may not contain `<` or `>`; `dl.bigdogma.tech` serves only `/_dl_<20+ hex>/file`; subtitles go up as a raw `multipart/related` body to `upload/youtube/v3/captions` (the answer comes back empty, so list the captions to check).
