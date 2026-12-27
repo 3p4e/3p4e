@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Dragon king from a blank page: text to picture with Qwen-Image-2512 (Apache 2.0), no 3D model and no earlier picture as input. Five designs that differ in kind, two tries each.
   design.py plan | design.py go [name]   -> qt/hero/NAME_SEED.png"""
-import importlib.util as U, os, sys
+import shutil, importlib.util as U, os, sys
 args = sys.argv[1:]; sys.argv = [sys.argv[0], "plan"]
 _s = U.spec_from_file_location("queue_run", os.path.join(os.path.dirname(os.path.abspath(__file__)), "run.py")); Q = U.module_from_spec(_s); _s.loader.exec_module(Q)
 n, P = Q.n, f"{Q.G}/hero"; _get = Q.R.get
@@ -119,6 +119,21 @@ elif args[0] == "entrance":                                        # the Pearl K
         g["q"]["inputs"]["prompt"] = "day, blue sky, mountain valley, glowing body, smooth skin, cartoon, plastic, 3D render, cut out, low quality"; g["q"]["inputs"]["image2"] = ["i2", 0]
         Q.T.run(g, f"{P}/entrance_{s}.png", f"entrance {s}")
     print("ENTRANCE_DONE", flush=True)
+elif args[0] == "pkclip":                                          # the placed Pearl King gets the light of the portal, then he flies from deep inside the portal toward us
+    src = "/workspace/ComfyUI/input"
+    g = Q.T.edit("p03", 141, False, True, .5, 4.0); g["i1"]["inputs"]["image"] = "pk_last.png"; g["o"]["inputs"]["filename_prefix"] = "qt/hero"
+    g["p"]["inputs"]["prompt"] = "Make picture 1 one single real photograph: the white dragon really flies in front of the portal. The violet and golden light of the portal shines from behind through the thin skin of his wings and along the edges of his body, soft warm evening light falls on his chest and face, and the outline of the body melts naturally into the air. Keep the dragon, his pose, size and place, his closed mouth, the golden antlers, the pearl scales, the portal, the lightning and the city exactly as they are. Sharp, natural grain."
+    g["q"]["inputs"]["prompt"] = "sticker, white outline, cut out, painting, cartoon, plastic, 3D render, low quality"
+    Q.T.run(g, f"{P}/pk_blend.png", "pk blend"); shutil.copy(f"{P}/pk_blend.png", f"{src}/pk_blend.png")
+    for s in (151, 152):
+        g = Q.length(Q.R.ltx("gear", s, False), 121); g["i0"]["inputs"]["image"] = "pk_first.png"; g["i1"]["inputs"]["image"] = "pk_blend.png"; g["o"]["inputs"]["filename_prefix"] = "qt/hero"
+        g["p"]["inputs"]["text"] = "High above a city at dusk a gigantic round portal turns in the stormy sky, a black hole full of stars inside a ring of violet mist, golden clouds and blue lightning. A great white dragon with golden antlers, a white mane, pearl scales and rose coloured wings flies out of the deep black centre straight toward the camera. He beats his wide wings with slow, heavy strokes, his body rises and sinks with every beat, his tail swings behind him, and he grows larger until he fills the sky. The light of the portal shines through his wings. The clouds turn, the lightning flickers, sparks and mist stream past him. His mouth stays closed and his green eyes look ahead. The camera stands still. Real film footage, epic scale, natural motion blur."
+        Q.T.run(g, f"{P}/pk_entrance_{s}.mp4", f"pk clip {s}")
+    print("PK_DONE", flush=True)
+elif args[0] == "headclip":                                        # the gold begins to glow: bridge between the landing and the portal
+    for s in (161, 162):
+        Q.T.run(Q.still("head_first.png", "Close up of the head of a colossal midnight blue dragon with a golden eye and dark horns ringed with old gold, at dusk. He holds still like a king and breathes slowly, his nostrils widen, the skin of his throat moves. He blinks once, slowly, then lifts his eye and his head a little toward the sky. A warm golden light begins to glow in the fine veins around his eye, runs up through the scales and into the gold rings on his horns, one ring after the other, until all of them shine. The sky behind him slowly darkens to a deep stormy blue and the wind rises. His mouth stays closed. The camera moves in very slowly. Real film footage, long lens, natural light.", s, 121), f"{P}/head_glow_{s}.mp4", f"head glow {s}")
+    print("GLOW_DONE", flush=True)
 elif args[0] == "kale":                                            # settle the pasted Emperor into the photo of the fortress; picture 2 shows him large
     for hold in (.5, .65):
         g = Q.T.edit("p03", 91, True, True, hold, 4.0); g["i1"]["inputs"]["image"] = "kale_paste.jpg"; g["i2"]["inputs"]["image"] = "king_look.jpg"; g["o"]["inputs"]["filename_prefix"] = "qt/hero"
