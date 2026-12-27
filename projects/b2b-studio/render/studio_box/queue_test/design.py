@@ -51,7 +51,17 @@ def pearl(kind, seed): g = hero("same", seed); g["i1"]["inputs"]["image"] = "her
 # owner, 27 Dec: Pearl King keeps his antlers (no metal, no other horns); the Emperor's gold band is good
 FIX = {"antlers": "Remove the small gold ornament that stands on the head between the two antlers of the dragon in picture 1. In its place there is only his own head: smooth white mother-of-pearl scales and a little pale mane between the roots of the antlers. Remove the water drops hanging from the antlers. Keep both golden antlers exactly as they are, with every branch, and keep the face, eyes, ears, mane, neck, body, wings, legs, tail, tower, valley, light and camera exactly as they are.",
        "mouth": "Close the mouth of the dragon in picture 1 completely: the upper and lower jaw touch, scaly lips meet in one straight dark line and cover every tooth, the corners of the mouth point slightly down. His expression is stern, calm and proud. Keep everything else exactly as it is: the dragon, the crown, the wings, the tower, the sky, the light and the camera."}
-if args[0] == "fix":
+CROP = "Close up of the head of a midnight blue dragon with dark horns and a gold band with turquoise stones, looking to the right. His mouth is firmly closed: the long upper lip of dark blue scales lies over the lower jaw and hides everything inside, one thin dark line runs from the nostril to the back of the jaw, straight and slightly downward at the end. A stern, calm, proud old ruler. Keep the direction of the head, the horns, the gold band, the eye, the golden throat, the sky and the light of picture 1. A real wildlife photograph."
+if args[0] == "crop":                                              # crop PICTURE x y w h : repair an enlarged part and lay it back with a soft edge
+    from PIL import Image, ImageFilter
+    x, y, w, h = map(int, args[2:6]); im = Image.open(f"{P}/{args[1]}.png").convert("RGB"); im.crop((x, y, x + w, y + h)).resize((1280, 704), Image.LANCZOS).save(f"{Q.IN}/crop.png")
+    for hold, s in ((.8, 71), (.9, 71), (1.0, 71)):
+        name = f"{args[1]}_crop{int(hold * 100)}"; g = Q.T.edit("p03", s, False, True, hold, 5.0); g["i1"]["inputs"]["image"] = "crop.png"; g["p"]["inputs"]["prompt"] = CROP; g["q"]["inputs"]["prompt"] = "teeth, fangs, open mouth, grin, smile, tongue, cartoon, plastic, 3D render, low quality"; g["o"]["inputs"]["filename_prefix"] = "qt/hero"
+        Q.T.run(g, f"{P}/{name}_part.png", f"crop {int(hold * 100)}")
+        if os.path.exists(f"{P}/{name}_part.png"):
+            part = Image.open(f"{P}/{name}_part.png").convert("RGB").resize((w, h), Image.LANCZOS); m = Image.new("L", (w, h), 0); m.paste(255, (24, 24, w - 24, h - 24)); out = im.copy(); out.paste(part, (x, y), m.filter(ImageFilter.GaussianBlur(9))); out.save(f"{P}/{name}.png")
+    print("CROP_DONE", flush=True)
+elif args[0] == "fix":
     import shutil
     shutil.copy(f"{P}/{args[2]}.png", f"{Q.IN}/fix_{args[2]}.png")
     for s in (61, 62):
