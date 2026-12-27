@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Make gallery-preview.html from the live home page: four collections instead of 28 sector filters. usage: build.py in.html out.html"""
+"""Make gallery-preview.html from the live home page: four collections instead of 28 sector filters. usage: gallery_collections.py in.html out.html [--preview]
+Run on the server's own index.html: a copy fetched through Cloudflare has rewritten e-mail addresses."""
 import sys, json
 s = open(sys.argv[1]).read()
 def films(txt): return ['cf_' + x for x in txt.split()]
@@ -45,10 +46,10 @@ old = s[a:b]; body = old[old.index("  $('#vgrid').innerHTML="):]
 s = s[:a] + js + body + s[b:]
 def sub(x, y):
     global s
-    assert s.count(x) == 1, x; s = s.replace(x, y)
+    assert s.count(x) == 1, 'not found once (already applied?): ' + x; s = s.replace(x, y)
 sub('<ul class="chips" id="chips" aria-label="Sectors"></ul>', '<ul class="chips" id="chips" aria-label="Collections"></ul>\n  <ul class="chips" id="subchips" aria-label="Sectors" style="margin-top:-6px;font-size:.92em" hidden></ul>')
 sub("G.cat=b.dataset.k; G.shown=PAGE; renderGallery(); const nb=$(`.chip[data-k=\"${CSS.escape(G.cat)}\"]`); nb&&nb.focus({preventScroll:true})});",
     "G.cat=b.dataset.k; G.sub='all'; G.shown=PAGE; renderGallery(); const nb=$(`.chip[data-k=\"${CSS.escape(G.cat)}\"]`); nb&&nb.focus({preventScroll:true})});\n$('#subchips').addEventListener('click',e=>{const b=e.target.closest('.chip'); if(!b) return; G.sub=b.dataset.s; G.shown=PAGE; renderGallery(); const nb=$(`.chip[data-s=\"${CSS.escape(G.sub)}\"]`); nb&&nb.focus({preventScroll:true})});")
-sub('<meta name="robots" content="index,follow,max-image-preview:large">', '<meta name="robots" content="noindex,nofollow">')
+if '--preview' in sys.argv: sub('<meta name="robots" content="index,follow,max-image-preview:large">', '<meta name="robots" content="noindex,nofollow">')
 open(sys.argv[2], 'w').write(s)
 print('mapped', len(MAP))
