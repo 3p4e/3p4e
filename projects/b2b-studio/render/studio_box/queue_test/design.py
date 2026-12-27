@@ -47,7 +47,9 @@ def pearl(kind, seed): g = hero("same", seed); g["i1"]["inputs"]["image"] = "her
 
 
 # one repair at a time on a finished picture: design.py fix mouth hero_whole_51 -> hero_whole_51_mouth_SEED.png
-FIX = {"mouth": "Close the mouth of the dragon in picture 1 completely: the upper and lower jaw touch, scaly lips meet in one straight dark line and cover every tooth, the corners of the mouth point slightly down. His expression is stern, calm and proud. Keep everything else exactly as it is: the dragon, the crown, the wings, the tower, the sky, the light and the camera."}
+# lesson 27 Dec: the word "crown" always gives a metal crown on top of the head; for a grown one describe only the horns
+FIX = {"head": "Change only the head of the dragon in picture 1. It becomes the long heavy head of an old white dragon: a long scaled muzzle with strong jaws, wide nostrils, a high bony brow that shades pale green eyes with narrow pupils, the mouth closed in a straight line, white mother-of-pearl scales on the whole face. The top of the head is bare scaled bone, from which three pairs of long smooth pale gold horns grow and sweep backward and up, thick at the root, the middle pair the longest. The pale mane starts behind the horns. Keep the neck, the body, the stance, the legs, the wings, the tail, the tower, the valley, the light and the camera exactly as they are. A real wildlife photograph.",
+       "mouth": "Close the mouth of the dragon in picture 1 completely: the upper and lower jaw touch, scaly lips meet in one straight dark line and cover every tooth, the corners of the mouth point slightly down. His expression is stern, calm and proud. Keep everything else exactly as it is: the dragon, the crown, the wings, the tower, the sky, the light and the camera."}
 if args[0] == "fix":
     import shutil
     shutil.copy(f"{P}/{args[2]}.png", f"{Q.IN}/fix_{args[2]}.png")
