@@ -22,8 +22,32 @@ def picture(k, seed):
             "s": n("KSampler", model=["sh", 0], positive=["p", 0], negative=["q", 0], latent_image=["e", 0], seed=seed, steps=40, cfg=4.0, sampler_name="euler", scheduler="simple", denoise=1.0), "d": n("VAEDecode", samples=["s", 0], vae=["v", 0]), "o": n("SaveImage", images=["d", 0], filename_prefix="qt/hero")}
 
 
-if args[0] == "plan":
+# the hero (owner's choice, 27 Dec): the Emperor, improved. "fresh" = new picture from text; "same" / "whole" = repair of the approved picture emperor_41
+FRESH = ("The ancient emperor of all dragons, a colossal living dragon, seen whole from the front left side, from the claws to the tip of the tail. He stands tall and still like a proud stag, neck long, thick and arched, head high and turned a little to the side, jaws closed, lips covering the teeth, stern and calm. "
+         "Deep midnight blue scales, large and worn on neck and shoulders, small and fine on the face, with a thin natural golden sheen along their edges. Broad old-gold plates run from the throat down the chest and belly. A long heavy skull with strong jaws, a high brow ridge that shades burning golden eyes with narrow pupils. Eight dark ribbed horns sweep back from his head; a broad band of old hammered gold with one large turquoise stone on the brow and smaller ones beside it lies tight around the base of the horns. "
+         "Two enormous wings of dark violet skin, half open and completely inside the picture, with long finger bones, fine veins and smooth whole edges, the sun glowing through them. Four powerful legs with strong tendons, dark curved claws gripping the stone, a long heavy tail that curves around the tower. "
+         "He stands on the broken top of a round tower of pale old stone, far enough away that there is sky around him; a wide valley city and dark mountains far below in blue haze. Low golden sun from the side, soft shadow on the other side of his body. Real wildlife photograph of a living animal, long lens, natural colours, sharp on the eyes.")
+LIVE = " Keep this same dragon: the same head shape, the same eight horns, the same gold band with turquoise stones around the base of the horns, the same midnight blue scales, golden chest plates and violet wings, the same tower, mountains and low sun. A real wildlife photograph."
+SAME = "Edit the dragon in picture 1. His jaws are closed and his lips cover the teeth, his look is stern and calm like a ruler. The edges of the wings are smooth and whole. The gold on the blue scales is only a thin natural sheen along their edges. Keep the pose and the camera." + LIVE
+WHOLE = "Photograph the dragon in picture 1 again from further away, so that the whole animal is inside the picture with sky around it: both wings half open from tip to tip, all four legs and the long heavy tail curving around the tower. He stands tall and still with a long arched neck, head high, jaws closed, lips covering the teeth, stern and calm like a ruler. The edges of the wings are smooth and whole." + LIVE
+
+
+def hero(kind, seed):
+    if kind == "fresh": g = picture("emperor", seed); g["p"]["inputs"]["text"] = FRESH; g["q"]["inputs"]["text"] += ", open mouth, visible teeth, grin, holes in wings, cropped wings"; return g
+    g = Q.T.edit("p03", seed, False, True, 1.0, 4.0); g["i1"]["inputs"]["image"] = "hero_emperor.png"; g["p"]["inputs"]["prompt"] = {"same": SAME, "whole": WHOLE}[kind]; g["o"]["inputs"]["filename_prefix"] = "qt/hero"; return g
+
+
+if args[0] == "hero":
+    import shutil
+    shutil.copy(f"{P}/emperor_41.png", f"{Q.IN}/hero_emperor.png")
+    for s in (51, 52):
+        for k in ("whole", "fresh", "same"):
+            dst = f"{P}/hero_{k}_{s}.png"
+            if not os.path.exists(dst): Q.T.run(hero(k, s), dst, f"hero {k} {s}")
+    print("HERO_DONE", flush=True)
+elif args[0] == "plan":
     for k in KING: print(k, len(picture(k, 1)["p"]["inputs"]["text"].split()), "words")
+    for k in ("whole", "fresh", "same"): g = hero(k, 1)["p"]["inputs"]; print("hero", k, len((g.get("text") or g["prompt"]).split()), "words")
 else:
     os.makedirs(P, exist_ok=True)
     for s in (41, 42):
