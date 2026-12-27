@@ -1,4 +1,4 @@
-# Video standard practice (consolidated 2026-11-29, updated 2026-12-26)
+# Video standard practice (consolidated 2026-11-29, updated 2026-12-27)
 
 How BIG DOGMA · AI STUDIO | MK makes, checks, fixes and ships AI films. It replaces the scattered notes as the place to start;
 the detailed files are linked where they still matter. Owner rules come first, then the lessons the work has taught.
@@ -296,17 +296,20 @@ Evidence, limits and the adopt / try / reject table: `docs/LTX25_VFX_TUTORIALS_L
 Evidence and the adopt / try / reject table: `docs/AI_FILM_TUTORIALS_LEARNINGS_PART2_2026-12-25.md`. Read as transcripts, not watched.
 - **Before gate 1:** the story is settled. Changing it later wastes finished clips.
 - **Three gates, in this order:** (1) storyboard strip of keyframes, (2) cheap moving preview (previz), (3) final render. No final render before 1 and 2 are passed.
-- **Brief every shot with:** place, action beat by beat, mood, **size against something visible in the frame**, **weight** (what bends, what stays still), camera and why it moves, sound.
-- **Look block:** the same four headings open every prompt of a film: light (colour, direction and what it falls on; name its source only if it may appear in the picture), colour, lens and camera, film. Lens and film stay fixed; light and colour follow the place.
+- **Brief every shot with:** place, action beat by beat, mood, **size** (see "Huge things" below), **weight** (what bends, what stays still), camera and why it moves, sound.
+- **Look block:** the same four headings open every prompt of a film: light (colour, direction and what it falls on; name its source only if it may appear in the picture), colour, camera, film. Camera and film stay fixed; light and colour follow the place.
+  **Never write "lens", "50 mm" or a camera part in an LTX prompt:** real camera lenses stood on the table in 3 of 3 clips (27 Dec). Write "seen from table height, close". Name a colour only on the thing that should have it.
   Write rules that can be carried out, not "cinematic" or "moody".
-- **Push-in:** one fixed lens, the camera moves closer, near things grow, far things keep their size.
+- **Push-in:** "the camera moves in on X" is enough. The long description with a fixed lens gave no gain (3 of 3 pairs, 27 Dec).
+- **Huge things:** write "gigantic" and show them above a city or from far away (3 of 3). Comparing them with cars, roofs and people made them small (3 of 3, 27 Dec; one subject).
+- **A changing feeling** is written as steps in order: reads, frowns, stops, understands, smiles (4 of 4).
 - **Props:** say where each prop is in every shot and when it moves.
 - **Locations first and empty:** leave room where the action happens, and keep one shared light for the whole film. If a place is seen from inside and outside, make both stills before any video.
 - **One picture, one job:** each reference shows the place, the person or the product. A camera move must reveal something new.
 - **Wrong position (person in the road, car over the line):** repair the picture first, not the text. The right place must be clearly visible and seen from a viewpoint that makes it obvious.
   In S11 text changes failed in 10 of 13 clips; a new background worked in 8 of 8 (another model; it agrees with our portal film). Evidence for this and the next four rules: `docs/AI_FILM_TUTORIALS_LEARNINGS_PART3_2026-12-26.md`.
 - **Brief is not prompt:** plan with the full brief, then write only what the camera can see. Cross out actions outside the frame and every object that must not appear. LTX prompts stay literal and in time order, up to 200 words *(official README)*.
-- **Effects** (explosion, splash, fire) are written as a chain of causes: what bursts first, what it pushes, what falls after (S14).
+- **Effects** (explosion, splash, fire) are written as a chain of causes: what bursts first, what it pushes, what falls after (S14). Never "explodes": it gave only a little dust (tested 27 Dec).
 - **Contact between bodies or objects** must be said in words ("both hold the bag and pull in opposite directions"); a guide with simple shapes cannot show it.
 - **Gate 2 shows the whole film with its cuts,** built from the shot table. Lengths, rhythm and camera are changed there, never by re-rolling a finished clip.
 - **Fixing a take:** name the fault, then restate size, path and end state in positive words. Leave the rest of the prompt alone.
@@ -362,8 +365,8 @@ So the best route improves the decision before the render and the choice after i
 | Method | Best use for us | Why | State |
 |---|---|---|---|
 | Blender, final picture | machines, exploded views, cutaways, molecules, client CAD | parts keep their shape and number; no video-model licence or flicker | **proven**: two films live |
-| Brief with size, weight and cause (S5, S9, S10) | every shot | costs nothing, and these are the faults that make AI look fake | in use from now; effect not measured |
-| Look block with four headings (S9) | every film | one look over many clips; a 500-rule style file failed there | in use from now; untested on LTX |
+| Brief with weight and cause (S5, S9, S10) | every shot | costs nothing, and these are the faults that make AI look fake | **cause tested 27 Dec: clear win**; size comparisons lost, see §13 |
+| Look block with four headings (S9) | every film, for light and colour | one look over many clips; a 500-rule style file failed there | **tested 27 Dec on LTX**: light, dark room and camera move came as asked in 3 of 3; the lens heading is dropped |
 | Grey clay guide + Layout-To-Render (S1, PR 123-127) | camera path and layout: cars, places, portals, simple products | camera, objects and cuts are decided in free 3D before any render | **proven** on ten portal shots; without it the path was wrong in 6 of 6 clips (26 Dec) |
 | Exact Blender object over an AI background | gearbox, ATP synthase, client product with an AI room or landscape | the object is never redrawn | **proven**: 0.94 gearbox and 0.92 ATP on the shape check, same as the true film |
 | Blender keyframes alone, then LTX | nothing with exact parts | gears changed in number and teeth melted; 48 % of the true edges in place (shape and timing together), the real film reaches 93 % | rejected for exact objects |
@@ -382,7 +385,7 @@ So the best route improves the decision before the render and the choice after i
 **Tests worth paying for, in this order**
 0. **Done 25 Dec:** gearbox and ATP synthase, four routes (`docs/EXACT_3D_TO_AI_VIDEO_2026-12-25.md`, section 7), and the ten portal shots.
 1. **Clay guide on one real client product**, with approved geometry. Not yet tried.
-2. **Brief with size and weight against our old prompt**, same keyframe and seeds, three shots, judged blind. Cheap, and it concerns every film.
+2. **Done 27 Dec** (same document, section 15.1): size, chain of causes, ordered feelings, look block, push-in, camera at rest. Two to four seeds each.
 3. **Done 26 Dec** (`docs/AI_FILM_TUTORIALS_LEARNINGS_PART3_2026-12-26.md`, section 13): guide detail, stop line, night, style words, cut-out, night add-on. One scene each, judged from stills: a direction, not proof.
 
 **Rules from these tests**
@@ -395,3 +398,15 @@ So the best route improves the decision before the render and the choice after i
 Do not start with Wan, LoRA training or new hosted models: they serve few shots.
 
 **Checks added from S10:** motion must have a visible cause; solid parts must not pass through each other (measure this in Blender scenes); still pictures cannot approve a film.
+
+## 16. Creatures and fantasy: from one picture to a sequence (27 Dec 2026, own box)
+Built for the dragon film: seven shots, 29 s, about four hours of box time with all tests. Full table of rules and faults: `docs/AI_FILM_TUTORIALS_LEARNINGS_PART3_2026-12-26.md`, section 17.2. Tools: `render/studio_box/queue_test/`.
+1. **Picture first, no 3D animation.** A 3D-guided dragon moved like a robot and was rejected by the owner. The video model makes the movement from a good picture and a short text with one action.
+2. **Design the creature as a picture and let the owner choose** before any clip. Its crown grows out of its own horns.
+3. **The creature stands in the first and the last picture.** Otherwise the model invents another one. A second named creature also needs its own picture.
+4. **Make the last picture by editing the first,** then line both up in size and place.
+5. **The last picture of one shot is the first picture of the next** when the place stays the same: a cut without a jump.
+6. **A close shot carries every change of light or place,** and the creature looks to where the next shot shows the thing.
+7. **A crowd comes from the open portal and short text,** without a last picture. Large ones near the camera must be placed as pictures.
+8. **Cut each clip before it runs empty;** the last 1 to 2 s are almost still.
+9. **One place for the whole film.** Decide the tower, the city and the light before the first clip. This was our largest mistake: three towers and two times of day in one film.

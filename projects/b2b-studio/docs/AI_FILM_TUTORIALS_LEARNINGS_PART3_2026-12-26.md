@@ -244,7 +244,7 @@ Two to four seeds each: a direction, not proof. X, F, Z, P and L are judged from
 3. The text of the long take had 249 words; the maker's limit is 200. `plan` now stops on this, on wrong clip lengths and on missing inputs.
 4. *Rule: rehearse the whole box run first.* All jobs were accepted by the real ComfyUI (same version, no graphics card, empty model files), and the start script ran from beginning to end against a stand-in. This cannot show picture quality, memory use or speed.
 
-### 15.1 Results so far (27 Dec; F, X and P sorted from coded sheets, six moments per clip, key opened afterwards)
+### 15.1 Results (27 Dec; F, X, P, Z and L sorted from coded sheets, six moments per clip, key opened afterwards)
 | Test | Result | Rule |
 |---|---|---|
 | **F** face, 8 clips | Sorted 8 of 8 correctly. Ordered thoughts: she reads, worries, and smiles only at the end. Plain text: she smiles from the middle on. Same at 5 s and 8 s | **Write a feeling as steps in order** (reads, frowns, stops, understands, smiles) |
@@ -252,7 +252,11 @@ Two to four seeds each: a direction, not proof. X, F, Z, P and L are judged from
 | **P** push-in, 6 clips | Both texts move the camera forward with real depth. "Zooms in" went closer in all three seeds; the described walk with a fixed lens stayed further back | No gain from the long walk text. Short "the camera moves in" is enough; add the distance if it matters |
 | **T** camera at rest, 4 clips | No tripod in the picture any more. The camera still drifts in at least two of four, and in one the car rolls back | "The camera stands still" is the right wording, but not a guarantee. If it must stand still, use first and last picture from the same viewpoint |
 
-Two to four seeds each: a direction, not proof. Z, L, O and the rest of K: see the end of this section once finished.
+| **Z** size, 6 clips | Sorted 6 of 6 correctly, but **the tutorial's advice lost**. "Gigantic" gives a whale as big as a house block (3 of 3). Size tied to cars, roofs and people gives a whale about as long as two or three cars, between the houses instead of above them (3 of 3) | **For huge, write "gigantic" and show it from far away or above a city.** Many comparisons with small things pull the camera down to those things |
+| **L** look block, 6 clips | Sorted 6 of 6 correctly. The four headings really bring the light we asked for: one window on the left, dark room, green glass, sideways move. **But "50 mm lens" puts real camera lenses on the table (3 of 3)**, and "deep green glass" becomes green bottles and glasses. The style tail gives a clean, bright, ordinary picture with no such objects | **Use the headings for light and colour. Never write "lens", "mm" or a camera part**; write "seen from table height, close". Name a colour only on the thing that should have it |
+| **O** effect first, 1 of 2 clips | The winged shadow crosses the wall and leaves before anything is seen. It works as an idea, but the shape is soft, more like a person with wings. The trembling water is too small to see | Good as an opening shot; the shadow needs a first picture of its own |
+
+Two to four seeds each: a direction, not proof. **Not made:** the second O clip and the remaining K clips (the long 3D-guided take and the cut-out); the picture program was stopped to free memory for the music, and the owner had already rejected the 3D-guided dragon.
 
 ## References
 Videos and web pages have no page numbers; minutes are given in the text.
@@ -327,7 +331,7 @@ Weak: it beats the wings although the text only asks to open them; light on the 
 | Look at the picture before writing its caption | a grinning dragon was sent as "mouth closed" |
 
 ### 17.2 From one dragon to a sequence (27 Dec, own box, LTX-2.5 and Qwen, no 3D guide)
-Four shots cut to 23 s: landing on the Kale, close shot with the gold starting to glow, portal, horde. Internal test, not through the QA gate, no music or outro yet. All clips judged from sampled moments, not every frame.
+Final cut of the day, 29 s + 6 s outro: Kale fly-by, sunset landing, tail breaks the tower, close shot with the gold starting to glow, portal, horde, Pearl King, wings open. Internal test, not through the QA gate. Music: our own ACE-Step beds (`music/moods_dragon.py`), no speech found by `audio_audit.py`. All clips judged from sampled moments, not every frame.
 
 | Rule | What happened |
 |---|---|
@@ -341,7 +345,12 @@ Four shots cut to 23 s: landing on the Kale, close shot with the gold starting t
 | Join two shots with a close shot that carries the change | bright landing and dark portal did not fit; the glowing gold and darkening sky between them give the change a reason |
 | Eyes must point where the next shot shows the thing | he looks to the upper right, the portal opens in the upper right. The owner rejected the version in which he had his back to it |
 | Cut before the clip runs empty | with first and last picture the last 1 to 2 s are almost still |
+| Landing on an empty tower: first picture with the flying dragon and the empty tower, last picture with him sitting on it (`sunset.py`) | 2 of 2 takes land with weight, stones fly, and the end fits the next shot exactly. The empty tower must be brought to the size of the tower in the last picture first (`tower.py`) |
+| Destruction by the tail: name the chain (tail swings, hits, stones break out, fall, dust) | the tower broke in 2 of 2 wide takes; in one of them it grew back |
+| A head that is not in the first picture is invented | the close shot of the tail came back with a wrong head |
+| Music on the same box: close ComfyUI completely first (`kill -9` if needed) | `/free` left 40 of 48 GB in use and all six pieces failed; afterwards 9 s each, plus 2 min to load |
+| Keep the build of the music: plain volume and a limiter, not `loudnorm` | `loudnorm` lifted the quiet start and flattened the rise |
 | For a glow, name where it starts and the order it travels | "from the veins around the eye into the rings, one after the other" worked in 2 of 2 takes |
 
-**Open:** the city in the portal and horde shots is invented and does not match the Kale shot; the landing is flatter than the rest; the horde needs a few large dragons near the camera.
+**Open:** the city in the portal and horde shots is invented and does not match the Kale shot; there are three different towers (Kale, sunset tower, round tower in the portal shots); the Kale shot is in daylight and the next one at sunset; the horde needs a few large dragons near the camera.
 
