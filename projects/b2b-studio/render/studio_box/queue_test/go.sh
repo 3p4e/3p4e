@@ -2,6 +2,7 @@
 # Fresh 48 GB box -> the queue in queue_test/run.py. render/ in /workspace/render, inputs in /workspace/qt, then: bash go.sh   (each job once; log: /workspace/go.log)
 # The dragon starts when its four layout pictures are in qt/ (send kale_288_layout.png last) and waits for two looks by eye (run.py choose 0=SEED, then 96=, 192=, 288=); everything else runs in the meantime. Wan 2.2 only if the file qt/wan exists (about 45 GB more to download).
 cd ${WORK:=/workspace}; export WORK; mkdir queue.lock 2>/dev/null || { echo "already started"; exit; }; export PATH=/venv/main/bin:$PATH; R=$WORK/render/studio_box; X=$R/queue_test
+for f in render/ltx_batch.py render/clean_box/setup_clean_box.sh render/clean_box/models.lock render/studio_box/workflow.sh render/studio_box/exact_test/models.lock render/studio_box/exact_test/models_portal.lock render/studio_box/exact_test/models_addons.lock render/studio_box/queue_test/run.py; do [ -f $f ] || { echo "STOP: $f is missing in the kit"; rmdir queue.lock; exit 1; }; done
 cat > q.sh <<A
 IN=ComfyUI/input; Q="python3 $X/run.py"
 while [ ! -f TOOLS_OK ]; do sleep 2; done
