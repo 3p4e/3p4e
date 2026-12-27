@@ -31,6 +31,15 @@ def picture(kind, seed):
     g["p"]["inputs"]["prompt"] = t[kind]; return g
 
 
+KEEP = " Keep every scale, fold and muscle, the golden crown, the two feelers, the pose of head, body, legs and tail, and keep the fortress, trees, road, city, sky, light and camera exactly as they are. A real drone photograph with natural muted colours."
+HIDE = "Change only the skin colour of the dragon in picture 1: deep sapphire blue hide like the skin of a real blue lizard, with darker blue on the back and small natural differences in tone, dull gold scales on the throat and belly, dark purple wing skin with visible veins and gold-brown wing bones."
+COLOUR = {"skin": HIDE + KEEP, "wings": HIDE + " Open both wings half way, so that the broad thin wing skin stretched between the long finger bones is clearly visible on both sides of the body." + KEEP}
+
+
+def colour(kind, seed):                                            # normal edit of the most lifelike dragon picture: one repair in the picture, not in the clip text
+    g = Q.T.edit("p03", seed, False); g["i1"]["inputs"]["image"] = "rep_dragon_raw.png"; g["p"]["inputs"]["prompt"] = COLOUR[kind]; g["o"]["inputs"]["filename_prefix"] = "qt/rep"; return g
+
+
 def clip(arm, seed, frames):                                       # first and last picture, text, no guide
     g = Q.length(Q.R.ltx("gear", seed, False), frames); g["i0"]["inputs"]["image"] = {"RH": "rep_place.png", "RC": "rep_start.png"}[arm]; g["i1"]["inputs"]["image"] = "rep_dragon.png"; g["p"]["inputs"]["text"] = TEXT + END[arm] + FILM
     return g | {"o": n("SaveVideo", video=["cv", 0], filename_prefix="qt/r", format="mp4", codec="h264")}
@@ -42,6 +51,7 @@ if __name__ == "__main__":
     if c == "plan":
         for i, m, s, f in JOBS: g = clip(m, s, f); print(i, f, "frames", len(g["p"]["inputs"]["text"].split()), "words")
         for k in ("place", "dragon", "start"): picture(k, 1)
+        for k in COLOUR: colour(k, 1)
     if c in ("place", "dragon", "start"):
         for f in ("empty_near", "empty_far"): shutil.copy(f"{P}/{f}.jpg", f"{IN}/rep_{f}.jpg")
         if c == "dragon":                                          # paste the 3D dragon and its shadow into the chosen photo
@@ -52,6 +62,12 @@ if __name__ == "__main__":
         for s in (9001, 9002):
             dst = f"{P}/{c}_{s}.png"
             if not os.path.exists(dst): Q.T.run(picture(c, s), dst, f"{c} {s}")
+    if c == "colour":                                              # colour SEED of the dragon picture to repair -> qt/rep/dragon_skin1.png ...
+        shutil.copy(f"{P}/dragon_{a[0]}.png", f"{IN}/rep_dragon_raw.png")
+        for s in (1, 2):
+            for k in COLOUR:
+                dst = f"{P}/dragon_{k}{s}.png"
+                if not os.path.exists(dst): Q.T.run(colour(k, 9200 + s), dst, f"colour {k} {s}")
     if c == "use":
         for x in a: k, s = x.split("="); shutil.copy(f"{P}/{k}_{s}.png", f"{IN}/rep_{k}.png"); print("chosen", k, s)
     if c == "clips":
