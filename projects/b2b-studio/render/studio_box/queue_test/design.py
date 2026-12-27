@@ -105,6 +105,13 @@ elif args[0] == "pour":                                            # the horde f
             dst = f"{P}/pour_{k}_{s}.mp4"
             if not os.path.exists(dst): Q.T.run(Q.still("sky_b.png", POUR.format(ONE[k]), s, 193), dst, f"pour {k} {s}")
     print("POUR_DONE", flush=True)
+elif args[0] == "head":                                            # close shot between landing and portal: a sharp picture of his head first, then the clip from it
+    for s, hold in ((121, .75), (122, .9)):
+        g = Q.T.edit("p03", s, False, True, hold, 4.0); g["i1"]["inputs"]["image"] = "head_in.jpg"; g["o"]["inputs"]["filename_prefix"] = "qt/hero"
+        g["p"]["inputs"]["prompt"] = "Make picture 1 a sharp close up photograph of a real living dragon taken with a long lens: every small scale of the midnight blue face has its own edge, wrinkles and tiny scars, the golden eye is wet and deep with a narrow pupil and a reflection of the evening sky, the horns are rough ribbed bone, and the gold rings around the horns are old hammered metal with scratches and dents. Fine gold veins run through the scales around the eye and down the neck into the golden throat. Warm low evening light from the right. Keep the shape and direction of the head, the firmly closed mouth, the number and shape of the horns, every gold ring on the horns and the bare scaled forehead exactly as they are. Soft evening sky behind."
+        g["q"]["inputs"]["prompt"] = "headband, tiara, blurry, soft, painting, open mouth, teeth, cartoon, plastic, 3D render, low quality"
+        Q.T.run(g, f"{P}/head_{s}.png", f"head {s}")
+    print("HEAD_DONE", flush=True)
 elif args[0] == "kale":                                            # settle the pasted Emperor into the photo of the fortress; picture 2 shows him large
     for hold in (.5, .65):
         g = Q.T.edit("p03", 91, True, True, hold, 4.0); g["i1"]["inputs"]["image"] = "kale_paste.jpg"; g["i2"]["inputs"]["image"] = "king_look.jpg"; g["o"]["inputs"]["filename_prefix"] = "qt/hero"
