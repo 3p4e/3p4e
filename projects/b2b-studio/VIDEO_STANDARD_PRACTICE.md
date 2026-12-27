@@ -446,3 +446,19 @@ Full LTX-2.5, two stages, 1920x1088, 8 to 10 minutes per clip on an RTX PRO 6000
 - **Staging fault:** he flew straight at a standing camera. Without sideways travel, tilt or a moving camera, any approach looks like enlarging. A swoop has to cross the picture, bank and show the belly, with the camera following.
 - **The check missed it.** I judged one dragon, one path, one landing and called it working. Add to every creature check: does the pose of spine, neck and wings change between the steps, or only the size?
 - **New plan:** three shots with cuts instead of one: side view of the dive with a flying camera, low banked pass around the tower, then the touchdown. Start pictures: `hero_test/GEMINI_PROMPTS_SWOOP.txt`.
+
+### 16.3 Swoop: Wan 2.2 against LTX-2.5 (27 Dec 2026, 23:30 UTC)
+Same single start picture (owner's keyframe 2, dragon large and from the side), same text (`hero_test/swoop.txt`), nothing in between. Runner `hero_test/wan.py`, queue `hero_test/q_swoop.sh`, setup `SETS="wan ltx"`.
+
+| Clip | Time | Result |
+|---|---|---|
+| Wan 1, 40 steps, 1280x720, 81 frames | 48 min | real dive and turn, body whole; from 3 s round towers and sunny sky, wing goes through the wall |
+| Wan 2, 20 steps, other seed | 24 min | total failure after 0.8 s: place gone, red flashes, dragon upside down |
+| LTX 1, 30 steps, 1920x1088, 121 frames | 7 min | best wing beats for 1.5 s, then crashes on the wall and melts |
+| **LTX 2**, other seed | 7 min | **best swoop so far**: beats, dives over the wall, banks, comes at the camera with open wings; slow first second, blurred middle, Kale lost after about 2 s |
+
+- **One start picture and free movement beats many pasted pictures.** The enlarging fault of 16.2 is gone in both models. "LTX cannot do it" was wrong: the method was wrong.
+- **Both models invent a new castle as soon as the camera leaves the start picture.** A shot that turns needs an end picture with the real place, or it must stay inside the start picture.
+- **One or two actions per 5 seconds.** Five actions broke three of the four clips in the middle.
+- **Default stays LTX for this film:** about 7 times faster than Wan at full steps, sharper, so more seeds for the same money. Two seeds each is a hint, not a ranking; the two Wan clips also differ in steps.
+- Downloading both models took about 27 minutes. Load one model per rental unless a comparison is the goal.
