@@ -427,7 +427,7 @@ Built for the dragon film: seven shots, 29 s, about four hours of box time with 
 - **All keyframes of one shot come from ONE base picture** (27 Dec 2026). The owner's Gemini pictures 4 to 7, each edited from picture 4, match the same place exactly (1,565 to 2,217 consistent points, shift 0). Pictures 1 to 3, made from the older master, match it in only 4 points: other walls, other camera. Check every set with `hero_test/keyframe_match.py` before paying for video. Pictures that do not match are separate shots with a cut, never start and end of one shot.
 - **Look at the eye line in every keyframe.** The portal must stand in front of the dragon's snout with free sky between, never behind the head.
 
-### 16.2 Landing with the owner's Gemini keyframes (27 Dec 2026, 21:00 UTC)
+### 16.2 Landing with the owner's Gemini keyframes (27 Dec 2026, 21:00 UTC): swoop rejected
 Full LTX-2.5, two stages, 1920x1088, 8 to 10 minutes per clip on an RTX PRO 6000 Max-Q. Prompt `hero_test/land.txt`, queue `hero_test/q2.sh`, picture work `hero_test/path/` (cut out the dragon, clean the stage, place him along the path).
 
 | Version | Pictures | Result |
@@ -435,10 +435,14 @@ Full LTX-2.5, two stages, 1920x1088, 8 to 10 minutes per clip on an RTX PRO 6000
 | T1 | start only | fail: slides off the wall |
 | L1 | 4 (far, low, brake, landed), strength 0.9 | fail: small dragon freezes, a second one drops in from above |
 | L3 | 6 (two climb pictures added), strength 0.6 to 0.8 | fail: hangs in the air, lands twice |
-| **L4** | the same 6, strength 0.8 to 0.9, 16 to 24 frames apart in the climb | **best: one dragon, one continuous flight, one landing.** Faults: nose on the stones, soft face in fast moments, slow climb |
+| **L4** | the same 6, strength 0.8 to 0.9, 16 to 24 frames apart in the climb | touchdown usable; **swoop rejected by the owner (27 Dec 2026): "a stiff model enlarging in size"**. Also: nose on the stones, soft face in fast moments |
 
 - **The size must grow in steps.** From about 0.2 to 0.55 of the picture width in one gap the model invents a second creature. Keep each step to about 1.6 times.
 - **Every picture on a flight path must move forward.** In the first set the dragon faced away from the landing place; moving the cut-out within the owner's own pictures fixed it for free.
 - **Follow the middle pictures strictly** (0.8 to 0.9). Looser pictures gave hovering and a second landing.
 - Attach the access key first (`box.py key ID`), wait until login works, then send files.
 - Whole session including download: $1.18.
+- **Why the swoop failed (my fault, not the owner's pictures):** the three climb pictures are ONE cut-out pasted at 42, 68 and 100 percent, so body, neck and wings had the same pose three times. The strict setting then forced the model to keep it. **Never use a scaled copy of a pose as a movement picture.** Each picture on a path needs its own pose, tilt and view.
+- **Staging fault:** he flew straight at a standing camera. Without sideways travel, tilt or a moving camera, any approach looks like enlarging. A swoop has to cross the picture, bank and show the belly, with the camera following.
+- **The check missed it.** I judged one dragon, one path, one landing and called it working. Add to every creature check: does the pose of spine, neck and wings change between the steps, or only the size?
+- **New plan:** three shots with cuts instead of one: side view of the dive with a flying camera, low banked pass around the tower, then the touchdown. Start pictures: `hero_test/GEMINI_PROMPTS_SWOOP.txt`.
