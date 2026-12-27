@@ -415,3 +415,12 @@ Built for the dragon film: seven shots, 29 s, about four hours of box time with 
 7. **A crowd comes from the open portal and short text,** without a last picture. Large ones near the camera must be placed as pictures.
 8. **Cut each clip before it runs empty;** the last 1 to 2 s are almost still.
 9. **One place for the whole film.** Decide the tower, the city and the light before the first clip. This was our largest mistake: three towers and two times of day in one film.
+
+### 16.1 New start of the dragon on the Kale (27 Dec 2026, evening; files: `render/studio_box/hero_test/`)
+- **Place first.** The Kale people recognise is the two square towers on the long wall with Vodno behind, not the round tower at the road bend. Camera from the map-true 3D scene, look from Qwen-Image-Edit-2511. Starting from the layout picture (hold 0.9) keeps the geometry but stays plain; free start (hold 1.0) moves the camera a little and gave the storm-light look that we use.
+- **Use the full LTX-2.5** (dev, bf16) through the maker's own `ti2vid_two_stages`, 1920x1088, with extra generated keyframes. All clips before this used the small distilled int8 file. 121 frames took 559 s on an RTX PRO 6000 Max-Q (96 GB) while pictures were made on the same card.
+- **Result of the one test clip (start picture only): fails as a landing.** Wing beat, weight and skin look much better than before. But he claws at the wall, slides down its side and hangs there; the horn rings multiply; the face goes dark. One start picture is not enough: give the landed pose as the last picture too.
+- Pictures with two inputs take 164 s each. Free download traffic matters: one offer charged $0.013 per GB, about $2 for our files; check `inet_down_cost` before renting.
+- `whl.natten.org` showed a stranger's page on 27 Dec 2026. Install nothing from there; the decoder falls back to Triton.
+- Ranking read on 27 Dec 2026 (Artificial Analysis, image to video, v2.1, with audio): Kling 4.5 Preview 1, Seedance 2.6 2, Muse Video 2 4, MiniMax H3 13, LTX-2.5 Pro 42 and Fast 43. It does not test creatures or flight. Hosted models need the owner's yes each time.
+- Eight keyframe prompts for the owner to make in Grok: `hero_test/GROK_KEYFRAME_PROMPTS.txt`.
