@@ -32,6 +32,10 @@ Full wording: repository `CLAUDE.md`, "Film delivery rules".
 - **Slop review:** look at every film's frames; review cut films a second time on the cut file, because a cut list made from 1 frame per second contact sheets missed defects (7 of the first 9 cut films failed a stricter look). Remove or trim; a removed film leaves the pages and the file stays on disk.
 - **Rebuild pipeline** (used for the whole library on 24 Dec): `tools/rebuild_20261224/` (inventory by md5, auto checks, outro + music, cut, gate, upload, deploy with hardlink backup of each original).
 
+### 0c. Setting and drawing style (owner, 25 Dec 2026)
+Every AI video has one **setting** (culture, place, period) and one **drawing style** (painter or technique), chosen by the owner from `styles/settings.html` and
+`styles/drawing_styles.html`, stored in the film's `film_style.json`. `styles/catalog.py check <film folder>` must pass before keyframes, clips or a GPU rental. Full wording: `CLAUDE.md`, film rule 9.
+
 ## 1. Which engine for what
 | Engine | Use | Box | Speed / cost (measured) | Output rules |
 |---|---|---|---|---|

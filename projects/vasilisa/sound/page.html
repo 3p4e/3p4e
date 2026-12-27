@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vasilisa sound plan</title>
+<meta name="claude:search" content="Sound plan for the animated film Vasilisa and Baba Yaga: eight music cues, 21 short spoken lines in Macedonian with English, and sound effects for each scene, laid over a timeline of the film's 50 shots. Also lists cost, risks and the decisions needed. A cue sheet or spotting sheet.">
+<link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a0f10);--ink:light-dark(#241314,#f6eae6);--soft:light-dark(#6b5051,#c9aca8);--red:#8f1d22;--panel:light-dark(#f7e9e6,#2b1719);--green:light-dark(#1f6b45,#7fd6a4);--rule:light-dark(#e2c9c5,#4a2a2d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--red);color:#fff;padding:40px 0 28px}
+.w{max-width:1240px;margin:auto;padding:0 16px}
+h1{font:400 clamp(34px,6vw,52px)/1.05 "Yeseva One",serif;margin:0 0 12px}
+header p{max-width:62ch;margin:0 0 20px;font-size:19px}
+.bar{position:relative;display:flex;height:112px;border-radius:6px;overflow:hidden}
+.bar img{flex:1 1 0;width:0;height:112px;object-fit:cover}
+.talk{position:relative;height:20px;margin-top:6px;background:#6d1418;border-radius:4px}
+.talk i{position:absolute;top:0;height:20px;background:#fff;border-radius:3px}.talk i.c{background:#8ff0b5}
+.names{display:flex;margin-top:6px;font-size:14px;line-height:1.2}.names a{color:#fff;padding-right:6px;text-decoration:none;border-left:2px solid #ffffff88;padding-left:6px}
+.key{font-size:15px;margin-top:10px}.key b{display:inline-block;width:14px;height:14px;border-radius:3px;background:#fff;vertical-align:-2px;margin:0 6px 0 0}.key b+span{margin-right:18px}.key b.c{background:#8ff0b5}
+h2{font-size:28px;line-height:1.15;margin:0 0 12px}
+section{padding:36px 0;border-top:1px solid var(--rule)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:24px}.facts strong{display:block;font-size:42px;line-height:1;color:light-dark(#8f1d22,#ff9b94);margin-bottom:6px}
+.cue h2 small{font-weight:400;color:var(--soft);font-size:18px;margin-left:8px;white-space:nowrap}
+.strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:4px;margin:0 0 18px}.strip img{width:100%;display:block;border-radius:3px}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px}
+.two p{margin:0 0 12px}.two p b{display:block}
+.turn{background:var(--panel);padding:12px 14px;border-radius:6px}
+ol{list-style:none;margin:0;padding:0}li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--rule)}li:last-child{border:0}
+li time{color:var(--soft);font-variant-numeric:tabular-nums}li q{quotes:none;font-size:21px;line-height:1.3;font-weight:500;display:block}li span{color:var(--soft);font-size:15px;display:block}li em{font-style:normal;font-weight:700;font-size:15px;display:block}li.c em,li.c q{color:var(--green)}
+.none{color:var(--soft)}
+.plain{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:36px}.plain ul{margin:0;padding-left:18px}.plain li{display:list-item;border:0;padding:4px 0}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr);gap:16px}.bar,.bar img{height:70px}.bar img:nth-child(even){display:none}.names{display:none}}
+</style></head><body>
+<header><div class="w"><h1>Vasilisa sound plan</h1>
+<p>Give the film a storyteller, five character voices, eight pieces of music that follow the story, and real sounds in every scene. Leave more than half of it without words.</p>
+<div class="bar" id="bar"></div><div class="talk" id="talk"></div><div class="names" id="names"></div>
+<div class="key"><b></b><span>Storyteller speaks</span><b class="c"></b><span>A character speaks</span></div></div></header>
+<section style="border:0"><div class="w"><h2>What is wrong with the sound now</h2><div class="facts">
+<div><strong>99%</strong>Every 10 seconds of the current music sounds almost the same as the whole. The mother's death, the witch and the wedding share one mood.</div>
+<div><strong>0</strong>sounds from the picture. The horse, the fire, the door and the flash of light are all silent.</div>
+<div><strong>42 of 50</strong>existing story lines are too long to be read calmly in their shot. The full text needs 18 characters a second; we plan for a calm 13.</div>
+<div><strong id="pc"></strong>of the film has speech in the new script. The rest belongs to music, sound and the pictures.</div></div></div></section>
+<main id="m"></main>
+<section><div class="w"><h2>How the voices are handled</h2><div class="plain">
+<div><ul><li>The painted mouths do not form words, so no line depends on lips. Characters speak when we see their back, their hands or closed eyes.</li><li>At 2:39 the tsar's mouth opens in wonder, so his short line sits there. It will look close, not exact.</li><li>The storyteller is an older, warm, unhurried voice. Baba Yaga is dry and amused, not shouting.</li><li>The Macedonian text is a first draft and needs a native reader's correction before recording.</li></ul></div>
+<div><ul><li>Two finished versions: Macedonian with voices, and one with music and effects only for every other market.</li><li>Music drops under speech and comes back between lines.</li><li>Our studio rule is still “no speech for now”. The spoken version needs the owner's yes, and the quality check must record it.</li></ul></div></div></div></section>
+<section><div class="w"><h2>How it was made</h2><div class="plain">
+<div><ul><li><b>Music:</b> one continuous score by Google's Lyria 4, written to our scene times. Three tries, about $0.30</li><li><b>Voices:</b> Gemini. Storyteller Sulafat, mother Vindemiatrix, stepmother Kore, Vasilisa Leda, Baba Yaga Gacrux, tsar Charon</li><li><b>Sounds:</b> free recordings from BigSoundBank (CC0)</li></ul></div>
+<div><ul><li><b>Needs your ear:</b> the Macedonian accent, the acting and the music. We can measure levels and check words, but not judge taste.</li><li><b>The doll's tune:</b> we asked for it to return, but have not confirmed by ear that it does.</li></ul></div></div></div></section>
+<script>{
+/*DATA*/
+const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),T=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+$('bar').innerHTML=Object.keys(D.shots).map(s=>`<img src="${P[s]}" alt="">`).join('');
+$('talk').innerHTML=D.lines.map(l=>`<i class="${l.who=='N'?'':'c'}" style="left:${l.start/D.len*100}%;width:${l.rate/D.len*100}%"></i>`).join('');
+$('names').innerHTML=D.cues.map((c,i)=>`<a href="#cue${i+1}" style="width:${(c.end-c.start)/D.len*100}%">${E(c.name)}</a>`).join('');
+$('pc').textContent=Math.round(D.lines.reduce((a,l)=>a+l.rate,0)/D.len*100)+'%';
+$('m').innerHTML=D.cues.map((c,i)=>{const L=D.lines.filter(l=>l.start>=c.start&&l.start<c.end);return `<section class="cue" id="cue${i+1}"><div class="w"><h2>${E(c.name)}<small>${T(c.start)} to ${T(c.end)}</small></h2><div class="strip">${c.shots.map(s=>`<img src="${P[s]}" alt="Shot ${s}">`).join('')}</div><div class="two"><div><p><b>Music</b>${E(c.music)}</p><p class="turn"><b>The turning point</b>${E(c.turn)}</p><p><b>Sounds</b>${E(c.effects)}</p></div><ol>${L.map(l=>`<li class="${l.who=='N'?'':'c'}"><time>${T(l.start)}</time><div><em>${E(D.who[l.who])}</em><q lang="mk">${E(l.mk)}</q><span>${E(l.en)}</span><span>${E(l.place)}</span></div></li>`).join('')||'<p class="none">No words here.</p>'}</ol></div></div></section>`}).join('');
+}</script></body></html>
