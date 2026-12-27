@@ -262,3 +262,11 @@ Videos and web pages have no page numbers; minutes are given in the text.
 14. S. Zwerman, J. A. Okun (eds.), *The VES Handbook of Visual Effects*, 2nd ed., Focal Press; excerpt "Acquisition/Shooting", *VFX Voice*, 24 June 2018. https://vfxvoice.com/acquisition-shooting/ (read 27 Dec 2026; the excerpt gives no page numbers)
 15. OpenStreetMap, copyright and licence. https://www.openstreetmap.org/copyright (map data taken 27 Dec 2026). Heights: AWS Terrain Tiles, https://registry.opendata.aws/terrain-tiles/
 16. Photos looked at for shape and colour (not stored in the repository): Atlas Obscura, https://www.atlasobscura.com/places/skopje-fortress; Komoot, https://www.komoot.com/highlight/187812; "Skopje fortress Kale walk & fly tour", preview pictures only, https://www.youtube.com/watch?v=enEYglssyWE; Ermakvagus, https://ermakvagus.com/Europe/Macedonia/Kale%20Fortress/Kale%20Fortress.htm
+
+## 16. Dragon lord, portal and horde: staging (27 Dec)
+Owner request: a crowned fairy dragon, lord of dragon kind, lands on the Kale, casts a spell, a portal opens in the sky and a horde pours out over Skopje.
+- **Fault (owner):** in the first blocking the portal opened behind the dragon and he looked away from it. Cause: the portal was put where the city view was, not where the character looks.
+- **Rule: eyeline first.** Decide what the character looks at, put the event there, then place the camera so that the face or the back of the head and the event are in the same picture. The look comes before the act, the act before its effect.
+- **Rule: measure it.** `probe(i).eye` in `render/previz/kale.html` gives the angle between the head and the event. Limit: under 3 degrees from the moment the act starts. Now: 0.8 degrees at 1.5 s, spell thread starts at 1.9 s.
+- **Three shots, one action each:** `kale_lord` (landing, tail breaks the wall), `kale_spell` (looks up, casts, portal opens), `kale_horde` (over his shoulder, the horde comes toward us).
+- **Design:** the Heroes of Might and Magic IV creature was looked at for general traits only (fairy dragon, feelers, spell caster). No picture of it is used in the scene, an AI step or this repository. Ours: sapphire skin, gold belly, veined violet wings, lit feelers, leaf-shaped tail, seven-point crown.
