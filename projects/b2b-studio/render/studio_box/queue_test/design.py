@@ -141,6 +141,18 @@ elif args[0] == "tail":                                            # the tail br
     for k, s in (("wide", 171), ("near", 171), ("wide", 172), ("near", 172)):
         Q.T.run(Q.still(f"tail_{k}.png", T.format("The camera stands still."), s, 121), f"{P}/tail_{k}_{s}.mp4", f"tail {k} {s}")
     print("TAIL_DONE", flush=True)
+elif args[0] == "bare_tower":                                      # the hero tower without the dragon: start of the sunset landing
+    g = Q.T.edit("p03", 181, False, True, 1.0, 4.0); g["i1"]["inputs"]["image"] = "tail_wide.png"; g["o"]["inputs"]["filename_prefix"] = "qt/hero"
+    g["p"]["inputs"]["prompt"] = "Remove the dragon with its wings, legs and tail from picture 1. The top of the old round stone tower is empty and complete, with its worn battlements, and the wall below shows its pale stones. Behind it only the evening sky, the low sun and the dark mountains. Keep the tower, its size and place, the sky, the sun, the mountains, the light and the framing exactly as they are. Real photograph."
+    g["q"]["inputs"]["prompt"] = "dragon, animal, bird, person, flag, low quality"
+    Q.T.run(g, f"{P}/bare_tower.png", "bare tower"); print("TOWER_DONE", flush=True)
+elif args[0] == "sunset":                                          # the landing on the hero tower: our Emperor in the first and in the last picture
+    for s in (191, 192):
+        g = Q.length(Q.R.ltx("gear", s, False), 121); g["i0"]["inputs"]["image"] = "sunset_first.png"; g["i1"]["inputs"]["image"] = "tail_wide.png"
+        g["p"]["inputs"]["text"] = "An old round stone tower stands against the evening sky with dark mountains far below. A colossal midnight blue dragon with violet wings, a golden throat and dark horns ringed with gold flies toward the tower with slow, heavy wing beats and grows larger. Close above the tower he throws his chest back, spreads his wings wide to brake, and swings his hind legs forward. His claws hit the battlements, his whole weight sinks into his legs, small stones break off and fall, and dust jumps up from the wall. He finds his balance, lowers his body, wraps his thick spiked tail around the tower, opens his wings and lifts his head like a king, with closed mouth. The camera stands still. Real film footage, natural light, heavy weight, natural motion blur."
+        g["o"] = n("SaveVideo", video=["cv", 0], filename_prefix="qt/hero", format="mp4", codec="h264")
+        Q.T.run(g, f"{P}/sunset_{s}.mp4", f"sunset {s}")
+    print("SUNSET_DONE", flush=True)
 elif args[0] == "kale":                                            # settle the pasted Emperor into the photo of the fortress; picture 2 shows him large
     for hold in (.5, .65):
         g = Q.T.edit("p03", 91, True, True, hold, 4.0); g["i1"]["inputs"]["image"] = "kale_paste.jpg"; g["i2"]["inputs"]["image"] = "king_look.jpg"; g["o"]["inputs"]["filename_prefix"] = "qt/hero"
