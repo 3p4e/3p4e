@@ -400,6 +400,9 @@ Do not start with Wan, LoRA training or new hosted models: they serve few shots.
 **Checks added from S10:** motion must have a visible cause; solid parts must not pass through each other (measure this in Blender scenes); still pictures cannot approve a film.
 
 ## 16. Creatures and fantasy: from one picture to a sequence (27 Dec 2026, own box)
+**The film these rules come from was REJECTED by the owner on 27 Dec ("catastrophic"). They avoid some faults; they do not yet make a good creature film.** Never reuse its clips.
+Faults the agent missed or praised, found only in a dense review (8 pictures per second): in flight the body hangs upright like a puppet; the tail is a stub and grows metres on landing; the body roughly doubles in size at touch-down; the battlements vanish; the portal dragon sits like a statue; the horde looks like birds; the second king looks pasted in; the camera hardly moves; no shot shows the real Skopje.
+**So:** (a) one shot must be good and approved by the owner before a second is made; (b) review creature clips at 8 pictures per second for size, tail, legs and posture, not from 16 moments; (c) S14, our model for this, used real drone footage and another video model (hosted). We had neither, so this was never a true replica.
 Built for the dragon film: seven shots, 29 s, about four hours of box time with all tests. Full table of rules and faults: `docs/AI_FILM_TUTORIALS_LEARNINGS_PART3_2026-12-26.md`, section 17.2. Tools: `render/studio_box/queue_test/`.
 1. **Picture first, no 3D animation.** A 3D-guided dragon moved like a robot and was rejected by the owner. The video model makes the movement from a good picture and a short text with one action.
 2. **Design the creature as a picture and let the owner choose** before any clip. Its crown grows out of its own horns.
