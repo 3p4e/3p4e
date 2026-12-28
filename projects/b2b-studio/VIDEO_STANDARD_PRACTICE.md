@@ -465,3 +465,22 @@ Same single start picture (owner's keyframe 2, dragon large and from the side), 
 
 ### 16.4 End picture for the swoop on our own box: rejected (28 Dec 2026)
 Qwen-Image-Edit-2511, 6 pictures, 40 steps, about 5 minutes each on an RTX 6000 Ada (use a faster card or fewer steps). No picture shows a real banked turn. It changed daylight to sunset, painted gold bands on the wings, dropped the front legs on the flying dragons, and in three pictures made him stand on the wall. Wording fault of mine: "low golden sun" invited the sunset. For creature poses the owner's Gemini pictures stay the source; Qwen is for small repairs. New prompt: `hero_test/GEMINI_PROMPT_SWOOP_END.txt`.
+
+### 16.5 Dive, turn, landing as three shots (28 Dec 2026): the way that works
+LTX-2.5 full, 8 clips on an RTX PRO 6000 S (Japan, $1.38/h): about 190 to 240 s per 73 to 97 frames, 11 minutes to load the model alone. Prompts `hero_test/pass.txt`, `bank.txt`, queue `q_bank.sh`, edit `rough_edit.sh`. The owner's banked-turn picture has another camera than keyframe 2, so it became its own shot.
+
+| Clip | Picture | Result |
+|---|---|---|
+| **P 2** | keyframe 2 as start | **best swoop**: beat, rise, tip over, plunge past the camera; first 0.5 s frozen, fast part blurred |
+| P 1 | same, other seed | alive, but hovers upright; end blurred |
+| **B 2** | turn picture as start | best turn between 1 and 3 s; first second slow |
+| B 1 | same, other seed | good climb at the end; body stretches in the middle |
+| M 1, M 2 | turn picture in the middle, strength 1.0 | place perfect, but hangs over 1 s in the pose; M 2 has the best entrance |
+| M 3, M 4 | same, strength 0.6 and 0.4 | still hangs: looser does not help |
+
+- **The place held in all 8 clips** once the prompt said the camera stands still and named what stays in place.
+- **A picture in the middle of a shot makes the creature pose there**, at any strength tested. Use pictures as the start only, then cut off the first half to full second.
+- **Shots of 3 to 4 seconds, one or two actions, two seeds.** Cut out the best 1 to 2 seconds of each.
+- **Screen direction joins shots:** he leaves to the left, the next shot enters from the right flying left.
+- Two takes that pass through the same picture can be joined there; speed the hang up 2 to 3 times.
+- Still to solve: he turns left, but lands facing right; wing colour differs between the shots; nose near the stones; soft face at speed.
