@@ -462,3 +462,6 @@ Same single start picture (owner's keyframe 2, dragon large and from the side), 
 - **One or two actions per 5 seconds.** Five actions broke three of the four clips in the middle.
 - **Default stays LTX for this film:** about 7 times faster than Wan at full steps, sharper, so more seeds for the same money. Two seeds each is a hint, not a ranking; the two Wan clips also differ in steps.
 - Downloading both models took about 27 minutes. Load one model per rental unless a comparison is the goal.
+
+### 16.4 End picture for the swoop on our own box: rejected (28 Dec 2026)
+Qwen-Image-Edit-2511, 6 pictures, 40 steps, about 5 minutes each on an RTX 6000 Ada (use a faster card or fewer steps). No picture shows a real banked turn. It changed daylight to sunset, painted gold bands on the wings, dropped the front legs on the flying dragons, and in three pictures made him stand on the wall. Wording fault of mine: "low golden sun" invited the sunset. For creature poses the owner's Gemini pictures stay the source; Qwen is for small repairs. New prompt: `hero_test/GEMINI_PROMPT_SWOOP_END.txt`.
