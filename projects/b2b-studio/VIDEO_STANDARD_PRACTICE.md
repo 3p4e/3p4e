@@ -490,3 +490,17 @@ The first try at the new landing brought **no clips**. A picture got stuck betwe
 - `shoot.py` checks that every file has arrived, prints each state, fetches each clip as soon as it is done, and always destroys the box at the end.
 - It stops the round when the box is not up in 8 minutes, a file fails 3 times, the box is silent for 4 minutes, the models are not ready in 18 minutes, or no clip comes for 14 minutes. Tested with simulated failures, not yet on a real box.
 - Never send errors to `/dev/null` in a paid run. Look at the first clip before trusting the rest.
+
+### 16.7 New landing (28 Dec 2026): four clips, rough edit 2
+First real round with `shoot.py`: box up to destroyed in 24 minutes (Japan, RTX PRO 6000 S, $1.34/h), 190 to 203 s per 73 frames, all four fetched. One machine in Switzerland could not start its container and was dropped after 5 minutes; the runner now sees that error itself. Prompt `touch.txt`, queue `q_touch.sh`, edit `rough_edit_2.sh`.
+
+| Clip | Pictures | Result |
+|---|---|---|
+| **T 1** | braking picture as start | **best touchdown**: feet first, dust, low crouch with the nose off the stones, rises with open wings; walks to the camera and one wing turns grey after 2 s |
+| **E 2** | start, and landed picture as last frame | **best finish**: tail settles, wings fold, proud stand; nose on the stones 0.75 to 1.4 s |
+| E 1 | same, other seed | drops without hovering; nose on the stones 0.6 to 1.5 s |
+| T 2 | start only | head stays high, but the neck grows far too long |
+
+- **A picture as the last frame gives a sure end pose** and causes no hanging. A start picture alone gives the better action. Make both and cut from one to the other.
+- **Hide a join in the same view by cutting closer** (here 1.5 times), at the moment both takes do the same thing (wings folding). The enlargement costs some sharpness.
+- "Head stays high" in the prompt was followed in 1 of 4 clips.
