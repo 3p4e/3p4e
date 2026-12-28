@@ -484,3 +484,9 @@ LTX-2.5 full, 8 clips on an RTX PRO 6000 S (Japan, $1.38/h): about 190 to 240 s 
 - **Screen direction joins shots:** he leaves to the left, the next shot enters from the right flying left.
 - Two takes that pass through the same picture can be joined there; speed the hang up 2 to 3 times.
 - Still to solve: he turns left, but lands facing right; wing colour differs between the shots; nose near the stones; soft face at speed.
+
+### 16.6 The lost hour (28 Dec 2026): use `render/studio_box/shoot.py` for every rented round
+The first try at the new landing brought **no clips**. A picture got stuck between the relay and the box at 02:20 UTC; the start script ignored it, and the watcher then hid every error until its 65 minutes were over. The box destroyed itself at 60 minutes. Shared Vast credit went from 8.72 to 6.81. Whether anything rendered is unknown: no log was fetched.
+- `shoot.py` checks that every file has arrived, prints each state, fetches each clip as soon as it is done, and always destroys the box at the end.
+- It stops the round when the box is not up in 8 minutes, a file fails 3 times, the box is silent for 4 minutes, the models are not ready in 18 minutes, or no clip comes for 14 minutes. Tested with simulated failures, not yet on a real box.
+- Never send errors to `/dev/null` in a paid run. Look at the first clip before trusting the rest.
