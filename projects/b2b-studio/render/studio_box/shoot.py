@@ -24,6 +24,8 @@ def shoot(v, ID, out, clips, files):
     while True:
         i = v.call(f"/instances/{ID}/").get("instances") or {}; p = (i.get("ports") or {}).get("22/tcp")
         if i.get("actual_status") == "running" and p: A = [str(i["public_ipaddr"]).strip(), str(p[0]["HostPort"])]; break
+        m = str(i.get("status_msg") or "").strip()
+        if "Error response" in m or "failed to" in m: raise Stop("the machine cannot start: " + m[:120])
         if time.time() > end: raise Stop("box not up in 8 min")
         time.sleep(TICK / 2)
     say("box up"); tries("key", 3, "key", str(ID), want="attached"); tries("login", 12, "run", *A, "mkdir -p /workspace/k; echo IN", want="IN", t=30)
