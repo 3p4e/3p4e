@@ -504,3 +504,6 @@ First real round with `shoot.py`: box up to destroyed in 24 minutes (Japan, RTX 
 - **A picture as the last frame gives a sure end pose** and causes no hanging. A start picture alone gives the better action. Make both and cut from one to the other.
 - **Hide a join in the same view by cutting closer** (here 1.5 times), at the moment both takes do the same thing (wings folding). The enlargement costs some sharpness.
 - "Head stays high" in the prompt was followed in 1 of 4 clips.
+
+### 16.8 HappyWan (29 Dec 2026): closed, cannot run on Vast
+Full research, prices, terms and prompt rules: `docs/HAPPYWAN_RESEARCH_2026-12-29.md`. Hosted only; a test needs the owner's yes. Console-trial clips may not be used commercially. Prompt rules we adopt for LTX now: key action = move, direction, force, reaction; the next shot opens in the direction where the last one ended; place anchored to fixed objects; light source named.
