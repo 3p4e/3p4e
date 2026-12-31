@@ -1,5 +1,5 @@
 # MAGI-2: can we use it on Vast? (31 Dec 2026)
-Source: owner's pasted transcript of "MAGI-2 Is Out in ComfyUI!" (Stuubzzz Creative Studios, YouTube cWXka1ETJN0) [V], checked against the maker's pages. The pictures of the video were not seen (YouTube refuses this machine). Nothing here was run by us.
+Source: owner's pasted transcript of "MAGI-2 Is Out in ComfyUI!" (Stuubzzz Creative Studios, YouTube cWXka1ETJN0) [V], checked against the maker's pages. The pictures of the video were not seen (YouTube refuses this machine). The research part was written before our own test; **our test of the preview is in the next section.**
 
 ## Answer
 | | MAGI-2 (full) | MAGI-2 preview |
@@ -7,12 +7,28 @@ Source: owner's pasted transcript of "MAGI-2 Is Out in ComfyUI!" (Stuubzzz Creat
 | Released, size | 28 Dec 2026, 482B | Aug 2026, 114B |
 | Runs on our 96 GB card | yes, in community 1/2/4-bit packs [3][4] | yes, community 4-bit pack [6] |
 | Licence | **non-commercial** [1] | **Apache 2.0** (licence file read in the maker's code repository) [5] |
-| Our decision | **not used, not even tested**, until written permission | candidate for one test |
+| Our decision | **not used, not even tested**, until written permission | **tested 31 Dec: use it for creature flight and landing shots** |
 
 **Why the full model is off:** the licence counts as commercial any use by a for-profit organisation, "including internal technology selection", testing, demonstrations and promotion, paid or not. The films it makes are covered too [1]. Our dragon film promotes the studio. Permission: opensource@sand.ai.
 
+## Our test of the preview (31 Dec 2026, RTX PRO 6000 96 GB, Vast, Japan)
+Setup: ComfyUI 77a66bf, pack comfyui-magi2-native dc3b745, NVFP4 weights, 896x512, 12.5 pictures a second, 50 steps, 10 s. Scripts: `render/studio_box/magi_test/`. All clips judged by one reviewer from stills taken 8 times a second; one or two takes per shot, so this is a strong hint, not proof. All are tests, none passed the QA gate.
+
+| Clip | Seed | Good | Faults |
+|---|---|---|---|
+| Turn 1 | 1201 | real flight, body intact, better than our LTX turn | wings pale, dust smear, camera follows, leaves to the left |
+| Turn 2 (prompt: full circle, return to the right) | 1202 | whole circle, comes back at the camera, body holds 10 s | 3.5 to 6.5 s wrong flat city and orange light, second flag tower, pale wings 2.5 to 6 s, few wing beats. Use 0 to 3 s and from 7.5 s |
+| Landing 1 | 1301 | better than LTX, stays one dragon | touches down twice, neck grows, last 3 s still |
+| Landing 2 (prompt: one single impact) | 1302 | one hit, stones with it, camera fixed, neck right | round boulders from nowhere, wall undamaged, still ending. Use 0.4 to 6.5 s |
+| Landing 3 (prompt: crater and cracks that stay, looks up at the end) | 1303 | damage stays, many small stones, slow look up into the sky | stones about 0.5 s after touchdown, neck too long from about 2.5 s |
+
+- **Time and cost:** 987 to 1014 s per small clip (about 17 min, $0.38 at $1.39 an hour); its own 1080p finish 1098 s more (18 min, clip then $0.76). Loading a new box about 17 min, $0.60.
+- **Its 1080p finish is not usable:** scales, stones and city get a knitted texture, and a white strip appears on the right edge. A sharp version is the open problem; idea to test: LTX-2.5 video to video on the small clip.
+- **Prompt lessons:** it follows a written change well. "One single impact", "the cracks stay in the wall" and "comes back to the right" all worked at the first try. State the end of the action, otherwise the last 3 to 4 s stand still. "Fixed camera" is obeyed in landings, not in long flight. "His neck keeps its length" worked once and failed once.
+- **Always 10 s:** plan for cutting out 3 to 6 good seconds.
+
 ## How good
-Blind votes, picture to video, Artificial Analysis, read 29 Dec [2]: MAGI-2 1156, seventh, best open model; HappyWan 1184; LTX-2.5 Pro 914. That is the full hosted model. The compressed packs and **the preview are not in those numbers**: the preview's quality is unknown to us.
+Blind votes, picture to video, Artificial Analysis, read 29 Dec [2]: MAGI-2 1156, seventh, best open model; HappyWan 1184; LTX-2.5 Pro 914. That is the full hosted model. The compressed packs and **the preview are not in those numbers**: the preview is not ranked there; our own test is above.
 
 ## Speed, full model
 - 896x512, 25 fps, 5 s, RTX PRO 6000 with 264 GB RAM: 15.8 s a step, 16 steps [4]. 1280x720: about 43 s a step.
