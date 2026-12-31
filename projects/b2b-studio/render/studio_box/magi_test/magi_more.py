@@ -14,6 +14,14 @@ magi.SHOTS["T2"] = ("bank.jpg", 1202, cap(
      ("7.0-10.0", "He comes out of the turn flying to the right, back towards the fortress wall, growing larger, wings open in a fast glide, head forward, eyes on the wall.", BG, CAM)],
     "The dragon in mid-air in a banked turn above the wall, seen from the side, heading left."))
 for new, old, seed in (("L3", "L2", 1303), ("T3", "T2", 1203)): magi.SHOTS[new] = (magi.SHOTS[old][0], seed, magi.SHOTS[old][2])   # same shot, other seed
+def swap(text, *pairs):
+    for x, y in pairs: assert text.count(x) == 1, x; text = text.replace(x, y)
+    return text
+# after take 1: broken paving that stays broken, many small stones, and something to do at the end
+magi.SHOTS["L3"] = ("f_flare2.jpg", 1303, swap(magi.SHOTS["L2"][2],
+    ("the stones crack under the claws, dust bursts outward, broken stones fly off the edge and fall.", "the paving under the claws shatters and sinks into a shallow crater with long cracks, dust bursts outward, many small and fist-sized pieces of stone spray low to the sides and rain over the edge."),
+    ("the last stones roll over the edge.", "the last pieces roll over the edge; the crater and the cracks stay in the wall."),
+    ("lifts his head and turns his gaze over the city. His neck keeps its length.", "looks over the city, then slowly raises his head and looks up into the dark clouds above it, the jaw opening slightly. His neck keeps its length.")))
 if __name__ == "__main__":
     end = float(sys.argv[1])
     while f"clips/{os.environ.get('AFTER', 'T_1080')}.mp4" not in open(W + "/q.log").read(): time.sleep(2)
