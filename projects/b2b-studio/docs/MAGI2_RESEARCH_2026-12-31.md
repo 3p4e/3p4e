@@ -25,6 +25,7 @@ Setup: ComfyUI 77a66bf, pack comfyui-magi2-native dc3b745, NVFP4 weights, 896x51
 - **Time and cost:** 987 to 1014 s per small clip (about 17 min, $0.38 at $1.39 an hour); its own 1080p finish 1098 s more (18 min, clip then $0.76). Loading a new box about 17 min, $0.60.
 - **Its 1080p finish is not usable:** scales, stones and city get a knitted texture, and a white strip appears on the right edge. A sharp version is the open problem; idea to test: LTX-2.5 video to video on the small clip.
 - **Prompt lessons:** it follows a written change well. "One single impact", "the cracks stay in the wall" and "comes back to the right" all worked at the first try. State the end of the action, otherwise the last 3 to 4 s stand still. "Fixed camera" is obeyed in landings, not in long flight. "His neck keeps its length" worked once and failed once.
+- **Rough edit 3** (`magi_test/rough_edit_3.sh`, 9.3 s): turn 2, landing 3, then a close shot from LTX (E_2), because landing 3 shows the long neck up close. ffmpeg in-between pictures (12.5 to 25 a second) are fine in the turn but tear the wings and double the flag in the landing beat: check every picture of fast movement before using them.
 - **Always 10 s:** plan for cutting out 3 to 6 good seconds.
 
 ## How good
