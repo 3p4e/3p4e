@@ -1,0 +1,26 @@
+#!/usr/bin/env python3
+"""More takes on a running box, after the 1080p turn: magi_more.py END_EPOCH NAME[:1080] ... A file /workspace/SKIP_<clip> leaves that clip out."""
+import os, shutil, sys, time
+import magi, magi_l2
+from magi import cap, W, run, graph
+CAM = "Wide shot from the wall. The camera turns smoothly to the left with him and keeps both him and the flag tower in frame."
+BG = "The storm clouds drift steadily to the right, the flag flutters hard, dry grass bends in the wind, the city lies clear and sharp below."
+magi.SHOTS["T2"] = ("bank.jpg", 1202, cap(
+    "Starting from the first frame, the dragon banks at speed past the fortress wall, passes behind the flag tower in a wide circle over the city and comes back towards the wall, now flying to the right.",
+    "The king circles his fortress before he lands: speed, weight, control.",
+    [("0.0-2.0", "He drives forward to the left at high speed in a steep bank. The raised wing comes down in one deep stroke, he levels out, neck stretched forward, hind legs trailing, tail following late. The wings are thick opaque leather, deep dark red from both sides in sun and in shade. A thin veil of dust lifts from the top of the wall and is gone.", BG, CAM),
+     ("2.0-4.5", "Two powerful wing beats with a wide reach to both sides, his head always clear in front of the wings. He passes the flag tower on its far side, over the city, moving forward the whole time.", BG, CAM),
+     ("4.5-7.0", "Above the city he leans into a wide turn to the right, one wing low and one wing high, the neck bending into the curve and the body following in one long arc.", BG, CAM),
+     ("7.0-10.0", "He comes out of the turn flying to the right, back towards the fortress wall, growing larger, wings open in a fast glide, head forward, eyes on the wall.", BG, CAM)],
+    "The dragon in mid-air in a banked turn above the wall, seen from the side, heading left."))
+if __name__ == "__main__":
+    end = float(sys.argv[1])
+    while "clips/T_1080.mp4" not in open(W + "/q.log").read(): time.sleep(2)
+    for a in sys.argv[2:]:
+        name, _, big = a.partition(":"); n = f"{name}_{'1080' if big else '540'}"; t = time.time()
+        if os.path.exists(f"{W}/SKIP_{n}"): print(f"FAIL clips/{n}.mp4 left out on purpose", flush=True); continue
+        if end - t < 19.5 * 60: print(f"FAIL clips/{n}.mp4 no time left", flush=True); continue
+        h = run("127.0.0.1:8188", graph(name, bool(big)))
+        f = [x for o in h["outputs"].values() for v in o.values() if isinstance(v, list) for x in v if isinstance(x, dict) and str(x.get("filename", "")).endswith(".mp4")]
+        if h["status"]["status_str"] == "success" and f: shutil.copy(f"{W}/ComfyUI/output/{f[0]['subfolder']}/{f[0]['filename']}", f"{W}/clips/{n}.mp4"); print(f"OK clips/{n}.mp4 {int(time.time() - t)} s", flush=True)
+        else: print(f"FAIL clips/{n}.mp4", str([m[1].get("exception_message") for m in h["status"]["messages"] if m[0] == "execution_error"])[:400], flush=True)
