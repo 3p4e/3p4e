@@ -6,6 +6,7 @@ ready in 18 min, or no new clip for 14 min. Every state is printed with the time
 import hashlib, os, subprocess, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, "../../tools"))
 BOX = os.environ.get("BOX_PY", os.path.join(HERE, "box.py")); TICK = float(os.environ.get("TICK", 15)); MIN = 4 * TICK
+READY, QUIET = float(os.environ.get("READY_MIN", 18)), float(os.environ.get("CLIP_MIN", 14))   # raise CLIP_MIN for slow models
 class Stop(Exception): pass
 def say(*a): print(time.strftime("%H:%M:%S", time.gmtime()), *a, flush=True)
 def box(*a, t=60):
@@ -35,7 +36,7 @@ def shoot(v, ID, out, clips, files):
     got, seen, begin, last_new, last_ok, note = set(), "", time.time(), None, time.time(), 0
     while len(got) < len(clips):
         time.sleep(TICK); now = time.time()
-        c, o, e = box("run", *A, "cd /workspace; echo STATE; ls LTX_DL LTX_ENV 2>/dev/null; du -sm ltx | cut -f1; grep -h BAD setup.log; cat q.log", t=45)
+        c, o, e = box("run", *A, "cd /workspace; echo STATE; ls LTX_DL LTX_ENV 2>/dev/null; du -sm ltx | cut -f1; grep -h BAD setup.log; cat q.log; tail -c 300 comfy.log 2>/dev/null | tr '\\r' '\\n' | tail -n 1", t=45)
         if c or "STATE" not in o:
             say("no answer:", e or o[-100:])
             if now - last_ok > 4 * MIN: raise Stop("box silent for 4 min")
@@ -45,7 +46,7 @@ def shoot(v, ID, out, clips, files):
         seen = o
         if "BAD" in o: raise Stop("a model file is damaged")
         if ready and last_new is None: last_new = now; say("models ready")
-        if not ready and now - begin > 18 * MIN: raise Stop("models not ready in 18 min")
+        if not ready and now - begin > READY * MIN: raise Stop(f"models not ready in {READY:.0f} min")
         for n in clips:
             if n in got: continue
             if f"FAIL clips/{n}.mp4" in o: say("FAILED on the box:", n); got.add(n); last_new = now; continue
@@ -53,7 +54,7 @@ def shoot(v, ID, out, clips, files):
                 d = f"{out}/{n}.mp4"; c, _, e = box("get", *A, f"/workspace/clips/{n}.mp4", d, t=240)
                 if c == 0 and os.path.exists(d): say("SAVED", n, sha(d)[:12]); got.add(n); last_new = time.time()   # box.py get checks the sha256
                 else: say("fetch", n, "again:", e)
-        if last_new and time.time() - last_new > 14 * MIN: raise Stop("no new clip for 14 min")
+        if last_new and time.time() - last_new > QUIET * MIN: raise Stop(f"no new clip for {QUIET:.0f} min")
 
 if __name__ == "__main__":
     import vast_box as v
