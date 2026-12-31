@@ -14,6 +14,7 @@ magi.SHOTS["T2"] = ("bank.jpg", 1202, cap(
      ("7.0-10.0", "He comes out of the turn flying to the right, back towards the fortress wall, growing larger, wings open in a fast glide, head forward, eyes on the wall.", BG, CAM)],
     "The dragon in mid-air in a banked turn above the wall, seen from the side, heading left."))
 for new, old, seed in (("L3", "L2", 1303), ("T3", "T2", 1203)): magi.SHOTS[new] = (magi.SHOTS[old][0], seed, magi.SHOTS[old][2])   # same shot, other seed
+magi.SHOTS["N"] = ("nye.jpg", 2701, "")   # New Year film, text comes from magi_nye.py
 def swap(text, *pairs):
     for x, y in pairs: assert text.count(x) == 1, x; text = text.replace(x, y)
     return text
@@ -29,7 +30,9 @@ if __name__ == "__main__":
         name, _, big = a.partition(":"); n = f"{name}_{'1080' if big else '540'}"; t = time.time()
         if os.path.exists(f"{W}/SKIP_{n}"): print(f"FAIL clips/{n}.mp4 left out on purpose", flush=True); continue
         if end - t < 18 * 60: print(f"FAIL clips/{n}.mp4 no time left", flush=True); continue
-        h = run("127.0.0.1:8188", graph(name, bool(big)))
+        g = graph(name, bool(big))
+        if name == "N": import magi_nye; g = magi_nye.change(g)
+        h = run("127.0.0.1:8188", g)
         f = [x for o in h["outputs"].values() for v in o.values() if isinstance(v, list) for x in v if isinstance(x, dict) and str(x.get("filename", "")).endswith(".mp4")]
         if h["status"]["status_str"] == "success" and f: shutil.copy(f"{W}/ComfyUI/output/{f[0]['subfolder']}/{f[0]['filename']}", f"{W}/clips/{n}.mp4"); print(f"OK clips/{n}.mp4 {int(time.time() - t)} s", flush=True)
         else: print(f"FAIL clips/{n}.mp4", str([m[1].get("exception_message") for m in h["status"]["messages"] if m[0] == "execution_error"])[:400], flush=True)
