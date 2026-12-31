@@ -6,6 +6,7 @@ ready in 18 min, or no new clip for 14 min. Every state is printed with the time
 import hashlib, os, subprocess, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, "../../tools"))
 BOX = os.environ.get("BOX_PY", os.path.join(HERE, "box.py")); TICK = float(os.environ.get("TICK", 15)); MIN = 4 * TICK
+RESUME = os.environ.get("RESUME") == "1"
 READY, QUIET = float(os.environ.get("READY_MIN", 18)), float(os.environ.get("CLIP_MIN", 14))   # raise CLIP_MIN for slow models
 class Stop(Exception): pass
 def say(*a): print(time.strftime("%H:%M:%S", time.gmtime()), *a, flush=True)
@@ -29,7 +30,9 @@ def shoot(v, ID, out, clips, files):
         if "Error response" in m or "failed to" in m: raise Stop("the machine cannot start: " + m[:120])
         if time.time() > end: raise Stop("box not up in 8 min")
         time.sleep(TICK / 2)
-    say("box up"); tries("key", 3, "key", str(ID), want="attached"); tries("login", 12, "run", *A, "mkdir -p /workspace/k; echo IN", want="IN", t=30)
+    say("box up")
+    if not RESUME: tries("key", 3, "key", str(ID), want="attached")   # RESUME=1: take over a running box, the key is already there
+    tries("login", 12, "run", *A, "mkdir -p /workspace/k; echo IN", want="IN", t=30)
     for f in files:
         src, dst = f.rsplit(":", 1); tries(f"send {dst}", 3, "put", *A, src, f"/workspace/{dst}", want="sent"); say("sent", dst)
     tries("start", 3, "run", *A, "cd /workspace; bash setup.sh; [ -f q.log ] || (setsid nohup bash q.sh > q.log 2>&1 < /dev/null &); echo STARTED", want="STARTED"); say("setup and queue started")
