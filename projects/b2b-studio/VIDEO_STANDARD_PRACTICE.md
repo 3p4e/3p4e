@@ -513,6 +513,14 @@ Full research, prices, terms and prompt rules: `docs/HAPPYWAN_RESEARCH_2026-12-2
 ### 16.9 MAGI-2 (31 Dec 2026): full model off (licence), preview tested
 Details: `docs/MAGI2_RESEARCH_2026-12-31.md`. The full model's licence forbids any business use, tests included, without written permission. The August preview is Apache 2.0 and fits a 96 GB card. **Our test: better movement and anatomy than LTX-2.5 on the dragon's turn and landing; use LTX for short, quick shots and when the last picture must be exact.** Always 10 s, about 17 min and $0.38 per small clip; its 1080p finish gives a knitted texture, so do not pay for it. Write one single impact, damage that stays, and an action for the last seconds. It also blew up a readable "2026" and formed a readable "2027" in one uncut shot from text alone: **test the hardest story link first, in one shot, with an invented person, before any likeness work.** New rentals still need the owner's yes. **Check the licence of every new open model before renting for it.** Prompt rules added for creatures: name the anatomy ("two large leathery bat-like wings"), give every effect a target it hits, give the background its own motion, state the shot size.
 
+**New Year test, 31 Dec 2026 (two 9:16 takes, about $1.30 with loading, NVIDIA RTX PRO 6000 at $1.34/h):**
+- **Grey previz first, before any paid take.** Built free in three.js, it showed three layout faults of an upright shot (person hides the middle of the numbers, trail behind the body, feet cut at the end) while they cost nothing to fix.
+- **Repeat body direction in every time block.** "Keeps walking" once was not enough: she turned round. "Face and chest towards us" in each block kept her front-on.
+- **State the starting condition of anything that changes.** "Dark and unlit" plus "only at this moment ... catches fire" stopped the trail from burning before its cause.
+- **Give the end size as a share of the picture height** ("about a quarter"). "Very wide" alone made the person a dot.
+- **Stop a running take as soon as the one before it shows a prompt fault**: correct the prompt and restart; it cost about one minute here.
+- Still open: numbers that burst out of shrapnel instead of fading in like a sign.
+
 ### 16.10 SANA-Video 2.5 (31 Dec 2026): not used
 Details: `docs/SANA_VIDEO_2.5_RESEARCH_2026-12-31.md`. The fast version was trained with MiniMax H3 and NVIDIA's pages disagree on its licence, so it counts as H3 material (section 6). It is no faster than LTX-2.5 distilled and lost a blind test on action shots. Adopted for every model comparison: **same prompt and seeds, order shuffled, choose in motion before looking at the key.** Check the licence of a distilled model's teacher too.
 

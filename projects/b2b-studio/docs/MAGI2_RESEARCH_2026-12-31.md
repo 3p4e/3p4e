@@ -23,6 +23,8 @@ Setup: ComfyUI 77a66bf, pack comfyui-magi2-native dc3b745, NVFP4 weights, 896x51
 | Landing 3 (prompt: crater and cracks that stay, looks up at the end) | 1303 | damage stays, many small stones, slow look up into the sky | stones about 0.5 s after touchdown, neck too long from about 2.5 s |
 
 | New Year test A (`nye_test/magi_nye.py`, text only, invented woman, 16:9) | 2701 | in one uncut shot: "2026" readable, blast cracks and removes all four numbers, "2027" readable in fire; she keeps walking, fire lights the wet ground | 2027 is written digit by digit from the left, not drawn out of the fireball; it gets a plinth; fire already at the numbers at 0 s; round mushroom cloud; she covers part of the middle digits |
+| New Year test B, take 1 (text only, invented woman, 9:16) | 2711 | whole story in one uncut shot: throw, trail, blast, shrapnel, readable "2027", pull-back. Faults: she spins and shows her back, trail burns before the throw, weak throw, ends about 1/10 of the picture height, "2027" fades in digit by digit |
+| New Year test B, take 2 (same, prompt corrected) | 2712 | all four corrected faults fixed: high throw over the shoulder, trail lights where the lighter lands, front view throughout, ends about 1/4 of the height. Left: "2027" fades in like a sign, smoke puff in the air at the lighter, a few red glints on the trail at the start, feet at the picture edge at the end |
 
 - **Written numbers work:** both years were readable on the first try from text alone. LTX-2.5 could not do this change in one shot.
 - **Time and cost:** 987 to 1014 s per small clip (about 17 min, $0.38 at $1.39 an hour); its own 1080p finish 1098 s more (18 min, clip then $0.76). Loading a new box about 17 min, $0.60.
