@@ -22,6 +22,9 @@ Setup: ComfyUI 77a66bf, pack comfyui-magi2-native dc3b745, NVFP4 weights, 896x51
 | Landing 2 (prompt: one single impact) | 1302 | one hit, stones with it, camera fixed, neck right | round boulders from nowhere, wall undamaged, still ending. Use 0.4 to 6.5 s |
 | Landing 3 (prompt: crater and cracks that stay, looks up at the end) | 1303 | damage stays, many small stones, slow look up into the sky | stones about 0.5 s after touchdown, neck too long from about 2.5 s |
 
+| New Year test A (`nye_test/magi_nye.py`, text only, invented woman, 16:9) | 2701 | in one uncut shot: "2026" readable, blast cracks and removes all four numbers, "2027" readable in fire; she keeps walking, fire lights the wet ground | 2027 is written digit by digit from the left, not drawn out of the fireball; it gets a plinth; fire already at the numbers at 0 s; round mushroom cloud; she covers part of the middle digits |
+
+- **Written numbers work:** both years were readable on the first try from text alone. LTX-2.5 could not do this change in one shot.
 - **Time and cost:** 987 to 1014 s per small clip (about 17 min, $0.38 at $1.39 an hour); its own 1080p finish 1098 s more (18 min, clip then $0.76). Loading a new box about 17 min, $0.60.
 - **Its 1080p finish is not usable:** scales, stones and city get a knitted texture, and a white strip appears on the right edge. A sharp version is the open problem; idea to test: LTX-2.5 video to video on the small clip.
 - **Prompt lessons:** it follows a written change well. "One single impact", "the cracks stay in the wall" and "comes back to the right" all worked at the first try. State the end of the action, otherwise the last 3 to 4 s stand still. "Fixed camera" is obeyed in landings, not in long flight. "His neck keeps its length" worked once and failed once.
