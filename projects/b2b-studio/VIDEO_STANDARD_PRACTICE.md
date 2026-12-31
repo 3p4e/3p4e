@@ -515,3 +515,5 @@ Details: `docs/MAGI2_RESEARCH_2026-12-31.md`. The full model's licence forbids a
 
 ### 16.10 SANA-Video 2.5 (31 Dec 2026): not used
 Details: `docs/SANA_VIDEO_2.5_RESEARCH_2026-12-31.md`. The fast version was trained with MiniMax H3 and NVIDIA's pages disagree on its licence, so it counts as H3 material (section 6). It is no faster than LTX-2.5 distilled and lost a blind test on action shots. Adopted for every model comparison: **same prompt and seeds, order shuffled, choose in motion before looking at the key.** Check the licence of a distilled model's teacher too.
+
+**Hot machines (31 Dec 2026).** A Singapore box (machine 160874) sat at 84 to 86 °C and ran at 870 to 1027 of 2430 MHz: 47 s per step instead of about 19. Vast shows no temperature in the offers. In the first 2 to 3 minutes of the first clip read `nvidia-smi --query-gpu=clocks.sm,temperature.gpu,power.draw --format=csv`; if the clock is below half of the maximum and the step time keeps rising, destroy the box and take another machine (other `machine_id`). Count the paid traffic too: 150 GB of models cost $0.40 there and about $0.20 in Japan.

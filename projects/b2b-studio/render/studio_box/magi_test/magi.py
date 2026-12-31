@@ -2,7 +2,7 @@
 """MAGI-2 preview (Apache 2.0) test on one 96 GB card, picture to video, no sound decoder. Runs on the box: magi.py [host:port]; `magi.py graph` prints the graphs.
 First pass: 10 s, 896x512, 12.5 fps, 50 steps. Finish: 1920x1088, 25 fps, 5 steps, from the same sampled clip (ComfyUI keeps it in its cache)."""
 import json, os, shutil, sys, time, urllib.request
-STEPS = int(os.environ.get("STEPS", 50)); W = os.environ.get("WORK", "/workspace"); LIMIT = float(os.environ.get("LIMIT_MIN", 95)); NEED = 22
+STEPS = int(os.environ.get("STEPS", 50)); W = os.environ.get("WORK", "/workspace"); LIMIT = float(os.environ.get("LIMIT_MIN", 83)); NEED = 19
 
 LOOK = ("one colossal dragon, several times larger than a horse: midnight blue scales, golden belly plates, two long dark horns with gold bands, a long strong neck, four muscular legs with claws, "
         "a long tapering tail, and two very large leathery bat-like wings, each with a thick arm bone, long finger bones and dark red skin stretched between them")
