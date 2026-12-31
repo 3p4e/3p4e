@@ -13,13 +13,14 @@ magi.SHOTS["T2"] = ("bank.jpg", 1202, cap(
      ("4.5-7.0", "Above the city he leans into a wide turn to the right, one wing low and one wing high, the neck bending into the curve and the body following in one long arc.", BG, CAM),
      ("7.0-10.0", "He comes out of the turn flying to the right, back towards the fortress wall, growing larger, wings open in a fast glide, head forward, eyes on the wall.", BG, CAM)],
     "The dragon in mid-air in a banked turn above the wall, seen from the side, heading left."))
+for new, old, seed in (("L3", "L2", 1303), ("T3", "T2", 1203)): magi.SHOTS[new] = (magi.SHOTS[old][0], seed, magi.SHOTS[old][2])   # same shot, other seed
 if __name__ == "__main__":
     end = float(sys.argv[1])
-    while "clips/T_1080.mp4" not in open(W + "/q.log").read(): time.sleep(2)
+    while f"clips/{os.environ.get('AFTER', 'T_1080')}.mp4" not in open(W + "/q.log").read(): time.sleep(2)
     for a in sys.argv[2:]:
         name, _, big = a.partition(":"); n = f"{name}_{'1080' if big else '540'}"; t = time.time()
         if os.path.exists(f"{W}/SKIP_{n}"): print(f"FAIL clips/{n}.mp4 left out on purpose", flush=True); continue
-        if end - t < 19.5 * 60: print(f"FAIL clips/{n}.mp4 no time left", flush=True); continue
+        if end - t < 18 * 60: print(f"FAIL clips/{n}.mp4 no time left", flush=True); continue
         h = run("127.0.0.1:8188", graph(name, bool(big)))
         f = [x for o in h["outputs"].values() for v in o.values() if isinstance(v, list) for x in v if isinstance(x, dict) and str(x.get("filename", "")).endswith(".mp4")]
         if h["status"]["status_str"] == "success" and f: shutil.copy(f"{W}/ComfyUI/output/{f[0]['subfolder']}/{f[0]['filename']}", f"{W}/clips/{n}.mp4"); print(f"OK clips/{n}.mp4 {int(time.time() - t)} s", flush=True)
