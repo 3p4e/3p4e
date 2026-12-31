@@ -378,6 +378,7 @@ So the best route improves the decision before the render and the choice after i
 | pi-H3, 4 steps (S8) | only if the owner reopens H3 | 14 times faster than H3, but the same territory limits | parked |
 | Preview tool: three.js (`render/previz`) for camera, place and rhythm; Blender for exact parts | every guided shot | changes cost the time, not the first version (S12); ours makes 121 frames in about 20 s, so C++ previews add nothing | in use |
 | Reference sheet with front and side face equally large; thoughts in order for a changing expression (S11) | films with a recurring person | said to hold the face better when the angle changes | try on LTX when a film needs it |
+| MAGI-2 full / MAGI-2 preview | none / one test on request | full: non-commercial licence; preview: Apache 2.0, 96 GB card, quality unknown (section 16.9) | not used / candidate |
 | HappyWan, Muse Video 2, Seedance 2.6 (S5, S6, S9, S11, S12) | none now; keep their directing lessons | hosted only, and the tests were sponsored | not used |
 | VoxCPM2 designed voice (ComfyUI_RH_VoxCPM) | spoken customer version on request, in its 30 listed languages | a new voice from a description, no real person copied, Apache-2.0; **Macedonian failed our test: use Gemini.** Freeze one levelled take and pass its exact words with every line (`docs/SYNTHETIC_VOICES_VOXCPM_2026-12-25.md`) | tested 25 Dec: 140 English lines without a wrong word; **voices A to F are samples, not our set voices (owner, 26 Dec)**: choose a voice per film, only when a customer asks for speech |
 | Free generator sites, HDR pipeline (S4, S16, S1) | none | unclear terms and watermarks; we deliver one normal 720p file | rejected |
@@ -507,3 +508,6 @@ First real round with `shoot.py`: box up to destroyed in 24 minutes (Japan, RTX 
 
 ### 16.8 HappyWan (29 Dec 2026): closed, cannot run on Vast
 Full research, prices, terms and prompt rules: `docs/HAPPYWAN_RESEARCH_2026-12-29.md`. Hosted only; a test needs the owner's yes. Console-trial clips may not be used commercially. Prompt rules we adopt for LTX now: key action = move, direction, force, reaction; the next shot opens in the direction where the last one ended; place anchored to fixed objects; light source named.
+
+### 16.9 MAGI-2 (31 Dec 2026): full model off (licence), preview is a candidate
+Details: `docs/MAGI2_RESEARCH_2026-12-31.md`. The full model's licence forbids any business use, tests included, without written permission. The August preview is Apache 2.0 and fits a 96 GB card; quality unknown, no paid test without the owner's yes. **Check the licence of every new open model before renting for it.** Prompt rules added for creatures: name the anatomy ("two large leathery bat-like wings"), give every effect a target it hits, give the background its own motion, state the shot size.
