@@ -115,7 +115,7 @@ tests. Skip for beauty shots, atmosphere, crowds, food, people. Expected share u
 | Tutorial example (portal2) | **done**: ten pictures, ten guided clips, own music, outro; cut with `exact_test/cut_portal.sh`. Not published |
 | Photoreal keyframes for First Stroke | not made; need image-model GPU time and owner approval |
 | A/B test on a GPU (First Stroke) | NOT run. The guide was tested on portal2, the gearbox and ATP synthase instead (`docs/EXACT_3D_TO_AI_VIDEO_2026-12-25.md`) |
-| Same-pipeline control (A2) | NOT built; needed before the test |
+| Same-pipeline control (A2) | NOT built for First Stroke. **26 Dec:** a no-guide control ran inside the `guide_test` kit (test A): path wrong in 6 of 6 clips without a guide, right in 18 of 18 with one (`AI_FILM_TUTORIALS_LEARNINGS_PART3_2026-12-26.md`, section 13). That answers "does a guide help" for the portal scene; First Stroke itself is still untested |
 | LTX with exact first and last frames, no guide | tried 25 Dec on the gearbox: ends right, parts invented in between |
 | Higgsfield analysis as QA | piloted, adopted (about 1 credit per shot) |
 | Layout-To-Render on LTX-2.5 | **works on int8** in ComfyUI: camera and objects follow the clay in ten shots; a product glide with a real product is still untested |

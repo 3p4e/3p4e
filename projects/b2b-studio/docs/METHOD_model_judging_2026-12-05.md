@@ -93,6 +93,7 @@ Rule:
 - Use C for every shot.
 - Size note (25 Dec): 1536x864 is valid for one-stage renders only. Two-stage and Layout-To-Render need multiples of 64: use 1536x896 (speed and look not tested) or 1280x704.
 - Use A, optionally with SeedVR2, for hero shots and client deliveries.
+- Note (1 Jan 2027): "use C for every shot" was written for this test of the full model. The standard (section 1) now states which version is the default: distilled for bulk, tests and guided shots; the full model for hero shots and for creatures or people in motion. `judge_vid.py` and the gold set of section 2.3 are still not in the repository.
 
 All test assets are on Mumbai /opt/bd_masters/bakeoff_20261205/: 27 keyframes, 14 clips and the logs. Both boxes are destroyed;
 Vast credit is $5.11.
