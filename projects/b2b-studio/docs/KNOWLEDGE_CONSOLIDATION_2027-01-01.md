@@ -4,6 +4,7 @@ Asked for by the owner on 1 Jan 2027: one in-depth review of everything tested a
 
 **What this file is.** A review of the evidence and one place to look things up. The rule book stays `VIDEO_STANDARD_PRACTICE.md`; owner rules there and in the repository `CLAUDE.md` win over every line here.
 **How it was made.** Every record in section 12 and the box scripts were read again in full on 1 Jan 2027. No clip was watched again and nothing new was rendered. Where two records disagree, section 9 says so. The limits of this review are in section 11.
+**Corrected the same day.** A second agent read these records on 1 Jan 2027 and found faults this review had missed. They are findings 20 to 23 in section 9; the lines they touch are corrected below.
 
 ## 1. The short version
 1. **The first picture decides the clip.** A faulty start picture gave a faulty clip and a good one a good clip in the ten portal shots. A place, a person or a prop that is not in the start picture gets invented. Approve pictures before clips.
@@ -62,6 +63,7 @@ Asked for by the owner on 1 Jan 2027: one in-depth review of everything tested a
 | Time | 987 to 1014 s per clip: about 20 s a step plus about 75 s for reading the prompt, decoding and fetching. A new box is ready after about 17 min | own run |
 | Cost | about $0.38 per clip at $1.39 an hour; loading about $0.60; paid download traffic on some hosts comes on top | own run |
 | Its own 1080p finish | 5 more steps at 1920x1088 and 25 pictures a second, 1098 s more. **Not usable:** knitted texture on scales, stones and city, white strip on the right edge | own run |
+| Prompt text | every take was made with the text on main up to commit `9a4988b`. It broke several of our own wording rules (section 9, finding 20). The scripts were reworded on 1 Jan 2027; **no take has been made with the new text** | own scripts |
 
 **What it did well**
 | Strength | Seen in | Grade |
@@ -86,7 +88,7 @@ Asked for by the owner on 1 Jan 2027: one in-depth review of everything tested a
 | Colour drifts: pale wings | turn 1; turn 2 from 2.5 to 6 s | state the colour "from both sides in sun and in shade"; helped in part |
 | Effect late or from nowhere | stones about 0.5 s after touchdown; round boulders from nowhere | "in the same instant"; name what breaks and where the pieces go |
 | Touches down twice | landing 1 | "one single impact: all four feet hit the wall together", "the feet stay planted" |
-| A readable number fades in like a sign instead of bursting out | all four text-only takes; O rejected | start a second clip from a picture in which the number already explodes |
+| A readable number fades in like a sign instead of bursting out | all five takes in which the number had to form from the text (three from text alone, two from a start picture of the person); O rejected | start a second clip from a picture in which the number already explodes |
 | The last of several exact actions is dropped | fire trail missing in both four-action takes | one action per clip for hand work |
 | Small hand action: the lighter never opens, or pops open within a frame or two | two takes | prop large in the start picture; one action per shot |
 | A throw goes the wrong way, or happens twice | three throw rounds; O rejected | direction step by step (it fixed the direction but added a large wind-up); "one swing, one lighter leaves the open hand, the hand comes down and stays" |
@@ -254,7 +256,7 @@ No music and no outro before the owner has approved the shots. No second shot be
 | Huge things: "gigantic", seen from far or above a city; comparisons with cars and people made them small | test Z, 3 of 3 against 3 of 3, one subject | T1 |
 | Look block for light and colour; never "lens", "mm" or a camera part; a colour only on the thing that has it | test L | T1 |
 | Light: name the source when it is in the picture, colour and direction when it is not, and what it falls on | S11, S14 | S |
-| "The camera stands still", never "tripod". A guarantee needs a guide or first and last picture from one viewpoint | test T | T1 |
+| "The camera stands still", never "tripod" (seen on LTX; our MAGI-2 prompts of 31 Dec said "on a tripod" and no tripod was noted). A guarantee needs a guide or first and last picture from one viewpoint | test T | T1 |
 | "The camera moves in on X" is enough; the long walk with a fixed lens gave no gain | test P | T1 |
 | Style words changed nothing visible once guide and start picture were given | test D | T1 |
 | Name the anatomy; give every effect a target; give the background its own motion; state the shot size | MAGI-2 video | S; used in every MAGI-2 take |
@@ -262,7 +264,7 @@ No music and no outro before the owner has approved the shots. No second shot be
 | Direction in every time block; end size as a share of the picture height | New Year takes | T1 |
 | A throw: hand and object move the same way; where the fingers open; one swing | New Year takes | T1, O |
 | Screen direction carries over the cut | HappyWan guide; rough edit 2 | M, T1 |
-| A real flyer swoops up to its perch: dive below it, glide up, lose speed, touch softly. Never "drops", "with his full weight" | self-audit; perching study [P6] | P (abstract only), O |
+| A real flyer swoops up to its perch: dive below it, glide up, lose speed, touch softly. Never "drops", "with his full weight" (one rejected LTX film; our MAGI-2 landings contained these phrases and were not called brick-like: section 9, finding 21) | self-audit; perching study [P6] | P (abstract only), O |
 | Fixing a take: name the fault, restate size, path and end state; leave the rest alone; test only the faulty part | S5, S9 | S, in use |
 | The length follows the action; never extra seconds "to be safe" | LTX repeats video; our dragon clips | S, T1 |
 | Positive wording only | owner rule; "no sword" drew swords | O |
@@ -367,7 +369,7 @@ Problem, cause, fix, and where it was seen. "O" marks a fault the owner found. N
 | Fire burns before its cause | no starting state | "dark and unlit"; "only at this moment ... catches fire" | take 1 against take 2 |
 | An effect stops in the air | no target | say what it hits | S |
 | Rain, fog and clouds freeze | the background has no motion of its own | background motion in every block | S |
-| A number fades in like a sign | formed from text | second clip from a picture of the number already exploding | O; four takes against one |
+| A number fades in like a sign | formed from text | second clip from a picture of the number already exploding | O; five takes against one |
 | Damage heals, a tower grows back | nothing said what stays | "the crater and the cracks stay in the wall"; cut before it heals | landing 3; 1 of 2 in 17.2 |
 | A glow spreads anyhow | no order | where it starts and the order it travels | 2 of 2 |
 | A horde looks like birds | text only | large ones near the camera placed as pictures | O; open |
@@ -444,6 +446,7 @@ A rule written after a failure is worth little until it has held in use. Status 
 | A spending limit passed | limits include downloads and disk | written 1 Jan; not yet used |
 | Consent asked last | ask when the photos arrive | written 1 Jan; not yet used; the consent is still open |
 | A liked test recorded as an approval (voices) | a test is not an approval | corrected 26 Dec |
+| Own wording rules not applied to own prompts four days later (MAGI-2, 31 Dec); found by a second agent, not by the author | search every prompt file for the banned words before a paid take (command in the standard, section 16.9) | written 1 Jan; not yet used |
 
 ## 8. Numbers to plan with
 | Job | Time | Note |
@@ -491,6 +494,10 @@ What was stale, contradictory or missing when the records were read together, an
 | 17 | At least four rentals have no cost line | stated in section 8 |
 | 18 | `judge_vid.py` and the set of clips with known verdicts, planned on 5 Dec, are not in the repository | open work, free |
 | 19 | The standard's sections are numbered out of order (7, 7b, 9, 10, 8, 11) | left alone: other files link to these numbers |
+| 20 | **Found by a second agent on 1 Jan, missed here.** The MAGI-2 prompts of 31 Dec broke wording rules this review itself lists: "on a tripod" (turn 1, all three landings), "drops" and "with his full weight" (landings), "explode" (test A), and negatives against the owner's rule of 1 Dec: "no cut" (every take), "without turning", "without looking back" (test A). The private New Year prompts carry "no cut" and "explode" too, the two that made the accepted film included. None of the faults these rules predict (a tripod, a brick-like landing, a weak blast) was noted in the takes | scripts reworded by that agent and merged (`e66dcea`). The MAGI-2 note now names the commit of the text the takes were made with (`9a4988b`). **The new text has never been rendered.** A search command for every paid take is in the standard |
+| 21 | The rule "never drops, never with his full weight, touch softly" is written as general. It rests on one rejected LTX film. On MAGI-2, landing 1 said "drops" after a described braking and the owner praised it; landings 2 and 3 carried both phrases, for the single heavy impact the owner asked for, and were not called brick-like | scope note added to the standard. Old text against new text with one seed is now part of test 3 (section 10) |
+| 22 | This review said the number faded in "in all four text-only takes". There were five takes in which it had to form from the text: three from text alone, two from a start picture of the person. The results table also lacked the two throw takes, one of which is half of the accepted film | corrected here, in the standard and in the MAGI-2 note |
+| 23 | `china_auto/cut_auto.py` (8 Dec) describes its clips as "MAGI-2 / Seedance". The job scripts beside it make them with MiniMax H3, and the repository holds no MAGI-2 vehicle clip, script or result. The line matters because H3 material has a territory licence | not changed: it is another agent's film folder. Owner to confirm which model made those clips. On the records we hold, MAGI-2 has never been tried on a product |
 
 ## 10. Open tests and decisions
 **Tests** (each paid one needs the owner's yes; times and prices are our estimates from section 8):
@@ -498,7 +505,7 @@ What was stale, contradictory or missing when the records were read together, an
 |---|---|---|---|
 | 1 | **Clay guide on one real client product**, geometry from official photos or CAD | the only open test that serves paid client work directly; open since 25 Dec while a dragon and a greeting film took the week | about one hour on a 48 GB card, under $1 |
 | 2 | MAGI-2 at 25 pictures a second: a learned in-between model after SeedVR2, against ffmpeg | the one known fault of every MAGI-2 film. Pass: no torn wing and no doubled flag at full size in any picture of the fast beat. Read the model's licence before renting | rides on any SeedVR2 rental |
-| 3 | MAGI-2 twice with the same seed; then 30 and 40 steps against 50 | without a repeat, "the same take with one change" cannot be promised; 30 steps would cut a take from 17 to about 11 minutes | four clips (two at 50 steps, one each at 30 and 40), about $1.40 plus $0.60 loading |
+| 3 | MAGI-2 landing 3 (seed 1303): twice with the text it was made with (commit `9a4988b`), once with the reworded text of 1 Jan; then 30 and 40 steps against 50 | without a repeat, "the same take with one change" cannot be promised. Only after the repeat can the third clip show what the rewording did: one change at a time. 30 steps would cut a take from 17 to about 11 minutes | five clips (three at 50 steps, one each at 30 and 40), about $1.75 plus $0.60 loading |
 | 4 | LTX: our clip length against the Duration Predictor's, same picture and seed | open since 31 Dec; may explain hanging and extra wing beats | two to four clips |
 | 5 | MAGI-2 on one product shot | only if the owner wants it for client work: does it hold a label and a machine? | one or two clips |
 | 6 | Wan 2.2 on one explosion against LTX with the chain-of-causes text | only when a client shot needs it | about one hour |
@@ -510,6 +517,7 @@ What was stale, contradictory or missing when the records were read together, an
 
 ## 11. What is weak in this review
 - It is built from our own records, most of them written by the agent whose judgement section 2 questions. No clip was watched again.
+- A second agent read the same records within hours of the merge and found faults this review had missed (findings 20 to 23), among them that our own prompts broke rules the review lists. A review by the author of the records does not replace a second reader.
 - Counts are as recorded. Where a record gives no count, none was added.
 - The agent cannot hear; every statement about sound comes from a measurement.
 - Prices are those paid on the day. Licences were read on the maker's pages on the dates given in each record; this is not legal advice.
