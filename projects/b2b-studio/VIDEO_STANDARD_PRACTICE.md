@@ -529,6 +529,15 @@ Details: `docs/MAGI2_RESEARCH_2026-12-31.md`. The full model's licence forbids a
 - **Describe a throw by direction:** hand and object move the same way; name where the fingers open. "Tosses it over her shoulder" alone gave an arm coming forward and an object flying back. The step-by-step text fixed the direction but added a large wind-up.
 - **One throw = say so:** one swing, one lighter leaves the open hand, the hand comes down and stays. Without it the arm went up twice and a second flame appeared.
 
+**New Year film 2026 to 2027: accepted by the owner as it is (1 Jan 2027).** 21 s, 9:16, two MAGI-2 clips, SeedVR2, own music, studio outro. Accepted with three known faults: the flame goes out at the release and relights, the ground changes behind the flash, 12.5 pictures per second. Private and not published: written consent of the person shown, a legal check on the lighter and the owner's publishing approval are still open.
+
+**Working order that came out of it (use it for the next film of this kind):**
+1. Grey previz, free. 2. Start pictures, approved by the owner. 3. One take per action; stop it at the first prompt fault. 4. Owner approves the small take. 5. SeedVR2 on the approved takes only. 6. Join in overexposure. 7. Own music fitted to the hits, then the outro. 8. `qa_gate.py`, with the faults written down.
+- **Search our own notes before a paid test.** SeedVR2 was already in `docs/METHOD_model_judging_2026-12-05.md` as the sharpener for hero films; I tested LTX first and paid for its large downloads.
+- **Spending limits include downloads and disk.** The sharpness test was promised at most $1.50 and cost $1.65.
+- **Consent first, not last.** Ask for the person's written consent when the photos arrive; now it holds up a dated film on its own day.
+- **An accepted fault stays on the record.** Acceptance by the owner does not turn the gate's "defects" into "none".
+
 ### 16.10 SANA-Video 2.5 (31 Dec 2026): not used
 Details: `docs/SANA_VIDEO_2.5_RESEARCH_2026-12-31.md`. The fast version was trained with MiniMax H3 and NVIDIA's pages disagree on its licence, so it counts as H3 material (section 6). It is no faster than LTX-2.5 distilled and lost a blind test on action shots. Adopted for every model comparison: **same prompt and seeds, order shuffled, choose in motion before looking at the key.** Check the licence of a distilled model's teacher too.
 
