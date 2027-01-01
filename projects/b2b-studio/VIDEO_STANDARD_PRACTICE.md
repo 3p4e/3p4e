@@ -1,4 +1,4 @@
-# Video standard practice (consolidated 2026-11-29, updated 2026-12-24)
+# Video standard practice (consolidated 2026-11-29, updated 2026-12-27)
 
 How BIG DOGMA · AI STUDIO | MK makes, checks, fixes and ships AI films. It replaces the scattered notes as the place to start;
 the detailed files are linked where they still matter. Owner rules come first, then the lessons the work has taught.
@@ -26,7 +26,11 @@ the detailed files are linked where they still matter. Owner rules come first, t
 ### 0b. Delivery standard (owner, 23-24 Dec 2026; replaces older lines below where they differ)
 Full wording: repository `CLAUDE.md`, "Film delivery rules".
 - **Outro:** `tools/make_outro.py` (flame logo animation `brand/smoke_reveal.mp4`, stacked lockup, website button, studio email, brand disclaimer), English only, both 16:9 and 9:16.
-- **Sound:** music only, no speech for now. Loudness −16 LUFS; leave peak headroom (loudnorm TP −1.5, then −2 dB): a file that touches 0 dB fails the gate.
+- **Sound:** music only. **No speech in any film, old or new, on the web or in storage; a spoken version only when a customer asks for it** (owner, 24 and 25 Dec). This overrides every older line on voice-over or language tracks.
+  - **Old voiced films get a new, clean music bed over the whole length.** Cutting the voice out of the old mix is not enough: that music was turned down under the voice, so it still goes down and up where the voice was.
+    `tools/remove_speech.py` and `tools/music_only.py` work that way (3 Dec); do not use them for a finished film.
+  - **Steady music:** no dips except the fade in and the fade out. `qa_gate.py` checks for speech but **not** for dips, so check that separately and listen.
+  - Loudness −16 LUFS for every film; leave peak headroom (loudnorm TP −1.5, then −2 dB): a file that touches 0 dB fails the gate.
 - **Web delivery:** one 720p MP4 per film. No 480p/360p, no HLS, no language tracks (this retires the HLS/multi-language lines in §5 and §8).
 - **Gate:** `tools/qa_gate.py` on the exact file (sha256). Unknown is not clean. The agent may run the review and publish passing films to the studio site and pitch pages; YouTube and email still need the owner's approval.
 - **Slop review:** look at every film's frames; review cut films a second time on the cut file, because a cut list made from 1 frame per second contact sheets missed defects (7 of the first 9 cut films failed a stricter look). Remove or trim; a removed film leaves the pages and the file stays on disk.
@@ -37,7 +41,11 @@ Full wording: repository `CLAUDE.md`, "Film delivery rules".
 |---|---|---|---|---|
 | LTX-2.5 (ComfyUI, `render/setup_full.sh`, `render/ltx_batch.py`) | **default for every generation** (site, sector films, regen, brand concept films) | 1× 48 GB (RTX 6000 Ada / A40) | ~88 s per 5 s clip; ~$0.57/h; 378 clips + setup ≈ $6.70 | public-safe, any territory |
 | MiniMax H3 FL2VA (SGLang, `--model-variant fl2va --tp-size 2 --performance-mode speed`) | premium company films, pickups/action, anything needing native engine/ambient sound | 2× ≥80–96 GB in an **allowed territory** (not EU/UK/US/KR; used: Japan, Norway) | ~7.5 min per 5 s 768p clip (8/h); setup ≈ 40 min (image ~30 GB + FL2VA weights) ; $3.2/h | licence: §6 |
-| Qwen-Image-Edit-2509 (fp8 + Lightning 8-step) | keyframe edits | LTX box | seconds per image | do **not** describe the defect in the edit text (it draws the defect; the slop-regen edits were dropped for this) |
+| HiDream-O1-Image, full model, 50 steps (adopted after the 5 Dec comparison) | new photoreal keyframes and backgrounds from text, never mechanisms or molecules | 48 GB box, about 35 GB | about 80 s per image (2560x1440, RTX 6000 Ada) | MIT licence. It added people, lettering and a window in the comparison: check every keyframe against the prompt |
+| Ming-Image-0.2-Design | clean product hero shots | same box and Python setup | not measured yet | MIT licence; won the perfume shot |
+| Qwen-Image-Edit-2511 bf16, 40 steps, CFG 4 | keyframe edits; official product photo into a scene | same box | not measured yet | do **not** describe the defect in the edit text (it draws the defect; the slop-regen edits were dropped for this) |
+| Qwen-Image-Edit-2509 (fp8 + Lightning 8-step) | older setup, only to repeat older work | LTX box | seconds per image | same edit-text rule |
+| Blender 5.3.1 (`render/blender`) | keyframes and films where every part must be exact: mechanics, molecules, client CAD | processor, or any NVIDIA box | seconds to a minute per frame | image models invent parts; use them only where that is acceptable |
 | Keyframes from a reference photo (Gemini image / gpt-image when keys allow) | put a real product (vehicle, pack) into a new scene before motion | API | — | product must match the official photo exactly; logos/packs on end cards come from official files, never AI |
 
 ## 2. Prompts (what works)
@@ -45,7 +53,7 @@ Motion prompt = **camera move + one clear action with physical cause + "X holds 
 - One subject, one action per 5 s clip. Moderate motion: violent action (jumps, explosions of water/sand) is where shapes morph;
   get energy from the camera and the edit (speed ramps, beat cuts in `foton_action/action_cut.py`), not from the prompt.
 - End on a stable composed frame ("... holds on the final frame"): it gives clean cut points and hides end-of-clip drift.
-- Style tail: `Photorealistic commercial cinematography, crisp detail, <pacing>.` Sound tail (H3): `Natural <engine/ambient> sound only, no music, no speech.`
+- Style tail: `Photorealistic commercial cinematography, crisp detail, <pacing>.` No sound tail: the model's own sound is dropped and replaced by the music bed (§0b).
 - Product fidelity line for brands: name the exact model and its visible features (grille, lights, body lines, colour); ask for "no other vehicles", "no added text or captions".
 - Avoid in frame: close hands, people handling small objects, faces near machines/objects, mirrors/reflections of people, readable text, crowds.
   These are exactly where the slop audit found the defects (§3).
@@ -89,8 +97,8 @@ Motion prompt = **camera move + one clear action with physical cause + "X holds 
 - Card start: shot formula (16:9 XE 0.5, social 0.04) **unless** the film's own dark card starts elsewhere (explainers): detect with
   blackdetect on the last 12 s (`catfilms/final_batch.py`); skip films whose card would overlap a replaced shot.
 - End card: client tagline (kept) + `BIG DOGMA · AI STUDIO | MK` + AI note; `CARD_LINE` env in the splice. Duration must equal live ±0.05 s.
-- Audio: films −16 LUFS integrated, TP ≤ −1.5 dBTP, 48 kHz; social/concept reels −14 LUFS. Music beds: ACE-Step (MIT, owned outright,
-  `music/`), 0.8 s fade in, 2.5 s out, ducked under VO. MK/EN (and 中文 for Chinese clients) as separate HLS audio tracks (`foton_v2/pack_multilang.py`).
+- Audio: rule in §0b (music only, one steady bed, −16 LUFS). 48 kHz; music beds from ACE-Step (`music/`), 0.8 s fade in, 2.5 s out. Record the source and licence of every bed.
+  Retired: ducking under a voice, −14 LUFS reels and separate language tracks.
 
 ## 6. MiniMax H3 licence handling (binding)
 - Run the weights only on a box in the Applicable Territory (worldwide minus EU, UK, USA, South Korea).
@@ -98,7 +106,9 @@ Motion prompt = **camera move + one clear action with physical cause + "X holds 
   not this cloud container. Move them box → Mumbai directly (Mumbai pulls over SSH); review them on the box/Mumbai or let the owner review.
 - Display only via the geo-gated path `pitch.bigdogma.tech/<token>/h3/` (files in `/opt/h3/web/<token>/`, nginx 404 for blocked IPs,
   list built monthly by `/opt/h3/tools/build_geo.py`). Credit "Made with MiniMax H3", label AI, no downloads, not as email attachments,
-  never on bigdogma.tech. Clean masters stay clean; anything handed out comes from `/opt/h3/marked/`. Rules file: `cut/h3_geo/README_H3_LICENCE.txt`.
+  never on bigdogma.tech, **never on open YouTube or social media** (viewable from the excluded territories). Clean masters stay clean; anything handed out comes from `/opt/h3/marked/`. Rules file: `cut/h3_geo/README_H3_LICENCE.txt`.
+- **Check the source before publishing or emailing.** `qa_gate.py` does not know which model made a film, so a pass says nothing about the licence. Trace every clip to its source file;
+  one H3 clip makes the whole film H3. An owner approval records a decision; it does not change the licence.
 - Studio revenue cap (US$20M/yr) and pass-through clause: `MINIMAX_H3_LICENCE_AND_PLAN.md`.
 
 ## 7. Boxes (Vast) — operating rules learned the hard way
@@ -232,7 +242,7 @@ Owner: films for new leads must show off what the AI can do, as striking animati
 - **Real products from the official photo** via a Qwen keyframe. Logos, claims and names are added in post. No invented features; no medical or efficacy claims.
 - **Model per shot:** dev for the 1–2 hero transformation shots per film (≤ 1/3 of clips, 2 candidates each). Distilled for the rest, spin-offs, bumpers and native 9:16.
 - **Deliverables:** a 20–30 s film plus a 6–10 s spin-off and a 6 s bumper; 16:9 and native 9:16, composed for both crops.
-- **Sound and music:** sound generated by the model plus our own ACE-Step (MIT) music bed; a voice-over line only with client-approved copy.
+- **Sound and music:** our own ACE-Step (MIT) music bed only (§0b); model-made sound is dropped, because it can contain voices. A voice-over only when the customer asks.
 - **Labelling:** an AI note from frame 1. Our studio line only on our end card. Uncommissioned films end with "Concept film · not commissioned by <brand>".
 
 ### 11b. Lessons from the first showcase run (1–2 Dec; `showcase/`, review notes `showcase/RENDER_REVIEW_2026-12-01.md`)
@@ -257,7 +267,7 @@ Owner: films for new leads must show off what the AI can do, as striking animati
   fade into the end card. 9:16 end card: studio line at 64 px so it fits 1080 px. `xfade` after `concat` needs `fps=24,settb=1/24` on both inputs.
 - **Music:** ACE-Step 1.5 on the render box after the renders (stop ComfyUI first). A box stopped mid-download leaves a model folder
   without weights and ACE fails every job at "Loading checkpoint shards": delete the partial folder, `hf download ACE-Step/acestep-5Hz-lm-4B`.
-  Check takes for silence and loudness (`silencedetect`, `ebur128`) and let the owner listen; final mix −14 LUFS.
+  Check takes for silence and loudness (`silencedetect`, `ebur128`) and let the owner listen; final mix −16 LUFS (§0b).
 - **Interruptible boxes get outbid:** the relay puller (`showcase/sc_pull.sh`) copied every clip as it finished, so the outbid cost
   nothing. To resume a stopped bid box: raise the bid (`PUT /instances/bid_price/<id>`) and then `PUT /instances/<id> {"state":"running"}`.
   A restart re-runs onstart, which starts a fresh 5.5 h watchdog: finish with `touch /workspace/DRAINED`.
@@ -267,3 +277,271 @@ Owner: films for new leads must show off what the AI can do, as striking animati
   one caption 16 times) and `showcase/deploy_pitch.sh` (Mumbai `/opt/stacks/ai-studio-pitch/site`, checks page, PDF and film return 200).
   Tokens: scratchpad `cut/page_tokens_new.json` plus a private copy in `/opt/bd_work/private/` (the scratchpad copy was lost once).
 - **Costs of the run:** Vast ≈ $3.60 for keyframes, 101 clips, re-rolls and music.
+
+## 12. Guided renders, sizes and repeatability (25 Dec 2026, from three tutorials + the official card)
+Evidence, limits and the adopt / try / reject table: `docs/LTX25_VFX_TUTORIALS_LEARNINGS_2026-12-25.md`. The tutorials were read as transcripts, not watched.
+- **Size:** one-stage LTX needs both sides divisible by 32; two-stage and Layout-To-Render need **64**. Safe for both: 1280x704, 704x1280, 1920x1088.
+  1536x864 is one-stage only (two-stage: 1536x896). 1280x720 fits neither. Frames stay 8n+1.
+- **Layout guide (official method):** grey blocky playblast, strength 1.0, first frame = the finished look made from the first layout frame. Prompt the look, not the geometry.
+  It copies the shapes it gets, so a client product needs a camera-only guide or proxy geometry from official photos or CAD, never generic blocks.
+- **Holding the look:** a middle and a last keyframe help the picture hold through a layout shot *(official card)*.
+- **Repeatability:** record model sha256, ComfyUI and node commits, workflow and seed with every delivered film; unload models before a run that must match an earlier one.
+  Installer with fixed versions: `render/clean_box/` (README there). Passed on one GPU box on 25 Dec: same job twice, 121 identical frames. A second box is not tested. `setup_full.sh` still installs the newest commits.
+- **QA addition:** put the first and last frame of every clip side by side: same person, same colours, same number of parts and limbs, same light on the set. Then watch the critical second in slow motion:
+  a correct last frame does not prove a correct clip.
+- **Comparing models or seeds:** label the clips A, B, C and score them before looking at the names.
+- **Engine:** LTX-2.5 stays the default. Explosions and mechanical assembly are its weak spots; a Wan 2.2 trial on such a shot needs the owner's approval first.
+
+## 13. Directing and approval order (25 Dec 2026, from six more tutorials)
+Evidence and the adopt / try / reject table: `docs/AI_FILM_TUTORIALS_LEARNINGS_PART2_2026-12-25.md`. Read as transcripts, not watched.
+- **Before gate 1:** the story is settled. Changing it later wastes finished clips.
+- **Three gates, in this order:** (1) storyboard strip of keyframes, (2) cheap moving preview (previz), (3) final render. No final render before 1 and 2 are passed.
+- **Brief every shot with:** place, action beat by beat, mood, **size** (see "Huge things" below), **weight** (what bends, what stays still), camera and why it moves, sound.
+- **Look block:** the same four headings open every prompt of a film: light (colour, direction and what it falls on; name its source only if it may appear in the picture), colour, camera, film. Camera and film stay fixed; light and colour follow the place.
+  **Never write "lens", "50 mm" or a camera part in an LTX prompt:** real camera lenses stood on the table in 3 of 3 clips (27 Dec). Write "seen from table height, close". Name a colour only on the thing that should have it.
+  Write rules that can be carried out, not "cinematic" or "moody".
+- **Push-in:** "the camera moves in on X" is enough. The long description with a fixed lens gave no gain (3 of 3 pairs, 27 Dec).
+- **Huge things:** write "gigantic" and show them above a city or from far away (3 of 3). Comparing them with cars, roofs and people made them small (3 of 3, 27 Dec; one subject).
+- **A changing feeling** is written as steps in order: reads, frowns, stops, understands, smiles (4 of 4).
+- **Props:** say where each prop is in every shot and when it moves.
+- **Locations first and empty:** leave room where the action happens, and keep one shared light for the whole film. If a place is seen from inside and outside, make both stills before any video.
+- **One picture, one job:** each reference shows the place, the person or the product. A camera move must reveal something new.
+- **Wrong position (person in the road, car over the line):** repair the picture first, not the text. The right place must be clearly visible and seen from a viewpoint that makes it obvious.
+  In S11 text changes failed in 10 of 13 clips; a new background worked in 8 of 8 (another model; it agrees with our portal film). Evidence for this and the next four rules: `docs/AI_FILM_TUTORIALS_LEARNINGS_PART3_2026-12-26.md`.
+- **Brief is not prompt:** plan with the full brief, then write only what the camera can see. Cross out actions outside the frame and every object that must not appear. LTX prompts stay literal and in time order, up to 200 words *(official README)*.
+- **Effects** (explosion, splash, fire) are written as a chain of causes: what bursts first, what it pushes, what falls after (S14). Never "explodes": it gave only a little dust (tested 27 Dec).
+- **Contact between bodies or objects** must be said in words ("both hold the bag and pull in opposite directions"); a guide with simple shapes cannot show it.
+- **Gate 2 shows the whole film with its cuts,** built from the shot table. Lengths, rhythm and camera are changed there, never by re-rolling a finished clip.
+- **Fixing a take:** name the fault, then restate size, path and end state in positive words. Leave the rest of the prompt alone.
+  Test only the faulty part in a 5 s clip, then keep the fix as a rule for the whole film. A frame from the approved take is the best reference for the next one.
+- **QA addition:** effect before its cause, shadow left behind, wet ground without a splash, extra cars, head turn before the event, unasked camera move, action repeated twice, invented logo on clothing, object folding into itself, wrong size, foot sliding off its support, jump towards the last frame.
+- **Watermarks:** never remove another tool's watermark. Free generator sites are not used for studio or client work.
+
+## 14. Shots built on a 3D scene (25 Dec 2026, from pull requests 123, 124 and 127 and our first GPU run)
+Method and test plan: `docs/WIREFRAME_VIDEO_METHODOLOGY.md`. Tool map: `docs/VIDEO_WORKFLOW_TOOLKIT_2026-12-24.md`. Box: `render/studio_box/README.md`.
+
+**Choose the route first**
+| The shot needs | Route | State |
+|---|---|---|
+| Every part exact: mechanics, molecules, client CAD | Render the final picture in Blender; no video model | two films rendered 25 Dec |
+| An exact camera path; subject simple and rigid; its shape may be approximate or matches approved geometry | Grey clay guide + LTX-2.5 Layout-To-Render at 1.0 | **works** (25 Dec): ten portal shots and the gearbox followed the clay. Not yet tried on a real client product |
+| Calm product, atmosphere, food, people | Keyframe + text | default |
+
+- **Never feed only keyframes for an exact object** (`docs/EXACT_3D_TO_AI_VIDEO_2026-12-25.md`, the merged method with models and licences). Three layers: the whole moving guide from Blender, two or three repainted keyframes,
+  and the real Blender object with its shadow laid back on top. Only the last layer guarantees the shape. If the object fills the frame, finish in Blender and use AI for the background only.
+- **Tools:** `render/blender/passes.py` (clay, edges, depth, normal, part map, object on transparent) and `render/blender/geometry_check.py` (does the clip keep the true edges?). Then count the parts by eye: the check cannot see an added part.
+- **Low-poly and wireframe guides** are for shots without exact claims: cars, buildings, portals. Give the model clean edges, not a mesh with every triangle.
+- **Exact first and last frames do not hold the middle.** LTX got both from Blender for the gearbox, and still added a fourth planet gear and melted teeth (one clip, distilled model, no layout guide).
+- **Clay guide:** grey shapes, camera and object motion only. Leave out light, dust and glow; the keyframe and prompt carry those. Give the set some detail, or a glide shows no movement.
+  Simple blocks are enough *(official card)*. Leaves and grass worked in our ten shots.
+- **Client products:** the clay shapes appear in the film. Use geometry from official photos or CAD, or do not use this route. Depth and edge guides are a fallback only: that adapter is trained on LTX-2.3.
+- **Keyframe:** repaint the first clay frame with an image editor (Qwen-Image-Edit-2511), same framing, owner approves. The grey frame itself is never the keyframe.
+- **The first picture decides the clip.** Recipe: Qwen-Image-Edit-2511, 30 steps, CFG 4, started from the 3D frame at strength 0.95. Write the text from the 3D frame itself, name which end of the car is seen, and leave out what is not there.
+  Repair one small thing per instruction. Approve all pictures before any clip.
+- **The clay guide holds shape, not colour.** In four of our five guided ATP clips the one red ring segment became two, so the clip showed a false rotation although it looked right. Where colour carries meaning, use the Blender picture.
+- **Look at frame 0 of every shot** before rendering. One shot opened with the camera inside a pillar.
+
+**Tests that can be trusted**
+- **Check the scorer on cases with a known answer first** (`ab_test.py selftest`), then score the guide against its own plan. A low score there means the scorer does not fit the shot: judge by eye. Portal shot 4 scores +0.98, shot 3 scores -0.25.
+- **Three seeds per variant.** The guide wins only if its lowest score beats the median of text-only, and the owner likes the clip.
+- **Change one thing only.** Guided and text-only clips must use the same pipeline, weights, size and seeds.
+- **A tool that cannot do the job must stop.** `ltx_batch.py` once ignored the guide and saved text-only clips under a guided name. Compare guided and text-only clips; identical files mean the guide was not used.
+- **A document can be older than the code.** Check the code and the latest merge before repeating "still open".
+- **One client, one chat.** An assistant with memory put earlier private conversations into a new film (S16). Never plan two clients in the same chat with memory.
+- **Repository is public (checked 25 Dec).** No client data, keys, private links or unreleased pitches in it, its pull requests or its comments.
+
+## 15. Best use of the material the owner supplied (25 Dec 2026)
+The record for sixteen tutorials (S1-S16, read as transcripts, not watched), pull requests 123, 124 and 127, and our own GPU run. Evidence and minute tags are in the documents linked from §12, §13 and §14; S11-S16 were added on 26 Dec.
+"Proven" means that we ran it ourselves. Everything else is a presenter's or maker's claim until our own test.
+
+**Main conclusion.** Rendering is cheap; good clips are scarce. S9 kept 46 of 355 clips, about 1 in 8; S11 kept 32 of a little over 100, tests not counted. At our measured speed, 355 LTX clips take about 9 hours and $5. Reviewing them takes far more.
+So the best route improves the decision before the render and the choice after it. A new video model comes last.
+
+**Order of work for every new film**
+1. Story and look block settled (§13). 2. Route chosen per shot (§14). 3. Keyframes on one strip, approved. 4. Moving preview of the whole film with its cuts, approved.
+5. Render: one or two takes for a normal shot, up to eight for a hero shot (our estimate from S9). 6. Blind choice (A, B, C), then hard trimming to the clean seconds. 7. One steady music bed, outro. 8. Watch the finished film **in motion and listen**. 9. Gate.
+
+**Where each method belongs**
+| Method | Best use for us | Why | State |
+|---|---|---|---|
+| Blender, final picture | machines, exploded views, cutaways, molecules, client CAD | parts keep their shape and number; no video-model licence or flicker | **proven**: two films live |
+| Brief with weight and cause (S5, S9, S10) | every shot | costs nothing, and these are the faults that make AI look fake | **cause tested 27 Dec: clear win**; size comparisons lost, see §13 |
+| Look block with four headings (S9) | every film, for light and colour | one look over many clips; a 500-rule style file failed there | **tested 27 Dec on LTX**: light, dark room and camera move came as asked in 3 of 3; the lens heading is dropped |
+| Grey clay guide + Layout-To-Render (S1, PR 123-127) | camera path and layout: cars, places, portals, simple products | camera, objects and cuts are decided in free 3D before any render | **proven** on ten portal shots; without it the path was wrong in 6 of 6 clips (26 Dec) |
+| Exact Blender object over an AI background | gearbox, ATP synthase, client product with an AI room or landscape | the object is never redrawn | **proven**: 0.94 gearbox and 0.92 ATP on the shape check, same as the true film |
+| Blender keyframes alone, then LTX | nothing with exact parts | gears changed in number and teeth melted; 48 % of the true edges in place (shape and timing together), the real film reaches 93 % | rejected for exact objects |
+| Code animation (S10) | maps, diagrams, line-drawn explainers | sharp lines, one continuous move, no invented parts | try; never for people |
+| Alpha Gen (S1, S2, S15) | real label, logo or end-card text behind a moving subject; one clear subject, 8n+1 frames, at film size | keeps names real instead of generated | **tested 26 Dec, usable**: 6 of 6 right; clean the light rim on dark backgrounds, give a car a new ground shadow (`docs/AI_FILM_TUTORIALS_LEARNINGS_PART3_2026-12-26.md`, section 13) |
+| Day-To-Night add-on for LTX-2.5 | night version of a finished daylight film | movement and place stay | **tested 26 Dec, first choice for night versions**: 3 of 3 held; look for added lamps on the product |
+| Wan 2.2 (S3) | one explosion or one physical assembly shot | LTX is weakest there, but Wan was about 7.7 times slower | only if Blender cannot do the shot; owner approves the spend |
+| Character LoRA in a mask (S1) | a recurring person | the look leaks onto everyone else in the shot | only for a project with one fixed character |
+| pi-H3, 4 steps (S8) | only if the owner reopens H3 | 14 times faster than H3, but the same territory limits | parked |
+| Preview tool: three.js (`render/previz`) for camera, place and rhythm; Blender for exact parts | every guided shot | changes cost the time, not the first version (S12); ours makes 121 frames in about 20 s, so C++ previews add nothing | in use |
+| Reference sheet with front and side face equally large; thoughts in order for a changing expression (S11) | films with a recurring person | said to hold the face better when the angle changes | try on LTX when a film needs it |
+| MAGI-2 full / MAGI-2 preview | none / creature flight and landings, 10 s from one picture | full: non-commercial licence; preview: Apache 2.0, 96 GB card, about 17 min and $0.38 per 896x512 clip, own 1080p finish unusable (section 16.9) | not used / **tested, better than LTX on two dragon shots** |
+| SANA-Video 2.5 (NVIDIA) | none now | fast version: NVIDIA's pages disagree on the licence, treat as H3 material; no speed gain over LTX-2.5 distilled; weak at action (section 16.10) | not used |
+| HappyWan, Muse Video 2, Seedance 2.6 (S5, S6, S9, S11, S12) | none now; keep their directing lessons | hosted only, and the tests were sponsored | not used |
+| VoxCPM2 designed voice (ComfyUI_RH_VoxCPM) | spoken customer version on request, in its 30 listed languages | a new voice from a description, no real person copied, Apache-2.0; **Macedonian failed our test: use Gemini.** Freeze one levelled take and pass its exact words with every line (`docs/SYNTHETIC_VOICES_VOXCPM_2026-12-25.md`) | tested 25 Dec: 140 English lines without a wrong word; **voices A to F are samples, not our set voices (owner, 26 Dec)**: choose a voice per film, only when a customer asks for speech |
+| Free generator sites, HDR pipeline (S4, S16, S1) | none | unclear terms and watermarks; we deliver one normal 720p file | rejected |
+
+**Tests worth paying for, in this order**
+0. **Done 25 Dec:** gearbox and ATP synthase, four routes (`docs/EXACT_3D_TO_AI_VIDEO_2026-12-25.md`, section 7), and the ten portal shots.
+1. **Clay guide on one real client product**, with approved geometry. Not yet tried.
+2. **Done 27 Dec** (same document, section 15.1): size, chain of causes, ordered feelings, look block, push-in, camera at rest. Two to four seeds each.
+3. **Done 26 Dec** (`docs/AI_FILM_TUTORIALS_LEARNINGS_PART3_2026-12-26.md`, section 13): guide detail, stop line, night, style words, cut-out, night add-on. One scene each, judged from stills: a direction, not proof.
+
+**Rules from these tests**
+- **Every shot with a planned path gets a guide.** Boxes are enough to try movement. In the final guide the visible things keep their real outline, otherwise grey blocks can stay in the picture.
+- **An exact stop or position needs both** a view that shows the gap and a text with distance, early braking and final state (4 of 4; other combinations 2 of 12).
+- **Lay each repaired start picture beside its 3D layout** and count lines, signs and objects before rendering. The image model invented road markings.
+- **Keep the word "tripod" out of prompts**; write "the camera stands still". A tripod appeared in three clips.
+- **Style words changed nothing visible** once guide and start picture were given. Put the effort into the picture.
+
+Do not start with Wan, LoRA training or new hosted models: they serve few shots.
+
+**Checks added from S10:** motion must have a visible cause; solid parts must not pass through each other (measure this in Blender scenes); still pictures cannot approve a film.
+
+## 16. Creatures and fantasy: from one picture to a sequence (27 Dec 2026, own box)
+**The film these rules come from was REJECTED by the owner on 27 Dec ("catastrophic"). They avoid some faults; they do not yet make a good creature film.** Never reuse its clips.
+Faults the agent missed or praised, found only in a dense review (8 pictures per second): in flight the body hangs upright like a puppet; the tail is a stub and grows metres on landing; the body roughly doubles in size at touch-down; the battlements vanish; the portal dragon sits like a statue; the horde looks like birds; the second king looks pasted in; the camera hardly moves; no shot shows the real Skopje.
+**So:** (a) one shot must be good and approved by the owner before a second is made; (b) review creature clips at 8 pictures per second for size, tail, legs and posture, not from 16 moments; (c) S14, our model for this, used real drone footage and another video model (hosted). We had neither, so this was never a true replica.
+**(d) A big flyer swoops up to its perch:** dive below the height of the tower, glide up, lose speed, touch softly. Never write "drops" or "with his full weight". Write the path second by second and show it to the owner as a drawing first.
+Full list of faults and causes: `docs/SELF_AUDIT_2026-12-27.md`.
+Built for the dragon film: seven shots, 29 s, about four hours of box time with all tests. Full table of rules and faults: `docs/AI_FILM_TUTORIALS_LEARNINGS_PART3_2026-12-26.md`, section 17.2. Tools: `render/studio_box/queue_test/`.
+1. **Picture first, no 3D animation.** A 3D-guided dragon moved like a robot and was rejected by the owner. The video model makes the movement from a good picture and a short text with one action.
+2. **Design the creature as a picture and let the owner choose** before any clip. Its crown grows out of its own horns.
+3. **The creature stands in the first and the last picture.** Otherwise the model invents another one. A second named creature also needs its own picture.
+4. **Make the last picture by editing the first,** then line both up in size and place.
+5. **The last picture of one shot is the first picture of the next** when the place stays the same: a cut without a jump.
+6. **A close shot carries every change of light or place,** and the creature looks to where the next shot shows the thing.
+7. **A crowd comes from the open portal and short text,** without a last picture. Large ones near the camera must be placed as pictures.
+8. **Cut each clip before it runs empty;** the last 1 to 2 s are almost still.
+9. **One place for the whole film.** Decide the tower, the city and the light before the first clip. This was our largest mistake: three towers and two times of day in one film.
+
+### 16.1 New start of the dragon on the Kale (27 Dec 2026, evening; files: `render/studio_box/hero_test/`)
+- **Place first.** The Kale people recognise is the two square towers on the long wall with Vodno behind, not the round tower at the road bend. Camera from the map-true 3D scene, look from Qwen-Image-Edit-2511. Starting from the layout picture (hold 0.9) keeps the geometry but stays plain; free start (hold 1.0) moves the camera a little and gave the storm-light look that we use.
+- **Use the full LTX-2.5** (dev, bf16) through the maker's own `ti2vid_two_stages`, 1920x1088, with extra generated keyframes. All clips before this used the small distilled int8 file. 121 frames took 559 s on an RTX PRO 6000 Max-Q (96 GB) while pictures were made on the same card.
+- **Result of the one test clip (start picture only): fails as a landing.** Wing beat, weight and skin look much better than before. But he claws at the wall, slides down its side and hangs there; the horn rings multiply; the face goes dark. One start picture is not enough: give the landed pose as the last picture too.
+- Pictures with two inputs take 164 s each. Free download traffic matters: one offer charged $0.013 per GB, about $2 for our files; check `inet_down_cost` before renting.
+- `whl.natten.org` showed a stranger's page on 27 Dec 2026. Install nothing from there; the decoder falls back to Triton.
+- Ranking read on 27 Dec 2026 (Artificial Analysis, image to video, v2.1, with audio): Kling 4.5 Preview 1, Seedance 2.6 2, Muse Video 2 4, MiniMax H3 13, LTX-2.5 Pro 42 and Fast 43. It does not test creatures or flight. Hosted models need the owner's yes each time.
+- Eight keyframe prompts for the owner to make in Grok: `hero_test/GROK_KEYFRAME_PROMPTS.txt`.
+- **All keyframes of one shot come from ONE base picture** (27 Dec 2026). The owner's Gemini pictures 4 to 7, each edited from picture 4, match the same place exactly (1,565 to 2,217 consistent points, shift 0). Pictures 1 to 3, made from the older master, match it in only 4 points: other walls, other camera. Check every set with `hero_test/keyframe_match.py` before paying for video. Pictures that do not match are separate shots with a cut, never start and end of one shot.
+- **Look at the eye line in every keyframe.** The portal must stand in front of the dragon's snout with free sky between, never behind the head.
+
+### 16.2 Landing with the owner's Gemini keyframes (27 Dec 2026, 21:00 UTC): swoop rejected
+Full LTX-2.5, two stages, 1920x1088, 8 to 10 minutes per clip on an RTX PRO 6000 Max-Q. Prompt `hero_test/land.txt`, queue `hero_test/q2.sh`, picture work `hero_test/path/` (cut out the dragon, clean the stage, place him along the path).
+
+| Version | Pictures | Result |
+|---|---|---|
+| T1 | start only | fail: slides off the wall |
+| L1 | 4 (far, low, brake, landed), strength 0.9 | fail: small dragon freezes, a second one drops in from above |
+| L3 | 6 (two climb pictures added), strength 0.6 to 0.8 | fail: hangs in the air, lands twice |
+| **L4** | the same 6, strength 0.8 to 0.9, 16 to 24 frames apart in the climb | touchdown usable; **swoop rejected by the owner (27 Dec 2026): "a stiff model enlarging in size"**. Also: nose on the stones, soft face in fast moments |
+
+- **The size must grow in steps.** From about 0.2 to 0.55 of the picture width in one gap the model invents a second creature. Keep each step to about 1.6 times.
+- **Every picture on a flight path must move forward.** In the first set the dragon faced away from the landing place; moving the cut-out within the owner's own pictures fixed it for free.
+- **Follow the middle pictures strictly** (0.8 to 0.9). Looser pictures gave hovering and a second landing.
+- Attach the access key first (`box.py key ID`), wait until login works, then send files.
+- Whole session including download: $1.18.
+- **Why the swoop failed (my fault, not the owner's pictures):** the three climb pictures are ONE cut-out pasted at 42, 68 and 100 percent, so body, neck and wings had the same pose three times. The strict setting then forced the model to keep it. **Never use a scaled copy of a pose as a movement picture.** Each picture on a path needs its own pose, tilt and view.
+- **Staging fault:** he flew straight at a standing camera. Without sideways travel, tilt or a moving camera, any approach looks like enlarging. A swoop has to cross the picture, bank and show the belly, with the camera following.
+- **The check missed it.** I judged one dragon, one path, one landing and called it working. Add to every creature check: does the pose of spine, neck and wings change between the steps, or only the size?
+- **New plan:** three shots with cuts instead of one: side view of the dive with a flying camera, low banked pass around the tower, then the touchdown. Start pictures: `hero_test/GEMINI_PROMPTS_SWOOP.txt`.
+
+### 16.3 Swoop: Wan 2.2 against LTX-2.5 (27 Dec 2026, 23:30 UTC)
+Same single start picture (owner's keyframe 2, dragon large and from the side), same text (`hero_test/swoop.txt`), nothing in between. Runner `hero_test/wan.py`, queue `hero_test/q_swoop.sh`, setup `SETS="wan ltx"`.
+
+| Clip | Time | Result |
+|---|---|---|
+| Wan 1, 40 steps, 1280x720, 81 frames | 48 min | real dive and turn, body whole; from 3 s round towers and sunny sky, wing goes through the wall |
+| Wan 2, 20 steps, other seed | 24 min | total failure after 0.8 s: place gone, red flashes, dragon upside down |
+| LTX 1, 30 steps, 1920x1088, 121 frames | 7 min | best wing beats for 1.5 s, then crashes on the wall and melts |
+| **LTX 2**, other seed | 7 min | **best swoop so far**: beats, dives over the wall, banks, comes at the camera with open wings; slow first second, blurred middle, Kale lost after about 2 s |
+
+- **One start picture and free movement beats many pasted pictures.** The enlarging fault of 16.2 is gone in both models. "LTX cannot do it" was wrong: the method was wrong.
+- **Both models invent a new castle as soon as the camera leaves the start picture.** A shot that turns needs an end picture with the real place, or it must stay inside the start picture.
+- **One or two actions per 5 seconds.** Five actions broke three of the four clips in the middle.
+- **Default stays LTX for this film:** about 7 times faster than Wan at full steps, sharper, so more seeds for the same money. Two seeds each is a hint, not a ranking; the two Wan clips also differ in steps.
+- Downloading both models took about 27 minutes. Load one model per rental unless a comparison is the goal.
+
+### 16.4 End picture for the swoop on our own box: rejected (28 Dec 2026)
+Qwen-Image-Edit-2511, 6 pictures, 40 steps, about 5 minutes each on an RTX 6000 Ada (use a faster card or fewer steps). No picture shows a real banked turn. It changed daylight to sunset, painted gold bands on the wings, dropped the front legs on the flying dragons, and in three pictures made him stand on the wall. Wording fault of mine: "low golden sun" invited the sunset. For creature poses the owner's Gemini pictures stay the source; Qwen is for small repairs. New prompt: `hero_test/GEMINI_PROMPT_SWOOP_END.txt`.
+
+### 16.5 Dive, turn, landing as three shots (28 Dec 2026): the way that works
+LTX-2.5 full, 8 clips on an RTX PRO 6000 S (Japan, $1.38/h): about 190 to 240 s per 73 to 97 frames, 11 minutes to load the model alone. Prompts `hero_test/pass.txt`, `bank.txt`, queue `q_bank.sh`, edit `rough_edit.sh`. The owner's banked-turn picture has another camera than keyframe 2, so it became its own shot.
+
+| Clip | Picture | Result |
+|---|---|---|
+| **P 2** | keyframe 2 as start | **best swoop**: beat, rise, tip over, plunge past the camera; first 0.5 s frozen, fast part blurred |
+| P 1 | same, other seed | alive, but hovers upright; end blurred |
+| **B 2** | turn picture as start | best turn between 1 and 3 s; first second slow |
+| B 1 | same, other seed | good climb at the end; body stretches in the middle |
+| M 1, M 2 | turn picture in the middle, strength 1.0 | place perfect, but hangs over 1 s in the pose; M 2 has the best entrance |
+| M 3, M 4 | same, strength 0.6 and 0.4 | still hangs: looser does not help |
+
+- **The place held in all 8 clips** once the prompt said the camera stands still and named what stays in place.
+- **A picture in the middle of a shot makes the creature pose there**, at any strength tested. Use pictures as the start only, then cut off the first half to full second.
+- **Shots of 3 to 4 seconds, one or two actions, two seeds.** Cut out the best 1 to 2 seconds of each.
+- **Screen direction joins shots:** he leaves to the left, the next shot enters from the right flying left.
+- Two takes that pass through the same picture can be joined there; speed the hang up 2 to 3 times.
+- Still to solve: he turns left, but lands facing right; wing colour differs between the shots; nose near the stones; soft face at speed.
+
+### 16.6 The lost hour (28 Dec 2026): use `render/studio_box/shoot.py` for every rented round
+The first try at the new landing brought **no clips**. A picture got stuck between the relay and the box at 02:20 UTC; the start script ignored it, and the watcher then hid every error until its 65 minutes were over. The box destroyed itself at 60 minutes. Shared Vast credit went from 8.72 to 6.81. Whether anything rendered is unknown: no log was fetched.
+- `shoot.py` checks that every file has arrived, prints each state, fetches each clip as soon as it is done, and always destroys the box at the end.
+- It stops the round when the box is not up in 8 minutes, a file fails 3 times, the box is silent for 4 minutes, the models are not ready in 18 minutes, or no clip comes for 14 minutes. Tested with simulated failures, not yet on a real box.
+- Never send errors to `/dev/null` in a paid run. Look at the first clip before trusting the rest.
+
+### 16.7 New landing (28 Dec 2026): four clips, rough edit 2
+First real round with `shoot.py`: box up to destroyed in 24 minutes (Japan, RTX PRO 6000 S, $1.34/h), 190 to 203 s per 73 frames, all four fetched. One machine in Switzerland could not start its container and was dropped after 5 minutes; the runner now sees that error itself. Prompt `touch.txt`, queue `q_touch.sh`, edit `rough_edit_2.sh`.
+
+| Clip | Pictures | Result |
+|---|---|---|
+| **T 1** | braking picture as start | **best touchdown**: feet first, dust, low crouch with the nose off the stones, rises with open wings; walks to the camera and one wing turns grey after 2 s |
+| **E 2** | start, and landed picture as last frame | **best finish**: tail settles, wings fold, proud stand; nose on the stones 0.75 to 1.4 s |
+| E 1 | same, other seed | drops without hovering; nose on the stones 0.6 to 1.5 s |
+| T 2 | start only | head stays high, but the neck grows far too long |
+
+- **A picture as the last frame gives a sure end pose** and causes no hanging. A start picture alone gives the better action. Make both and cut from one to the other.
+- **Hide a join in the same view by cutting closer** (here 1.5 times), at the moment both takes do the same thing (wings folding). The enlargement costs some sharpness.
+- "Head stays high" in the prompt was followed in 1 of 4 clips.
+
+### 16.8 HappyWan (29 Dec 2026): closed, cannot run on Vast
+Full research, prices, terms and prompt rules: `docs/HAPPYWAN_RESEARCH_2026-12-29.md`. Hosted only; a test needs the owner's yes. Console-trial clips may not be used commercially. Prompt rules we adopt for LTX now: key action = move, direction, force, reaction; the next shot opens in the direction where the last one ended; place anchored to fixed objects; light source named.
+
+### 16.9 MAGI-2 (31 Dec 2026): full model off (licence), preview tested
+Details: `docs/MAGI2_RESEARCH_2026-12-31.md`. The full model's licence forbids any business use, tests included, without written permission. The August preview is Apache 2.0 and fits a 96 GB card. **Our test: better movement and anatomy than LTX-2.5 on the dragon's turn and landing; use LTX for short, quick shots and when the last picture must be exact.** Always 10 s, about 17 min and $0.38 per small clip; its 1080p finish gives a knitted texture, so do not pay for it. Write one single impact, damage that stays, and an action for the last seconds. It also blew up a readable "2026" and formed a readable "2027" in one uncut shot from text alone: **test the hardest story link first, in one shot, with an invented person, before any likeness work.** New rentals still need the owner's yes. **Check the licence of every new open model before renting for it.** Prompt rules added for creatures: name the anatomy ("two large leathery bat-like wings"), give every effect a target it hits, give the background its own motion, state the shot size.
+
+**New Year test, 31 Dec 2026 (two 9:16 takes, about $1.30 with loading, NVIDIA RTX PRO 6000 at $1.34/h):**
+- **Grey previz first, before any paid take.** Built free in three.js, it showed three layout faults of an upright shot (person hides the middle of the numbers, trail behind the body, feet cut at the end) while they cost nothing to fix.
+- **Repeat body direction in every time block.** "Keeps walking" once was not enough: she turned round. "Face and chest towards us" in each block kept her front-on.
+- **State the starting condition of anything that changes.** "Dark and unlit" plus "only at this moment ... catches fire" stopped the trail from burning before its cause.
+- **Give the end size as a share of the picture height** ("about a quarter"). "Very wide" alone made the person a dot.
+- **Stop a running take as soon as the one before it shows a prompt fault**: correct the prompt and restart; it cost about one minute here.
+- **Readable numbers that must explode: start a second clip from a picture in which they already explode.** Text alone gave a sign that fades in, in all four takes (at best half a second of burst). A start picture of the explosion at its peak cannot fade in and also brings the face back sharp.
+- **Join the two clips in overexposure, not in a white fade** (`render/studio_box/flash_join.py`): raise the exposure so the brightest parts burn out first, cut while white, let it fall over about 0.5 s. Cut where the person has nearly the same size in both clips, and match clothes and jewellery in both start pictures.
+- **Sharpening a small MAGI-2 clip: use SeedVR2 7B** (`render/studio_box/sharpen/seedvr2.sh`), tested 1 Jan 2027 at 512x896 -> 1088x1904. It kept the face, prop and movement and made eyes, hair, jewellery and fabric crisper. LTX-2.5 as a detail pass (`ltx_detail_pass.py`, noise 0.42 / 0.63 / 0.80) kept the person but stayed soft; LTX's own x2 enlarger with its full second stage changed the person in the wide shot and the shape of the prop. Do not use it on real people.
+- **Look at the face frame by frame near a join.** It smeared about 0.15 s before the flash; cutting earlier fixed it.
+- **Count download traffic in the rental estimate.** Some hosts bill about $12 per TB, so about 100 GB of models costs over $1, more than the GPU time. Check `inet_down_cost` and download only what the test needs (SeedVR2 alone: 17 GB).
+- **Fit our own track to the film, not the film to the track.** Find the loud attacks in the track and the brightness jumps in the film, slide the sections so they meet, and join sections where the sound is most alike (0.16 s crossfade). Put the last hit 0.2 s after the outro starts: that is when the logo appears.
+- **Small hand actions (opening a lighter, a wrist toss): one action per shot, prop large in the start picture.** With a tiny closed lighter in a waist-up picture, one of two takes never opened it and the other popped open within a frame or two. Four exact actions in one 10 s clip: the last ones get dropped (the fire trail was missing in both).
+- **Describe a throw by direction:** hand and object move the same way; name where the fingers open. "Tosses it over her shoulder" alone gave an arm coming forward and an object flying back. The step-by-step text fixed the direction but added a large wind-up.
+- **One throw = say so:** one swing, one lighter leaves the open hand, the hand comes down and stays. Without it the arm went up twice and a second flame appeared.
+
+**New Year film 2026 to 2027: accepted by the owner as it is (1 Jan 2027).** 21 s, 9:16, two MAGI-2 clips, SeedVR2, own music, studio outro. Accepted with three known faults: the flame goes out at the release and relights, the ground changes behind the flash, 12.5 pictures per second. Private and not published: written consent of the person shown, a legal check on the lighter and the owner's publishing approval are still open.
+
+**Working order that came out of it (use it for the next film of this kind):**
+1. Grey previz, free. 2. Start pictures, approved by the owner. 3. One take per action; stop it at the first prompt fault. 4. Owner approves the small take. 5. SeedVR2 on the approved takes only. 6. Join in overexposure. 7. Own music fitted to the hits, then the outro. 8. `qa_gate.py`, with the faults written down.
+- **Search our own notes before a paid test.** SeedVR2 was already in `docs/METHOD_model_judging_2026-12-05.md` as the sharpener for hero films; I tested LTX first and paid for its large downloads.
+- **Spending limits include downloads and disk.** The sharpness test was promised at most $1.50 and cost $1.65.
+- **Consent first, not last.** Ask for the person's written consent when the photos arrive; now it holds up a dated film on its own day.
+- **An accepted fault stays on the record.** Acceptance by the owner does not turn the gate's "defects" into "none".
+
+### 16.10 SANA-Video 2.5 (31 Dec 2026): not used
+Details: `docs/SANA_VIDEO_2.5_RESEARCH_2026-12-31.md`. The fast version was trained with MiniMax H3 and NVIDIA's pages disagree on its licence, so it counts as H3 material (section 6). It is no faster than LTX-2.5 distilled and lost a blind test on action shots. Adopted for every model comparison: **same prompt and seeds, order shuffled, choose in motion before looking at the key.** Check the licence of a distilled model's teacher too.
+
+**Hot machines (31 Dec 2026).** A Singapore box (machine 160874) sat at 84 to 86 °C and ran at 870 to 1027 of 2430 MHz: 47 s per step instead of about 19. Vast shows no temperature in the offers. In the first 2 to 3 minutes of the first clip read `nvidia-smi --query-gpu=clocks.sm,temperature.gpu,power.draw --format=csv`; if the clock is below half of the maximum and the step time keeps rising, destroy the box and take another machine (other `machine_id`). Count the paid traffic too: 150 GB of models cost $0.40 there and about $0.20 in Japan.
+
+### 16.11 LTX-2.5 repeats and clip length (31 Dec 2026)
+Details: `docs/LTX25_REPEATS_AND_CLIP_LENGTH_2026-12-31.md`. Too many seconds for the action written in the prompt can make LTX play it again. **Set the length from the action, never "to be safe"**; the free Duration Predictor (under 4 MB, ComfyUI) gives a second opinion. Speech on customer request: voice file first, generated audio off. People and creatures always from a start picture. In QA look for actions that play twice and doubled subjects.

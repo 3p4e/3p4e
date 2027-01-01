@@ -91,6 +91,7 @@ existing film review ("send only what passes").
 Rule:
 - Never drop below 30 steps.
 - Use C for every shot.
+- Size note (25 Dec): 1536x864 is valid for one-stage renders only. Two-stage and Layout-To-Render need multiples of 64: use 1536x896 (speed and look not tested) or 1280x704.
 - Use A, optionally with SeedVR2, for hero shots and client deliveries.
 
 All test assets are on Mumbai /opt/bd_masters/bakeoff_20261205/: 27 keyframes, 14 clips and the logs. Both boxes are destroyed;

@@ -1,0 +1,7 @@
+// node render.mjs OUTDIR [fps]   needs THREE=path of the three package
+import {createRequire} from 'module';import http from 'http';import fs from 'fs';import path from 'path';
+const {chromium}=createRequire(import.meta.url)('playwright'),out=process.argv[2],fps=+process.argv[3]||25,here=path.dirname(new URL(import.meta.url).pathname);
+const srv=http.createServer((q,a)=>{const u=q.url.split('?')[0],f=u.startsWith('/three/')?process.env.THREE+u.slice(6):here+'/index.html';fs.readFile(f,(e,b)=>{a.writeHead(e?404:200,{'content-type':f.endsWith('.js')?'text/javascript':f.endsWith('.json')?'application/json':'text/html'});a.end(b||'')})}).listen(0);
+fs.mkdirSync(out,{recursive:true});const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']}),N=10*fps,K=4;
+await Promise.all([...Array(K).keys()].map(async k=>{const p=await b.newPage({viewport:{width:540,height:960}});p.on('pageerror',e=>console.log('ERR',e.message));await p.goto(`http://127.0.0.1:${srv.address().port}/`);await p.waitForFunction('window.ready',null,{timeout:40000});if(!k)console.log(await p.evaluate('info()'));
+for(let i=k;i<N;i+=K){const d=await p.evaluate(t=>{draw(t);return document.querySelector('canvas').toDataURL('image/jpeg',.93)},i/fps);fs.writeFileSync(`${out}/${String(i).padStart(4,'0')}.jpg`,Buffer.from(d.slice(23),'base64'))}}));await b.close();srv.close();

@@ -7,7 +7,7 @@
 | Trainable base | ltx-2.5-22b-dev-transformer-bf16.safetensors (DEV ONLY) |
 | Text encoder | LTX fine-tuned Gemma 4 (gemma4-12b-with-proj-ltx-2.5-...). Vanilla Google Gemma 4 FAILS. |
 | OS | Linux (Triton) |
-| VRAM | 80GB recommended; 48GB comfortable; 32GB w/ t2v_lora_low_vram.yaml |
+| VRAM | 80GB recommended; 48GB comfortable; 32GB w/ t2v_lora_low_vram.yaml. Note 25 Dec: a tutorial measured a 62 GB peak at rank 32, 960x540, 97 frames, so plan 80GB or the low-VRAM config |
 | License | LTX-2.x Community (<$10M) — same as inference |
 
 ## DD dataset
@@ -60,6 +60,9 @@ validation protocol do NOT change:
 | Dataset source | `faces/dd_cards_final/` + DD originals | that character's `faces/<name>_cards_final/` + originals (enrolled, identity-locked) |
 | Distinctive features | floating teal-blue hair, frost-arcane armor | the 2-4 features that define the character — prioritize these in captions |
 | Armor/weapon views | included | include if they must stay locked across shots |
+
+**Open conflict (25 Dec):** a tutorial advises the opposite of the captions line above: caption the scene, never the character. Test both on one dataset before the next long training
+(`projects/b2b-studio/docs/LTX25_VFX_TUTORIALS_LEARNINGS_2026-12-25.md`).
 
 **Universal steps (unchanged for every character):**
 1. Confirm the character's face cards / originals are enrolled + identity-locked (SFace centroid in `faces/identity_index.json`).

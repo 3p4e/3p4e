@@ -1,0 +1,7 @@
+#!/bin/bash
+# Sharpen finished clips with SeedVR2 7B (Apache 2.0). On a 96 GB box: bash seedvr2.sh IN.mp4 OUT.mp4 [short side, default 1088]
+# 8 s of 512x896 at 12.5 fps took about 3.5 min on an RTX PRO 6000. Files over 5 MB: split before box.py put.
+set -e; cd /workspace; M=https://huggingface.co/numz/SeedVR2_comfyUI/resolve/09ced71023636e9bc8cdf9cdecfb2625d1e691e8; P=/venv/main/bin/python
+[ -d svr ] || { git clone -q https://github.com/numz/ComfyUI-SeedVR2_VideoUpscaler svr; git -C svr checkout -q f7362118d67db1045f4374428a0f5c814c7d0b7a; $P -m pip freeze | grep -E '^(torch|torchvision)==' > svpin.txt; grep -vE '^torch' svr/requirements.txt > svreq.txt; $P -m pip install -q -r svreq.txt -c svpin.txt; }
+for f in "7b8241aa957606ab6cfb66edabc96d43234f9819c5392b44d2492d9f0b0bbe4a seedvr2_ema_7b_fp16.safetensors" "20678548f420d98d26f11442d3528f8b8c94e57ee046ef93dbb7633da8612ca1 ema_vae_fp16.safetensors"; do set -- "$@"; n=${f#* }; [ -s sv/$n ] || aria2c -q -x16 -s16 -d sv -o $n $M/$n; echo "${f%% *}  sv/$n" | sha256sum -c --quiet; done
+I=$(realpath "$1"); O=$(realpath -m "$2"); cd svr; $P inference_cli.py "$I" --output "$O" --output_format mp4 --video_backend ffmpeg --model_dir ../sv --dit_model seedvr2_ema_7b_fp16.safetensors --resolution ${3:-1088} --batch_size 41 --uniform_batch_size --temporal_overlap 3 --seed 42 --color_correction lab --tensor_offload_device cpu --dit_offload_device cpu --vae_offload_device cpu

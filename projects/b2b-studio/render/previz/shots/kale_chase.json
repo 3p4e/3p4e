@@ -1,0 +1,32 @@
+{
+ "id": "kale_chase",
+ "page": "kale.html",
+ "fps": 24,
+ "frames": 289,
+ "width": 1280,
+ "height": 704,
+ "note": "Side view that flies along, only for judging the movement.",
+ "hide": [
+  102
+ ],
+ "cam": {
+  "from": [
+   0,
+   0,
+   0
+  ],
+  "look": [
+   0,
+   0,
+   1
+  ],
+  "fov": 44,
+  "chase": [
+   -46,
+   7,
+   8
+  ],
+  "shake": 0
+ },
+ "lord": true
+}

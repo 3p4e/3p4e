@@ -17,6 +17,8 @@ over any skill below.
 2. **Outro text is English only.** Any other outro text about the film (title, line, offer) is in English, whatever the film's market.
 3. **No speech for now** (owner, 2026-12-24). Films go out with music only; speech in any language is replaced with a stock music bed
    before the film is deployed or sent. A spoken version in the customer's language is an option offered on request, never the default.
+   Repeated by the owner on 2026-12-25: this covers **every** film, deployed or in storage, old or new. The old sound is replaced completely: one clean music bed
+   over the whole film. Removing only the voice is not enough, because the old music still goes down and up where the voice was.
 4. **Silent gaps.** A film whose audio has silent stretches where speech used to be gets clean stock audio before it goes out.
 5. **Brand disclaimer.** Every outro carries, from 0.8 s to the last frame, in English: "Studio demonstration. AI-generated; not an advertisement for any brand." /
    "Not commissioned, sponsored or endorsed by any brand shown. All names belong to their owners." (`DISCLAIMER` in `make_outro.py`). It states the facts; it does not

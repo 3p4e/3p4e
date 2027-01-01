@@ -1,0 +1,25 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#000">
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+// An empty junction with one stop line and one car: only the viewpoint differs between the two pictures.
+import * as THREE from 'three'; import { makeCar } from './models.js'; import { rnd } from './detail.js';
+const S = await (await fetch('/shots/stopline.json')).json();
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.setSize(S.width, S.height); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; r.toneMapping = THREE.ACESFilmicToneMapping; document.body.appendChild(r.domElement);
+const sc = new THREE.Scene(); sc.background = new THREE.Color('#cfd9e2'); sc.fog = new THREE.Fog('#cfd9e2', 60, 190); sc.add(new THREE.HemisphereLight('#eaf2ff', '#7d7a74', 2.2));
+const sun = new THREE.DirectionalLight('#fff3dd', 2.6); sun.position.set(-24, 34, 22); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); Object.assign(sun.shadow.camera, { left: -50, right: 50, top: 50, bottom: -50, far: 130 }); sc.add(sun);
+const M = c => new THREE.MeshStandardMaterial({ color: c, roughness: .9 }), box = (w, h, d, x, y, z, c) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), M(c)); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; sc.add(o); return o; };
+box(400, .1, 400, 0, -.05, 0, '#54565a');                                                     // asphalt
+const RW = 4.2, P = 160;                                                                       // half road width; the car's road runs along z, the crossing road along x behind the line
+for (const sx of [-1, 1]) for (const [z0, z1] of [[1.2, P], [-P, -9.6]]) {                     // four pavements with kerb, houses behind
+  const L = z1 - z0; box(P, .16, L, sx * (RW + P / 2), .08, (z0 + z1) / 2, '#a9a6a0');
+  for (let k = 0; k < 7; k++) { const w = 13, h = 9 + rnd(k * 3 + sx + z0) * 6, z = z0 > 0 ? z0 + 9 + k * 14 : z1 - 9 - k * 14, x = sx * (RW + 9.5), c = ['#b98f72', '#cdbfa8', '#a7766a', '#d8cbb5'][(k + (sx > 0 ? 2 : 0)) % 4]; box(9, h, w, x, h / 2, z, c);
+    for (let f = 0; f < 3; f++) for (let j = -2; j <= 2; j++) box(.1, 1.5, 1.1, x - sx * 4.52, 2 + f * 2.8, z + j * 2.4, '#3b4650');
+    if (k < 1) for (let q = 1; q < 6; q++) box(12, 8 + rnd(q) * 5, 9, sx * (RW + 9.5 + q * 12.5), 5, z0 > 0 ? z0 + 7 : z1 - 7, ['#cdbfa8', '#b98f72', '#d8cbb5'][q % 3]); } }
+box(RW - .35, .02, .5, RW / 2, .012, 3.0, '#f7f7f2');                                          // the stop line: right lane only, near edge z = 3.25
+for (let k = 0; k < 22; k++) box(.14, .02, 2.2, 0, .011, 5.5 + k * 4.4, '#efefe8');               // centre dashes
+for (let k = 0; k < 22; k++) box(.14, .02, 2.2, 0, .011, -12.5 - k * 4.4, '#efefe8');
+const car = makeCar({ paint: '#9d2420' }); car.position.set(RW / 2, 0, 3.25 + 9 + 2.72); sc.add(car);   // nose 9 m before the line, facing -z
+const cam = new THREE.PerspectiveCamera(45, S.width / S.height, .1, 400);
+window.setFrame = i => { const v = S.views[i]; cam.fov = v.fov; cam.updateProjectionMatrix(); cam.position.set(...v.from); cam.lookAt(...v.look); r.render(sc, cam); };
+window.MODES = []; window.S = S; window.ready = true; setFrame(0);
+</script>
