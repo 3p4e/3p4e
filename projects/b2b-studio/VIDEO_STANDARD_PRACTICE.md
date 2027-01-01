@@ -519,7 +519,9 @@ Details: `docs/MAGI2_RESEARCH_2026-12-31.md`. The full model's licence forbids a
 - **State the starting condition of anything that changes.** "Dark and unlit" plus "only at this moment ... catches fire" stopped the trail from burning before its cause.
 - **Give the end size as a share of the picture height** ("about a quarter"). "Very wide" alone made the person a dot.
 - **Stop a running take as soon as the one before it shows a prompt fault**: correct the prompt and restart; it cost about one minute here.
-- Still open: numbers that burst out of shrapnel instead of fading in like a sign.
+- **Readable numbers that must explode: start a second clip from a picture in which they already explode.** Text alone gave a sign that fades in, in all four takes (at best half a second of burst). A start picture of the explosion at its peak cannot fade in and also brings the face back sharp.
+- **Join the two clips in overexposure, not in a white fade** (`render/studio_box/flash_join.py`): raise the exposure so the brightest parts burn out first, cut while white, let it fall over about 0.5 s. Cut where the person has nearly the same size in both clips, and match clothes and jewellery in both start pictures.
+- **One throw = say so:** one swing, one lighter leaves the open hand, the hand comes down and stays. Without it the arm went up twice and a second flame appeared.
 
 ### 16.10 SANA-Video 2.5 (31 Dec 2026): not used
 Details: `docs/SANA_VIDEO_2.5_RESEARCH_2026-12-31.md`. The fast version was trained with MiniMax H3 and NVIDIA's pages disagree on its licence, so it counts as H3 material (section 6). It is no faster than LTX-2.5 distilled and lost a blind test on action shots. Adopted for every model comparison: **same prompt and seeds, order shuffled, choose in motion before looking at the key.** Check the licence of a distilled model's teacher too.
