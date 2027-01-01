@@ -1,6 +1,6 @@
 # Higgsfield video analysis as a second QA pass (analysis, 24 Dec 2026)
 
-Owner request: analyse the Higgsfield analysis tool and its method, then adopt it. Status: method documented, **not yet piloted** (a paid call needs the owner's OK; no estimate tool exists for it).
+Owner request: analyse the Higgsfield analysis tool and its method, then adopt it. Status: method documented and **piloted on 24 Dec 2026** (result at the end of this file; this line was corrected on 1 Jan 2027, it still said "not yet piloted"). A paid call needs the owner's OK; no estimate tool exists for it.
 
 ## What the tool offers (from the tool definitions, not yet tested)
 | Call | Input | Output | Notes |

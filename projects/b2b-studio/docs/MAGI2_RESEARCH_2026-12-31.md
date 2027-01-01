@@ -7,7 +7,7 @@ Source: owner's pasted transcript of "MAGI-2 Is Out in ComfyUI!" (Stuubzzz Creat
 | Released, size | 28 Dec 2026, 482B | Aug 2026, 114B |
 | Runs on our 96 GB card | yes, in community 1/2/4-bit packs [3][4] | yes, community 4-bit pack [6] |
 | Licence | **non-commercial** [1] | **Apache 2.0** (licence file read in the maker's code repository) [5] |
-| Our decision | **not used, not even tested**, until written permission | **tested 31 Dec: use it for creature flight and landing shots** |
+| Our decision | **not used, not even tested**, until written permission | **tested 31 Dec: use it for creature flight and landing shots**; since 1 Jan 2027 also a person with fire and written numbers (New Year film, accepted by the owner) |
 
 **Why the full model is off:** the licence counts as commercial any use by a for-profit organisation, "including internal technology selection", testing, demonstrations and promotion, paid or not. The films it makes are covered too [1]. Our dragon film promotes the studio. Permission: opensource@sand.ai.
 
@@ -29,7 +29,8 @@ Setup: ComfyUI 77a66bf, pack comfyui-magi2-native dc3b745, NVFP4 weights, 896x51
 
 - **Written numbers work:** both years were readable on the first try from text alone. LTX-2.5 could not do this change in one shot.
 - **Time and cost:** 987 to 1014 s per small clip (about 17 min, $0.38 at $1.39 an hour); its own 1080p finish 1098 s more (18 min, clip then $0.76). Loading a new box about 17 min, $0.60.
-- **Its 1080p finish is not usable:** scales, stones and city get a knitted texture, and a white strip appears on the right edge. A sharp version is the open problem; idea to test: LTX-2.5 video to video on the small clip.
+- **Its 1080p finish is not usable:** scales, stones and city get a knitted texture, and a white strip appears on the right edge.
+  **Solved on 1 Jan 2027 with SeedVR2 7B** (`render/studio_box/sharpen/seedvr2.sh`): 512x896 to 1088x1904, face, prop and movement kept. The idea noted here first, LTX-2.5 over the small clip, was tested and failed: the detail pass gave almost nothing and the x2 enlarger changed the person (standard practice, section 16.9).
 - **Prompt lessons:** it follows a written change well. "One single impact", "the cracks stay in the wall" and "comes back to the right" all worked at the first try. State the end of the action, otherwise the last 3 to 4 s stand still. "Fixed camera" is obeyed in landings, not in long flight. "His neck keeps its length" worked once and failed once.
 - **Rough edit 3** (`magi_test/rough_edit_3.sh`, 9.3 s): turn 2, landing 3, then a close shot from LTX (E_2), because landing 3 shows the long neck up close. ffmpeg in-between pictures (12.5 to 25 a second) are fine in the turn but tear the wings and double the flag in the landing beat: check every picture of fast movement before using them.
 - **Always 10 s:** plan for cutting out 3 to 6 good seconds.
@@ -59,7 +60,7 @@ Blind votes, picture to video, Artificial Analysis, read 29 Dec [2]: MAGI-2 1156
 | Order: what happens, one thing after another; then camera; then sound | 19:05 | said (pack author) | same as our rule |
 | Say the shot size, or the body is cut off | 21:46 | shown | adopt |
 | Try several seeds before rewriting | 23:04 | said | same as our two-seed rule |
-| 12.5 fps is choppy for realism | 16:41 | shown | 24 or 25 fps only |
+| 12.5 fps is choppy for realism | 16:41 | shown | 24 or 25 fps only. **Not met (1 Jan 2027):** the preview pack gives 12.5 in its first pass, its 25 fps finisher is unusable, and ffmpeg in-between pictures tore fast motion. The New Year film was accepted with this fault; a clean way to 25 is an open test |
 | The 6-step shortcut loses objects and waves | 17:41, 18:34 | shown | full steps for anything we keep |
 | **Fast body turns went wrong in half of the author's 12 tests**; fast jumps smear | 21:59, 22:22 | said | our banked turn is exactly this: MAGI-2 is no sure cure |
 | "Seedance 2.5 quality" | 18:02 | said | opinion, one day after release |
@@ -67,6 +68,9 @@ Blind votes, picture to video, Artificial Analysis, read 29 Dec [2]: MAGI-2 1156
 ## Draft request to Sand AI (NOT sent; owner approves the exact text)
 Subject: Commercial licence for MAGI-2, small film studio
 > Hello, we are a small AI film studio in North Macedonia. We would like to test MAGI-2 on a rented single-GPU server and, if it suits us, use it for short films for our own promotion and for clients. No hosted service and no model training. Could you tell us the terms and the price of a written commercial licence, and whether you can permit an evaluation first? Thank you.
+
+## Still open on 1 Jan 2027
+Repeat of a take with the same seed; 30 or 40 steps against 50; clean 25 pictures a second; a product or a label instead of a creature. All faults with their workarounds, the prompt form and the numbers: `KNOWLEDGE_CONSOLIDATION_2027-01-01.md`, section 3.1.
 
 ## Sources
 1. Sand AI, MAGI Model Community License v1.0, sections I.6, III.1, V.3. https://huggingface.co/sand-ai/MAGI-2/blob/main/LICENSE

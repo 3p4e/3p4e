@@ -1,7 +1,8 @@
-# Video standard practice (consolidated 2026-11-29, updated 2026-12-27)
+# Video standard practice (consolidated 2026-11-29, updated 2027-01-01)
 
 How BIG DOGMA · AI STUDIO | MK makes, checks, fixes and ships AI films. It replaces the scattered notes as the place to start;
 the detailed files are linked where they still matter. Owner rules come first, then the lessons the work has taught.
+**Review of all models, methods, fixes and workarounds, with the strength of the evidence behind each (1 Jan 2027):** `docs/KNOWLEDGE_CONSOLIDATION_2027-01-01.md`. Look there first for "which model for which shot" and for a known fault; the rules stay here.
 
 ## 0. Owner rules that bind every film
 - **The studio has no city.** Studio line everywhere: `BIG DOGMA · AI STUDIO | MK`. A client's own tagline or project name may name a
@@ -39,20 +40,28 @@ Full wording: repository `CLAUDE.md`, "Film delivery rules".
 ## 1. Which engine for what
 | Engine | Use | Box | Speed / cost (measured) | Output rules |
 |---|---|---|---|---|
-| LTX-2.5 (ComfyUI, `render/setup_full.sh`, `render/ltx_batch.py`) | **default for every generation** (site, sector films, regen, brand concept films) | 1× 48 GB (RTX 6000 Ada / A40) | ~88 s per 5 s clip; ~$0.57/h; 378 clips + setup ≈ $6.70 | public-safe, any territory |
+| LTX-2.5 distilled, 8 steps (ComfyUI, `render/setup_full.sh`, `render/ltx_batch.py`) | **default for every generation** (site, sector films, regen, brand concept films); tests, previews, guided shots | 1× 48 GB (RTX 6000 Ada / A40) | ~88 s per 5 s clip (56 s on a 96 GB card); ~$0.57/h; 378 clips + setup ≈ $6.70 | public-safe, any territory; sizes and frame counts in §12 |
+| LTX-2.5 full ("dev", bf16), 30 steps; for creatures and people the maker's two-stage script `ti2vid_two_stages` at 1920x1088 (§16.1) | the one or two hero shots of a film (§11); short quick creature shots; any shot whose end pose must be exact (start and last picture) | 1× 96 GB (RTX PRO 6000), $1.34-1.39/h | 256-280 s per 5 s clip in one stage; two stages: 190-240 s per 3-4 s, 7-10 min per 5 s; 11 min to load | never under 30 steps (20 smeared, 5 Dec); a picture in the middle of a shot makes a creature pose there (§16.5) |
+| MAGI-2 preview, community 4-bit pack (`render/studio_box/magi_test/`), **used on the owner's word case by case** (31 Dec, 1 Jan) | creature flight and landing; a long body action; readable numbers that change; always from one start picture | 1× 96 GB, driver 580+, about 64 GB RAM, 140 GB of downloads | 987-1014 s per 10 s clip at 896x512, 12.5 pictures a second; about $0.38 per clip, $0.60 to load | Apache 2.0 (the **full** MAGI-2 is non-commercial: not used, not tested). No last picture; its own 1080p finish is unusable; 12.5 pictures a second is an open fault (§16.9) |
+| SeedVR2 7B (`render/studio_box/sharpen/seedvr2.sh`) | sharpening and enlarging an approved take (MAGI-2 clips, hero shots, web masters) | 1× 96 GB; 17 GB of downloads | about 3.5 min for 8 s at 512x896 -> 1088x1904; 2.7 min per 5 s clip to 1080p | Apache 2.0. Keeps face, prop and movement; does not change the pictures per second. **Not** the LTX x2 enlarger on real people (§16.9) |
+| Wan 2.2 (`render/studio_box/hero_test/wan.py`; VACE-Fun for guided shots) | second model, only when a shot still fails on LTX after the method is fixed, or for a comparison; owner approves the spend | 1× 48-96 GB | 48 min per 81 frames at 1280x720 and 40 steps (about 7 times slower than LTX); VACE-Fun 370 to 530 s per 81 frames on a shared card | Apache 2.0. Invented a new place after 3 s; total failure at 20 steps (§16.3). Never run by us on an explosion |
 | MiniMax H3 FL2VA (SGLang, `--model-variant fl2va --tp-size 2 --performance-mode speed`) | premium company films, pickups/action, anything needing native engine/ambient sound | 2× ≥80–96 GB in an **allowed territory** (not EU/UK/US/KR; used: Japan, Norway) | ~7.5 min per 5 s 768p clip (8/h); setup ≈ 40 min (image ~30 GB + FL2VA weights) ; $3.2/h | licence: §6 |
 | HiDream-O1-Image, full model, 50 steps (adopted after the 5 Dec comparison) | new photoreal keyframes and backgrounds from text, never mechanisms or molecules | 48 GB box, about 35 GB | about 80 s per image (2560x1440, RTX 6000 Ada) | MIT licence. It added people, lettering and a window in the comparison: check every keyframe against the prompt |
 | Ming-Image-0.2-Design | clean product hero shots | same box and Python setup | not measured yet | MIT licence; won the perfume shot |
-| Qwen-Image-Edit-2511 bf16, 40 steps, CFG 4 | keyframe edits; official product photo into a scene | same box | not measured yet | do **not** describe the defect in the edit text (it draws the defect; the slop-regen edits were dropped for this) |
+| Qwen-Image-Edit-2511 bf16, 30-40 steps, CFG 4 | keyframe edits; repainting a 3D frame as a photo (strength 0.95, §14); official product photo into a scene; small repairs, not creature poses (§16.4) | same box | 170-220 s per 1280x704 picture at 30 steps on a shared card; about 5 min at 40 steps on an RTX 6000 Ada | do **not** describe the defect in the edit text (it draws the defect; the slop-regen edits were dropped for this) |
 | Qwen-Image-Edit-2509 (fp8 + Lightning 8-step) | older setup, only to repeat older work | LTX box | seconds per image | same edit-text rule |
 | Blender 5.3.1 (`render/blender`) | keyframes and films where every part must be exact: mechanics, molecules, client CAD | processor, or any NVIDIA box | seconds to a minute per frame | image models invent parts; use them only where that is acceptable |
 | Keyframes from a reference photo (Gemini image / gpt-image when keys allow) | put a real product (vehicle, pack) into a new scene before motion | API | — | product must match the official photo exactly; logos/packs on end cards come from official files, never AI |
+
+**Which LTX version is the default (reading of 1 Jan 2027, by the agent; the owner confirms or corrects).** Three lines stood side by side: distilled for every generation (this table), the full model at 1536x864 "for every shot" (`docs/METHOD_model_judging_2026-12-05.md`), and the full model for hero shots only (§11). They fit together like this: **distilled for bulk, tests, previews and guided shots; the full model for the one or two hero shots of a film and for every shot with a creature or a person in motion.**
+**Engines beside LTX.** The owner's rule in §0 names LTX-2.5 for all generations. Wan 2.2 (27 Dec) and the MAGI-2 preview (31 Dec, 1 Jan) were each used on the owner's word for one project. Whether the MAGI-2 preview becomes a standing second engine is the owner's decision; until then every use is asked for.
 
 ## 2. Prompts (what works)
 Motion prompt = **camera move + one clear action with physical cause + "X holds on the final frame." + style tail + sound tail.**
 - One subject, one action per 5 s clip. Moderate motion: violent action (jumps, explosions of water/sand) is where shapes morph;
   get energy from the camera and the edit (speed ramps, beat cuts in `foton_action/action_cut.py`), not from the prompt.
 - End on a stable composed frame ("... holds on the final frame"): it gives clean cut points and hides end-of-clip drift.
+  *Scope (1 Jan 2027):* this line and "moderate motion" above are for calm product shots. A creature or action shot gets an action for its last seconds and is cut before it runs empty (§16), and an effect is written as a chain of causes (§13).
 - Style tail: `Photorealistic commercial cinematography, crisp detail, <pacing>.` No sound tail: the model's own sound is dropped and replaced by the music bed (§0b).
 - Product fidelity line for brands: name the exact model and its visible features (grille, lights, body lines, colour); ask for "no other vehicles", "no added text or captions".
 - Avoid in frame: close hands, people handling small objects, faces near machines/objects, mirrors/reflections of people, readable text, crowds.
@@ -291,6 +300,7 @@ Evidence, limits and the adopt / try / reject table: `docs/LTX25_VFX_TUTORIALS_L
   a correct last frame does not prove a correct clip.
 - **Comparing models or seeds:** label the clips A, B, C and score them before looking at the names.
 - **Engine:** LTX-2.5 stays the default. Explosions and mechanical assembly are its weak spots; a Wan 2.2 trial on such a shot needs the owner's approval first.
+  *State on 1 Jan 2027:* Wan ran on the dragon swoop (§16.3) and, with an edge guide, on the gearbox (§14); it has not run on an explosion. The chain-of-causes text gave LTX a real collapse (§13), and mechanics stay in Blender (§14).
 
 ## 13. Directing and approval order (25 Dec 2026, from six more tutorials)
 Evidence and the adopt / try / reject table: `docs/AI_FILM_TUTORIALS_LEARNINGS_PART2_2026-12-25.md`. Read as transcripts, not watched.
@@ -373,12 +383,13 @@ So the best route improves the decision before the render and the choice after i
 | Code animation (S10) | maps, diagrams, line-drawn explainers | sharp lines, one continuous move, no invented parts | try; never for people |
 | Alpha Gen (S1, S2, S15) | real label, logo or end-card text behind a moving subject; one clear subject, 8n+1 frames, at film size | keeps names real instead of generated | **tested 26 Dec, usable**: 6 of 6 right; clean the light rim on dark backgrounds, give a car a new ground shadow (`docs/AI_FILM_TUTORIALS_LEARNINGS_PART3_2026-12-26.md`, section 13) |
 | Day-To-Night add-on for LTX-2.5 | night version of a finished daylight film | movement and place stay | **tested 26 Dec, first choice for night versions**: 3 of 3 held; look for added lamps on the product |
-| Wan 2.2 (S3) | one explosion or one physical assembly shot | LTX is weakest there, but Wan was about 7.7 times slower | only if Blender cannot do the shot; owner approves the spend |
+| Wan 2.2 (S3) | one explosion or one physical assembly shot | LTX is weakest there, but Wan was about 7.7 times slower | only if Blender cannot do the shot; owner approves the spend. **Own runs:** swoop, 2 clips: real dive, but a new place after 3 s and one total failure at 20 steps (§16.3); gearbox with an edge guide: shape kept, colours changed. The explosion claim is still S3's alone |
 | Character LoRA in a mask (S1) | a recurring person | the look leaks onto everyone else in the shot | only for a project with one fixed character |
 | pi-H3, 4 steps (S8) | only if the owner reopens H3 | 14 times faster than H3, but the same territory limits | parked |
 | Preview tool: three.js (`render/previz`) for camera, place and rhythm; Blender for exact parts | every guided shot | changes cost the time, not the first version (S12); ours makes 121 frames in about 20 s, so C++ previews add nothing | in use |
 | Reference sheet with front and side face equally large; thoughts in order for a changing expression (S11) | films with a recurring person | said to hold the face better when the angle changes | try on LTX when a film needs it |
-| MAGI-2 full / MAGI-2 preview | none / creature flight and landings, 10 s from one picture | full: non-commercial licence; preview: Apache 2.0, 96 GB card, about 17 min and $0.38 per 896x512 clip, own 1080p finish unusable (section 16.9) | not used / **tested, better than LTX on two dragon shots** |
+| MAGI-2 full / MAGI-2 preview | none / creature flight and landings, a long body action, numbers that change; 10 s from one picture | full: non-commercial licence; preview: Apache 2.0, 96 GB card, about 17 min and $0.38 per 896x512 clip, own 1080p finish unusable, 12.5 pictures a second (section 16.9) | not used / **tested, better than LTX on two dragon shots** (five clips, one reviewer, not blind); **the New Year film made with it was accepted by the owner on 1 Jan 2027** |
+| SeedVR2 7B | sharper and larger version of an approved take | kept face, prop and movement at 512x896 -> 1088x1904; LTX as a detail pass gave almost nothing and the LTX enlarger changed the person | **tested 1 Jan 2027, in use**; compare every face with the small take |
 | SANA-Video 2.5 (NVIDIA) | none now | fast version: NVIDIA's pages disagree on the licence, treat as H3 material; no speed gain over LTX-2.5 distilled; weak at action (section 16.10) | not used |
 | HappyWan, Muse Video 2, Seedance 2.6 (S5, S6, S9, S11, S12) | none now; keep their directing lessons | hosted only, and the tests were sponsored | not used |
 | VoxCPM2 designed voice (ComfyUI_RH_VoxCPM) | spoken customer version on request, in its 30 listed languages | a new voice from a description, no real person copied, Apache-2.0; **Macedonian failed our test: use Gemini.** Freeze one levelled take and pass its exact words with every line (`docs/SYNTHETIC_VOICES_VOXCPM_2026-12-25.md`) | tested 25 Dec: 140 English lines without a wrong word; **voices A to F are samples, not our set voices (owner, 26 Dec)**: choose a voice per film, only when a customer asks for speech |
@@ -386,9 +397,10 @@ So the best route improves the decision before the render and the choice after i
 
 **Tests worth paying for, in this order**
 0. **Done 25 Dec:** gearbox and ATP synthase, four routes (`docs/EXACT_3D_TO_AI_VIDEO_2026-12-25.md`, section 7), and the ten portal shots.
-1. **Clay guide on one real client product**, with approved geometry. Not yet tried.
+1. **Clay guide on one real client product**, with approved geometry. Not yet tried. **Still the first open test on 1 Jan 2027:** it is the only one that serves paid client work directly.
 2. **Done 27 Dec** (same document, section 15.1): size, chain of causes, ordered feelings, look block, push-in, camera at rest. Two to four seeds each.
 3. **Done 26 Dec** (`docs/AI_FILM_TUTORIALS_LEARNINGS_PART3_2026-12-26.md`, section 13): guide detail, stop line, night, style words, cut-out, night add-on. One scene each, judged from stills: a direction, not proof.
+4. **Open on 1 Jan 2027, in this order after test 1** (`docs/KNOWLEDGE_CONSOLIDATION_2027-01-01.md`, section 10): MAGI-2 at 25 pictures a second; MAGI-2 twice with one seed, and 30 or 40 steps against 50; LTX clip length against the Duration Predictor. Each needs the owner's yes.
 
 **Rules from these tests**
 - **Every shot with a planned path gets a guide.** Boxes are enough to try movement. In the final guide the visible things keep their real outline, otherwise grey blocks can stay in the picture.
@@ -537,6 +549,7 @@ Details: `docs/MAGI2_RESEARCH_2026-12-31.md`. The full model's licence forbids a
 - **Spending limits include downloads and disk.** The sharpness test was promised at most $1.50 and cost $1.65.
 - **Consent first, not last.** Ask for the person's written consent when the photos arrive; now it holds up a dated film on its own day.
 - **An accepted fault stays on the record.** Acceptance by the owner does not turn the gate's "defects" into "none".
+- **What we still do not know about MAGI-2 (1 Jan 2027):** whether a take repeats with the same seed, whether 30 or 40 steps look like 50, how to reach clean 25 pictures a second, and whether it holds a product or a label. Full sheet with every fault and workaround: `docs/KNOWLEDGE_CONSOLIDATION_2027-01-01.md`, section 3.1.
 
 ### 16.10 SANA-Video 2.5 (31 Dec 2026): not used
 Details: `docs/SANA_VIDEO_2.5_RESEARCH_2026-12-31.md`. The fast version was trained with MiniMax H3 and NVIDIA's pages disagree on its licence, so it counts as H3 material (section 6). It is no faster than LTX-2.5 distilled and lost a blind test on action shots. Adopted for every model comparison: **same prompt and seeds, order shuffled, choose in motion before looking at the key.** Check the licence of a distilled model's teacher too.
