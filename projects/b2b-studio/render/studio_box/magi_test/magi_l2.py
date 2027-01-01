@@ -4,11 +4,11 @@ import shutil, sys, time
 import magi
 from magi import cap, FIX, BG, W, run, graph
 magi.SHOTS["L2"] = ("f_flare2.jpg", 1302, cap(
-    "Starting from the first frame, the dragon drops onto the top of the fortress wall in one single heavy impact that breaks the stones under him, stays planted, folds his wings and looks out over the city.",
+    "Starting from the first frame, the dragon glides in, brakes with open wings and lands on top of the fortress wall in one single heavy impact that breaks the stones under him, stays planted, folds his wings and looks out over the city.",
     "One violent blow, then the calm of a king.",
-    [("0.0-0.7", "He falls at once with his full weight, wings spread wide and held open against the air, hind legs stretched down to the wall.", BG, FIX),
+    [("0.0-0.7", "He glides in over the wall and loses speed, wings spread wide and held open against the air, hind legs stretched forward to the stones.", BG, FIX),
      ("0.7-1.5", "One single impact: all four feet hit the wall together. In the same instant the stones crack under the claws, dust bursts outward, broken stones fly off the edge and fall. The knees bend deeply, the chest sinks low, the head stays high above the shoulders.", BG, FIX),
-     ("1.5-4.5", "The feet stay planted in the same place, gripping the stone. The open wings sink forward with the momentum and fold straight in against the sides, finger bones closing one after another. The tail drops and settles along the wall. The dust drifts off to the right, the last stones roll over the edge.", BG, FIX),
+     ("1.5-4.5", "The feet stay planted in the same place, gripping the stone. The open wings sink forward with the momentum and fold straight in against the sides, finger bones closing one after another. The tail sinks and settles along the wall. The dust drifts off to the right, the last stones roll over the edge.", BG, FIX),
      ("4.5-10.0", "He stands still and heavy on all four legs with folded wings, breathes with slowly moving ribs, lifts his head and turns his gaze over the city. His neck keeps its length.", BG, FIX)],
     "The dragon in mid-air just above the top of the wall, wings spread, heading right."))
 if __name__ == "__main__":

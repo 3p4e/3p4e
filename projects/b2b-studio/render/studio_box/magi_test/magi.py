@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""MAGI-2 preview (Apache 2.0) test on one 96 GB card, picture to video, no sound decoder. Runs on the box: magi.py [host:port]; `magi.py graph` prints the graphs.
+"""Prompt wording corrected 1 Jan 2027 (standard, sections 15-16); the clips of 31 Dec used the older text, see git history.
+MAGI-2 preview (Apache 2.0) test on one 96 GB card, picture to video, no sound decoder. Runs on the box: magi.py [host:port]; `magi.py graph` prints the graphs.
 First pass: 10 s, 896x512, 12.5 fps, 50 steps. Finish: 1920x1088, 25 fps, 5 steps, from the same sampled clip (ComfyUI keeps it in its cache)."""
 import json, os, shutil, sys, time, urllib.request
 STEPS = int(os.environ.get("STEPS", 50)); W = os.environ.get("WORK", "/workspace"); LIMIT = float(os.environ.get("LIMIT_MIN", 83)); NEED = 19
@@ -10,14 +11,14 @@ PLACE = ("an old pale stone fortress with two square crenellated towers and long
 KEEP = ["The dragon keeps exactly the head, horns, neck length, wing shape, colours and size of the first frame through the whole clip.", "Exactly two wings, four legs, one tail and one head at every moment; both wings keep their dark red skin from every side.",
         "The two towers, the walls, the city and the mountain keep their exact shape and place.", "One continuous take, one fixed camera, constant warm low sunlight from the left under dark clouds."]
 def cap(core, story, beats, image):
-    return json.dumps({"global_caption": {"core_caption": core, "format_and_structure": "10-second live-action shot from a big-budget fantasy film, one continuous take, chronological, no cut.", "narrative_and_emotional_design": story,
+    return json.dumps({"global_caption": {"core_caption": core, "format_and_structure": "10-second live-action shot from a big-budget fantasy film, one continuous take, chronological.", "narrative_and_emotional_design": story,
         "visual_design": "Realistic live-action cinematography at 25 frames per second, true-to-life scales and leathery wing skin, matte surfaces, natural motion blur, deep focus, fine film grain; warm low sun from the left on pale stone, cool dark storm sky.",
         "audio_design": "Wind, deep wing beats and stone only.", "continuity_requirements": KEEP},
       "reference_bank": [{"id": "dragon", "appearance_or_design": LOOK}, {"id": "place", "appearance_or_design": PLACE}, {"id": "first_frame", "appearance_or_design": image}],
       "shot_timeline": [{"time": t, "action_and_physics": a, "background_motion": b, "camera": c} for t, a, b, c in beats],
       "audio_event_timeline": [], "visible_text": [],
       "generation_requirements": ["The dragon is in motion from the first frame.", "Heavy body, real momentum: the wings push air, the body answers each beat, the neck leads and the tail follows late.", "Natural animal joints; limbs keep their length and volume."]}, ensure_ascii=False)
-FIX = "Fixed camera on a tripod, wide shot, the whole fortress stays in frame."
+FIX = "The camera stands still, wide shot, the whole fortress stays in frame."
 BG = "The storm clouds drift steadily to the right, the flag flutters hard, dry grass bends in the wind."
 SHOTS = {
  "T": ("bank.jpg", 1201, cap(
@@ -31,7 +32,7 @@ SHOTS = {
  "L": ("f_flare2.jpg", 1301, cap(
     "Starting from the first frame, the dragon brakes in the air and lands with great weight on top of the fortress wall, absorbs the impact, folds his wings and looks out over the city.",
     "The arrival of a king: violent weight, then calm.",
-    [("0.0-1.5", "Both wings swing forward and beat once hard against the air to brake; the body tips upright and drops, hind legs reaching down for the wall. Dust and grass blow away beneath him.", BG, FIX),
+    [("0.0-1.5", "Both wings swing forward and beat once hard against the air to brake; the body tips upright and loses speed as he glides in over the wall, hind legs reaching forward for the stones. Dust and grass blow away beneath him.", BG, FIX),
      ("1.5-3.0", "The hind feet strike the stones of the wall first, the knees bend deeply, then the front feet slam down and the claws grip the stone. The wall shudders, dust bursts outward from under the feet, loose stones crack free, roll and fall over the edge. The head stays above the shoulders.", BG, FIX),
      ("3.0-6.0", "The chest sinks, then rises as the legs take the weight. The momentum carries the wings forward, then they fold in, finger bones closing one after another against the sides. The tail whips down and settles along the wall. The dust drifts off to the right.", BG, FIX),
      ("6.0-10.0", "He stands on all four legs, raises his head high, breathes slowly with moving ribs and turns his gaze to the city.", BG, FIX)],
