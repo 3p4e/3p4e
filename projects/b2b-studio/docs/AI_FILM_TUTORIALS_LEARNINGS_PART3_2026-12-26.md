@@ -115,7 +115,7 @@ Nothing changes: films go out with music only. Speech is made only when a custom
 | **Known limit** | It chooses the subject by itself | [S2 20:11] | a shot needs one clear subject |
 | **Not needed** | Cutting out our own 3D objects | | Blender gives an exact cut-out already |
 
-**Found while checking (26 Dec):** Lightricks also offers **Day-To-Night** for LTX-2.5, a direct rival to our test C, so it became test F. Both add-ons are behind the maker's licence page; the owner accepted it on 26 Dec and both cards were read [10]. Alpha Gen: empty prompt, up to 145 frames, 8n+1. Day-To-Night: 30 steps with guidance 3 to 4 on the full model; we ran our fast distilled one. Unofficial open copies are not used.
+**Found while checking (26 Dec):** Lightricks also offers **Day-To-Night** for LTX-2.5, a direct rival to our test C, so it became test F. Both add-ons are behind the maker's licence page; the owner accepted it on 26 Dec and both cards were read [10]. Alpha Gen: empty prompt, up to 145 frames, 8n+1. Day-To-Night: 30 steps with guidance 3 to 4 on the full model; we ran our fast distilled one. These two are loaded from the maker, not from open copies.
 
 ## 11. S16: free sites and Muse in a chat
 "Long videos with AI-generated audio, FREE and UNLIMITED" (Spanish), 25 min. **Sponsored by OpenArt** [S16 9:12-10:45]. Single lucky takes, no failures counted. Weight: low.
@@ -249,14 +249,13 @@ Two to four seeds each: a direction, not proof. X, F, Z, P and L are judged from
 |---|---|---|
 | **F** face, 8 clips | Sorted 8 of 8 correctly. Ordered thoughts: she reads, worries, and smiles only at the end. Plain text: she smiles from the middle on. Same at 5 s and 8 s | **Write a feeling as steps in order** (reads, frowns, stops, understands, smiles) |
 | **X** blast, 4 clips | Sorted 4 of 4 correctly. "The rock face explodes" gives a little sliding dust. The chain (jets, front moves out, breaks into blocks, falls, dust rolls forward) gives a real collapse | **Never write "explodes". Write the chain of causes** |
-| **P** push-in, 6 clips | Both texts move the camera forward with real depth. "Zooms in" went closer in all three seeds; the described walk with a fixed lens stayed further back | No gain from the long walk text. Short "the camera moves in" is enough; add the distance if it matters |
+| **P** push-in, 6 clips | Both texts move the camera forward with real depth. "Zooms in" went closer in all three seeds; the described walk with a fixed lens stayed further back | No gain from the long walk text. A short "the camera zooms in" is enough ("moves in" is our rewording, not tested); add the distance if it matters |
 | **T** camera at rest, 4 clips | No tripod in the picture any more. The camera still drifts in at least two of four, and in one the car rolls back | "The camera stands still" is the right wording, but not a guarantee. If it must stand still, use first and last picture from the same viewpoint |
-
-| **Z** size, 6 clips | Sorted 6 of 6 correctly, but **the tutorial's advice lost**. "Gigantic" gives a whale as big as a house block (3 of 3). Size tied to cars, roofs and people gives a whale about as long as two or three cars, between the houses instead of above them (3 of 3) | **For huge, write "gigantic" and show it from far away or above a city.** Many comparisons with small things pull the camera down to those things |
+| **Z** size, 6 clips | Sorted 6 of 6 correctly, but **the tutorial's advice lost**. "Gigantic" gives a whale as big as a house block (3 of 3). Size tied to cars, roofs and people gives a whale about as long as two or three cars, between the houses instead of above them (3 of 3) | **For huge, write "gigantic" and show it from far away or above a city.** (Only the word was tested; the view from far is advice.) Many comparisons with small things pull the camera down to those things |
 | **L** look block, 6 clips | Sorted 6 of 6 correctly. The four headings really bring the light we asked for: one window on the left, dark room, green glass, sideways move. **But "50 mm lens" puts real camera lenses on the table (3 of 3)**, and "deep green glass" becomes green bottles and glasses. The style tail gives a clean, bright, ordinary picture with no such objects | **Use the headings for light and colour. Never write "lens", "mm" or a camera part**; write "seen from table height, close". Name a colour only on the thing that should have it |
 | **O** effect first, 1 of 2 clips | The winged shadow crosses the wall and leaves before anything is seen. It works as an idea, but the shape is soft, more like a person with wings. The trembling water is too small to see | Good as an opening shot; the shadow needs a first picture of its own |
 
-Two to four seeds each: a direction, not proof. **Not made:** the second O clip and the remaining K clips (the long 3D-guided take and the cut-out); the picture program was stopped to free memory for the music, and the owner had already rejected the 3D-guided dragon.
+Two to four seeds each: a direction, not proof. **Not made:** the second O clip, the two Wan blast clips (XW) and all ten K clips (the guided parts, the long guided take and the cut-out); the picture program was stopped to free memory for the music, and the owner had already rejected the hand-animated 3D preview of the dragon.
 
 ## References
 Videos and web pages have no page numbers; minutes are given in the text.
@@ -335,11 +334,11 @@ Final cut of the day, 29 s + 6 s outro: Kale fly-by, sunset landing, tail breaks
 
 | Rule | What happened |
 |---|---|
-| **Our own creature must be in the first AND the last picture** | with an empty first picture the model invented another dragon (2 of 2 takes); with ours in both it stayed ours (2 of 2) |
+| **Our own creature must be in the first picture** (this rule first read: in the first AND the last picture) | with an empty first picture the model invented another dragon (2 of 2 takes); with ours in both it stayed ours (2 of 2). Later takes stayed ours from a first picture alone: a last picture only when the end pose must be sure |
 | Paint a fault out before the model sees it | the tiara came back in every repair as long as it was in the source; negative text alone did not stop it |
 | Small repeated ornaments: place them by hand, then let the model add light and wear | the model's own horn rings looked like doughnuts (`rings.py`) |
 | Two pictures of one shot: make the second by editing the first, then line both up (`line.py`) | made separately, the fortress stood there twice and the city changed |
-| Crowd or horde: open portal as first picture, short text, **no end picture** | the edited end picture looked like a collage; from text alone hundreds of dragons stream out believably, but small as birds |
+| Crowd or horde: open portal as first picture, short text, **no end picture** | the edited end picture looked like a collage; from text alone hundreds of dragons stream out believably, but small as birds (the text had asked for "the far ones as small as birds"; one of its two versions also asked for a few that pass close to the tower) |
 | A named character never comes from text | the "white dragon with antlers" became a smooth glowing deer. He gets his own shot from his own picture |
 | New background for a character: cut him out of his own clip and place him by hand (`entrance.py`) | the model either painted a fantasy picture or left the new background out |
 | Join two shots with a close shot that carries the change | bright landing and dark portal did not fit; the glowing gold and darkening sky between them give the change a reason |

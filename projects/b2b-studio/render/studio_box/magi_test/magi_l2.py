@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Second landing take, one single impact. Waits for the 1080p turn, then uses the time left before the box destroys itself: magi_l2.py END_MIN (minutes after T0)."""
+"""Second landing take, one single impact. Waits until magi.py has finished its list (ALLDONE), then uses the time left before the box destroys itself: magi_l2.py END_MIN (minutes after T0)."""
 import shutil, sys, time
 import magi
 from magi import cap, FIX, BG, W, run, graph
@@ -13,7 +13,7 @@ magi.SHOTS["L2"] = ("f_flare2.jpg", 1302, cap(
     "The dragon in mid-air just above the top of the wall, wings spread, heading right."))
 if __name__ == "__main__":
     end = float(open(W + "/T0").read()) + float(sys.argv[1]) * 60
-    while "clips/T_1080.mp4" not in open(W + "/q.log").read(): time.sleep(2)
+    while "ALLDONE" not in open(W + "/q.log").read(): time.sleep(2)
     magi.STEPS = min(50, int((end - time.time() - 75) / 20.2))   # 75 s for reading the prompt, decoding and the way home
     if magi.STEPS < 30: print("FAIL clips/L2_540.mp4 only", magi.STEPS, "steps possible", flush=True); sys.exit()
     print("L2 steps", magi.STEPS, flush=True); t = time.time(); h = run("127.0.0.1:8188", graph("L2", False))

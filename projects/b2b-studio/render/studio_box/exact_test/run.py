@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Keyframes only, against keyframes + moving guide, on exact Blender scenes (plan: docs/EXACT_3D_TO_AI_VIDEO_2026-12-25.md, section 7).
   run.py check | run.py [ids...]     ComfyUI must run on $PORT (8188). Finished clips are skipped. Output: /workspace/out/<id>.mp4
-T0 LTX-2.5, first + last frame.  T1 the same graph + clay clip through Layout-To-Render.  T1H the same at 1920x1056.  T2 Wan 2.2 VACE-Fun, edges (ATP: depth) + the same two frames.
+T0 LTX-2.5, first + last frame.  T1 the same graph + clay clip through Layout-To-Render.  T1H the same at 1920x1056 (no result on record; 1056 is not a multiple of 64: before use set 1920x1088 and render guide and keyframes at that size).  T2 Wan 2.2 VACE-Fun, edges (ATP: depth) + the same two frames.
 Same keyframes, prompts and seeds in all; the keyframes are exact Blender frames."""
 import json, os, shutil, sys, time, urllib.request, urllib.error
 W = os.environ.get("WORK", "/workspace"); BASE = "http://127.0.0.1:" + os.environ.get("PORT", "8188"); OUT = f"{W}/out"; os.makedirs(OUT, exist_ok=True)

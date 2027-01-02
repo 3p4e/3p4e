@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""More takes on a running box, after the 1080p turn: magi_more.py END_EPOCH NAME[:1080] ... A file /workspace/SKIP_<clip> leaves that clip out."""
+"""More takes on a running box, once magi.py has finished its list (ALLDONE) or after the clip named in AFTER (AFTER=L2_540): magi_more.py END_EPOCH NAME[:1080] ... A file /workspace/SKIP_<clip> leaves that clip out."""
 import os, shutil, sys, time
 import magi, magi_l2
 from magi import cap, W, run, graph
@@ -25,7 +25,8 @@ magi.SHOTS["L3"] = ("f_flare2.jpg", 1303, swap(magi.SHOTS["L2"][2],
     ("lifts his head and turns his gaze over the city. His neck keeps its length.", "looks over the city, then slowly raises his head and looks up into the dark clouds above it, the jaw opening slightly. His neck keeps its length.")))
 if __name__ == "__main__":
     end = float(sys.argv[1])
-    while f"clips/{os.environ.get('AFTER', 'T_1080')}.mp4" not in open(W + "/q.log").read(): time.sleep(2)
+    wait = f"clips/{os.environ['AFTER']}.mp4" if os.environ.get("AFTER") else "ALLDONE"
+    while wait not in open(W + "/q.log").read(): time.sleep(2)
     for a in sys.argv[2:]:
         name, _, big = a.partition(":"); n = f"{name}_{'1080' if big else '540'}"; t = time.time()
         if os.path.exists(f"{W}/SKIP_{n}"): print(f"FAIL clips/{n}.mp4 left out on purpose", flush=True); continue

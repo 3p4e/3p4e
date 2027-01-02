@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Prompt wording corrected 1 Jan 2027 (standard, sections 15-16); the clips of 31 Dec used the older text, see git history.
+"""Prompt wording corrected 1 Jan 2027 (standard, sections 15-16); the clips of 31 Dec used the older text, see git history. For a new landing build on landing 3 (magi_more.py): landing 1 touches down in two steps, and landings 1 and 2 have no damage that stays.
 MAGI-2 preview (Apache 2.0) test on one 96 GB card, picture to video, no sound decoder. Runs on the box: magi.py [host:port]; `magi.py graph` prints the graphs.
-First pass: 10 s, 896x512, 12.5 fps, 50 steps. Finish: 1920x1088, 25 fps, 5 steps, from the same sampled clip (ComfyUI keeps it in its cache)."""
+First pass: 10 s, 896x512, 12.5 fps, 50 steps. Which shots: TAKES="T L" (default; only these two are made here, L2, L3, T2 and N by magi_l2.py and magi_more.py); TAKES= (empty) makes none and hands over to them.
+The 1080p finish (1920x1088, 25 fps, 5 steps, about 18 min, from the same sampled clip in ComfyUI's cache) gave a knitted texture on 31 Dec: off since 2 Jan 2027, FINISH=1 makes it. Without it leave T_1080 and L_1080 out of shoot.py's clip list, or it waits for them."""
 import json, os, shutil, sys, time, urllib.request
 STEPS = int(os.environ.get("STEPS", 50)); W = os.environ.get("WORK", "/workspace"); LIMIT = float(os.environ.get("LIMIT_MIN", 83)); NEED = 19
+TAKES = os.environ.get("TAKES", "T L").split(); FINISH = os.environ.get("FINISH") == "1"
 
 LOOK = ("one colossal dragon, several times larger than a horse: midnight blue scales, golden belly plates, two long dark horns with gold bands, a long strong neck, four muscular legs with claws, "
         "a long tapering tail, and two very large leathery bat-like wings, each with a thick arm bone, long finger bones and dark red skin stretched between them")
@@ -72,9 +74,11 @@ def run(host, g):
         if h and h["status"].get("status_str"): return h
 if __name__ == "__main__":
     if sys.argv[1:] == ["graph"]: print(json.dumps({"texts": texts(), **{f"{n}_{f}": graph(n, f) for n in SHOTS for f in (False, True)}})); sys.exit()
-    host = sys.argv[1] if len(sys.argv) > 1 else "127.0.0.1:8188"; T0 = float(open(W + "/T0").read()); t = time.time(); h = run(host, texts()); print("texts", h["status"]["status_str"], int(time.time() - t), "s", flush=True)
-    for name, fin in (("T", False), ("L", False), ("T", True), ("L", True)):
+    host = sys.argv[1] if len(sys.argv) > 1 else "127.0.0.1:8188"; T0 = float(open(W + "/T0").read()); t = time.time()
+    if TAKES: h = run(host, texts()); print("texts", h["status"]["status_str"], int(time.time() - t), "s", flush=True)   # read the prompts first, before the big model is loaded
+    for name, fin in [(n, False) for n in TAKES] + [(n, True) for n in TAKES if FINISH]:
         n = f"{name}_{'1080' if fin else '540'}"; t = time.time()
+        if name not in SHOTS: print(f"FAIL clips/{n}.mp4 is not a shot of magi.py", flush=True); continue
         if LIMIT - (t - T0) / 60 < NEED: print(f"FAIL clips/{n}.mp4 no time left", flush=True); continue
         h = run(host, graph(name, fin)); f = [x for o in h["outputs"].values() for v in o.values() if isinstance(v, list) for x in v if isinstance(x, dict) and str(x.get("filename", "")).endswith(".mp4")]
         if h["status"]["status_str"] == "success" and f: shutil.copy(f"{W}/ComfyUI/output/{f[0]['subfolder']}/{f[0]['filename']}", f"{W}/clips/{n}.mp4"); print(f"OK clips/{n}.mp4 {int(time.time() - t)} s", flush=True)

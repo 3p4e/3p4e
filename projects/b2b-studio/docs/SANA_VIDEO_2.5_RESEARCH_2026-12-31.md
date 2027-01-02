@@ -26,7 +26,7 @@ The base model without the sound decoder looks clean, but it loses the speed tha
 | Speed at home (V 3:04 to 3:46) | 5 s clip on an RTX 5090: 25 s (4 steps), 41 s (8 steps); H3 with a 4-step LoRA 55 s. About 2 times faster than what people really use. |
 | Quality (V 4:38) | One person's blind test, 20 pairs: H3 14, SANA 5, one tie. Weak at action shots (5:36), written text (5:21), two speakers (6:24). Good light, simple talking heads. |
 | NVIDIA's scores [C] | SANA few-step beats LTX-2.5 distilled on automatic scores (HPSv3 10.18 against 8.61). These are the maker's own numbers and contradict the blind test's direction against H3 (H3 9.13). |
-| Against LTX-2.5 distilled [C] | 5.0 s against 5.3 s at 8 steps: **no real speed gain over a model we already run**. |
+| Against LTX-2.5 distilled [C; the 20.8 s: P, section 5.4] | 5 s clip at 8 steps: 5.0 s against 5.3 s, about level. 15 s clip: 14.7 s against 20.8 s, 1.4 times faster (the maker's own figures, on a GB200). |
 | Start picture | The paper says first and last frames are supported [P 2]; the model card shows no such example. Not proven for us. |
 
 ## What we take from it
