@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Find speech and volume dips in sound files (owner rule: music only, one steady bed; VIDEO_STANDARD_PRACTICE.md section 0b).
   audio_audit.py <out.jsonl> <files...>      needs ffmpeg, silero-vad, onnxruntime
-speech = seconds of voice (silero-vad, same settings as qa_gate.py; sung words can count as speech).
+speech = seconds of voice (silero-vad; words under 0.4 s are not counted, qa_gate.py counts from 0.25 s since 2 Jan 2027; sung words can count as speech).
 dips   = stretches of 1 s or more, at least 8 dB under the median level, away from the first 2 s and the last 6 s (fade and outro).
 A quiet passage in the music is also reported as a dip, so listen before changing a film."""
 import sys, json, subprocess, os

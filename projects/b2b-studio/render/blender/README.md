@@ -13,7 +13,7 @@ uv venv --python 3.13 .venv && uv pip install --python .venv/bin/python bpy==5.3
 | `atp_synthase.py check\|strip\|preview\|final DATA_DIR OUT [first last]` | ATP synthase turning once, built from its three measured positions; 8 s, loops; membrane and ATP included |
 | `protein_still.py FILE.cif.gz OUT.png` | Proof still: a measured protein structure from the Protein Data Bank |
 
-Measured on 4 processor cores: final frame 1280x720 about 19 s, so 5 s of film takes about 40 minutes. A GPU box should be much faster (not measured).
+Measured on 4 processor cores: final frame 1280x720 about 19 s, so 5 s of film takes about 40 minutes. Measured later on a rented box (`render/studio_box/README.md`): ATP film 0.8 s a frame; gearbox about 2.2 s a frame, but on that box's processor (`gearbox.py`), so its graphics-card time is still not measured.
 
 ## Rules
 - **Client product:** only from the client's CAD file or official photos; no invented parts. Downloaded models: read the licence of each one.

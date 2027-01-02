@@ -77,7 +77,7 @@ RTX L40S box (48 GB), `render/studio_box/exact_test/`. Same shot and same keyfra
 |---|---|---|---|
 | T0 | LTX-2.5, exact first and last frame, no guide | 0.46 / 0.44 / 0.47: **failed** | 0.72 / 0.72 / 0.72: **failed** |
 | T1 | same + clay guide, three seeds | 0.87 / 0.87 / 0.87: **shape kept** | 0.85 / 0.84 / 0.85: failed narrowly |
-| T2 | Wan 2.2 VACE-Fun + edge guide | 0.94 / 0.94: **shape kept**, look not | 0.78 / 0.79: failed |
+| T2 | Wan 2.2 VACE-Fun + edge guide (ATP synthase: depth guide) | 0.94 / 0.94: **shape kept**, look not | 0.78 / 0.79: failed |
 | T3 | real Blender object over an AI background, two backgrounds | 0.94 / 0.93: **shape kept** | 0.92 / 0.91: **shape kept** |
 
 **What we learned**
