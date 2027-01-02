@@ -1,4 +1,4 @@
-# Six New Year cards: picture prompts for Grok or Gemini, then MAGI-2
+# Twelve New Year cards: picture prompts for Grok or Gemini, then MAGI-2
 
 Written 2 Jan 2027. Not rendered yet. One start picture per card is enough: our MAGI-2 preview pack takes **one** start picture and no last picture.
 
@@ -44,6 +44,36 @@ Check: 20 above 26, one whole golden 7, one astronaut.
 
 Check: 2027 exact with a margin, whale behind the numbers, empty sky above.
 
+## 7. cat
+> Two simple dark wooden shelves on a wall with deep green patterned wallpaper, warm lamp light from the left. On the upper shelf two glossy cream ceramic numbers, "20", and a small potted plant. On the lower shelf two more, "26", directly below. To the right of the 6 sits a ginger tabby cat with a white chest, as tall as the numbers, looking at the 6, its tail hanging down over the edge. Directly behind the 6, half hidden, stands a golden number 7; only its golden edge can be seen.
+
+Check: 20 above 26, a golden edge behind the 6, one whole cat with its tail.
+
+## 8. domino
+> High view over a pale desert in low morning sun. In front stands a golden sandstone slab as tall as a house, deeply carved "20" and below it "27", facing the camera. In front of it, very small, a person in a dark blue coat with a long red scarf, seen from behind. Right behind it, a little to the right, a grey slab of the same size carved "20" and "26". Behind that a long S-shaped line of about fifteen equal plain standing slabs winds into the distance like dominoes. Long shadows, pale hills at the horizon.
+
+Check: 20/27 in front, all slabs standing, the line is easy to follow.
+
+## 9. giant
+> Violet winter dusk. In the lower part four red painted numbers "2027" in one row in the snow, twice as tall as the small houses with lit windows behind them. Behind the village rises a huge round snow-covered hill with a few fir trees on top. On a second look it is the bowed head of a sleeping stone giant: rocky ears at both sides, a heavy brow just above the village. Pale purple mountains, first stars.
+
+Check: 2027 exact with a margin, the hill looks like a hill first and a head second.
+
+## 10. boxer
+> An old brick boxing gym at night, one warm lamp from the upper left. On the brick wall in the upper half hangs a large unlit neon sign made of grey glass tubes: "20" and below it "27". In the lower half, side view, full body: on the left a lean athletic man in his thirties with short dark hair, bare chest, black shorts with a gold belt, red boxing gloves, in guard, facing right. In front of him on the right hangs a heavy red leather punching bag on a short chain, printed "20" and below it "26" in cream.
+
+Check: tubes unlit, 20/27 on the wall, 20/26 on the bag, two gloves.
+
+## 11. band
+> A narrow old Balkan street on a snowy night, lit windows, snowy tiled roofs, strings of coloured bulbs across the street. Three musicians march straight towards the camera in the middle of the street, full body: in the centre a bearded man in a red jacket and black hat with a big bass drum in front of his chest, its round cream skin facing us with the red number "2027"; on the left a man in a green jacket with a large shining tuba; on the right a man in a red jacket playing a trumpet.
+
+Check: 2027 on the drum, three people, six legs, each with his own instrument.
+
+## 12. diver
+> Underwater, deep teal blue, hazy. On the sandy sea floor stand four gigantic numbers of old gold as tall as a house in two rows: "20" above, "27" below, dark, overgrown with small corals. At the upper right a small diver in a blue-grey suit with a yellow tank and yellow fins sinks head first and shines a warm lamp beam onto the upper numbers, where the gold lights up. A shoal of small silver fish in front of the left numbers, corals and kelp at the bottom.
+
+Check: 20 above 27, diver small and whole, one lamp beam.
+
 ## Optional second picture (end of the card)
 MAGI-2 cannot use it here. It is for judging the take, or for a model that takes a first and a last picture. In the same chat, with the approved start picture attached:
 
@@ -55,10 +85,16 @@ MAGI-2 cannot use it here. It is for judging the take, or for a model that takes
 | train | Same picture, the locomotive has stopped about ten metres in front of us, the plate 2027 half as wide as the picture, loose snow on both sides of the track. |
 | space | Same picture, all numbers glow gold and read 20 over 27, the grey 6 is gone, the sun rises over the Earth, the astronaut floats in front of the opening of the 0 and waves. |
 | whale | Same picture at golden sunrise, calm sea, the ice numbers 2027 glow from inside, a whale tail far behind. |
+| cat | Same picture, the 6 is gone, the golden 7 stands free, the cat looks straight into the camera. |
+| domino | Same picture, all slabs lie fallen, the one with 20/26 leans against the back of 20/27, which stands; the person has turned to us. |
+| giant | Same picture, the giant has lifted his head: amber eyes, big nose, beard of fir trees, closed smile, looking down at 2027, which glows warm. |
+| boxer | Same picture, the bag is gone, the neon 20/27 shines bright red, the boxer faces us with one glove raised. |
+| band | Same picture, musicians close to us and laughing, confetti in the air, roofs free of snow. |
+| diver | Same picture, all numbers shine in gold and light the sea floor, the diver waves at us in front of the 7. |
 
 ## On the box (after approval of the spend)
 `setup.sh` from `../magi_test`, pictures to `ComfyUI/input/card_<card>.jpg`, `magi_cards.py <card>`, `../sharpen/seedvr2.sh IN OUT`, then `finish.sh card CLIP <card>_text.png OUT.mp4`.
-Stop a take at the first prompt fault. Riskiest: space (a digit is exchanged) and whale (start picture shows only the head). Safest: sun and dragon.
+Stop a take at the first prompt fault. Riskiest: space (a digit is exchanged) and whale (start picture shows only the head). Safest: sun, dragon and diver. Riskiest of 7 to 12: domino (many slabs must fall in order) and cat (a digit is exchanged).
 
 ## Previz
-`previz.html` holds the six scenes (`?s=sun|leap|dragon|train|space|whale`, 300 frames at 25 fps). Put it in a folder with `npm i three @fontsource/oswald` and `dragon.js` from `render/previz`, then `node previz_render.cjs <card> 0 all`.
+`previz.html` holds the twelve scenes (`?s=sun|leap|dragon|train|space|whale|cat|domino|giant|boxer|band|diver`, 300 frames at 25 fps). Put it in a folder with `npm i three @fontsource/oswald` and `dragon.js` from `render/previz`, then `node previz_render.cjs <card> 0 all`.
